@@ -1,0 +1,13 @@
+html:root .ink-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.86rem;line-height:1.45;color:#35433a}
+html:root .ink-pagebar{position:fixed;z-index:18;bottom:max(12px,env(safe-area-inset-bottom));right:12px;max-width:calc(100vw - 24px);justify-content:flex-end;pointer-events:none}
+html:root .ink-toolbar button{min-height:44px;background:#fff9de;color:#26382d;font-weight:650;padding:6px 9px;border:1px solid #cbbf8b;border-radius:8px;pointer-events:auto}
+html:root .ink-toolbar button[aria-pressed="true"]{background:#e8d37e;border-color:#ab944f}
+.ink-tools{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;background:#fffdf1;border:1px solid #e3dbc4;border-radius:9px;pointer-events:auto}
+.ink-tools[hidden]{display:none}
+.ink-status:not(:empty){padding:3px 6px;background:#fffdf0;border-radius:6px;pointer-events:none}
+.ink-page-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:17;pointer-events:none}
+.ink-imagebar{padding:5px 10px;background:#f8f2d5}
+.ink-image-canvas{position:absolute;z-index:2;pointer-events:none}
+@media print{.ink-toolbar,.ink-page-canvas,.ink-image-canvas{display:none!important}}
+
+html.sema-drawing,html.sema-drawing body,html.sema-drawing .sema-image-viewport{touch-action:none}

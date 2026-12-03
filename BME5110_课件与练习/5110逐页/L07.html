@@ -1,0 +1,842 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BME5110 · Lecture 7 · 医疗诊断</title><style>
+:root{color-scheme:light;--ink:#192d37;--line:#d8e3de;--teal:#165967}
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#eef3f1;color:var(--ink);font:17px/1.72 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(14px,3vw,35px)}header,article,section{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,31px);margin-bottom:18px}header{background:#123b44;color:#fff}header a{color:#cfede4}header p{color:#e5f1ec}h1,h2,h3{line-height:1.36;margin:.2em 0 .55em}a{color:var(--teal);text-underline-offset:.2em}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #00796f;outline-offset:4px}nav{display:flex;gap:.35em 1.15em;flex-wrap:wrap;margin:.4em 0 .85em}p{margin:.6em 0}figure{margin:1em 0}img{width:min(100%,820px);height:auto;display:block;border:1px solid var(--line);border-radius:6px}figcaption,.sub{color:#47606a;font-size:.92em}details{padding:.45em .75em;margin:.6em 0;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;color:var(--teal);font-weight:650}details p{white-space:pre-line}label{font-weight:600}button,input{font:inherit}button{color:#174a53;background:#f1f8f7;border:1px solid #97b0aa;border-radius:7px;padding:3px 11px;cursor:pointer}input{max-width:90px;padding:3px 7px;border:1px solid #9bb4ae;border-radius:6px}form{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:#e8f4f1;border:1px solid var(--line);padding:8px 12px;border-radius:9px;margin-bottom:18px}form p{margin:0}.notes{border-left:4px solid #217387;padding:.5em .9em;background:#eaf5f4}.en{border-left:4px solid #337b63;background:#eef7f2;padding:.55em .85em}.breaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.breaks div{border:1px solid var(--line);border-radius:10px;padding:12px}.breaks a{font-weight:650}.tags{font-size:.93em;color:#45616c}.tag{background:#eaf3ef;border-radius:5px;padding:2px 7px}.qindex{margin:0;padding-left:1.6em}.qindex li{margin:.22em 0}@media print{body{background:white;font-size:11pt}main{padding:0}header,article,section{padding:0;border:0;background:white;color:black}header p,header a{color:black}article{break-inside:avoid}form,button,.qindex,.actions{display:none}.en,.notes{background:white}}
+</style><link rel="stylesheet" href="../../sema-mobile.css"><script src="../../sema-mobile.js" defer></script></head><body><div id="sema-top" aria-hidden="true"></div><nav class="sema-mobile-nav" aria-label="手机快捷导航"><a href="../../index.html">SEMA 首页</a><a href="../5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html">本课入口</a><a href="#sema-top">页首</a></nav><main><header><nav aria-label="5110 复习入口"><a href="../5110%E8%AF%BE%E4%BB%B6%E9%80%90%E9%A1%B5%E8%AF%A6%E8%A7%A3.html">← 逐页导航</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html">必背简答题</a><a href="../5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html">5110 期末复习</a></nav><h1>BME5110 · Lecture 7 · 医疗诊断</h1><p>共 55 页。按原 PDF 页序，课件图下是中文讲解。</p></header><nav aria-label="选择课件"><a href="L01.html">L01</a><a href="L02.html">L02</a><a href="L03.html">L03</a><a href="L04.html">L04</a><a href="L05.html">L05</a><a href="L07.html">L07</a><a href="L08.html">L08</a><a href="L09.html">L09</a><a href="L10.html">L10</a><a href="L11.html">L11</a></nav><form><label for="page-number">跳到第</label><input id="page-number" type="number" min="1" max="55" required><span>页</span><button>前往</button></form><article id="p1"><h2>第 1 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/4023bb9aca86eb3699cecdab6c3a2837.webp" alt="Lecture 7 原课件第 1 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 1 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　诊断章的主线是从病情疑问选择样本和技术，再解释检测输出。先区分看结构、找分子和测细胞三类任务。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">BME5110/8122
+
+Medical diagnostics
+
+Albert H.Y. Lau
+
+Department of Biomedical 
+
+Engineering
+
+Email: hoylau@cityu.edu.hk 1</p></details><nav aria-label="本页复习入口"><a href="#p2">下一页</a></nav></article><article id="p2"><h2>第 2 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/6ed58fbe0a088239e20fc8b49e7d73ae.webp" alt="Lecture 7 原课件第 2 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 2 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　Tesla 引语用来开启科学和工程讨论。它是课堂导入，可把主要复习时间留给技术流程。</p><nav aria-label="本页复习入口"><a href="#p1">上一页</a><a href="#p3">下一页</a></nav></article><article id="p3"><h2>第 3 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/712cad01580e761e3d5875c52408c15c.webp" alt="Lecture 7 原课件第 3 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 3 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　CCD 示例连接天文和医学：光转电再成像，同一传感思想可用于不同对象。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">3
+
+To observe the stars To observe the human body
+
+Hubble’s advanced CCD technology has also helped a digital mammography 
+
+biopsy system image breast tissue more clearly and efficiently than before.</p></details><nav aria-label="本页复习入口"><a href="#p2">上一页</a><a href="#p4">下一页</a></nav></article><article id="p4"><h2>第 4 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/1048019bf4b51e901c760be29cc9de62.webp" alt="Lecture 7 原课件第 4 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 4 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　目录把诊断分成癌症判断、阵列与成像、传感器三块。每块都问样本是什么、输出是什么。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Medical Diagnostics
+
+i. Cancer diagnostics
+
+ii. Microarray &amp; imaging in cancer
+
+iii. Bioinstrumentation
+
+iv. Biosensors and devices
+
+4</p></details><nav aria-label="本页复习入口"><a href="#p3">上一页</a><a href="#p5">下一页</a></nav></article><article id="p5"><h2>第 5 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/2b5b878ffb52a4861950fd17f1e9f589.webp" alt="Lecture 7 原课件第 5 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 5 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　由癌症切入诊断。下一页会说明为什么同类肿瘤也可能需要不同证据。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Cancer diagnostics
+
+5</p></details><nav aria-label="本页复习入口"><a href="#p4">上一页</a><a href="#p6">下一页</a></nav></article><article id="p6"><h2>第 6 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/ab1c8eb2b81a9eb260be8ea48e55e023.webp" alt="Lecture 7 原课件第 6 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 6 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　肿瘤异质性可来自患者之间、病灶之间及病灶内部。病史、成像、组织等提供互补证据。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Cancer is a heterogeneous diseases, which makes it 
+
+hard to diagnose and treat.
+
+➢ Clinical examination
+
+➢ Lab test (liquid biopsy) 
+
+Blood
+
+Urine
+
+Other body fluids
+
+➢ Tissue biopsy and cytology tests
+
+➢ Endoscopy
+
+➢ Radiology/Imaging
+
+Computer tomography (CT), 
+
+Ultrasound (US),
+
+Magnetic resonance imaging (MRI),
+
+Positron emission tomography (PET),
+
+X-rays
+
+6</p></details><nav aria-label="本页复习入口"><a href="#p5">上一页</a><a href="#p7">下一页</a></nav></article><article id="p7"><h2>第 7 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/3db261e3562c70941b674b50f56f45db.webp" alt="Lecture 7 原课件第 7 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 7 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　Grade 看组织和细胞异常程度；stage 看肿瘤扩展到哪里。一个偏病理外观，另一个偏范围。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Grading and staging
+
+Grade
+
+Stage
+
+7</p></details><nav aria-label="本页复习入口"><a href="#p6">上一页</a><a href="#p8">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q26">简答 26 · 肿瘤 grade、stage 与两种活检有何区别？</a></nav></article><article id="p8"><h2>第 8 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/403170a4983f920e65d1560271fc503c.webp" alt="Lecture 7 原课件第 8 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 8 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　Gleason 作为前列腺组织结构评分例子。看图从规则结构到越来越异常的腺体形态。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Grading Gleason grading system for prostate
+
+tumor
+
+Pathological grading of tumor cells
+
+Normal cells
+
+Normal 
+
+cells Dysplasia Cancer
+
+Dysplasia
+
+Grade 1 Grade 2 Grade 3
+
+8</p></details><nav aria-label="本页复习入口"><a href="#p7">上一页</a><a href="#p9">下一页</a></nav></article><article id="p9"><h2>第 9 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c2683d190a43c3877f49f4ff443c89dd.webp" alt="Lecture 7 原课件第 9 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 9 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　分期依临床、影像或病理等信息。题干问 spread 就写浸润、淋巴结和远处转移。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Stage
+
+Degree of cancer spread
+
+➢ Patient history
+
+➢ Physical examination
+
+➢ Investigation
+
+➢ Treatment plan
+
+Need of Tumor staging
+
+➢ Gives a common nomenclature for cancer - identifiable by all oncologist
+
+➢ To guide treatment
+
+➢ Estimates prognosis
+
+➢ Comparison of treatment over time
+
+➢ Standardization of clinical trials
+
+9</p></details><nav aria-label="本页复习入口"><a href="#p8">上一页</a><a href="#p10">下一页</a></nav></article><article id="p10"><h2>第 10 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/758e32a12118646e7353c95c75dc8e27.webp" alt="Lecture 7 原课件第 10 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 10 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　TNM 的 T 指原发肿瘤负担或局部扩展，N 指区域淋巴结，M 指远处转移。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Cancer Staging
+
+Direct
+
+T
+
+Local invasion into adjacent
+
+structures
+
+Tumor
+
+T0 : No tumor
+
+TIS : Carcinoma in situ
+
+T1, T2, T3 and T4 : Size and extent of tumor
+
+Lymphatic Entry into lymph nodes and 
+
+lymph vessels
+
+N Nodal status
+
+N0 : No nodal malignancy
+
+N1, N2, N3 : Degree of lymphnode involvement
+
+Hematogenous Spread through blood
+
+M Metastasis
+
+M0 : No Metastasis
+
+M1, M2 - Type or location of metastasis
+
+Stage -1
+
+Stage -2
+
+Stage -3
+
+10</p></details><nav aria-label="本页复习入口"><a href="#p9">上一页</a><a href="#p11">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q26">简答 26 · 肿瘤 grade、stage 与两种活检有何区别？</a></nav></article><article id="p11"><h2>第 11 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/660c6284f82bad77545751de8e7b9b51.webp" alt="Lecture 7 原课件第 11 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 11 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　总分期把扩散信息综合为分组，规则因癌种而异。避免按课件简表给任何一张真实影像直接定期。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Cancer Stage
+
+Stage What it means
+
+Stage 0 Abnormal cells are present but have not spread to 
+
+nearby tissue, which is also called carcinoma in situ 
+
+(CIS). CIS is not cancer, but it may become cancer.
+
+Stage I, Stage II and Stage 
+
+III
+
+Cancer is present. The higher the number, the larger 
+
+the tumor and the more it has spread into nearby 
+
+tissues.
+
+Stage IV The cancer has spread to distant parts of the body.
+
+11</p></details><nav aria-label="本页复习入口"><a href="#p10">上一页</a><a href="#p12">下一页</a></nav></article><article id="p12"><h2>第 12 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/28e8b00972f8e9913425fbc6f44b09ff.webp" alt="Lecture 7 原课件第 12 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 12 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　血液化学、病理及其他检查可帮助诊断、预后或随访。血中某指标异常通常需要结合背景解释。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Tests to assist diagnosis and prognosis
+
+▪ Blood chemistry test – metabolites, electrolytes, fats and proteins, including 
+
+enzymes, urea nitrogen and creatinine.
+
+▪ Cytogenetic analysis – changes in the number and/or structure of 
+
+chromosomes in a patient’s white blood cells or bone marrow cells
+
+▪ Immunophenotyping – identifies cells based on the types of antigen present 
+
+on the cell surface
+
+▪ Sputum cytology – screens for the abnormal cells in sputum (e.g. mucus for 
+
+lung cancer diagnosis)
+
+▪ Tumor marker test – e.g. HER2/neu gene
+
+▪ Urinalysis – the color and content of urine, e.g. sugar, protein, red blood cells
+
+and white blood cells (kidney cancer and urothelial cancers)
+
+▪ Urine cytology – screens for the abnormal cells shed from the urinary tract 
+
+into urine (bladder cancer and other urothelial cancers)
+
+12</p></details><nav aria-label="本页复习入口"><a href="#p11">上一页</a><a href="#p13">下一页</a></nav></article><article id="p13"><h2>第 13 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/14fc8438eb81fe95956e6873a4400878.webp" alt="Lecture 7 原课件第 13 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 13 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　技术目录将分子检测、细胞检测和样本采集接在一起。先认检测对象，再选信号读法。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Diagnostics Techniques
+
+13</p></details><nav aria-label="本页复习入口"><a href="#p12">上一页</a><a href="#p14">下一页</a></nav></article><article id="p14"><h2>第 14 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/7b5d9e35de463b29f7d6a440e396b64c.webp" alt="Lecture 7 原课件第 14 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 14 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　凋亡通常由细胞程序引导、内容物较受限制；坏死常伴膜破裂和炎症。组织图可用细胞形态判断线索。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Apoptosis and Necrosis
+
+14</p></details><nav aria-label="本页复习入口"><a href="#p13">上一页</a><a href="#p15">下一页</a></nav></article><article id="p15"><h2>第 15 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/099a29b7066286a9ed2afd87ba75b01c.webp" alt="Lecture 7 原课件第 15 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 15 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　ELISA 先由抗体识别目标，再用酶产生可测信号。夹心与竞争法信号随浓度的方向可能不同。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">ELISA (Enzyme-Linked Immunosorbent Assay)
+
+15</p></details><nav aria-label="本页复习入口"><a href="#p14">上一页</a><a href="#p16">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q25">简答 25 · ELISA、PCR 和生物传感器原理怎么区分？</a></nav></article><article id="p16"><h2>第 16 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/7bf05d8a2600cda709b483d56b5f698b.webp" alt="Lecture 7 原课件第 16 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 16 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　PCR 用变性、退火、延伸循环扩增目标。qPCR 用荧光跟踪扩增，Ct 在可比条件下越小通常初量越多。</p><p class="sub"><strong>跟着推一遍</strong></p><p>PCR 的温度变化有任务：高温分开 DNA，降温让引物结合，再在适温让聚合酶延伸。qPCR 额外记录荧光变化；测 RNA 时通常先逆转录。三种名词可能在同一流程同时出现。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">PCR (Polymerase Chain Reaction)
+
+Standard PCR
+
+95°C
+
+72°C
+
+55°C
+
+qPCR (quantitative PCR) and ddPCR (Droplet Digital PCR) 
+
+qPCR DdPCR
+
+16</p></details><nav aria-label="本页复习入口"><a href="#p15">上一页</a><a href="#p17">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q25">简答 25 · ELISA、PCR 和生物传感器原理怎么区分？</a></nav></article><article id="p17"><h2>第 17 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/4c91b235cca26567c7b1ee509292ca01.webp" alt="Lecture 7 原课件第 17 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 17 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　RT 代表逆转录：先把 RNA 转为 cDNA 再扩增。它和 real-time 检测是不同概念，可组合为 RT-qPCR。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">RT-PCR (Reverse transcriptase PCR)
+
+17</p></details><nav aria-label="本页复习入口"><a href="#p16">上一页</a><a href="#p18">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q25">简答 25 · ELISA、PCR 和生物传感器原理怎么区分？</a></nav></article><article id="p18"><h2>第 18 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/5b5f2f57bf931084aa26355fc8679e90.webp" alt="Lecture 7 原课件第 18 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 18 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　Sanger 用链终止产生不同长度片段，NGS 并行读取大量分子。比较时说样本量、通量与用途。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">NGS (Next generation sequencing)
+
+Frederick Sanger
+
+Sangers sequencing (1970)
+
+Gold standard for sequencing
+
+I. Pyrosequencing
+
+II. Sequencing by synthesis
+
+III. Sequencing by ligation
+
+IV. Ion semiconductor sequencing
+
+18</p></details><nav aria-label="本页复习入口"><a href="#p17">上一页</a><a href="#p19">下一页</a></nav></article><article id="p19"><h2>第 19 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/aa2f8ba0b9e14b93669437cfdcd908a5.webp" alt="Lecture 7 原课件第 19 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 19 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　纳米孔用核酸经过孔时改变离子电流来辨序列。读图从分子过孔到信号分析。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">3rd generation sequencing
+
+Nanopore sequencing
+
+minION nanopore
+
+▪ 2048 membrane wells
+
+▪ 400 bases/sec</p></details><nav aria-label="本页复习入口"><a href="#p18">上一页</a><a href="#p20">下一页</a></nav></article><article id="p20"><h2>第 20 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/d7314642cccb85c174d65146acbb3a7d.webp" alt="Lecture 7 原课件第 20 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 20 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　FACS 用荧光标记和流式测量识别单个细胞，再把特定细胞分到不同方向。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">FACS (Fluorescence Activated Cell Sorting)
+
+20</p></details><nav aria-label="本页复习入口"><a href="#p19">上一页</a><a href="#p21">下一页</a></nav></article><article id="p21"><h2>第 21 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/462fa7807ba801cbc3102f1bab81025c.webp" alt="Lecture 7 原课件第 21 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 21 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　成像帮助定位，活检提供细胞、组织或分子证据。两个手段回答的问题不同。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Tumor diagnosis Imaging
+
+Tissue biopsy
+
+Biopsy
+
+Liquid biopsy Tumor
+
+21</p></details><nav aria-label="本页复习入口"><a href="#p20">上一页</a><a href="#p22">下一页</a></nav></article><article id="p22"><h2>第 22 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/4588c2501ded2c7845cbe75c61aa1f75.webp" alt="Lecture 7 原课件第 22 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 22 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　组织活检取实体，液体活检从体液找相关信号。看图中两条取样路线。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Biopsy
+
+Tissue biopsy Liquid biopsy
+
+22</p></details><nav aria-label="本页复习入口"><a href="#p21">上一页</a><a href="#p23">下一页</a></nav></article><article id="p23"><h2>第 23 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/b1a0f0f5f8282ef6827efd9e84076ae9.webp" alt="Lecture 7 原课件第 23 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 23 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　组织样本可同时做形态和分子分析，取样位置会影响代表性。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Tissue biopsy
+
+Histological and cytological analysis
+
+Transcriptomic analysis
+
+Removing
+
+the tissue
+
+Laboratory 
+
+examination
+
+Genomic 
+
+analysis
+
+Proteomic 
+
+analysis
+
+23</p></details><nav aria-label="本页复习入口"><a href="#p22">上一页</a><a href="#p24">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q26">简答 26 · 肿瘤 grade、stage 与两种活检有何区别？</a></nav></article><article id="p24"><h2>第 24 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/0a7b55ef944c06c5932835f405d3d60a.webp" alt="Lecture 7 原课件第 24 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 24 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　细针抽吸通常取得细胞或少量内容物，较粗组织取样可保留更多组织架构。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Tissue biopsy
+
+Fine needle aspiration biopsy
+
+Fluid or small sample of tissue will be collected - image guided
+
+Core needle biopsy
+
+Several small pieces tissues or cores of tissue - image guided - local anesthesia is used
+
+Surgical biopsy
+
+Excisional biopsy
+
+Remove the entire mass of tissue
+
+Incisional biopsy
+
+Small part of the area of concern
+
+24</p></details><nav aria-label="本页复习入口"><a href="#p23">上一页</a><a href="#p25">下一页</a></nav></article><article id="p25"><h2>第 25 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/b5595f3b00287539db57fb4a602fd3d4.webp" alt="Lecture 7 原课件第 25 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 25 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　H&amp;E 帮看组织形态；免疫染色帮助找特定蛋白。看到坏死、分裂等应结合空间位置解释。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">What tissue biopsy gives…
+
+H&amp; E staining Immune staining
+
+WBC
+
+Necrosis
+
+Mitosis
+
+Cancer surface marker fluorescent staining
+
+25</p></details><nav aria-label="本页复习入口"><a href="#p24">上一页</a><a href="#p26">下一页</a></nav></article><article id="p26"><h2>第 26 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/762759e7e7ea8dd351c6522ff55b5e79.webp" alt="Lecture 7 原课件第 26 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 26 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　液体活检可从血或其他体液找 ctDNA 等标志物。优势是可较方便重复取样，难点是低丰度。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Liquid biopsy
+
+Fluids
+
+Saliva / 
+
+sputum
+
+◆ Liquid biopsies provide the opportunity for patients 
+
+to receive complementary non-invasive testing 
+
+option
+
+Blood
+
+◆ Physicians and Patients may benefit from real-time 
+
+disease monitoring guided treatment options, and 
+
+the potential to intervene sooner
+
+◆ The liquid biopsy technique helps optimize patient 
+
+care and support physicians for precise clinical 
+
+response
+
+Urine
+
+Stool
+
+26</p></details><nav aria-label="本页复习入口"><a href="#p25">上一页</a><a href="#p27">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q26">简答 26 · 肿瘤 grade、stage 与两种活检有何区别？</a></nav></article><article id="p27"><h2>第 27 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/3912c1aa7e55802bdde50abbcf7a22a5.webp" alt="Lecture 7 原课件第 27 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 27 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　这页继续问液体活检能提供什么：可用于追踪变化、监测分子特征，但要控制检出限和代表性。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">What liquid biopsy offers
+
+Fluids
+
+27</p></details><nav aria-label="本页复习入口"><a href="#p26">上一页</a><a href="#p28">下一页</a></nav></article><article id="p28"><h2>第 28 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/08b2e06dd3720c17aa005a427fdcba12.webp" alt="Lecture 7 原课件第 28 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 28 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　图左取组织、右抽体液。复述区别时写采样方式、信息来源和一项局限，而非只说有创或无创。</p><nav aria-label="本页复习入口"><a href="#p27">上一页</a><a href="#p29">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q26">简答 26 · 肿瘤 grade、stage 与两种活检有何区别？</a></nav></article><article id="p29"><h2>第 29 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/a39400818f2399c698bb4e0d9ec53d57.webp" alt="Lecture 7 原课件第 29 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 29 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　进入阵列与影像。阵列在平面并行测不同探针，影像显示信号在人体哪里。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Microarray &amp; imaging in cancer
+
+29</p></details><nav aria-label="本页复习入口"><a href="#p28">上一页</a><a href="#p30">下一页</a></nav></article><article id="p30"><h2>第 30 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/79545fa8df7bc6cd628576401753e9d0.webp" alt="Lecture 7 原课件第 30 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 30 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　按固定的元素区分蛋白、抗体、组织、细胞和 DNA 阵列。并行分析是共同点。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Microarray types
+
+Type of microarray General function
+
+Protein Protein expression and interaction profiling
+
+Antibody Detect antigens and protein expression
+
+Tissue Compare histologic sections from unique tissues or tumors; 
+
+tissues from multiple patients on the same slide
+
+Cell Reverse transfection and peptideMHC (pMHC);
+
+study cell responses
+
+DNA Measure gene activity and genotyping
+
+30</p></details><nav aria-label="本页复习入口"><a href="#p29">上一页</a><a href="#p31">下一页</a></nav></article><article id="p31"><h2>第 31 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/d8d26ba1bafc932c36fcd0be18961b7b.webp" alt="Lecture 7 原课件第 31 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 31 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　蛋白阵列可筛相互作用或表达。读图时明确哪一方固定、哪一方来自样本。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Protein microarray
+
+Protein microarrays are used to identify targets for drugs, small molecules, and enzyme substrates.
+
+▪ To detect protein binding properties
+
+▪ To investigate protein-protein
+
+interactions
+
+▪ To define protein-based biomarkers in 
+
+a high-throughput manner
+
+31</p></details><nav aria-label="本页复习入口"><a href="#p30">上一页</a><a href="#p32">下一页</a></nav></article><article id="p32"><h2>第 32 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/6b0446f1b0e449237c0fa8f4c71966cf.webp" alt="Lecture 7 原课件第 32 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 32 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　这页的抗体/自身抗体例子靠特异结合产生信号。解释时说探针和待检测分子，避免把名称当成答案。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Antibody microarray
+
+▪ Autoantibody profiling using 
+
+arrays of human protein 
+
+fragments.
+
+▪ Profiling the autoantibody 
+
+repertoire with large antigen 
+
+collections is emerging as a 
+
+powerful tool for the identification 
+
+of biomarkers for diseases.
+
+32</p></details><nav aria-label="本页复习入口"><a href="#p31">上一页</a><a href="#p33">下一页</a></nav></article><article id="p33"><h2>第 33 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c3fd0121f70b9aa0faa0c4ec4fcfd45f.webp" alt="Lecture 7 原课件第 33 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 33 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　组织阵列把多个样品的小组织芯放在一张片同时染色，能提高比较一致性。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Tissue microarray
+
+▪ Simultaneously probes hundreds of human tissue cores by antibodies to detect protein abundance 
+
+(Immunohistochemistry; IHC), or by labeled nucleic acids (in situ hybridization; ISH) to detect transcript abundance.
+
+▪ Tissue microarray database (TMAD) archives multi-wavelength fluorescence and bright-field images of tissue 
+
+microarrays for scoring and analysis.
+
+Normal cells
+
+Cancer cells
+
+33</p></details><nav aria-label="本页复习入口"><a href="#p32">上一页</a><a href="#p34">下一页</a></nav></article><article id="p34"><h2>第 34 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/d80b4ec337cbd7cfe9b29d07a43e9f7e.webp" alt="Lecture 7 原课件第 34 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 34 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　细胞阵列把活细胞按位置排列，比较多个刺激下的功能或表型反应。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Cell microarray
+
+▪ It allows rapid, simultaneous isolation and 
+
+multiparametric functional 
+
+characterization of antigen-specific T 
+
+cells present in clinical samples.
+
+▪ To dissect the molecular underpinnings of 
+
+immune responsiveness and how this 
+
+information correlates with clinical 
+
+outcome.
+
+https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020265 42</p></details><nav aria-label="本页复习入口"><a href="#p33">上一页</a><a href="#p35">下一页</a></nav></article><article id="p35"><h2>第 35 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/bd9558e5c496c699de76dc177d3f3ab5.webp" alt="Lecture 7 原课件第 35 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 35 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　DNA 阵列依互补序列杂交。信号强度取决于杂交与成像条件，不等同逐个碱基测序。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">DNA microarray
+
+➢ A tool used to determine 
+
+whether the DNA from a 
+
+particular individual contains a 
+
+mutation in genes
+
+➢ To determine how often 
+
+individuals with a particular 
+
+mutation actually develop to 
+
+cancer
+
+35</p></details><nav aria-label="本页复习入口"><a href="#p34">上一页</a><a href="#p36">下一页</a></nav></article><article id="p36"><h2>第 36 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/0ba13b16333f902f8961d91ef4aa4ac9.webp" alt="Lecture 7 原课件第 36 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 36 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　成像方法列表用于选技术：结构范围、软组织对比和代谢活性是不同的临床问题。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Tumor imaging
+
+Radiological procedures to locate a tumor
+
+I. X-ray CT (Computed tomography)
+
+II. US (Ultrasound)
+
+III. MRI (Magnetic resonance imaging)
+
+IV. PET (Positron emission tomography )
+
+V. X-ray
+
+CT
+
+PET
+
+X-ray MRI
+
+36</p></details><nav aria-label="本页复习入口"><a href="#p35">上一页</a><a href="#p37">下一页</a></nav></article><article id="p37"><h2>第 37 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/7dd446c6335a4d1c55cb1e2fa3235bb6.webp" alt="Lecture 7 原课件第 37 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 37 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　乳腺摄影用低剂量 X 射线观察密度和钙化。先读异常位置，再与其他证据合看。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Evaluating extent of breast cancer
+
+Mammography – a low-dose X-ray
+
+Mammogram: Area of abnormality extends over 60 mm
+
+37</p></details><nav aria-label="本页复习入口"><a href="#p36">上一页</a><a href="#p38">下一页</a></nav></article><article id="p38"><h2>第 38 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/51730abef960efbc159cc5e2fe4daecb.webp" alt="Lecture 7 原课件第 38 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 38 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　超声用回声与形态补充观察病灶。小钙化有时更适合结合乳腺摄影，不要以单一图定结论。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Ultrasound image for breast cancer
+
+Small calcification
+
+38</p></details><nav aria-label="本页复习入口"><a href="#p37">上一页</a><a href="#p39">下一页</a></nav></article><article id="p39"><h2>第 39 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/1d044936f9adaf6ff5aae91a255f5909.webp" alt="Lecture 7 原课件第 39 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 39 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　某些肿瘤葡萄糖代谢改变，提供 FDG-PET 的信号依据；炎症等也可摄取 FDG。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Altered glucose metabolism is an hallmark of cancer
+
+Normal cells Cancer cells
+
+- PET
+
+Oxidative Phosphorylation Aerobic Glycolysis
+
+39</p></details><nav aria-label="本页复习入口"><a href="#p38">上一页</a><a href="#p40">下一页</a></nav></article><article id="p40"><h2>第 40 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/597a42447fc886629a71f0e1417d7e41.webp" alt="Lecture 7 原课件第 40 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 40 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　治疗前后 FDG-PET 用同一类信号比较示踪剂分布。条件不同会影响定量，不能只比较颜色。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">FDG-PET
+
+Fluorine 18 (F18)-fluorodeoxyglucose PET
+
+Before treatment After treatment
+
+Semin. Oncol. 2011, 38, 55. 48</p></details><nav aria-label="本页复习入口"><a href="#p39">上一页</a><a href="#p41">下一页</a></nav></article><article id="p41"><h2>第 41 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/ef498ee89b6691b48d56fbbc868c7762.webp" alt="Lecture 7 原课件第 41 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 41 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　治疗计划需要综合大小、局部扩展、淋巴结、远处转移及肿瘤特征。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Making a Treatment Plan for Cancer
+
+• Stage
+
+➢ Tumor size
+
+➢ Lymph node status
+
+➢ Metastatic sites
+
+• Grade
+
+• Tumor location - surgical margins
+
+• Tumor expression of genes and proteins
+
+➢ Estrogen receptor (ER) - Breast cancer markers
+
+➢ Progesterone receptor (PR) - Breast cancer markers
+
+➢ HER-2 -Breast cancer markers
+
+Breast cancer biopsy
+
+Estrogen Receptor
+
+HER-2
+
+Treatment recommendations are
+
+✓ Prognostic factors: aid in estimating likelihood of cancer recurrence and death
+
+✓ Predictive factors: predict likelihood of response to a given therapy 41</p></details><nav aria-label="本页复习入口"><a href="#p40">上一页</a><a href="#p42">下一页</a></nav></article><article id="p42"><h2>第 42 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/09d249071e902518b33a2eac47b44b8e.webp" alt="Lecture 7 原课件第 42 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 42 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　多学科团队将病理、分子、影像和临床信息整合，减少单项检查的盲点。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Multidisciplinary approach
+
+-Laboratory Physician / Scientist / Pathologist
+
+➢ A more biologically-relevant tumor classification scheme for prognosis and selection of therapy
+
+➢ Specific tumor markers for population screening and early diagnosis for cancer prevention
+
+Recent biological / technological advances:
+
+Big Data - Human Genome Project
+
+- Bioinformatics
+
+- Array Analysis
+
+- Fingerprinting
+
+- Comparative Genomic Hybridization
+
+Molecular/cellular - Imaging biomarkers
+
+- Mass Spectrometry
+
+- Automated DNA Sequencing /PCR
+
+- DNA/Protein/Tissue Arrays
+
+42</p></details><nav aria-label="本页复习入口"><a href="#p41">上一页</a><a href="#p43">下一页</a></nav></article><article id="p43"><h2>第 43 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/64db495de6156d7efe3100d9cdd2aef2.webp" alt="Lecture 7 原课件第 43 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 43 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　切到生物仪器：把生物变化转换成工程上可读的电、光、热或机械信号。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Bioinstrumentation and biosensors
+
+43</p></details><nav aria-label="本页复习入口"><a href="#p42">上一页</a><a href="#p44">下一页</a></nav></article><article id="p44"><h2>第 44 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/528091befbc74d79caa0555a6f51dccb.webp" alt="Lecture 7 原课件第 44 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 44 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　生物仪器关注如何测量或操控生物参数。测量题可写传感、调理和读数三个环节。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Bioinstrumentation
+
+Development of technologies for the measurement and manipulation of parameters within biological 
+
+systems
+
+44</p></details><nav aria-label="本页复习入口"><a href="#p43">上一页</a><a href="#p45">下一页</a></nav></article><article id="p45"><h2>第 45 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/85b48225af2a56776f06dc4bf0cd2382.webp" alt="Lecture 7 原课件第 45 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 45 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　生物识别元件负责选择性；物理换能器把反应变可读信号。两者分工是高频简答点。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Biosensor components
+
+➢ Biological component : Enzyme, hormones, antibodies
+
+➢ Physical Component : Transducer, Amplifier
+
+https://www.mdpi.com/1996-1944/13/1/96 57</p></details><nav aria-label="本页复习入口"><a href="#p44">上一页</a><a href="#p46">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q25">简答 25 · ELISA、PCR 和生物传感器原理怎么区分？</a></nav></article><article id="p46"><h2>第 46 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/608a70081c14d9ee1e0fd755529afcbd.webp" alt="Lecture 7 原课件第 46 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 46 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　微型化减少样本与试剂量，并可集成多个步骤；也要考虑批间一致性和表面效应。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">• Biosensors are usually built from a combination of natural and 
+
+synthetic components.
+
+• Miniaturized systems that combine mechanical and electrical 
+
+components are called Microelectromechanical systems 
+
+(MEMS)
+
+• Key technologies for MEMS
+
+• Molding and plating
+
+• Photolithography
+
+• Wet etching (selective removal of material using chemicals)
+
+• Dry etching (selective removal of material using ion beams)
+
+46</p></details><nav aria-label="本页复习入口"><a href="#p45">上一页</a><a href="#p47">下一页</a></nav></article><article id="p47"><h2>第 47 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/2eac07f6e80d8618641593dced2ef822.webp" alt="Lecture 7 原课件第 47 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 47 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　PDMS 等材料可复制微通道。结构做出来之后，还要测试流动、封装和样品相容性。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">• Molding methods involving polymers such as poly(dimethylsiloxane) (PDMS, or 
+
+silicone)
+
+• Microfabrication, BioMEMS, and microfluidics
+
+• have led to the concept of lab-on-a-chip.
+
+Multi-Pulmonary Hypertension Biomarker Analyses
+
+Scientific Reports, 2017;7:7545 47</p></details><nav aria-label="本页复习入口"><a href="#p46">上一页</a><a href="#p48">下一页</a></nav></article><article id="p48"><h2>第 48 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/8b69377231653742048abef1978ba671.webp" alt="Lecture 7 原课件第 48 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 48 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　沿图从 analyte→生物识别→物理响应→电子读取。校准把读数换算为浓度或参数。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Principle of biosensor
+
+Biological materials
+
+Biological response Electronic response Measurements
+
+Analyte
+
+Types of Biosensors
+
+➢ Electrochemical biosensors
+
+➢ Thermometric biosensors
+
+➢ Optical biosensors
+
+➢ Piezoelectrical biosensors
+
+➢ Immunobiosensors
+
+➢ Whole cell biosensors
+
+48</p></details><nav aria-label="本页复习入口"><a href="#p47">上一页</a><a href="#p49">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q25">简答 25 · ELISA、PCR 和生物传感器原理怎么区分？</a></nav></article><article id="p49"><h2>第 49 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/9f56c7523d80e40f6d9ebd943f70673e.webp" alt="Lecture 7 原课件第 49 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 49 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　电化学传感读取电流、电位或阻抗的变化，核心是把生化反应接到电测量。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Electrochemical biosensors
+
+Typical sensing devices based on transducing the biochemical events to electrical signals.
+
+𝑮𝒍𝒖𝒄𝒐𝒔𝒆 𝑮𝒍𝒖𝒄𝒐𝒏𝒊𝒄 𝒂𝒄𝒊𝒅
+
+reduction
+
+1
+
+𝒈𝒍𝒖𝒄𝒐𝒔𝒆 𝒐𝒙𝒊𝒅𝒂𝒔𝒆 𝒈𝒍𝒖𝒄𝒐𝒔𝒆 𝒐𝒙𝒊𝒅𝒂𝒔𝒆 𝒓𝒆𝒅𝒖𝒄𝒆𝒅
+
+2 𝟐𝑭𝒆 𝑪𝑵 𝟔
+
+𝟑− 𝟐𝑭𝒆 𝑪𝑵 𝟔
+
+𝟒− + 𝟐𝒆
+
+−
+
+𝒈𝒍𝒖𝒄𝒐𝒔𝒆 𝒐𝒙𝒊𝒅𝒂𝒔𝒆 𝒓𝒆𝒅𝒖𝒄𝒆𝒅
+
+Go (red)
+
+𝒈𝒍𝒖𝒄𝒐𝒔𝒆 𝒐𝒙𝒊𝒅𝒂𝒔𝒆
+
+oxidation
+
+3
+
+𝟐𝑭𝒆 𝑪𝑵 𝟔
+
+𝟒− 𝟐𝑭𝒆 𝑪𝑵 𝟔
+
+𝟑− + 𝟐𝒆
+
+−
+
+Electrode
+
+49</p></details><nav aria-label="本页复习入口"><a href="#p48">上一页</a><a href="#p50">下一页</a></nav></article><article id="p50"><h2>第 50 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/fc77642693042a4d105d28c5ccd2cab0.webp" alt="Lecture 7 原课件第 50 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 50 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　热型传感读反应产生或吸收的热。区分测温器件本身与用温变间接推断浓度。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Thermometric biosensors
+
+Liquid thermometer IR thermometer Digital thermometer Thermocouple
+
+Metal A
+
+Junction point Junction 
+
+point
+
+Lead 
+
+wire
+
+Hot junction
+
+Metal B
+
+cold junction
+
+IR signature Thermistor
+
+The liquid expands 
+
+in response to 
+
+increase in 
+
+temperature
+
+Thermophile
+
+Ceramic
+
+semiconductor
+
+Change in the 
+
+resistance
+
+Hot junction
+
+IR signals to 
+
+Electrical signals
+
+Temperature
+
+-112 °C to 78 °C
+
+Change in voltage Change in voltage Amplified
+
+Signal is converted to 
+
+temperature
+
+Clinical IR thermometer
+
+32 to 42°C
+
+Industrial thermometer
+
+-50°C to 1000°C
+
+Voltage is converted 
+
+to temperature
+
+Difference between 
+
+Hot and cold junction 
+
+is used to calculate 
+
+the temperature
+
+Temp Resistance Voltage
+
+Temp Resistance Voltage
+
+62</p></details><nav aria-label="本页复习入口"><a href="#p49">上一页</a><a href="#p51">下一页</a></nav></article><article id="p51"><h2>第 51 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c7e6b717d510990e0fa900fc354f5f17.webp" alt="Lecture 7 原课件第 51 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 51 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　光学传感可读吸收、发色或荧光。比较时说清哪个光学量发生变化。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Optical biosensors
+
+Optical biosensors measure changes in a particular characteristic of light
+
+SpO2
+
+Pulse oximeter
+
+➢ Oxygenated hemoglobin (HbO2) absorbs more infrared light (940 to 950 nm)
+
+➢ Deoxygenated hemoglobin (Hb) absorbs more red light (640 to 650 nm)
+
+51</p></details><nav aria-label="本页复习入口"><a href="#p50">上一页</a><a href="#p52">下一页</a></nav></article><article id="p52"><h2>第 52 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/9b5f4c9dfa3ab9d498332d5d941214bb.webp" alt="Lecture 7 原课件第 52 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 52 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　压电传感用振动特性变化反映载荷或界面变化。看图定位机械量与读出信号。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Piezoelectric biosensors
+
+A sensor part working on the principle of oscillations change due to a mass bound on the piezoelectric 
+
+single crystal surface.
+
+Silicon dioxide
+
+-
+
+Dipole
+
+O
+
++
+
+Si
+
+External
+
+stress
+
+Generate voltage Generate 
+
+voltage
+
+Digital Stethoscope
+
+Foam
+
+Steel plate 
+
+Diaphragm holder
+
+Piezoelectric material
+
+Diaphragm
+
+Heart beat
+
+52</p></details><nav aria-label="本页复习入口"><a href="#p51">上一页</a><a href="#p53">下一页</a></nav></article><article id="p53"><h2>第 53 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/560279ed3e909c076636a0ac4c880501.webp" alt="Lecture 7 原课件第 53 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 53 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　免疫传感用抗原抗体结合提供选择性，再由光或电换能读出结合量。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Immunobiosensors
+
+Works on the principle of immunological 
+
+specificity coupled with measurement based 
+
+on amperometric or potentiometric 
+
+biosensors
+
+https://www.mdpi.com/1996-1944/13/1/96
+
+Electrochemical response
+
+ACS Appl. Mater. Interfaces 2022, 14, 18, 20802–20812 65</p></details><nav aria-label="本页复习入口"><a href="#p52">上一页</a><a href="#p54">下一页</a></nav></article><article id="p54"><h2>第 54 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/87b21030cbc97b2ba94f47e8b5a37d4d.webp" alt="Lecture 7 原课件第 54 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 54 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　全细胞传感利用细胞对目标的响应产生可测信号。检测也受活性、环境和交叉反应影响。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Whole cell biosensors
+
+Genetically engineered living cells used to detect analytes 
+
+with high sensitivity and specificity in a cost-effective and 
+
+noninvasive manner.
+
+Cell
+
+Cell membrane reengineered 
+
+with viral spike protein 
+
+antibody
+
+Virus
+
+Interaction changes 
+
+membrane potential
+
+SK-N-SH neuroblastoma cells Electrode
+
+Anal. Chem. 2008, 80, 24, 9475–9482
+
+https://www.mdpi.com/2079-6374/11/7/224 66</p></details><nav aria-label="本页复习入口"><a href="#p53">上一页</a><a href="#p55">下一页</a></nav></article><article id="p55"><h2>第 55 页 <span class="sub">/ 55</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/86e0ad4e57cf7da37477f952065492f1.webp" alt="Lecture 7 原课件第 55 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 55 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　柔性和微流控分别改善贴合与小体积操作。把通用识别、换能、验证链用到这两个新场景。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Future of biosensor
+
+Stretchable
+
+electronics
+
+Microfluidics
+
+55</p></details><nav aria-label="本页复习入口"><a href="#p54">上一页</a></nav></article><script>const form=document.querySelector('form');form.addEventListener('submit',e=>{e.preventDefault();const id='p'+form.querySelector('input').valueAsNumber;if(document.getElementById(id))location.hash=id;});const match=location.hash.match(/^#p(\d+)$/);if(match)form.querySelector('input').value=match[1];</script></main></body></html>

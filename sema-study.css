@@ -1,0 +1,85 @@
+html:root{color-scheme:light;--surface:#fffefa;--bg:#f8f6ef;--ink:#252722;--muted:#50584e;--yellow:#f9edb7;--yellow-deep:#ebd27c;--green:#e8efe2;--blue:#e8eff1;--rose:#f3e8e1;--line:#deddd0;--link:#325753;--radius:14px;--font:system-ui,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-family:var(--font)}
+html:root body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.72}
+html:root main{min-width:0}
+html:root h1{color:var(--ink);font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.23;letter-spacing:0}
+html:root h2{color:var(--ink);font-size:clamp(1.25rem,2.8vw,1.55rem);line-height:1.35}
+html:root h3{color:var(--ink);font-size:1.12rem;line-height:1.4}
+html:root a{color:var(--link);text-underline-offset:.18em}
+html:root a:focus-visible,html:root button:focus-visible,html:root summary:focus-visible,html:root input:focus-visible,html:root textarea:focus-visible{outline:2px solid #557365;outline-offset:3px}
+html:root header{color:var(--ink);background:var(--yellow);border-color:#e0d5a5;border-radius:var(--radius)}
+html:root header p,html:root header a{color:#3f4940}
+html:root section,html:root article,html:root .card,html:root .task{background:var(--surface);border-color:var(--line);border-radius:var(--radius)}
+html:root details,html:root table th,html:root table td{border-color:var(--line)}
+html:root details summary{color:#344d45}
+html:root button{font:inherit;border:1px solid #c8c8b7;border-radius:9px;background:var(--surface);color:var(--ink);padding:.43rem .75rem;min-height:42px}
+html:root button:not(:disabled){cursor:pointer}
+html:root .sema-mobile-nav{background:#eee3a8;color:var(--ink);border:1px solid #d6c68b}
+html:root .sema-mobile-nav a{color:#34453a}
+html:root :is(.answer,.en,.key){background:var(--green)}
+html:root :is(.note,.notes,.meta){background:var(--blue)}
+html:root :is(.prompt,.used){color:#374a44}
+html:root .sema-image-dialog button{background:#f8edbf}
+html:root .sema-image-dialog>div:first-child{background:var(--surface)}
+html:root .sema-image-viewport{background:#eeeee3}
+html:root pre{background:#eeeee5}
+html:root .scroll,html:root .sema-wide-table{border-radius:8px}
+html:root .sema-wide-table{overscroll-behavior-x:contain}
+
+.sema-home{margin:0;padding:0}
+.sema-home main{max-width:1120px;padding:24px clamp(14px,4vw,40px);margin:auto}
+.sema-home h1,.sema-home h2,.sema-home h3,.sema-home p{margin:0}
+.sema-home h2{margin-bottom:10px}
+.sema-home .home-header{padding:18px 22px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sema-home .home-sub{margin-top:5px;color:var(--muted)}
+.sema-home .date{font-size:.875rem;white-space:nowrap;color:var(--muted)}
+.sema-home .study-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:14px}
+.sema-home .panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:17px;margin:0 0 14px;min-width:0}
+.sema-home .next-exam{font-size:.88rem;color:#615b39;margin-bottom:10px}
+.sema-home .today-list{display:grid;gap:8px}
+.sema-home .study-task{border:1px solid #e3dfce;border-radius:11px;padding:10px 12px}
+.sema-home .study-task.current{background:#fff8db;border-color:#e5d38c}
+.sema-home .study-task.done{background:#f0f3e8}
+.sema-home .small{font-size:.88rem;color:var(--muted)}
+.sema-home .study-task p{margin:2px 0}
+.sema-home .actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sema-home .action{display:inline-flex;align-items:center;line-height:1.35;min-height:42px;font-weight:650;padding:.42rem .74rem;border:1px solid #c5cbbe;border-radius:9px;background:#fcfbf2;color:#25382b;text-decoration:none}
+.sema-home .primary{background:#f1dd8f;border-color:#c3a95f}
+.sema-home .next-task{margin-top:10px;color:#43483e}
+.sema-home .link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.sema-home .link-grid a{padding:.49rem .35rem;justify-content:center;text-align:center}
+.sema-home .link-grid a:nth-child(1){background:var(--blue)}
+.sema-home .link-grid a:nth-child(2){background:var(--green)}
+.sema-home .link-grid a:nth-child(3){background:var(--rose)}
+.sema-home .recall,.sema-home .memo{margin-top:12px}
+.sema-home .recall details{padding:7px 10px;margin-top:7px;border:1px solid var(--line);border-radius:9px}
+.sema-home textarea{font:inherit;line-height:1.5;padding:8px;width:100%;min-height:70px;resize:vertical;border-radius:9px;border:1px solid #bbbfb2;background:#fff}
+.sema-home .progress-table{list-style:none;padding:0;margin:6px 0 0}
+.sema-home .progress-table li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ece9dc}
+.sema-home progress{accent-color:#7a8756;width:100%;height:12px}
+.sema-home .courses-panel{margin-top:2px}
+.sema-home .course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:9px}
+.sema-home .course-grid article{padding:10px;margin:0;border:1px solid var(--line)}
+.sema-home .course-grid details{margin-top:4px;padding-top:4px}
+.sema-home .course-grid summary{cursor:pointer;font-size:.92em;min-height:39px}
+.sema-home .course-title{display:inline-flex;min-height:38px;align-items:center;font-size:1.03rem;font-weight:700}
+.sema-home .course-grid ul,.sema-home .catalog ul{padding-left:1.12rem}
+.sema-home .course-grid li,.sema-home .catalog li{margin:.45rem 0}
+.sema-home .catalog>details{border:1px solid var(--line);border-radius:9px;padding:8px}
+.sema-home .catalog>details>summary{cursor:pointer;font-weight:650}
+@media(max-width:680px){
+  .sema-home main{padding:10px 11px 22px}
+  .sema-home .home-header{display:block;padding:11px 13px;margin-bottom:9px}
+  .sema-home .home-header h1{font-size:1.65rem}
+  .sema-home .home-sub,.sema-home .date{font-size:.83rem;margin-top:3px}
+  .sema-home .study-grid{display:block}
+  .sema-home .panel{padding:11px;margin-bottom:10px}
+  .sema-home .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sema-home .study-task{padding:8px 9px}
+  .sema-home .today-list{gap:7px}
+  .sema-home .action{min-height:44px}
+}
+@media print{html:root body,html:root header,html:root article,html:root section{background:white;color:#111}.sema-home .actions{display:none}}
+
+@media (max-width:640px){html:root .scroll>table{min-width:430px}}
+
+.sema-home .prep-dates{margin-top:8px}.sema-home #study-calendar li{margin:.5em 0}.sema-home #time-budget{margin:.35em 0 .65em}

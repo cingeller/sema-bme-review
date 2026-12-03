@@ -1,0 +1,1390 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BME5110 · Lecture 1 · 生物医学工程与设计控制</title><style>
+:root{color-scheme:light;--ink:#192d37;--line:#d8e3de;--teal:#165967}
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#eef3f1;color:var(--ink);font:17px/1.72 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(14px,3vw,35px)}header,article,section{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,31px);margin-bottom:18px}header{background:#123b44;color:#fff}header a{color:#cfede4}header p{color:#e5f1ec}h1,h2,h3{line-height:1.36;margin:.2em 0 .55em}a{color:var(--teal);text-underline-offset:.2em}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #00796f;outline-offset:4px}nav{display:flex;gap:.35em 1.15em;flex-wrap:wrap;margin:.4em 0 .85em}p{margin:.6em 0}figure{margin:1em 0}img{width:min(100%,820px);height:auto;display:block;border:1px solid var(--line);border-radius:6px}figcaption,.sub{color:#47606a;font-size:.92em}details{padding:.45em .75em;margin:.6em 0;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;color:var(--teal);font-weight:650}details p{white-space:pre-line}label{font-weight:600}button,input{font:inherit}button{color:#174a53;background:#f1f8f7;border:1px solid #97b0aa;border-radius:7px;padding:3px 11px;cursor:pointer}input{max-width:90px;padding:3px 7px;border:1px solid #9bb4ae;border-radius:6px}form{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:#e8f4f1;border:1px solid var(--line);padding:8px 12px;border-radius:9px;margin-bottom:18px}form p{margin:0}.notes{border-left:4px solid #217387;padding:.5em .9em;background:#eaf5f4}.en{border-left:4px solid #337b63;background:#eef7f2;padding:.55em .85em}.breaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.breaks div{border:1px solid var(--line);border-radius:10px;padding:12px}.breaks a{font-weight:650}.tags{font-size:.93em;color:#45616c}.tag{background:#eaf3ef;border-radius:5px;padding:2px 7px}.qindex{margin:0;padding-left:1.6em}.qindex li{margin:.22em 0}@media print{body{background:white;font-size:11pt}main{padding:0}header,article,section{padding:0;border:0;background:white;color:black}header p,header a{color:black}article{break-inside:avoid}form,button,.qindex,.actions{display:none}.en,.notes{background:white}}
+</style><link rel="stylesheet" href="../../sema-mobile.css"><script src="../../sema-mobile.js" defer></script></head><body><div id="sema-top" aria-hidden="true"></div><nav class="sema-mobile-nav" aria-label="手机快捷导航"><a href="../../index.html">SEMA 首页</a><a href="../5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html">本课入口</a><a href="#sema-top">页首</a></nav><main><header><nav aria-label="5110 复习入口"><a href="../5110%E8%AF%BE%E4%BB%B6%E9%80%90%E9%A1%B5%E8%AF%A6%E8%A7%A3.html">← 逐页导航</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html">必背简答题</a><a href="../5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html">5110 期末复习</a></nav><h1>BME5110 · Lecture 1 · 生物医学工程与设计控制</h1><p>共 51 页。按原 PDF 页序，课件图下是中文讲解。</p></header><nav aria-label="选择课件"><a href="L01.html">L01</a><a href="L02.html">L02</a><a href="L03.html">L03</a><a href="L04.html">L04</a><a href="L05.html">L05</a><a href="L07.html">L07</a><a href="L08.html">L08</a><a href="L09.html">L09</a><a href="L10.html">L10</a><a href="L11.html">L11</a></nav><form><label for="page-number">跳到第</label><input id="page-number" type="number" min="1" max="51" required><span>页</span><button>前往</button></form><article id="p1"><h2>第 1 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/8ef821c3d81e7b513ee414c9d14a1546.webp" alt="Lecture 1 原课件第 1 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 1 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　开场先问“什么是生物医学工程”。后面会从人体的实际问题出发，逐步讲如何设计器械以及如何证明器械能用。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">BME5110 &amp; BME8122
+
+1
+
+1. What is Biomedical Engineering?
+
+Albert H. Y. Lau
+
+Department of Biomedical 
+
+Engineering
+
+Room No: Y6720
+
+Email: hoylau@cityu.edu.hk</p></details><nav aria-label="本页复习入口"><a href="#p2">下一页</a></nav></article><article id="p2"><h2>第 2 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/fbb7108c9a93d4f483f6d6fa2e6e7ddc.webp" alt="Lecture 1 原课件第 2 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 2 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　从人体生理过渡到诊断和成像，最后回到管理与监管。把每章理解成“看懂对象→选测量手段→证明设计安全有效”。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Course Outline
+
+Week Date Topic
+
+1 2-Sep What is Biomedical Engineering?
+
+2 9-Sep Cardiovascular physiology and related measurements
+
+3 16-Sep Renal physiology and related measurements
+
+4 23-Sep Our immune system
+
+5 30-Sep Cells and molecules
+
+6 7-Oct Mid-Term
+
+7 14-Oct Medical diagnostics
+
+8 21-Oct Medical imaging and frontier technology I
+
+9 28-Oct Medical imaging and frontier technology II
+
+10 4-Nov Contrast agent and molecular imaging
+
+11 11-Nov Management &amp; regulations in BME
+
+12 18-Nov Group project presentation 
+
+Assessments: Assignments (20%), Mid-Term Exam (30%), Group Project (20%) and Final Exam (30%) 
+
+• Only assignments/reports upload to canvas will be graded
+
+• Late submissions will only be assessed under extenuating circumstances
+
+• No make up mid-term or examinations</p></details><nav aria-label="本页复习入口"><a href="#p1">上一页</a><a href="#p3">下一页</a></nav></article><article id="p3"><h2>第 3 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/9805fb01d85f7384abd7fddcc00f4aee.webp" alt="Lecture 1 原课件第 3 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 3 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　用天空辉光和引语区分科学与工程的提问：科学想解释发生了什么，工程要利用这种认识做出满足需求的东西。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">The green layer of airglow (~95-100 km from ground) is 
+
+roughly at the altitude of the Kármán line (Definition of 
+
+space).
+
+&quot;Scientists study the world as it is, engineers create the world that has 
+
+never been.&quot; 
+
+-- Theodore von Kármán</p></details><nav aria-label="本页复习入口"><a href="#p2">上一页</a><a href="#p4">下一页</a></nav></article><article id="p4"><h2>第 4 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/8cecd1bed24dd40f2396ce747a72cbba.webp" alt="Lecture 1 原课件第 4 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 4 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　把人体拆成支撑、泵送、控制等功能。心脏是提供压差的泵，骨骼与肌肉协作提供支撑和运动，这个类比方便在后面做模型。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">2
+
+The Human body THE “Ultimate Complex Machine”
+
+Strength and Stability
+
+650 skeletal muscles and 206 bones
+
+Powered by the ultimate pump
+
+Heart circulates fluids and beats ~100000 times a day
+
+Pumps about 2000 gallons of blood each day
+
+Self-repair
+
+Skin cells, wounds, vascular ducts, muscle tearing, bones, etc.
+
+Intelligent
+
+~86 billion neurons in brain (100 trillion connections in total)
+
+Sense
+
+Sight: Eyes detect single photons of light and distinguish ~10 million colors 
+
+Smell: Nose detects ~1000 different chemicals and up to 10,000 different odours 
+
+Hearing: Ears sense vibrations frequencies between 20 and 20,000 Hz
+
+Sensors: Fingers &amp; skin can detect heat, pressure, vibration, and texture
+
+Protection
+
+Immune system: defends against pathogens such as bacteria, virus, etc.
+
+Ultimate</p></details><nav aria-label="本页复习入口"><a href="#p3">上一页</a><a href="#p5">下一页</a></nav></article><article id="p5"><h2>第 5 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/178833be4c811aced53ed0345235831b.webp" alt="Lecture 1 原课件第 5 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 5 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　病原体、外伤和先天差异都可能让人体功能失常。设计第一步要明确患者缺少什么能力，随后才讨论如何补偿。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">➢ Susceptible to disease
+
+▪ Viruses
+
+▪ Bacteria
+
+➢ Injuries
+
+➢ Birth defects
+
+But the human body not perfect...
+
+pathogens
+
+injury
+
+5
+
+Polio
+
+➢ Defects caused by diseases (e.g. polio)
+
+➢ Genetic mutations
+
+➢ Organ failure
+
+➢ Age related problems
+
+Age related disease
+
+Kidney disease
+
+Mutation</p></details><nav aria-label="本页复习入口"><a href="#p4">上一页</a><a href="#p6">下一页</a></nav></article><article id="p6"><h2>第 6 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/32ac2b233080604ecf5e299340b5ccf9.webp" alt="Lecture 1 原课件第 6 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 6 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　BME 把工程原理用于医学与健康；答定义时可按“面对的需求、用到的工程方法、预期改善”来写。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">What is BME?
+
+➢ The application of engineering principles and design 
+
+concepts in medicine to improve the human health.
+
+➢ The application of science and technology by which the
+
+properties of matters and the sources of energy in nature
+
+are made useful to the peoples health.
+
+➢ The application of engineering, technology and
+
+management to design and manufacture of the complex
+
+medical products.
+
+➢ GOAL – To improve healthcare
+
+Emerged as an independent discipline during or shortly after 
+
+World War II
+
+Polio calipers
+
+4 kg 200-400 g
+
+past present future
+
+Cardiac pacemakers
+
+6</p></details><nav aria-label="本页复习入口"><a href="#p5">上一页</a><a href="#p7">下一页</a></nav></article><article id="p7"><h2>第 7 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/5a4db92610a3682d70f3996048af7cd3.webp" alt="Lecture 1 原课件第 7 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 7 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　跨学科图要从中间往外看：生理知识定义目标，物理和工程把目标变成可实现的测量或干预。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Interdisciplinary
+
+7
+
+BME</p></details><nav aria-label="本页复习入口"><a href="#p6">上一页</a><a href="#p8">下一页</a></nav></article><article id="p8"><h2>第 8 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c420b3db5c18432200244facd6a38dcc.webp" alt="Lecture 1 原课件第 8 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 8 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　认方向用研究对象和工具分辨：生物信息偏数据，生物力学偏受力，生物材料偏与人体接触的界面。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Biomedical engineering
+
+➢ Bioinformatics - Developing software tools for understanding and interpreting biological data
+
+➢ Biomechanics - Mechanical aspects of biological systems
+
+➢ Biomaterial- Any matter, surface, or construct that interacts with living systems
+
+➢ Biomedical optics - Bio-interaction of light
+
+➢ Tissue engineering - Fabricating ex-situ organs
+
+➢ Genetic engineering - rDNAtechnology, genetic modification/manipulation
+
+➢ Neural engineering - Interface of neural tissue and non-living constructs
+
+➢ Pharmaceutical engineering - Drug engineering, targeting and vaccine technology
+
+➢ Hospital and medical devices - Management and device designing and upgradation
+
+➢ Medical imaging - MRI, CT,Ultrasound
+
+➢ Medical implants - Biological or synthetic material implant to improve physiological functions
+
+➢ Bionics - Synthetic body part replacements - artificial limbs
+
+➢ Biomedical sensors - Electrical, magnetic, or enzymatic sensors for sensing pathological/ biochem changes
+
+➢ Clinical engineering - Clinical implementation and clinical trials
+
+8</p></details><nav aria-label="本页复习入口"><a href="#p7">上一页</a><a href="#p9">下一页</a></nav></article><article id="p9"><h2>第 9 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c74b2e89987b148ad6271ae64990cd89.webp" alt="Lecture 1 原课件第 9 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 9 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　临床一侧问诊断、预后、治疗、预防；工程一侧把问题写成约束，比较方案，最后用测试判断方案。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">BME
+
+Medicine
+
+➢Diagnosis
+
+➢Prognosis
+
+➢Treatment
+
+➢Prevention
+
+Engineering
+
+❖Identify the problem
+
+❖Define the constraints
+
+❖Generate ideas
+
+❖Select approach
+
+❖Develop design
+
+❖Test solution
+
+9</p></details><nav aria-label="本页复习入口"><a href="#p8">上一页</a><a href="#p10">下一页</a></nav></article><article id="p10"><h2>第 10 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/52000106a19845b41b72620e7bf74f69.webp" alt="Lecture 1 原课件第 10 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 10 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　假趾和早期起搏器都在恢复人体功能：前者用机械结构，后者用电刺激。历史例子服务于这个对照。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">8
+
+First toe prosthesis of a female
+
+burial from Egypt dated to early
+
+first millennium BC
+
+Historical perspective of BME
+
+First external cardiac pacemaker (1958)
+
+During II world war BME was introduced as an separate discipline.
+
+First biomedical engineering departments formed late 1960s (University of
+
+Virginia, Johns Hopkins University, Duke University).
+
+Kidney dialysis -Willem Kolff (1940s)
+
+Artificial heart valve -Charles A. Hufnagel (1952)
+
+Polio vaccines - Jonas Salk (1940s and 50s)</p></details><nav aria-label="本页复习入口"><a href="#p9">上一页</a><a href="#p11">下一页</a></nav></article><article id="p11"><h2>第 11 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/de200f5212a0df6cb38aa7ef1f4f9e84.webp" alt="Lecture 1 原课件第 11 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 11 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　六个领域的分类页。考试要求举例时挑三个有把握的，每个写一句定义和一个典型应用。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">BME mainly focus on
+
+• Biomechanics
+
+• Biomaterials and Tissue Engineering
+
+• Biomedical Devices
+
+• Bioimaging and Signal Processing
+
+• Cellular and Molecular Biotechnology
+
+• Neuroengineering
+
+11</p></details><nav aria-label="本页复习入口"><a href="#p10">上一页</a><a href="#p12">下一页</a></nav></article><article id="p12"><h2>第 12 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/e157d86a8c08849481f6081c629542ff.webp" alt="Lecture 1 原课件第 12 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 12 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　生物力学把力、变形和运动用于人体结构。例如人工髋关节除了形状合适，还要考虑关节负荷和材料磨损。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Biomechanics
+
+Study of mechanical laws relating 
+
+to the movement or structure of 
+
+living organisms.
+
+Widely used in orthopedic industry to design orthopedic implants for human joints, dental parts, external fixations
+
+and other medical purposes.
+
+Sports – to improve the performance 
+
+Space – motion in zero gravity
+
+Designing exoskeleton – to improve movement of disable peoples, military, etc.
+
+12</p></details><nav aria-label="本页复习入口"><a href="#p11">上一页</a><a href="#p13">下一页</a></nav></article><article id="p13"><h2>第 13 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/1956bb5f86ca8e36fe5e42ec29f1e0e0.webp" alt="Lecture 1 原课件第 13 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 13 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　生物材料重视材料在体内如何相互作用。组织工程还考虑细胞生长和组织修复，支架承担的是给细胞提供环境。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Biomaterials and Tissue Engineering
+
+Applications
+
+➢ Artificial organs
+
+➢ Wound healing
+
+➢ Bio-scaffolds
+
+Biomaterial - Man-made materials are developed for medical treatments.
+
+Tissue Engineering -Materials which encourage cell growth and eventual tissue regeneration
+
+Breast augmentation
+
+Biomaterials
+
+13</p></details><nav aria-label="本页复习入口"><a href="#p12">上一页</a><a href="#p14">下一页</a></nav></article><article id="p14"><h2>第 14 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/ee45ce2936b89368deab639432f73cb1.webp" alt="Lecture 1 原课件第 14 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 14 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　器械可能是仪器、植入物、材料或软件。学习分类先看预期用途：它想给谁用、解决哪个医疗问题。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Biomedical Devices
+
+Instruments, machines, implants, software, materials, and other related articles for the safe and effective 
+
+prevention, diagnosis, treatment, and rehabilitation of illness and disease for human beings.
+
+Applications
+
+▪ Sensors
+
+▪ Actuators
+
+▪ Diagnostic devices
+
+▪ Therapeutic devices
+
+▪ Instruments
+
+▪ Systems
+
+▪ Software
+
+Dialysis Wearable biomedical sensors
+
+14
+
+Imaging</p></details><nav aria-label="本页复习入口"><a href="#p13">上一页</a><a href="#p15">下一页</a></nav></article><article id="p15"><h2>第 15 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/aa675355ed339ffc90cec9062fc98140.webp" alt="Lecture 1 原课件第 15 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 15 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　结构影像看形态，功能影像看活动或代谢。空间分辨率关心能分开多近，时间分辨率关心能跟上多快的变化。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Bioimaging and Signal Processing
+
+Methods and instruments used to
+
+acquire, process, and visualize
+
+structural or functional images of
+
+tissues or systems at desired
+
+spatial and temporal scales.
+
+Medical imaging
+
+Electrical signals of 
+
+brain and heart
+
+ECG
+
+Applications
+
+• Electrocardiograms
+
+• Neuron functions
+
+• Heart functions
+
+• Imaging modalities (microscopy, ultrasound, X-ray, CT, PET, MRI, etc.)
+
+• Image qualities (contrast, signal, spatial resolution)
+
+EEG
+
+15
+
+Ultrasound</p></details><nav aria-label="本页复习入口"><a href="#p14">上一页</a><a href="#p16">下一页</a></nav></article><article id="p16"><h2>第 16 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/725266568da40013ed46e788234fe105.webp" alt="Lecture 1 原课件第 16 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 16 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　细胞和分子技术关注细胞如何感知信号、表达基因和改变行为。工程应用可能用这些反应作为测量信号。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">14
+
+Cellular and Molecular Biotechnology
+
+What it deals with ?
+
+▪ Biological regulation (signaling, endocrine system, hormones)
+
+▪ Cell culture
+
+▪ Cell morphology
+
+▪ Genetics
+
+▪ Diffusion, transport, and delivery
+
+Practical application of cellular and molecular knowledge with the aim of enhancing or improving
+
+production in microorganisms or cell cultures.
+
+Cell bioreactor
+
+Genetics
+
+Applications
+
+✓ Protein manufacturing
+
+✓ Pharmaceuticals
+
+✓ Virus manufacturing
+
+✓ Genetic engineering
+
+✓ Vaccines
+
+✓ Bioreactors
+
+✓ Microfluidics
+
+Recombinant 
+
+Protein virus</p></details><nav aria-label="本页复习入口"><a href="#p15">上一页</a><a href="#p17">下一页</a></nav></article><article id="p17"><h2>第 17 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/5b516cde873b317be97f746289c8ea28.webp" alt="Lecture 1 原课件第 17 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 17 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　神经工程的输入可为神经信号，输出可为控制命令或刺激。用这一对说明脑机接口为何属于这一类。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Neuroengineering
+
+Neuroengineering comprises fundamental, experimental, computational, 
+
+theoretical, and quantitative research aimed at understanding and augmenting 
+
+brain function in health and disease across multiple spatiotemporal scales.
+
+Involves
+
+▪ Neuroimaging techniques
+
+▪ Neural anatomy
+
+▪ Action potentials
+
+▪ Nervous system modulation
+
+Applications
+
+▪ Implantable technology and materials
+
+▪ Neural prosthetics
+
+➢Retinal implants
+
+➢Touch restoration
+
+➢Vestibular implants
+
+➢Brain-computer interfaces
+
+▪ Sensor and motor prosthesis
+
+17</p></details><nav aria-label="本页复习入口"><a href="#p16">上一页</a><a href="#p18">下一页</a></nav></article><article id="p18"><h2>第 18 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/243c8fafc08d23195ac200745681054c.webp" alt="Lecture 1 原课件第 18 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 18 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　器械定义围绕用途和作用方式。体外试剂也可以属于器械，判断时不要只想到大型医院设备。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Regulatory-approved Medical Devices
+
+An instrument, apparatus, implement, machine, 
+
+contrivance, implant, in vitro reagent, or other 
+
+similar or related article, including a component 
+
+part, or accessory which is:
+
+• intended for use in the diagnosis of disease or 
+
+other conditions, or in the cure, mitigation, 
+
+treatment, or prevention of disease, in man or other 
+
+animals, or
+
+• intended to affect the structure or any function of 
+
+the body of man or other animals, and which does 
+
+not achieve its primary intended purposes through 
+
+chemical action within or on the body of man or 
+
+other animals and which is not dependent upon 
+
+being metabolized for the achievement of its 
+
+primary intended purposes. 
+
+-- US FDA definition of a medical device
+
+Photo courtesy of Anivia Medical Holdings
+
+Extracorporeal Oxygenation Membrane (ECMO)</p></details><nav aria-label="本页复习入口"><a href="#p17">上一页</a><a href="#p19">下一页</a></nav></article><article id="p19"><h2>第 19 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/07eea33737563021ff70b7a9cd3b523c.webp" alt="Lecture 1 原课件第 19 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 19 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　一般工程流程：定义问题和约束，列备选，选方案，设计并测试。测试失败会回到对应要求重新完善。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">General Design Process of Engineering Device
+
+Identify the 
+
+problem
+
+Define the 
+
+limitations
+
+Generate 
+
+the idea
+
+Select the
+
+approach
+
+Develop a
+
+design
+
+Test the 
+
+design
+
+19</p></details><nav aria-label="本页复习入口"><a href="#p18">上一页</a><a href="#p20">下一页</a></nav></article><article id="p20"><h2>第 20 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/4541683bafaa2cfaa4b4e23ed4a3473d.webp" alt="Lecture 1 原课件第 20 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 20 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　把用户需要与项目约束分别列出。备选方案用同一组指标比较，然后说明为什么选中的方案值得继续。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">24
+
+➢Define customer needs
+
+➢Define design constraints
+
+➢Offer alternative solutions
+
+➢Define problems to be solved
+
+➢Define project scope
+
+➢Compare alternative solutions
+
+➢Defend selection of final design
+
+➢Build prototype to meet needs
+
+➢Validate performance of prototype
+
+Design models
+
+Pahl and Beitz’s model
+
+General Design
+
+concepts in BME
+
+These are good concepts and models. However, are they practical?</p></details><nav aria-label="本页复习入口"><a href="#p19">上一页</a><a href="#p21">下一页</a></nav></article><article id="p21"><h2>第 21 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/b4d3e0142b3d356e6e94bc18abbdfcfe.webp" alt="Lecture 1 原课件第 21 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 21 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　功能和性能来自架构与工程；进度、质量和法规让方案成为可交付产品。下页把这些责任放回流程里。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">• Architecture
+
+• Design
+
+• Engineering
+
+• Science
+
+• …
+
+• Project Management
+
+• Design Control
+
+• Quality System
+
+• Regulatory System
+
+For a successful product…
+
+What are things we need to know to 
+
+develop a commercial medical device?</p></details><nav aria-label="本页复习入口"><a href="#p20">上一页</a><a href="#p22">下一页</a></nav></article><article id="p22"><h2>第 22 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/91d048d15a5b182bea59c46a5de70ac1.webp" alt="Lecture 1 原课件第 22 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 22 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　这张流程图要从左到右看需求、规格、原型、验证确认和生产转移。质量、风险与评审持续贯穿，V 形核对分别回到规格和用户需要。</p><p class="sub"><strong>跟着推一遍</strong></p><p>试着把一台家用血压计放进去。用户需要“家里能可靠测”，可测规格是规定条件下与参考读数的误差界限。台架核对误差是 verification，找目标用户自己佩戴并完成测量是 validation。若后者失败，还可能要回到需求或人因规格。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">User Needs
+
+Product Requirements
+
+Supplier Network 
+
+Orchestration
+
+Options and 
+
+Feasibility Study
+
+Engineering 
+
+Specifications
+
+Verification:
+
+Eng. Spec.
+
+Validation: 
+
+User Needs/Clinical
+
+Prototyping
+
+FDA 510(k) 
+
+EU MDD
+
+Ministry of Health...
+
+Quality System
+
+Design Control 
+
+GMP 
+
+ISO 9001 
+
+ISO 13485
+
+Design Review
+
+IEC 60601-1
+
+IEC 60601-1-2
+
+IEC 14971
+
+IEC 62304
+
+Etc.
+
+Schedule &amp; 
+
+Gantt Chart
+
+Risk Management
+
+Clinical and 
+
+BusinessTeam 
+
+Participation
+
+Engineering 
+
+Team &amp; 
+
+Partners
+
+Design Transfer to 
+
+Manufacturing
+
+Actual Design Process of Regulatory-approved Medical Device
+
+Medical Devices
+
+Engineering
+
+Quality Regulatory</p></details><nav aria-label="本页复习入口"><a href="#p21">上一页</a><a href="#p23">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q9">简答 9 · 器械设计过程怎样写成流程图？</a></nav></article><article id="p23"><h2>第 23 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/70e5696e68ccea9bca4e4b54769dee7e.webp" alt="Lecture 1 原课件第 23 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 23 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　三支柱共享功能与安全目标。工程做出并验证功能，质量控制一致性和风险，监管组织合规证据供审查。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Actual Design Process of Regulatory-approved Medical Device
+
+Medical Devices
+
+Engineering
+
+Quality Regulatory
+
+Core Principle: Functions and Safety
+
+1. Design Input
+
+2. Design Output
+
+3. Manufacturing
+
+4. Usability Engineering
+
+5. Verification
+
+6. Validation
+
+7. …
+
+1. Quality Management System (QMS) 8. …
+
+2. ISO-13485/YY/T0287
+
+3. Risk Management
+
+4. …
+
+5. …
+
+1. NMPA (CN)
+
+2. FDA (US)
+
+3. CE Mark (EU)
+
+4. …
+
+They are interconnected!</p></details><nav aria-label="本页复习入口"><a href="#p22">上一页</a><a href="#p24">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q11">简答 11 · 工程、质量、监管分别负责什么？QMS 怎么核实？</a></nav></article><article id="p24"><h2>第 24 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/5eb88538a4fb1303b744ca7bc527da14.webp" alt="Lecture 1 原课件第 24 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 24 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　当输入被批准后进入正式设计控制。重点认计划、评审、验证及风险记录如何跟随设计变更。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Research Development
+
+Design Inputs Initially Developed and Approved
+
+Formal Design 
+
+Controls Begins
+
+Design and Development
+
+Plan Approved
+
+Design Reviews - Design Verification - Risk Analysis
+
+Design Validation
+
+Design Changes
+
+Design Transfer
+
+Loose Tight……... Tighter….…..
+
+Production
+
+Design Control Phases
+
+Photo courtesy of Anivia Medical Holdings
+
+From R&amp;D to 
+
+commercial 
+
+product
+
+Design control 
+
+to coordinate 
+
+engineering, 
+
+quality and 
+
+regulatory</p></details><nav aria-label="本页复习入口"><a href="#p23">上一页</a><a href="#p25">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q9">简答 9 · 器械设计过程怎样写成流程图？</a></nav></article><article id="p25"><h2>第 25 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/da0889db109d62758dda76c6f363790e.webp" alt="Lecture 1 原课件第 25 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 25 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　表格每列对应开发阶段。答流程题可写“可行性给理由、规格给指标、验证给证据、上市后给反馈”。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Product Development Process Deliverables by Stage
+
+Investigate Develop Verification/Validation Post Launch
+
+1A 1B 2A 2B 3 4 5
+
+Deliverable Owner Idea Feasibility Specification Design Verification Validation Post-Launch 
+
+High level business 
+
+and technical 
+
+evaluation to 
+
+determine whether 
+
+to pursue the 
+
+project
+
+Establish 
+
+business case 
+
+and assess Proof 
+
+of Principle. 
+
+Define market 
+
+requirements
+
+Completely specify 
+
+product identifying 
+
+all deliverables cross 
+
+functionally. 
+
+Develop schedule 
+
+through launch.
+
+Complete 
+
+development
+
+Verify the 
+
+design and 
+
+prepare for 
+
+clinical
+
+validation
+
+Clinically validate 
+
+products. Gain 
+
+regulatory approvals 
+
+and validate 
+
+manufacture 
+
+processes.
+
+Maximize 
+
+commercial 
+
+return and 
+
+continue to 
+
+drive customer 
+
+satisfaction
+
+Documents:
+
+Business Case Mktg / CL P C [R] U U U F -
+
+- User Needs Mktg P C [R] U U U F -
+
+- Project Priority Matrix CL P C [R] U U U F -
+
+- ECV / COGS Mkt/Fin/Mfg P C [R] U U U U F
+
+Product Requirements Document (PRD) Mktg - C[R] U U U F -
+
+External Specification (ES) R&amp;D - - C[R] U U F -
+
+Internal Specification (IS) R&amp;D - - P - U F -
+
+Verification Report R&amp;D - - - - C[R] F -
+
+Validation Reports R&amp;D/Mfg - - - - P C[R} -
+
+Launch Package including Allocation Plan Mktg P F C[R]
+
+6 Month Launch Report Mktg/Sales - - - - - - C[R]
+
+Obsolescence Report Mktg - - - - - - C[R]
+
+Plans:
+
+Program Plan CL P U U U U F -
+
+R&amp;D Plan R&amp;D - P C[R] U U F -
+
+Marketing Plan Mktg - P C[R] U U F -
+
+Verification / Validation Plan QA/QC - P C[R] C[R] U F -
+
+Regulatory Plan RA - P U C[R] U F -
+
+Clinical Evaluation Plan RA - P- U C[R] U F -
+
+Operations Plan: Mfg,Customer Serv, Product Serv Operations - P U C[R] U F -
+
+SOPs:
+
+Design History File R&amp;D P U U U U F
+
+Feasibility R&amp;D P C[R] U U U F
+
+Project Initiation &amp; Team Formation CL P C[R] U U U F
+
+Design &amp; Development Planning R&amp;D P C[R] U U F
+
+Design Verification &amp; Transfer R&amp;D P C[R] F
+
+Clinical Evaluation RA P C[R]
+
+Design Validation &amp; Sales Release R&amp;D C[R]
+
+(1) P=Preliminary, C=Complete, U-Update, F-Final, (R)=Required to Exit Stage
+
+New Product Development Design Flow by Stage</p></details><nav aria-label="本页复习入口"><a href="#p24">上一页</a><a href="#p26">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q9">简答 9 · 器械设计过程怎样写成流程图？</a></nav></article><article id="p26"><h2>第 26 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/fd4eaff8a7a2d602c895b18b7db39af5.webp" alt="Lecture 1 原课件第 26 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 26 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　把一句“方便用”变成 PRD，再变外部规格（用户能看到什么指标）和内部规格（零件、软件怎样实现）。验证要能追溯回这些指标。</p><p class="sub"><strong>跟着推一遍</strong></p><p>以缩短操作时间为例：用户需要“不想等太久”→PRD 写“必须在一次操作会话中反馈结果”→ES 写启动到出结果的上限和测试温度→IS 给采样、算法、显示各阶段的时间预算。规格数字本身需有临床或可用性依据。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">DERIVING SPECIFICATIONS
+
+USER 
+
+NEEDS
+
+Product 
+
+Requirement 
+
+Document
+
+(PRD)
+
+External 
+
+Specification
+
+(ES)
+
+When: Stage 1A/1B
+
+What: Description of what 
+
+customers are 
+
+“Telling us” THEY 
+
+WANT and our 
+
+assessment of what 
+
+THEY NEED (Not 
+
+solution specific)
+
+Description of 
+
+Product requirement 
+
+to meet User Needs 
+
+Must Haves
+
+Wants
+
+Desired Marketing Claims
+
+Detailed 
+
+definition of 
+
+product 
+
+functionality to 
+
+be delivered
+
+Quantitative
+
+Stage 1B Stage 2A
+
+Who: Marketing leads 
+
+R&amp;D participates
+
+Marketing leads 
+
+R&amp;D participates
+
+R&amp;D leads
+
+Marketing participates
+
+Internal 
+
+Specification
+
+(IS)
+
+Detailed 
+
+drawings, 
+
+hardware/
+
+software/
+
+materials
+
+Stage 2B
+
+R&amp;D leads</p></details><nav aria-label="本页复习入口"><a href="#p25">上一页</a><a href="#p27">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q10">简答 10 · Verification、validation 与设计输入有何关系？</a></nav></article><article id="p27"><h2>第 27 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/bfe9e91ad9a6e7eff40a93fbd6ba2439.webp" alt="Lecture 1 原课件第 27 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 27 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　设计输入可涵盖预期用途、性能、人因、安全与相容性。可测写法必须含条件、阈值和比较方式。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Potential Design Input
+
+• Intended Use: Efficacy, where, who, qualifications
+
+• User/patient/clinical requirement document
+
+• Requirements: What is it supposed to do?
+
+• Performance characteristics: How is it supposed to work?
+
+• Specifications: Quantifiable, measurable, can assign pass/fail
+
+• Software Requirements and Specifications
+
+• Level of Concern analysis
+
+• Risk Analysis
+
+• Limits and Tolerance
+
+• Compatibility with accessories, EMI, environment, ……
+
+• Human Factor
+
+• Regulatory Requirements, Voluntary Standards
+
+• Toxicity and Biocompatibility
+
+• Labeling
+
+• Other…...
+
+Requirements and Specifications
+
+• Quantifiable
+
+• Measurable
+
+• Can assign a pass/fail criteria
+
+• Coordinate this section with the Verification and Validation section
+
+• V&amp;V (Verification and Validation) need to be traceable back to Specifications and Requirements</p></details><nav aria-label="本页复习入口"><a href="#p26">上一页</a><a href="#p28">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q10">简答 10 · Verification、validation 与设计输入有何关系？</a></nav></article><article id="p28"><h2>第 28 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/e0aa2338b08c1d7d9175546112911896.webp" alt="Lecture 1 原课件第 28 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 28 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　范围、进度、资源不能都无限满足。矩阵让团队说清哪些固定、哪些优先，需求变更时据此取舍。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">PROJECT PRIORITY MATRIX
+
+DECISION PRIORITY IMPLICATIONS GOALS
+
+Priority /
+
+Constraint
+
+Fixed Accept
+
+Scope
+
+Schedule
+
+Resources
+
+Check one box in each column
+
+Product
+
+Scope
+
+Schedule Resources
+
+You cannot have everything.
+
+A clear statement of what the priority is, what is secondary, and what is acceptable.
+
+As an example
+
+“Must launch by a certain date, will accept features. Will fix the size of the R&amp;D team and 
+
+their budget”
+
+Design Wisdom and Tradeoff
+
+The ancient Latin maxim 
+
+&quot;Qui totum vult, totum
+
+perdit,&quot; which translates 
+
+literally to &quot;He who wants 
+
+everything loses 
+
+everything.&quot;</p></details><nav aria-label="本页复习入口"><a href="#p27">上一页</a><a href="#p29">下一页</a></nav></article><article id="p29"><h2>第 29 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/fe85e2ac6ef25b991db86a59d298a649.webp" alt="Lecture 1 原课件第 29 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 29 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　Verification：输出满足输入规格。Validation：成品满足使用者需要与预期用途。答题务必各用同一设备举一个例子。</p><p class="sub"><strong>跟着推一遍</strong></p><p>答题先写各自的判定依据，再举例。说“实验室是 verification，医院是 validation”并不总对，关键是要证明符合规格，还是证明符合用户需求和预期用途。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Design Verification and Design Validation
+
+Design Verification…
+
+Did I make the product right and can I prove it?
+
+Design Validation…
+
+Did I make the right product and can I prove it?
+
+9/7/2026 29</p></details><nav aria-label="本页复习入口"><a href="#p28">上一页</a><a href="#p30">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q10">简答 10 · Verification、validation 与设计输入有何关系？</a></nav></article><article id="p30"><h2>第 30 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/3019f604501af22dbde97765eb84582c.webp" alt="Lecture 1 原课件第 30 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 30 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　验证应有预先写好的方案、接受标准、测量结果和结论。追溯矩阵把每条输入对应到测试证据。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Design Verification Activity
+
+Confirm input requirements is fulfilled by design output
+
+Verification must be traceable to input requirements: traceability matrix
+
+Must be written: protocol, procedures, scoring criteria, data and results
+
+Design Validation Activity
+
+Does it meet defined user needs and intended use?
+
+• Simulated Use
+
+• Clinical studies approved via Institutional Review Boards (IRB)
+
+• Clinical evaluations in clinical or non-clinical settings
+
+• Define protocol and acceptance criteria
+
+• Review of labels and labeling, packaging and other product information
+
+• 501(k) review and historical database search
+
+• Other</p></details><nav aria-label="本页复习入口"><a href="#p29">上一页</a><a href="#p31">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q10">简答 10 · Verification、validation 与设计输入有何关系？</a></nav></article><article id="p31"><h2>第 31 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/db8560b46f306fa84a4c0b4222a1b7c3.webp" alt="Lecture 1 原课件第 31 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 31 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　这页用监测系统展示产品必须监测哪些量。读时把“监测的项目”那个列表和“合格需要达到的数字”分开。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Example of Requirements and 
+
+Performance Characteristics
+
+4.0.2) Monitoring System Parameters
+
+The following list summarizes the parameters that must be monitored by the system:
+
+1) 4 Invasive Pressures
+
+2) 12 Lead Surface ECG
+
+3) 2 DC Input channels
+
+4) Vital Signs: NIBP, SpO2, Respiration, Heart Rate
+
+5) 2 Temperature input channels (proposed for future Cardiac Output measurement)
+
+4.0.4.1) Invasive Pressure Monitoring
+
+A total of 4 invasive pressures may be monitored by the system. All pressures
+
+share a common baseline, but have independent scales. Scales, site labels, and
+
+derived systolic/diastolic/EDP/mean data are be coded by color and font, for ease
+
+of identification. A continuous display of mean pressure may be enabled for any
+
+channel. Pressure scales are expressed in mmHg/cm, on a grid. Data derived
+
+from the pressure waveforms depends on the selected measurement site, as
+
+follows:
+
+Pressure Site Value 1 Value 2 Value 3
+
+Ao, MPA Min Max Mean
+
+LV, RV Max EDP ----
+
+PCP, RA, LA a wave v wave Mean
+
+Requirements Verification &amp;
+
+Validation
+
+- Point by point check against 
+
+requirements and specifications
+
+- Procedures to test 4 input 
+
+channels
+
+- Hardware tests to verify
+
+accuracy and calibration data
+
+- Software tests to verify correct 
+
+display, labels, scales, button 
+
+operations…etc...</p></details><nav aria-label="本页复习入口"><a href="#p30">上一页</a><a href="#p32">下一页</a></nav></article><article id="p32"><h2>第 32 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/7e8aefceb11bc7a9567764c5fa82ae0e.webp" alt="Lecture 1 原课件第 32 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 32 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　这页把 X 射线管焦点要求落到可测规格。对比 0.1、0.3 mm 的标称焦点和测试条件，想清如何据实测结果判通过。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Example of Verification against 
+
+Specification
+
+1.1 Improved x-ray tube with tighter control of the 0.1/0.3 mm focal spot and better resolution
+
+1.1.1 The focal spot measurements shall be less than 0.15 mm in width and length
+
+for the nominal 0.1 mm small focal spot
+
+1.1.2 The focal spot measurements shall be less than 0.45 mm in width and less than
+
+0.65 mm in length for the nominal 0.3 large focal spot
+
+1.1.3 The line pair resolution shall be not less than 14 lp/mm in width and not less
+
+than 12 lp/mm in length in both the normal and magnification modes. The
+
+goal shall be not less than 16/14 lp/mm.
+
+5.4 Verification of Focal Spot Size, Data Sheet
+
+Machine Model and Serial Number: ______________________________
+
+Performed by: ____________________ Date: ___________________
+
+Reviewed by: ____________________ Date: ___________________
+
+Specifications:
+
+5.4.1 Small Focal Spot: Requirements: WxL &lt; 0.15 mm x 0.15 mm
+
+5.4.2 Large Focal Spot: Requirements: WxL &lt; 0.45 mm x 0.65 mm
+
+5.4.3 Line pair resolution: WxL &lt;14 lp/mm x 12 lp/mm
+
+Verification Results:
+
+Test Conditions: 28 kVp, AEC, Optical Density: 1.3-1.5
+
+X-Ray Tube
+
+Serial No.
+
+Small Focal
+
+Spot (WxL)
+
+(Req. 5.4.1)
+
+Small F.S.
+
+lp/mm (WxL)
+
+(Req. 5.4.2)
+
+Large Focal
+
+Spot (WxL)
+
+(Req. 5.4.3)
+
+Large F.S.
+
+lp/mm (WxL)
+
+(Req. 5.4.3)
+
+Specification:
+
+Verification:
+
+These topics will be covered in more 
+
+detail in the lecture “Management and 
+
+Regulations in BME.”</p></details><nav aria-label="本页复习入口"><a href="#p31">上一页</a><a href="#p33">下一页</a></nav></article><article id="p33"><h2>第 33 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/f71f563e7779a86be6879dfcf2b54c3c.webp" alt="Lecture 1 原课件第 33 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 33 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　除颤器、监护仪、注射泵各有不同任务：恢复节律、测生理信号、控制给药。任选一个练写“用途+输出+风险”。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Defibrillator
+
+Examples of engineered healthcare products
+
+Personal health monitoring devices Syringe pump
+
+33</p></details><nav aria-label="本页复习入口"><a href="#p32">上一页</a><a href="#p34">下一页</a></nav></article><article id="p34"><h2>第 34 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/a641331ef0e5515fd5e4b7f559357b2b.webp" alt="Lecture 1 原课件第 34 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 34 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　人工心瓣和假肢都要恢复功能，评估关注点不同：瓣膜看是否顺畅单向通流，假肢看支撑、运动及易用性。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">28
+
+http://bebionic.com
+
+http://www.bbc.com/future/story/20180327-the-teen-who-built-a-prosthetic-arm-for-his-dad
+
+Cont…examples of healthcare products
+
+Prosthetic
+
+Heart valve
+
+Arms
+
+Contact lens</p></details><nav aria-label="本页复习入口"><a href="#p33">上一页</a><a href="#p35">下一页</a></nav></article><article id="p35"><h2>第 35 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/3512f3457eda10dd80af2b3418258691.webp" alt="Lecture 1 原课件第 35 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 35 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　手术机器人改善操作的稳定性和可达性；MRI、CT、PET 通过不同信号帮助看病灶。说清仪器解决的是操作还是观察问题。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">2
+
+Indian J Urol. 2018 Apr-Jun; 34(2): 110–114.
+
+Cont…examples of healthcare products
+
+Surgical robots
+
+Medical imaging –
+
+MRI, PET, CT
+
+9</p></details><nav aria-label="本页复习入口"><a href="#p34">上一页</a><a href="#p36">下一页</a></nav></article><article id="p36"><h2>第 36 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/5be423a264374c6fcf364443eec2850b.webp" alt="Lecture 1 原课件第 36 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 36 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　研究示例说明干预也可以发生于细胞层面，例如用可控信号改变细胞行为。这里了解设计思想即可。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Engineering at cellular levels
+
+BME have great potentials at cellular level, engineering the genetic information and 
+
+protein expression
+
+Thermal bio-switches of microbial therapeutics
+
+CRISPR-Cas9 gene editing system -
+
+rapidly translating a revolutionary
+
+technology into transformative
+
+therapies.
+
+Quorum firing
+
+36</p></details><nav aria-label="本页复习入口"><a href="#p35">上一页</a><a href="#p37">下一页</a></nav></article><article id="p37"><h2>第 37 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/6579a27558eb35c1b08044fe47bc6eec.webp" alt="Lecture 1 原课件第 37 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 37 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　免疫细胞可充当递送或识别载体。CAR-T 例子记“能识别靶抗原并引发细胞反应”，细节到 L4 再展开。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Cont…. engineering at cellular levels
+
+Immune cells trafficking drug particles to tumor
+
+CAR T-cell therapy for tumor
+
+37</p></details><nav aria-label="本页复习入口"><a href="#p36">上一页</a><a href="#p38">下一页</a></nav></article><article id="p38"><h2>第 38 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/731408a7806fc6973e9243087c421f7e.webp" alt="Lecture 1 原课件第 38 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 38 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　AR 把辅助信息叠加到现实视野，VR 用模拟环境训练或规划。本页用于比较工程工具的临床角色。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">https://www.philips.com.sg/healthcare/resources/landing/mr-vr
+
+https://builtin.com/healthcare-technology/augmented-virtual-reality-surgery
+
+https://medicalgiving.stanford.edu/news/virtual-reality-system-helps-surgeons￾reassures-patients.html
+
+Virtual reality
+
+MRI
+
+VR of 3D space of organs and body
+
+VR or AR surgery
+
+38</p></details><nav aria-label="本页复习入口"><a href="#p37">上一页</a><a href="#p39">下一页</a></nav></article><article id="p39"><h2>第 39 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/3d336c7c5744a2848676778cc7aea395.webp" alt="Lecture 1 原课件第 39 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 39 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　寿命延长与医疗资源受限推动筛查、治疗和远程方案。评估创新也要问人群能否获得、是否可持续。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Biomedical Engineering: Bridging Medicine and Technology, 
+
+by Saltzman, W. Mark. Cambridge University Press
+
+A substantial increase in life expectancy
+
+Limited medical resources
+
+➢ Imaging (X-ray; MRI; PET; Ultrasound)
+
+➢ Electrocardiographs (ECG)
+
+➢ Nanotechnology (Drug delivery; tumor)
+
+➢ Brain-Machine Interface
+
+➢ Vaccine technologies (protein; mRNA)
+
+➢ Genome editing
+
+33
+
+What BME have achieved</p></details><nav aria-label="本页复习入口"><a href="#p38">上一页</a><a href="#p40">下一页</a></nav></article><article id="p40"><h2>第 40 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/b768a4a9fa8b4f471f11830e5c830310.webp" alt="Lecture 1 原课件第 40 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 40 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　同卵双胞胎早期移植的例子说明组织相容性的重要性。接 L4：基因差异会让免疫系统把移植物当外来。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">The first successful transplant in 1954 using 
+
+the organ from the recipient’s identical twin.
+
+Cold Spring Harb Perspect Med. 2013 Apr; 3(4): a014977
+
+First transplanted organ is kidneys
+
+34
+
+First genetically-modified pigs heart 
+
+transplanted to human on January 
+
+7, 2022
+
+Past Present
+
+8446-b554ad523529
+
+Kept the patient alive for 61 days
+
+https://www.nature.com/articles/d41586-022-00111-9
+
+https://www.ft.com/content/72c888a8-c0e3-4d66-</p></details><nav aria-label="本页复习入口"><a href="#p39">上一页</a><a href="#p41">下一页</a></nav></article><article id="p41"><h2>第 41 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/10c0e5542a5d0cb1b1c0a125d023c9ec.webp" alt="Lecture 1 原课件第 41 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 41 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　异种移植讨论非人源细胞、组织或器官的可能性，也带来免疫、传染与伦理问题。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">35
+
+Future insights of BME
+
+Xeno-Transplantation
+
+non-human cells/ 
+
+tissues</p></details><nav aria-label="本页复习入口"><a href="#p40">上一页</a><a href="#p42">下一页</a></nav></article><article id="p42"><h2>第 42 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/39c2adc322c06450b6fd50b11f007659.webp" alt="Lecture 1 原课件第 42 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 42 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　器官打印图从 CAD 到含细胞结构和血管空间。能打印外形只是起点，还需细胞存活、供血与功能。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">36
+
+Organ printing
+
+3D organ printer
+
+Miniature human heart
+
+Cardoimyocytes Endothelial cells
+
+Dye showing 
+
+compartment
+
+CAD model Heart in support bath
+
+Adv.Sci.2019, 6, 1900344</p></details><nav aria-label="本页复习入口"><a href="#p41">上一页</a><a href="#p43">下一页</a></nav></article><article id="p43"><h2>第 43 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c171a1bbd9cd4c1253e12af0fa23cf1e.webp" alt="Lecture 1 原课件第 43 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 43 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　微型机器人的目标是在很小尺度完成移动或递送。读例子时问怎么驱动、怎么定位、能否专一到达。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Nanobots for medicine
+
+Cornell’s Microscopic Robots Swimming robots
+
+Tiny Nanobots (Dox)
+
+Sci Adv. 2023, 9, eadg4501.
+
+ACS Nano 2021, 15, 18048–18059 43</p></details><nav aria-label="本页复习入口"><a href="#p42">上一页</a><a href="#p44">下一页</a></nav></article><article id="p44"><h2>第 44 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/0c110386f970eb57ebc23535c90ede3e.webp" alt="Lecture 1 原课件第 44 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 44 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　手术机器人一页用于观察控制链：人员指令传给执行器，再通过影像或力反馈判断操作。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Medical robots for diagnosis and surgery
+
+Sci. Adv., 2021, 7, eabe3778. 44</p></details><nav aria-label="本页复习入口"><a href="#p43">上一页</a><a href="#p45">下一页</a></nav></article><article id="p45"><h2>第 45 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/1f38c9aa3479abfa3722ed823175a68d.webp" alt="Lecture 1 原课件第 45 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 45 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　个体化医疗用患者差异调整诊断或方案。把它和固定的一刀切阈值相比，目标是更匹配具体人群。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Personalized Medicine
+
+45</p></details><nav aria-label="本页复习入口"><a href="#p44">上一页</a><a href="#p46">下一页</a></nav></article><article id="p46"><h2>第 46 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/8f2f540a9af6bc138a272dc32ca94f94.webp" alt="Lecture 1 原课件第 46 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 46 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　脑机接口用神经活动估计意图，再控制外部设备；读图时区分电极采集、译码和输出三个阶段。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Brain computer interface
+
+https://www.youtube.com/watch?v=RuUSc53Xpeg
+
+46</p></details><nav aria-label="本页复习入口"><a href="#p45">上一页</a><a href="#p47">下一页</a></nav></article><article id="p47"><h2>第 47 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/32f1e9c9f010df9bd3f85608fcb67f0d.webp" alt="Lecture 1 原课件第 47 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 47 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　临床 AI 重点问输入、输出和验证对象。训练集表现高还需要检查跨人群的可靠性与临床用途。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">AI in clinic
+
+47</p></details><nav aria-label="本页复习入口"><a href="#p46">上一页</a><a href="#p48">下一页</a></nav></article><article id="p48"><h2>第 48 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/393404651943e2939049ea437c8dd22b.webp" alt="Lecture 1 原课件第 48 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 48 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　CRISPR 例子用于说明工程可以在遗传信息层面发挥作用。复习概念时先分清工具、靶点和评价安全性的意义。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Gene editing
+
+CRISPR- Clustered Regularly Interspaced Short Palindromic 
+
+Repeats
+
+CRISPR first observed in bacterial immune
+
+system
+
+In 2012 the CRISPR is hijacked to human
+
+cells for gene knockout.
+
+48</p></details><nav aria-label="本页复习入口"><a href="#p47">上一页</a><a href="#p49">下一页</a></nav></article><article id="p49"><h2>第 49 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/a9d998b4835395d64e4dbc63b9d3f87d.webp" alt="Lecture 1 原课件第 49 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 49 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　按原图辨认本页展示的技术示例及其横向联系，和前后页一起理解从细胞工程过渡到植入式神经接口。</p><nav aria-label="本页复习入口"><a href="#p48">上一页</a><a href="#p50">下一页</a></nav></article><article id="p50"><h2>第 50 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/0b2ddb80a7e8faa2deb2c2f2d2a6cf32.webp" alt="Lecture 1 原课件第 50 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 50 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　植入型脑机接口案例分为手术放置与信号译码两项，玩游戏是输出任务演示，问题转向对真实目标使用者的有效性证据。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">45
+
+“You need electronic thing to solve an electronic problem” Elon Musk
+
+Neuralink brain implant surgical
+
+robot
+
+1. Pig
+
+2. Monkey playing “pong”
+
+The paddle is controlled by brain not
+
+Joystick.</p></details><nav aria-label="本页复习入口"><a href="#p49">上一页</a><a href="#p51">下一页</a></nav></article><article id="p51"><h2>第 51 页 <span class="sub">/ 51</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/bde9f2d036cf61dacd16c06df0c98e5d.webp" alt="Lecture 1 原课件第 51 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 51 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　章节结束用反问练评价：说出一项潜在收益、一项技术或安全局限、以及验证该收益需要的证据。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Is Neuralink truly revolutionary, or is it just overhyped?</p></details><nav aria-label="本页复习入口"><a href="#p50">上一页</a></nav></article><script>const form=document.querySelector('form');form.addEventListener('submit',e=>{e.preventDefault();const id='p'+form.querySelector('input').valueAsNumber;if(document.getElementById(id))location.hash=id;});const match=location.hash.match(/^#p(\d+)$/);if(match)form.querySelector('input').value=match[1];</script></main></body></html>

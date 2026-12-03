@@ -1,0 +1,1162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BME5110 · Lecture 10 · 对比剂、图像质量与处理</title><style>
+:root{color-scheme:light;--ink:#192d37;--line:#d8e3de;--teal:#165967}
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#eef3f1;color:var(--ink);font:17px/1.72 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(14px,3vw,35px)}header,article,section{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,31px);margin-bottom:18px}header{background:#123b44;color:#fff}header a{color:#cfede4}header p{color:#e5f1ec}h1,h2,h3{line-height:1.36;margin:.2em 0 .55em}a{color:var(--teal);text-underline-offset:.2em}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #00796f;outline-offset:4px}nav{display:flex;gap:.35em 1.15em;flex-wrap:wrap;margin:.4em 0 .85em}p{margin:.6em 0}figure{margin:1em 0}img{width:min(100%,820px);height:auto;display:block;border:1px solid var(--line);border-radius:6px}figcaption,.sub{color:#47606a;font-size:.92em}details{padding:.45em .75em;margin:.6em 0;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;color:var(--teal);font-weight:650}details p{white-space:pre-line}label{font-weight:600}button,input{font:inherit}button{color:#174a53;background:#f1f8f7;border:1px solid #97b0aa;border-radius:7px;padding:3px 11px;cursor:pointer}input{max-width:90px;padding:3px 7px;border:1px solid #9bb4ae;border-radius:6px}form{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:#e8f4f1;border:1px solid var(--line);padding:8px 12px;border-radius:9px;margin-bottom:18px}form p{margin:0}.notes{border-left:4px solid #217387;padding:.5em .9em;background:#eaf5f4}.en{border-left:4px solid #337b63;background:#eef7f2;padding:.55em .85em}.breaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.breaks div{border:1px solid var(--line);border-radius:10px;padding:12px}.breaks a{font-weight:650}.tags{font-size:.93em;color:#45616c}.tag{background:#eaf3ef;border-radius:5px;padding:2px 7px}.qindex{margin:0;padding-left:1.6em}.qindex li{margin:.22em 0}@media print{body{background:white;font-size:11pt}main{padding:0}header,article,section{padding:0;border:0;background:white;color:black}header p,header a{color:black}article{break-inside:avoid}form,button,.qindex,.actions{display:none}.en,.notes{background:white}}
+</style><link rel="stylesheet" href="../../sema-mobile.css"><script src="../../sema-mobile.js" defer></script></head><body><div id="sema-top" aria-hidden="true"></div><nav class="sema-mobile-nav" aria-label="手机快捷导航"><a href="../../index.html">SEMA 首页</a><a href="../5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html">本课入口</a><a href="#sema-top">页首</a></nav><main><header><nav aria-label="5110 复习入口"><a href="../5110%E8%AF%BE%E4%BB%B6%E9%80%90%E9%A1%B5%E8%AF%A6%E8%A7%A3.html">← 逐页导航</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html">必背简答题</a><a href="../5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html">5110 期末复习</a></nav><h1>BME5110 · Lecture 10 · 对比剂、图像质量与处理</h1><p>共 70 页。按原 PDF 页序，课件图下是中文讲解。</p></header><nav aria-label="选择课件"><a href="L01.html">L01</a><a href="L02.html">L02</a><a href="L03.html">L03</a><a href="L04.html">L04</a><a href="L05.html">L05</a><a href="L07.html">L07</a><a href="L08.html">L08</a><a href="L09.html">L09</a><a href="L10.html">L10</a><a href="L11.html">L11</a></nav><form><label for="page-number">跳到第</label><input id="page-number" type="number" min="1" max="70" required><span>页</span><button>前往</button></form><article id="p1"><h2>第 1 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/30e90dd609c72a0a56129a4c547b4c1d.webp" alt="Lecture 10 原课件第 1 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 1 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　把章节看成三条线：如何增加对比、如何量化质量、如何用硬件或软件改善图像。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">BME5110/8122
+
+Albert H.Y. Lau
+
+Department of Biomedical
+
+Engineering
+
+Email: hoylau@cityu.edu.hk 1
+
+Contrast Agent, Medical Imaging and Quality Assurance</p></details><nav aria-label="本页复习入口"><a href="#p2">下一页</a></nav></article><article id="p2"><h2>第 2 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/f886e5489b3fe282333947b05bd40761.webp" alt="Lecture 10 原课件第 2 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 2 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　引语是技术发展导入。与后面的成像进步图一起看，提醒旧限制可被新工程方案改变。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">&quot;There is practically no chance communications space satellites will be used to provide 
+
+better telephone, telegraph, television or radio service inside the United States.&quot;—
+
+T.A.M. Craven, Federal Communications Commission commissioner (1961)
+
+Just one year later, in 1962, Telstar 1 was launched, successfully relaying the 
+
+first television pictures, telephone calls, and telegraph images through space.</p></details><nav aria-label="本页复习入口"><a href="#p1">上一页</a><a href="#p3">下一页</a></nav></article><article id="p3"><h2>第 3 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/646fb8512410e9904bcdcea596369033.webp" alt="Lecture 10 原课件第 3 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 3 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　四部分分别是对比剂、数学质量、硬件、图像处理。标题可用来分配简答题答案。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">I. Contrast Agent
+
+II. Image Quality: A Mathematical Framework
+
+III. Image Quality: A Hardware Framework
+
+IV. Image Processing: Artificial Intelligence
+
+3</p></details><nav aria-label="本页复习入口"><a href="#p2">上一页</a><a href="#p4">下一页</a></nav></article><article id="p4"><h2>第 4 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/a50e86b45fc71f4e003101b1ff1c70b8.webp" alt="Lecture 10 原课件第 4 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 4 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　发展路线图比较不同成像模态的年代与用途。重点是不同物理信号可回答互补的问题。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Development of Medical Imaging Modalities
+
+4 R. Weissleder, M. J. Pittet, Nat Rev 2008, 452, 580 
+
+PET, positron emission tomograph
+
+LN-MRI, lymphotropic nanoparticle-enhanced MRI
+
+MSCT, multislice CT</p></details><nav aria-label="本页复习入口"><a href="#p3">上一页</a><a href="#p5">下一页</a></nav></article><article id="p5"><h2>第 5 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/21984c33228765b736d30ec856f48456.webp" alt="Lecture 10 原课件第 5 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 5 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　医学需要推动更早、更准确和更量化的观察。对照图例问未经改进的图缺哪类信息。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">To meet the needs
+
+5
+
+pnas.org/cgi/doi/10.1073/pnas.1508524112</p></details><nav aria-label="本页复习入口"><a href="#p4">上一页</a><a href="#p6">下一页</a></nav></article><article id="p6"><h2>第 6 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c6b723af91fa63e258949b04180b8a5d.webp" alt="Lecture 10 原课件第 6 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 6 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　进入对比剂。先记对比是相邻组织差异，施加材料可能增加这种差异。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Contrast Agent
+
+6</p></details><nav aria-label="本页复习入口"><a href="#p5">上一页</a><a href="#p7">下一页</a></nav></article><article id="p7"><h2>第 7 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/23958da201efbeaefc3c7a1410f256db.webp" alt="Lecture 10 原课件第 7 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 7 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　对比介质通过改变成像物理量提高目标可见性。写原理时说明哪种模态与哪种信号变了。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Contrast Agent
+
+7
+
+A contrast agent (or contrast medium) is a substance used 
+
+in medical imaging to enhance the visibility of internal 
+
+structures like organs, blood vessels, and tissues</p></details><nav aria-label="本页复习入口"><a href="#p6">上一页</a><a href="#p8">下一页</a></nav></article><article id="p8"><h2>第 8 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/7e691262011799e2764a3035a8ac724a.webp" alt="Lecture 10 原课件第 8 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 8 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　同一脑区增强前后对照，箭头指异常的可见度改变。增强表现需要结合序列和医学背景。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">MRI Contrast Agent
+
+MRI of an adult brain showing infarction (white arrows) 
+
+without contrast agent (A) and with contrast agent (B).
+
+Kakkar, Pragati &amp; Kakkar, Tarun &amp; Patankar, 
+
+Tufail &amp; Saha, Sikha. (2021). Current 
+
+approaches and advances in the imaging of 
+
+stroke. Disease Models &amp; Mechanisms. 14. 
+
+10.1242/dmm.048785.</p></details><nav aria-label="本页复习入口"><a href="#p7">上一页</a><a href="#p9">下一页</a></nav></article><article id="p9"><h2>第 9 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/b5711906fdbf791e25cfe3ee0f0d1a90.webp" alt="Lecture 10 原课件第 9 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 9 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　按模态整理表：X 射线/CT 关注衰减，MR 关注弛豫，超声关注回声；给入路径依用途。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Types of Contrast Agent
+
+9
+
+Type of Agent Primary Imaging 
+
+Modality
+
+Common Uses &amp; 
+
+Targeted Areas
+
+Administration 
+
+Route
+
+Iodine-based CT, X-ray, Angiography Blood vessels, heart, 
+
+brain, kidneys, and 
+
+internal organs.
+
+Intravenous, Intra￾arterial, Oral
+
+Barium Sulphate X-ray, Fluoroscopy, CT Gastrointestinal (GI) tract: 
+
+oesophagus, stomach, 
+
+and intestines.
+
+Oral (swallowed), Rectal 
+
+(enema)
+
+Gadolinium MRI Soft tissues, tumors, 
+
+inflammation, and 
+
+neurological scans.
+
+Intravenous
+
+Microbubbles Ultrasound Enhances visualization of 
+
+blood flow and heart 
+
+function 
+
+(Echocardiography).
+
+Intravenous
+
+Gas (Air/CO2
+
+) X-ray, CT, MRI Used for &quot;double 
+
+contrast&quot; studies (often 
+
+with barium) to view 
+
+bowel surfaces.
+
+Oral, Rectal</p></details><nav aria-label="本页复习入口"><a href="#p8">上一页</a><a href="#p10">下一页</a></nav></article><article id="p10"><h2>第 10 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c95070c355d64b71eac953f4add802a5.webp" alt="Lecture 10 原课件第 10 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 10 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　CT 例图要看剂前和剂后的同一区域。增强会改变特定组织传播路径上的衰减。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Imaging with Contrast Agent
+
+10
+
+Computed Tomography
+
+Gerald Antoch, Lutz S. Freudenberg, Thomas Beyer, Andreas Bockisch, Jörg F. Debatin
+
+Journal of Nuclear Medicine Jan 2004, 45 (1 suppl) 56S-65S;
+
+X-ray (Negative Contrast)
+
+https://howradiologyworks.com/contrast-agents￾radiographic-contrast-agents-and-iodinated￾contrast-media/</p></details><nav aria-label="本页复习入口"><a href="#p9">上一页</a><a href="#p11">下一页</a></nav></article><article id="p11"><h2>第 11 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/f60a2ee91c0471d9664e00dc5af0d800.webp" alt="Lecture 10 原课件第 11 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 11 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　PET 的示踪剂用于反映分子分布或活动。和 CT 增强剂区分，PET 直接探测放射性相关信号。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">11
+
+Positron Emission Tomography (PET)
+
+https://www.alzforum.org/news/conference-coverage/human￾amyloid-imaging-meeting-was-abuzz-talk-tau
+
+Imaging with Contrast Agent
+
+Kljucevsek, Damjana. (2016). Contrast-enhanced ultrasonography in children. 
+
+Paediatrics Today. 12. 49-55. 10.5457/p2005-114.135. 
+
+Ultrasound</p></details><nav aria-label="本页复习入口"><a href="#p10">上一页</a><a href="#p12">下一页</a></nav></article><article id="p12"><h2>第 12 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/a72072c5f514fd47c58be1325aa54548.webp" alt="Lecture 10 原课件第 12 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 12 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　钆安全页用于说明成像收益与材料风险都要考虑。读课件记录时把历史安全信息与机制题分开。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">FDA post-market drug safety 
+
+Gadolinium: MRI Contrast Agent 11/21/18, 5:06 PM
+
+https://www.slideshare.net/jeannewallace5205/gadolinium-mri-contrast-agent Page 2 of 8
+
+Upcoming SlideShare
+
+Loading in …5
+
+×
+
+1 of 6
+
+Gadolinium: MRI Contrast Agent
+
+1,380 views
+
+Share
+
+Like
+
+Download
+
+...
+
+These emerging reports have led the U.S. FDA in July 2015 to announce an investigation into the risks of gadolinium brain ...
+
+Different Forms of Gadolinium Nine different GBCA formulations are currently available (see chart above). They fall into 2...
+
+essential medical information about their tumor far outweighs the risks. At the same time, you can ask that the frequency ...
+
+This test can help show you the level of gadolinium accumulation in your body, but it cannot reveal “toxicity.” Each perso...
+
+Perazella MA (2009). Current Status of Gadolinium Toxicity in Patients with Kidney Disease. Clinical Journal of the Americ...
+
+Nephrogenic Systemic Fibrosis (NSF)
+
+-caused by the metal ions of contrast agents</p></details><nav aria-label="本页复习入口"><a href="#p11">上一页</a><a href="#p13">下一页</a></nav></article><article id="p13"><h2>第 13 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/762e01596f42e37cf8c2dc59f3a7e514.webp" alt="Lecture 10 原课件第 13 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 13 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　从“图变亮”过渡到“怎样量化有没有变好”。数学指标可以比较改进前后。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Image Quality: A Mathematical Framework
+
+13</p></details><nav aria-label="本页复习入口"><a href="#p12">上一页</a><a href="#p14">下一页</a></nav></article><article id="p14"><h2>第 14 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/8d5b0430d5c365b0817c0bed7ed757ab.webp" alt="Lecture 10 原课件第 14 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 14 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　质量保证用预定测试、记录和纠正保证质量一致。定期拍体模可发现装置状态漂移。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">➢ What is quality assurance in imaging?
+
+➢ How QA is achieved?
+
+➢ QA in common imaging modalities
+
+CT imagehistory
+
+1974 1983 2004 2015 Present
+
+14</p></details><nav aria-label="本页复习入口"><a href="#p13">上一页</a><a href="#p15">下一页</a></nav></article><article id="p15"><h2>第 15 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/bb65d169a2c444c5960d63a345f97f2b.webp" alt="Lecture 10 原课件第 15 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 15 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　一张图可以模糊、嘈杂或有伪影，问题来源不同。诊断质量先给失真分类再想改法。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">15
+
+Not all images are perfect</p></details><nav aria-label="本页复习入口"><a href="#p14">上一页</a><a href="#p16">下一页</a></nav></article><article id="p16"><h2>第 16 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/1c131ae7674334b848534c0b9a503ff8.webp" alt="Lecture 10 原课件第 16 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 16 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　分辨、对比、噪声、SNR/CNR、伪影各回答一件事。比较两个模态不要只报一个指标。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Image quality
+
+➢ Resolution
+
+➢ Contrast
+
+➢ Noise
+
+▪Signal-to-noise
+
+▪Contrast-to-noise
+
+➢ Artifacts
+
+https://www.nature.com/articles/sdata201732
+
+5</p></details><nav aria-label="本页复习入口"><a href="#p15">上一页</a><a href="#p17">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q22">简答 22 · 图像质量指标与定量数据的用途是什么？</a></nav></article><article id="p17"><h2>第 17 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/b9d3fa51ad779ef996fb41cc392c5714.webp" alt="Lecture 10 原课件第 17 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 17 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　模糊可能来自焦点、探测器、运动等。看能不能区分细节，需要考虑整条成像链。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Resolution
+
+17
+
+• Factors that contribute to the unsharpness of an image are :
+
+1. The characteristics of the imaging system, such as the 
+
+focal spot and the amount of detector blur.
+
+2. The scene characteristics and geometry, such as the 
+
+shape of the subject, its position and motion. 
+
+3. The viewing conditions.
+
+• Point Spread Function (PSF)
+
+• Line Spread Function (LSF)
+
+• Optical Transfer Function(OTF)
+
+These measures correspond to a modulation transfer function (MTF) in the 
+
+spatial frequency domain.</p></details><nav aria-label="本页复习入口"><a href="#p16">上一页</a><a href="#p18">下一页</a></nav></article><article id="p18"><h2>第 18 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/20abc558944fb062bc9a9b938ed06769.webp" alt="Lecture 10 原课件第 18 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 18 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　PSF 是系统看一个理想点时的亮斑。用它描述模糊形状和宽度，比只说“分辨率低”更可检验。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Point Spread Function (PSF)
+
+https://zeiss-campus.magnet.fsu.edu/articles/basics/resolution.html 18
+
+When a point source is observed under imaging 
+
+system, it will blur out the point-like object into 
+
+a certain minimal size and shape due to light 
+
+diffraction. This is called Point Spread Function 
+
+(PSF).
+
+The ideal PSF is 3D diffraction pattern of light 
+
+emitted from an infinitely small point source in 
+
+the specimen and transmitted to the image 
+
+plane through a high numerical aperture (NA) 
+
+objective</p></details><nav aria-label="本页复习入口"><a href="#p17">上一页</a><a href="#p19">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q17">简答 17 · PSF、OTF、MTF、相位与复原怎么串起来？</a></nav></article><article id="p19"><h2>第 19 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/a0796ef0be45954f8370475551c046fc.webp" alt="Lecture 10 原课件第 19 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 19 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　线性平移不变近似下图像=对象与 PSF 卷积加噪声。把每个点的亮斑叠加就能理解为什么边缘变钝。</p><p class="sub"><strong>跟着推一遍</strong></p><p>线性模型写 g=f∗h+n。f 原物、h 为 PSF、g 为实拍、n 是噪声。若 h 变宽，邻点的斑互相覆盖更多，图上边缘就变钝。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Point Spread Function (PSF)
+
+19
+
+The PSF will affect the image 
+
+causing blurring on object. !
+
+The mathematical relationship between the reconstructed image I (x, y, z) and 
+
+the object O(x, y, z) being imaged can be represented by
+
+where * represents a convolution, and h(x, y, z) is the three-dimensional PSF. 
+
+In a perfect imaging system, the PSF would be a delta function in all three dimensions, and in this 
+
+case the image would be a perfect representation of the object.
+
+PSF</p></details><nav aria-label="本页复习入口"><a href="#p18">上一页</a><a href="#p20">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q17">简答 17 · PSF、OTF、MTF、相位与复原怎么串起来？</a></nav></article><article id="p20"><h2>第 20 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/4f1f955de2bde0c15859dc2a1f3b6b4a.webp" alt="Lecture 10 原课件第 20 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 20 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　波长减小或 NA 增大通常使衍射主斑变窄。真实系统也受像差、采样和运动影响。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Factors Affecting PSF
+
+20
+
+1. Wavelength of light, the smaller the λ, the smaller the PSF
+
+2. NA (Numerical Aperture) of the objective lens. 
+
+An indicative measure of the resolution is the full width at half maximum 
+
+(FWHM)</p></details><nav aria-label="本页复习入口"><a href="#p19">上一页</a><a href="#p21">下一页</a></nav></article><article id="p21"><h2>第 21 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/4a50d12a54a4a5169299e805546d90f3.webp" alt="Lecture 10 原课件第 21 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 21 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　已知 PSF 可用反卷积估计原图，频率响应小处直接相除会放大噪声，所以常需正则。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Image Improvement
+
+21
+
+PSF
+
+Convolution
+
+Deconvolution
+
+The object will blur (PSF) to form image (Convolution). If the PSF is known, 
+
+the blurring effect can be reduced. The process is called Deconvolution.
+
+Figure 2: BSC-1 African Green 
+
+Monkey Kidney Cells, 63x, 
+
+stained with DAPI, Alexa 488 
+
+(Tubulin), Alexa 568 (TOMM20). 
+
+ZEISS Axio Imager.Z2, Axiocam
+
+506 mono, ApoTome.2. 
+
+Deconvolved image (ZEN 
+
+software) on the right. Sample 
+
+courtesy of Michael W. 
+
+Davidson, The Florida State 
+
+University.</p></details><nav aria-label="本页复习入口"><a href="#p20">上一页</a><a href="#p22">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q17">简答 17 · PSF、OTF、MTF、相位与复原怎么串起来？</a></nav></article><article id="p22"><h2>第 22 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/503b588c8795386aa7ab52762fce5a46.webp" alt="Lecture 10 原课件第 22 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 22 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　不同分辨判据定义不同：Abbe 看周期结构极限，Rayleigh 常以两个点的图样，FWHM 看半高宽。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">PSF Resolution
+
+22
+
+Criterion Definition
+
+Abbe Limit The absolute physical limit where 
+
+diffraction prevents any more detail
+
+Rayleigh Criterion When the peak of one PSF sits on the 
+
+first null of the other.
+
+Full Width at Half Maximum 
+
+(FWHM)
+
+Simply using the Full Width at Half 
+
+Maximum of a single PSF as the 
+
+&quot;resolution&quot; value.</p></details><nav aria-label="本页复习入口"><a href="#p21">上一页</a><a href="#p23">下一页</a></nav></article><article id="p23"><h2>第 23 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/f5889861c9f0f5c6b29b5404d93f8edc.webp" alt="Lecture 10 原课件第 23 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 23 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　理想线经系统变成宽带，其横向响应叫 LSF。比单点可更容易构造测量。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Line Spread Function
+
+23
+
+When a line source is observed under imaging 
+
+system, it will blur out the line-like object into a 
+
+certain minimal size and shape due to light 
+
+diffraction, similar to Point Spread Function. This 
+
+is called Line Spread Function (LSF).</p></details><nav aria-label="本页复习入口"><a href="#p22">上一页</a><a href="#p24">下一页</a></nav></article><article id="p24"><h2>第 24 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/0ba4b18e667f44b3cb118c8594b1b59d.webp" alt="Lecture 10 原课件第 24 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 24 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　对平移不变二维系统，将 PSF 沿线方向积分可得到对应方向 LSF。另一方向的模糊仍可能不同。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Line Spread Function
+
+24
+
+𝐼 𝑥 = 𝑂 𝑥 ∗ 𝐿𝑆𝐹(𝑥)
+
+𝐿𝑆𝐹 𝑥 = න
+
+−∞
+
+∞
+
+𝑃𝑆𝐹 𝑥 𝑑𝑥
+
+The mathematical relationship between the reconstructed image I (x) and 
+
+the object O(x) being imaged can be represented by
+
+where * represents a convolution, and LSF(x) is the 1-dimensional PSF. 
+
+LSF is the line integral of PSF in 1 dimension.
+
+Convolution
+
+Deconvolution</p></details><nav aria-label="本页复习入口"><a href="#p23">上一页</a><a href="#p25">下一页</a></nav></article><article id="p25"><h2>第 25 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/5f6b8e7cdc7089c4a598aa60e005b9fc.webp" alt="Lecture 10 原课件第 25 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 25 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　线目标相比理想点更容易测，也可用斜边测边缘扩散再求导获得线扩散近似。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Why LSF?
+
+25
+
+1. It is Easier to Measure
+
+Capturing a single &quot;ideal point&quot; (like a star or a microscopic pinhole) can be difficult because they emit 
+
+very little light. It is much easier to create a high-contrast edge or a narrow slit. By measuring how the 
+
+system handles that line of light, we get a much stronger signal-to-noise ratio.
+
+2. It Quantifies System Resolution
+
+The LSF tells us the &quot;resolving power&quot; of a system.
+
+Narrow LSF: The system is sharp and can distinguish between two lines placed close together.
+
+Wide LSF: The system is blurry; the two lines will bleed into each other and look like one thick blob.
+
+3. It Predicts Performance (The MTF Link)
+
+The LSF is a bridge to the Modulation Transfer Function (MTF). By performing a Fourier Transform on 
+
+the LSF, scientists can determine exactly how many &quot;line pairs per millimeter&quot; a lens or sensor can 
+
+handle before the image becomes unusable.
+
+4. Diagnostic Tool in Medicine and Tech
+
+Radiology: Doctors use LSF to check if an X-ray or CT machine is calibrated correctly. If the LSF is 
+
+wider than it should be, the machine may have a hardware defect.
+
+Photography: Lens reviewers use &quot;slanted-edge&quot; tests (which derive the LSF) to rank the sharpness of 
+
+different</p></details><nav aria-label="本页复习入口"><a href="#p24">上一页</a><a href="#p26">下一页</a></nav></article><article id="p26"><h2>第 26 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/0664eeb33bd8008b82ce4ff5ceffa7c8.webp" alt="Lecture 10 原课件第 26 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 26 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　图示读法先定位输入线，再量垂直方向的响应宽度。不要把亮条变宽当成物体本身变宽。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Line Spread Function
+
+26</p></details><nav aria-label="本页复习入口"><a href="#p25">上一页</a><a href="#p27">下一页</a></nav></article><article id="p27"><h2>第 27 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/1162bdafcfdec84305a401539377d663.webp" alt="Lecture 10 原课件第 27 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 27 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　OTF 是归一化 PSF 的傅里叶变换，含幅度和相位信息；LSF 的变换给相应方向的截面。</p><p class="sub"><strong>跟着推一遍</strong></p><p>想象条纹宽度从粗变细。频率越高，成像系统往往越难保留对比幅度。MTF 记“幅度还剩多少”，PTF 记“相位移了多少”，两者合起来就是复数 OTF。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">27
+
+Optical Transfer Function (OTF)
+
+Optical Transfer is the Fourier transform (FT) of the PSF or LSF.
+
+The OTF is the &quot;big picture&quot; mathematical description of an imaging system. 
+
+While the PSF tells you how a system blurs a single point in space, the OTF tells 
+
+you how the system handles different levels of detail (spatial frequencies)</p></details><nav aria-label="本页复习入口"><a href="#p26">上一页</a><a href="#p28">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q17">简答 17 · PSF、OTF、MTF、相位与复原怎么串起来？</a></nav></article><article id="p28"><h2>第 28 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/4e7f2ae9aaf5546bc7a79b2045471a86.webp" alt="Lecture 10 原课件第 28 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 28 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　频域图表示不同空间频率的输入条纹会有怎样的输出对比及位置。横轴从粗纹走向细纹。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Optical Transfer Function (OTF)
+
+28
+
+• Optical transfer function (OTF) represents the ratio of image contrast to specimen 
+
+contrast when plotted as a function of spatial frequency, taking into account the 
+
+phase shift between positions occupied by the actual and ideal image. 
+
+• OTF expresses the relative amplitude and phase shift of a sinusoidal target as a 
+
+function of frequency. 
+
+• The modulation transfer function (MTF) is the amplitude (i.e. MTF = |OTF|) and the 
+
+phase transfer function (PTF) is the phase component of the OTF.</p></details><nav aria-label="本页复习入口"><a href="#p27">上一页</a><a href="#p29">下一页</a></nav></article><article id="p29"><h2>第 29 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/34f3ab1068dc967f3e441af5c283dd25.webp" alt="Lecture 10 原课件第 29 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 29 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　条纹调制度=(Imax−Imin)/(Imax+Imin)，MTF 是输出调制度与输入调制度的比。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Modulation Transfer Function (MTF)
+
+29
+
+𝑀𝑜𝑑𝑢𝑙𝑎𝑡𝑖𝑜𝑛 =
+
+𝐼𝑚𝑎𝑥 − 𝐼𝑚𝑖𝑛
+
+𝐼𝑚𝑎𝑥 + 𝐼𝑚𝑖𝑛
+
+𝑀𝑇𝐹 =
+
+𝐼𝑚𝑎𝑔𝑒 𝑀𝑜𝑑𝑢𝑙𝑎𝑡𝑖𝑜𝑛
+
+𝑂𝑏𝑗𝑒𝑐𝑡 𝑀𝑜𝑑𝑢𝑙𝑎𝑡𝑖𝑜𝑛</p></details><nav aria-label="本页复习入口"><a href="#p28">上一页</a><a href="#p30">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q17">简答 17 · PSF、OTF、MTF、相位与复原怎么串起来？</a></nav></article><article id="p30"><h2>第 30 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/382de658651f22b22add3c7f412658d8.webp" alt="Lecture 10 原课件第 30 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 30 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　MTF 下降说明细纹对比逐渐丢失。若两个系统曲线交叉，不能简单说某一个所有频段都更好。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Modulation transfer function (MTF)
+
+30</p></details><nav aria-label="本页复习入口"><a href="#p29">上一页</a><a href="#p31">下一页</a></nav></article><article id="p31"><h2>第 31 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/6f7f43d12c50459277522f8238adeb95.webp" alt="Lecture 10 原课件第 31 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 31 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　幅度改变条纹对比，phase shift 改变相位/位置。OTF 的模为 MTF，相位给 PTF。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Magnitude and Phase Shift
+
+https://www.telescope-optics.net/mtf.htm 31</p></details><nav aria-label="本页复习入口"><a href="#p30">上一页</a><a href="#p32">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q17">简答 17 · PSF、OTF、MTF、相位与复原怎么串起来？</a></nav></article><article id="p32"><h2>第 32 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/2b499ba2c085d7b4f33bafd2e967da4f.webp" alt="Lecture 10 原课件第 32 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 32 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　对比先看两目标平均灰度或信号差。亮度同加一个常数和对比变大不是同一概念。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Contrast
+
+32
+
+Contrast is the difference in intensity of adjacent regions of the image. That is the 
+
+amplitude of the Fourier transform of the image as a function of spatial frequency. 
+
+Using the Fourier transform, the image is unraveled in sinusoidal patterns with 
+
+corresponding amplitude and these amplitudes represent the contrast at different spatial 
+
+frequencies.
+
+The contrast is defined by 
+
+1. the imaging process, such as the source intensity and the absorption 
+
+efficiency or sensitivity of the capturing device
+
+2. the scene characteristics, such as the physical properties, size and shape 
+
+of the object, and the use of contrast agents,
+
+3. the viewing conditions, such as the room illumination and display 
+
+equipment. Because the OTF drops off for larger frequencies, the contrast 
+
+of very small objects will be influenced by the resolution as well.</p></details><nav aria-label="本页复习入口"><a href="#p31">上一页</a><a href="#p33">下一页</a></nav></article><article id="p33"><h2>第 33 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c1c12a1561ca30284428b7d95f23ca87.webp" alt="Lecture 10 原课件第 33 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 33 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　SNR 常用目标 ROI 平均信号除噪声标准差。要写明怎样估计噪声及每个 ROI。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Signal-to-Noise Ratio (SNR)
+
+33
+
+Mean signal of your region-of-interest (ROI)
+
+Standard deviation of your background
+
+SNR =</p></details><nav aria-label="本页复习入口"><a href="#p32">上一页</a><a href="#p34">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q22">简答 22 · 图像质量指标与定量数据的用途是什么？</a></nav></article><article id="p34"><h2>第 34 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/d04078bf5e64a5bb58993ad3d223ea9a.webp" alt="Lecture 10 原课件第 34 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 34 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　CNR 可写 |μA−μB|/σ，直接看两组织差别相对噪声有多大。模糊使小目标亮度差被平均掉。</p><p class="sub"><strong>跟着推一遍</strong></p><p>若目标与背景平均值是 80 和 60，噪声标准差是 5，同一简化定义下 CNR=|80−60|/5=4。单看目标信号 80，不能知道它和背景是否容易区别。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Contrast-to-Noise Ratio (CNR)
+
+34
+
+• CNR also depends on the spatial 
+
+resolution of the image.
+
+• If the FWHM of the image PSF is on the 
+
+order of the size of a particular image 
+
+feature, then image blurring reduces the 
+
+contrast significantly.
+
+𝑆𝐴: Signal Intensity of ROI 𝑆𝐵: Signal Intensity of Background
+
+𝜎𝑁: Standard deviation of the noise</p></details><nav aria-label="本页复习入口"><a href="#p33">上一页</a><a href="#p35">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q22">简答 22 · 图像质量指标与定量数据的用途是什么？</a></nav></article><article id="p35"><h2>第 35 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/2560c3e0b70d9cec49a112a9a7efb74d.webp" alt="Lecture 10 原课件第 35 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 35 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　伪影是假结构，例如运动重影或硬件引入条纹。应从采集、硬件或重建找原因。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Artifacts
+
+35
+
+• Artifacts are artificial image features such as dust or 
+
+scratches in photographs. 
+
+• Examples in medical images are metal streak artifacts 
+
+in computed tomography (CT) images and geometric 
+
+distortions in magnetic resonance (MR) images. 
+
+• Artifacts may also be introduced by digital image 
+
+processing, such as edge enhancement. 
+
+• Artifacts may hamper the diagnosis or yield incorrect 
+
+measurements, it is important to avoid them or at least 
+
+understand their origin.
+
+Can, E., Böning, G., Lüdemann, W.M. et al. Evaluation of a prototype metal artifact 
+
+reduction algorithm for cone beam CT in patients undergoing radioembolization. Sci Rep 
+
+14, 16399 (2024). https://doi.org/10.1038/s41598-024-66978-y
+
+van der Weijden, Chris &amp; Gutmann, Ingomar &amp; Somsen, Joost &amp; Luurtsema, Gert &amp; Goot, 
+
+Tim &amp; Arzanforoosh, Fatemeh &amp; Kramer, Miranda &amp; de Vries, Erik &amp; Rauscher, Alexander &amp; 
+
+Hoorn, Anouk. (2025). DSC Perfusion MRI Artefact Reduction Strategies: A Short Overview 
+
+for Clinicians and Scientific Applications. Journal of Clinical Medicine. 14. 4776. 
+
+10.3390/jcm14134776.</p></details><nav aria-label="本页复习入口"><a href="#p34">上一页</a><a href="#p36">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q22">简答 22 · 图像质量指标与定量数据的用途是什么？</a></nav></article><article id="p36"><h2>第 36 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/e747975f61f1a8c4eab163eae9d3559c.webp" alt="Lecture 10 原课件第 36 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 36 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　从源、组织、探测器、重建逐级找模糊和噪声。先定位退化，再选纠正方法。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Image quality
+
+Source
+
+36
+
+To obtain high-quality digital radiographic images in terms of maximising important details or suppressing
+
+unwanted details in the image</p></details><nav aria-label="本页复习入口"><a href="#p35">上一页</a><a href="#p37">下一页</a></nav></article><article id="p37"><h2>第 37 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/e94108d51c7811782638784e68801dda.webp" alt="Lecture 10 原课件第 37 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 37 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　硬件改进列表中，滤波、准直、闪烁体、MR 线圈各改变不同阶段。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Improvements in hardware
+
+➢ X-ray tube
+
+➢ Filters
+
+➢ Collimators
+
+➢ Scintillators
+
+➢ RF coils
+
+➢ Gradient Coil
+
+X.ray
+
+➢ Beam alinement
+
+➢ Patient Dose
+
+DAP (Dose-Area Product)
+
+37</p></details><nav aria-label="本页复习入口"><a href="#p36">上一页</a><a href="#p38">下一页</a></nav></article><article id="p38"><h2>第 38 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/e16f67851627246b103574a27352ca8d.webp" alt="Lecture 10 原课件第 38 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 38 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　准直限制光束范围或可通过方向，可减少某些散射、背景或无关曝光，同时牺牲部分计数。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Collimator
+
+Without Collimator
+
+Collimator
+
+(x-ray collimator)
+
+Collimator
+
+(Detector collimator)
+
+X-ray source
+
+Detector
+
+With Collimator
+
+Septa 
+
+Collimator hole
+
+38
+
+A collimator is a device which narrows a beam of particles or waves. The collimator causes the directions of 
+
+motion to become more aligned in a specific direction, or to cause the spatial cross section of the beam to become 
+
+smaller.</p></details><nav aria-label="本页复习入口"><a href="#p37">上一页</a><a href="#p39">下一页</a></nav></article><article id="p39"><h2>第 39 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/97ce71f633b30aa56ea0b8539addd10d.webp" alt="Lecture 10 原课件第 39 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 39 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　高原子序数材料常作为隔板吸收偏离方向的光子。读图关注孔与 septa 的分工。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Collimator….
+
+Folded lead foils
+
+Cast lead
+
+Collimator material of choice
+
+▪Lead
+
+▪Tungsten
+
+▪Molybdenum
+
+▪Tin
+
+▪Bismuth
+
+39</p></details><nav aria-label="本页复习入口"><a href="#p38">上一页</a><a href="#p40">下一页</a></nav></article><article id="p40"><h2>第 40 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/7a08a724829ed89628f0ebeda837a04b.webp" alt="Lecture 10 原课件第 40 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 40 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　准直图先比较无准直时哪些方向都能进入，再看有准直只让特定方向通过。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Collimation
+
+40</p></details><nav aria-label="本页复习入口"><a href="#p39">上一页</a><a href="#p41">下一页</a></nav></article><article id="p41"><h2>第 41 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/41c0bfece9b963843743d04f1e9f1b51.webp" alt="Lecture 10 原课件第 41 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 41 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　源端限定照射范围，探测器端拒收某些方向。两者位置不同，目的相关但不能交换作答。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Collimation….
+
+Collimation
+
+X-ray tube
+
+Primary
+
+beam collimator
+
+collimator
+
+Primary beam
+
+Image 
+
+receptor Image receptor Image receptor
+
+Primary beam
+
+Primary beam
+
+Collimation
+
+Specimen
+
+ROI
+
+Specimen
+
+ROI
+
+Image receptor Image receptor
+
+41</p></details><nav aria-label="本页复习入口"><a href="#p40">上一页</a><a href="#p42">下一页</a></nav></article><article id="p42"><h2>第 42 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/bf801c9c7bb837fbfe98274831ea7e95.webp" alt="Lecture 10 原课件第 42 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 42 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　探测器准直决定可接收的方向，可能减少散射但也影响几何成像和计数。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Detector collimation
+
+Distorted image 2D imageformed 28</p></details><nav aria-label="本页复习入口"><a href="#p41">上一页</a><a href="#p43">下一页</a></nav></article><article id="p43"><h2>第 43 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/29759115ab64d803bae6dce30fa98a11.webp" alt="Lecture 10 原课件第 43 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 43 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　平行孔、汇聚、发散和针孔的几何不同。区分视野、放大或缩小及对位置的敏感性。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Types of collimation
+
+Parallel hole Converging
+
+Pinhole
+
+Diverging hole
+
+43</p></details><nav aria-label="本页复习入口"><a href="#p42">上一页</a><a href="#p44">下一页</a></nav></article><article id="p44"><h2>第 44 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/4ac863e9f656f1940583416c494289c3.webp" alt="Lecture 10 原课件第 44 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 44 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　孔长、孔径、隔板厚影响分辨、灵敏度及隔板穿透。斜过隔板的高能光子可造成错误定位。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Focal length
+
+Collimationhole
+
+Septa
+
+Absorbed by septa 
+
+Collimated 
+
+Scattered in septa 
+
+Septal penetration
+
+High resolution
+
+Low resolution
+
+F
+
+Septal Length
+
+High resolution
+
+Holediameter
+
+High resolution
+
+d
+
+Low resolution
+
+𝐹 Focal length
+
+Resolution 𝑅2~𝑑 ⋅
+
+L Septal length
+
+Low resolution
+
+L
+
+Hole diameter
+
+44</p></details><nav aria-label="本页复习入口"><a href="#p43">上一页</a><a href="#p45">下一页</a></nav></article><article id="p45"><h2>第 45 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/238dc43adcecc8933627b33b9dcd779b.webp" alt="Lecture 10 原课件第 45 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 45 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　汇聚可使图像放大且远离时可用 FOV 变小，发散可扩大覆盖并缩小图像，需结合几何。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">➢ A converging collimator produces a magnified image and a 
+
+decreasing FOV with distance
+
+➢ A diverging collimator produces a minified (smaller) image 
+
+and an increasing FOV with distance
+
+➢ Pinhole collimator generates a magnifies inverted image
+
+➢ High sensitivity collimators have wider holes
+
+➢ High resolution collimators have smaller and/ longer holes
+
+45</p></details><nav aria-label="本页复习入口"><a href="#p44">上一页</a><a href="#p46">下一页</a></nav></article><article id="p46"><h2>第 46 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c8a854af9861b34b8b1b3e0f77f8c95e.webp" alt="Lecture 10 原课件第 46 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 46 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　闪烁体把 X/γ 光子能量转成可见光，光学探测器再转成电信号。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Scintillator
+
+Photons in visible range
+
+(Light flash)
+
+X-rays 
+
+gamma rays
+
+Scintillator Photocathode
+
+Electrical signals
+
+46</p></details><nav aria-label="本页复习入口"><a href="#p45">上一页</a><a href="#p47">下一页</a></nav></article><article id="p47"><h2>第 47 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/44ba7d75b0218aae0374a3f58e4d226b.webp" alt="Lecture 10 原课件第 47 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 47 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　间接探测先在闪烁体发光，再经光传感器；直接探测在材料中生成并收集电荷。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">X-ray scintillator
+
+Direct
+
+X-ray
+
+Conversion
+
+process Indirect
+
+Direct
+
+conversion Indirect conversion
+
+Non-Scintillator 
+
+based
+
+Scintillator based
+
+Semiconductor
+
+CCD - Charged coupling 
+
+device
+
+TFT - Thin film
+
+transistor
+
+Scintillation Scintillation
+
+Photodiode
+
+Thin flat panel transistors Sensor chip Thin flat panel transistors
+
+Semiconductors Lens Fibre optics
+
+Amorphous selenium
+
+Scintillator
+
+Caesium iodide
+
+Scintillator
+
+Caesium iodide
+
+Gadolinium (Gd) CesiumIodide X-ray CsI
+
+Photocathode 
+
+Amorphous Silicon
+
+Digital converter 
+
+TFT
+
+CCD
+
+Lens or fibre optics
+
+Digital converter 
+
+TFT
+
+47</p></details><nav aria-label="本页复习入口"><a href="#p46">上一页</a><a href="#p48">下一页</a></nav></article><article id="p48"><h2>第 48 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/5f442da2779b7bd36740efe69dbbf91e.webp" alt="Lecture 10 原课件第 48 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 48 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　γ 光子与晶体相互作用产生闪光，光量可用于估计沉积能量。配合几何确定事件位置。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Gamma ray scintillator
+
+48
+
+Scintillation</p></details><nav aria-label="本页复习入口"><a href="#p47">上一页</a><a href="#p49">下一页</a></nav></article><article id="p49"><h2>第 49 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/5afdebfc0a796ac368c57b4a3967da39.webp" alt="Lecture 10 原课件第 49 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 49 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　反射层与光窗用于把闪烁光导向读出。NaI(Tl) 是课件给的经典例子。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Scintillation
+
+Glass
+
+window Optical window
+
+MgO reflector Gamma rays
+
+e￾e￾Excitation 
+
+state
+
+NaI(Tl) Excitation
+
+Aluminiumcase Photomultiplier tube
+
+release
+
+de-excitation
+
+Examples of Scintillator e￾Photonin 
+
+Visible range 
+
+(Light Flash)
+
+▪ NaI (Sodium Iodide)
+
+▪ CsI (Cesium Iodide)
+
+▪ BGO (Bismuth germaniumoxide)
+
+▪ ZnS (Zinc sulphide)
+
+▪ LiI (Lithium Iodide) [Neutron detector] 35</p></details><nav aria-label="本页复习入口"><a href="#p48">上一页</a><a href="#p50">下一页</a></nav></article><article id="p50"><h2>第 50 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/7dfdf72bdce7505e52649b7fd1f6532a.webp" alt="Lecture 10 原课件第 50 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 50 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　PMT 光阴极把光变为电子，多级倍增极放大电流，最后收集输出。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Photomultiplier tube
+
+Photocathodes
+
+Alkali-metal films
+
+Potassium bromide (KBr) 
+
+Cesium telluride (CsTe) 
+
+Rubidium telluride (RbTe)
+
+Dynode
+
+BeO - Beryllium oxide
+
+MgO - Magnesiumoxide
+
+50</p></details><nav aria-label="本页复习入口"><a href="#p49">上一页</a><a href="#p51">下一页</a></nav></article><article id="p51"><h2>第 51 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/569bf6266e610d3e8fe5951b44a312be.webp" alt="Lecture 10 原课件第 51 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 51 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　神经成像可提供结构和功能数据。跨受试者比较前需考虑采集和处理一致性。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Neuroimaging
+
+51
+
+http://www.humanconnectomeproject.org
+
+Data collection and sharing for this project was provided by the MGH-USC Human Connectome Project (HCP;
+
+Principal Investigators: Bruce Rosen, M.D., Ph.D., Arthur W. Toga, Ph.D., Van J. Weeden, MD). HCP funding was
+
+provided by the National Institute of Dental and Craniofacial Research (NIDCR), the National Institute of Mental
+
+Health (NIMH), and the National Institute of Neurological Disorders and Stroke (NINDS). HCP data are disseminated
+
+by the Laboratory of Neuro Imaging at the University of Southern California.
+
+The Human Connectome Project (HCP) is a project to construct a map of the complete structural and
+
+functional neural connections in vivo within and across individuals. The HCP represents the first large￾scale attempt to collect and share data of a scope and detail sufficient to begin the process of
+
+addressing deeply fundamental questions about human connectional anatomy and variation.
+
+White matter fiber architecture of the brain</p></details><nav aria-label="本页复习入口"><a href="#p50">上一页</a><a href="#p52">下一页</a></nav></article><article id="p52"><h2>第 52 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/6ffcab50eeaab41c232abeab8d679802.webp" alt="Lecture 10 原课件第 52 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 52 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　Connectomics 研究连接网络。把脑区看作节点、连接看作边，图的可靠性依赖数据和建模。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Connectomics and Disorders
+
+52
+
+Nat Rev Neurosci. 2015 Mar;16(3):159-72
+
+Connectomics is the comprehensive study and mapping of the 
+
+connectome—the intricate &quot;wiring diagram&quot; of an organism&#x27;s 
+
+nervous system. Connectomics aims to map every connection 
+
+between neurons to understand how they form functional networks 
+
+that drive behavior, cognition, and identity</p></details><nav aria-label="本页复习入口"><a href="#p51">上一页</a><a href="#p53">下一页</a></nav></article><article id="p53"><h2>第 53 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/b9f489a668550b899d4f821dea1af721.webp" alt="Lecture 10 原课件第 53 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 53 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　进入 AI 图像处理。先分清输入是原始数据还是已重建图像，输出是图像、分割或数字。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Image Processing: Artificial Intelligence
+
+53</p></details><nav aria-label="本页复习入口"><a href="#p52">上一页</a><a href="#p54">下一页</a></nav></article><article id="p54"><h2>第 54 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/e5b7d76e787ba913e87032c85845755d.webp" alt="Lecture 10 原课件第 54 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 54 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　处理流程从采集到解读，模型可放在多个不同阶段。阶段改变时验证对象也改变。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Image processing
+
+https://www.analog.com/en/technical-articles/medical-image-processing-from￾formation-to-interpretation.html 54</p></details><nav aria-label="本页复习入口"><a href="#p53">上一页</a><a href="#p55">下一页</a></nav></article><article id="p55"><h2>第 55 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c775a62d86b50dafe9af53826495a6db.webp" alt="Lecture 10 原课件第 55 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 55 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　此页引用图像形成到解释的处理路径。可在每个阶段写一个可能的误差及对应检查量。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">https://www.analog.com/en/technical-articles/medical
+
+-image-processing
+
+-from
+
+-
+
+formation
+
+-to
+
+-interpretation.html 55</p></details><nav aria-label="本页复习入口"><a href="#p54">上一页</a><a href="#p56">下一页</a></nav></article><article id="p56"><h2>第 56 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/c2c6dddeb6791d95b855f34bcaeb5105.webp" alt="Lecture 10 原课件第 56 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 56 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　深度学习可做重建、复原、分割、识别。不同任务应使用相应的参考或性能指标。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">AI in Medical Image processing
+
+Deep learning (DL) methods can be applied at one or
+
+more points along the imaging pipeline, including
+
+➢data acquisition and processing
+
+➢channel combination
+
+➢image generation
+
+➢post-processing
+
+DL-based Post-processing
+
+▪ DL-based post-processing operates in &quot;image 
+
+space&quot; and makes use of a wide range of
+
+techniques already developed for photography, video,
+
+and non-medical imaging.
+
+▪ Current applications include noise reduction, improved
+
+and super-resolution, reduction of gadolinium dose,
+
+metal artifact reduction, motion artifact reduction,
+
+synthetic image production, and image registration.
+
+56
+
+AI techniques being offered to reduce imaging time and improve image quality.</p></details><nav aria-label="本页复习入口"><a href="#p55">上一页</a><a href="#p57">下一页</a></nav></article><article id="p57"><h2>第 57 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/97b1f187c9e2e33de9fe56628de87f36.webp" alt="Lecture 10 原课件第 57 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 57 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　把 AI 放入重建可利用采集物理与原始数据，减少噪声或提升效率，同时需防误差和虚假细节。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">DL-based Image Acquisition and Reconstruction
+
+▪ Reconstruction-based AI has greater potential because it can utilize raw k-space data as well as other
+
+information such as coil sensitivities and phase
+
+▪ Deep learning methodology begin at the level of signals from individual coils before they are combined
+
+using information about individual coil sensitivities and noise maps.
+
+▪ DL also be applied to fully combined complex data during the k-space reconstruction process. The
+
+desired signal-to-noise level from this DL-enhanced hybrid construction can be adjusted by a
+
+radiologist-selectable tuning parameter (low/medium/high).
+
+1.4-mm sagittal section from a 3D-FLAIR acquisition (left), 
+
+reprocessed to higher resolution (right) using the Subtle 
+
+Medical AI system.
+
+Use of AI to significantly reduce gadolinium dose by a 
+
+factor of 10</p></details><nav aria-label="本页复习入口"><a href="#p56">上一页</a><a href="#p58">下一页</a></nav></article><article id="p58"><h2>第 58 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/5ff7a93155f083f0550b1940acaab10e.webp" alt="Lecture 10 原课件第 58 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 58 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　显微的三个任务输出分别是更可读图像、目标掩膜、预测染色。用输出差异快速答题。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">AI-assisted Microscopy
+
+58
+
+1. Image 
+
+Restoration
+
+2. Automated 
+
+Segmentation 3. Virtual Staining
+
+The three pillars of AI functions in Microscopy</p></details><nav aria-label="本页复习入口"><a href="#p57">上一页</a><a href="#p59">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q18">简答 18 · 三个 AI 图像任务怎么区分？</a></nav></article><article id="p59"><h2>第 59 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/1847a302dcf6de5490b4560d6a072a31.webp" alt="Lecture 10 原课件第 59 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 59 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　去噪抑制随机波动，但细小真实结构也可能被抹去。用已知参考与下游测量检查。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Image Restoration (Denoise)
+
+Noise is the undesired fluctuation in signal.
+
+Image noise in microscopy is defined as any undesired fluctuation in pixel 
+
+intensity
+
+59</p></details><nav aria-label="本页复习入口"><a href="#p58">上一页</a><a href="#p60">下一页</a></nav></article><article id="p60"><h2>第 60 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/312b87951698b0fe798fa83b34c3e3a5.webp" alt="Lecture 10 原课件第 60 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 60 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　看原图与去噪图中相同细胞区域。判断改善应检查细节保真，不只看背景平滑。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Image Restoration (Denoise)
+
+60
+
+Caco-2 cells stably expressing H2B-GFP, cultured in Matrigel. Image courtesy of 
+
+Sally Cheung, Pelletier Lab, Department of Molecular Genetics, University of 
+
+Toronto.
+
+AI is an excellent tool for removing image noise (Denoise) and improve signal-to-noise 
+
+ratio (SNR)
+
+https://www.microscope.healthcare.nikon.com/en_AOM/products/confocal-microscopes/a1hd25-
+
+a1rhd25/nis-elements-ai
+
+Denoise the bioimages using Nikon Denoise.ai</p></details><nav aria-label="本页复习入口"><a href="#p59">上一页</a><a href="#p61">下一页</a></nav></article><article id="p61"><h2>第 61 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/0a11f60c9d9d194186f0aaf3f08b63ee.webp" alt="Lecture 10 原课件第 61 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 61 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　去噪方法例页帮助分清训练/参考条件。检查是否用真实低噪图作为比较，留意模型引入结构。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">61
+
+Romain F. Laine, Guillaume Jacquemet, Alexander Krull, Imaging in focus: An 
+
+introduction to denoising bioimages in the era of deep learning, The International 
+
+Journal of Biochemistry &amp; Cell Biology, Volume 140, 2021,106077
+
+Image Restoration (Denoise)
+
+https://www.microscope.healthcare.nikon.com/en_AOM/products/confocal-microscopes/a1hd25-
+
+a1rhd25/nis-elements-ai</p></details><nav aria-label="本页复习入口"><a href="#p60">上一页</a><a href="#p62">下一页</a></nav></article><article id="p62"><h2>第 62 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/837db929eec39234b1b56a594158d358.webp" alt="Lecture 10 原课件第 62 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 62 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　自动分割把像素或体素赋类，常给出形状掩膜。与参考掩膜可比较 Dice 或任务专用误差。</p><p class="sub"><strong>跟着推一遍</strong></p><p>掩膜 A 有 30 个像素，参考 B 有 50 个，交集有 20 个，Dice=2×20/(30+50)=0.5。分割的评分是比较位置和范围，可与修复图像的噪声指标区分。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">62
+
+Automated Segmentation
+
+Image segmentation is the computational process of partitioning a digital image into 
+
+multiple sets of pixels
+
+Rühle, B., Krumrey, J.F. &amp; Hodoroaba, VD. Workflow towards automated segmentation of agglomerated, 
+
+non-spherical particles from electron microscopy images using artificial neural networks. Sci Rep 11, 4942 
+
+(2021). https://doi.org/10.1038/s41598-021-84287-6</p></details><nav aria-label="本页复习入口"><a href="#p61">上一页</a><a href="#p63">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q18">简答 18 · 三个 AI 图像任务怎么区分？</a></nav></article><article id="p63"><h2>第 63 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/1b4ad40cd4d65650845b86f1965efd30.webp" alt="Lecture 10 原课件第 63 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 63 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　掩膜可进一步计算面积、细胞数、形状。由图变数字的关键是定义测量对象与误差。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">The purpose of Automated Segmentation and AI-Assisted 
+
+Microscopy is to transform qualitative pictures into quantitative 
+
+biomedical data.
+
+63
+
+Din, Nizam &amp; Yu, Ji. (2021). Training a deep learning model for single-cell segmentation without manual 
+
+annotation. Scientific Reports. 11. 10.1038/s41598-021-03299-4. 
+
+Automated Segmentation</p></details><nav aria-label="本页复习入口"><a href="#p62">上一页</a><a href="#p64">下一页</a></nav></article><article id="p64"><h2>第 64 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/188b5b0c1e87b20c357dc8e831d8023d.webp" alt="Lecture 10 原课件第 64 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 64 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　定量数据用于定基线、追踪疗效和做可重复的比较。指标应有单位、采集条件和质量控制。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">The purpose of Quantitative Biomedical Data is to shift the field of medicine from &quot;observation-based&quot; to 
+
+&quot;evidence-based engineering.&quot;
+
+1. Statistical Validation &amp; Objectivity
+
+Quantitative data provides the p-values and confidence intervals required for regulatory (FDA) approval.
+
+2. High-Throughput Screening (The &quot;Big Data&quot; Purpose)
+
+Modern drug discovery requires testing thousands of chemicals simultaneously on Organ-on-a-Chip platforms.
+
+To automate the measurement of millions of data points (e.g., cell death rates, protein migration speeds). A 
+
+human cannot analyze 10,000 images per hour, but a quantitative AI pipeline can.
+
+3. Predictive Modeling and Simulation
+
+By measuring the exact volume, density, and flow rates in a patient&#x27;s tissue, engineers can simulate how a 
+
+disease will grow or the recovery rate when the patient undergoes surgery.
+
+4. Precision Diagnostics (The “Precision Medicine” Purpose)
+
+Quantification allows for the detection of &quot;sub-visual&quot; biomarkers that the human eye cannot see.
+
+64
+
+Purpose of Quantitative Biomedical Data.</p></details><nav aria-label="本页复习入口"><a href="#p63">上一页</a><a href="#p65">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q22">简答 22 · 图像质量指标与定量数据的用途是什么？</a></nav></article><article id="p65"><h2>第 65 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/7be7c647bd16006c004414dd60cb9287.webp" alt="Lecture 10 原课件第 65 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 65 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　数字生物学图把标准化数据、计算分析和跨样本比较连起来。重点是可核对、可重复。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">65
+
+The Vision of Digital Biology</p></details><nav aria-label="本页复习入口"><a href="#p64">上一页</a><a href="#p66">下一页</a></nav></article><article id="p66"><h2>第 66 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/f75216cc787be2c9ef33e549441725fe.webp" alt="Lecture 10 原课件第 66 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 66 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　虚拟染色预测目标染色外观。它既不同于只去噪也不同于只分出轮廓。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Virtual Staining
+
+66
+
+Virtual Staining (also known as Digital Histology) is a deep-learning process that
+
+computationally transforms label-free images (e.g., Phase Contrast) into images
+
+that look exactly like they were chemically stained with traditional dyes like H&amp;E
+
+(Hematoxylin and Eosin).</p></details><nav aria-label="本页复习入口"><a href="#p65">上一页</a><a href="#p67">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q18">简答 18 · 三个 AI 图像任务怎么区分？</a></nav></article><article id="p67"><h2>第 67 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/194fdf0d97abae2aa054fc4bdb75723f.webp" alt="Lecture 10 原课件第 67 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 67 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　传统 H&amp;E 需制样和化学处理，并有时间、破坏性或流程差异等成本。教育用途比较这些权衡。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Traditional Staining
+
+67
+
+While H&amp;E is the gold standard, it has three major engineering drawbacks:
+
+1. Destructive: The tissue must be &quot;fixed&quot; (killed), dehydrated, and sliced into thin sections (5 
+
+micrometers). 
+
+2. Slow: The &quot;Fix-Embed-Slice-Stain&quot; workflow takes 12 to 24 hours.
+
+3. Chemical Waste: It requires toxic reagents (formalin, xylene, alcohol…etc.,)</p></details><nav aria-label="本页复习入口"><a href="#p66">上一页</a><a href="#p68">下一页</a></nav></article><article id="p68"><h2>第 68 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/3e48bfdd877012179ee4e1ae4c8a7012.webp" alt="Lecture 10 原课件第 68 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 68 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　Label-free 从未染图预测染色；stain-to-stain 从已有染色转成另一种。区别在输入。</p><p class="sub"><strong>跟着推一遍</strong></p><p>同一个目标为 H&amp;E 外观时，从未染组织的光学测量出发是 label-free，从已做其他染色的图片出发是 stain-to-stain。回到任务验证时，要拿同区域真实染色检查是否漏掉或虚构结构。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">68
+
+Virtual Staining
+
+Label-free Virtual Staining
+
+Staining method without any chemical (Label-free)
+
+Stain-to-stain Transformation
+
+Transformation of stained images into another types of 
+
+stains
+
+Bai, B., Yang, X., Li, Y. et al. Deep learning-enabled virtual histological staining of biological samples. Light Sci Appl 12, 57 
+
+(2023). https://doi.org/10.1038/s41377-023-01104-7</p></details><nav aria-label="本页复习入口"><a href="#p67">上一页</a><a href="#p69">下一页</a><a href="../5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html#q18">简答 18 · 三个 AI 图像任务怎么区分？</a></nav></article><article id="p69"><h2>第 69 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/1e39a0b126aedb855991383df4394a2b.webp" alt="Lecture 10 原课件第 69 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 69 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　实例对照时对应同一区域比较。预测也可能补出不存在的纹理，需要用真实染色验证。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">69
+
+Virtual Staining
+
+Label-free Virtual Staining
+
+Stain-to-stain 
+
+Transformation
+
+Bai, B., Yang, X., Li, Y. et al. Deep learning-enabled virtual histological staining of biological samples. Light 
+
+Sci Appl 12, 57 (2023). https://doi.org/10.1038/s41377-023-01104-7</p></details><nav aria-label="本页复习入口"><a href="#p68">上一页</a><a href="#p70">下一页</a></nav></article><article id="p70"><h2>第 70 页 <span class="sub">/ 70</span></h2><figure><img width="1050" height="591" loading="lazy" decoding="async" src="../../images/8dcbb3fd10314ab948553e04d34fd584.webp" alt="Lecture 10 原课件第 70 页"><figcaption><a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">在原 PDF 打开第 70 页</a></figcaption></figure><p class="notes"><strong>这页怎么读</strong>　从输入、耗时、是否消耗样本、可审计性与准确性比较传统和虚拟方案。两者适用条件不同。</p><details><summary>展开本页可选取的英文原文</summary><p lang="en">Traditional and Virtual Staining
+
+70
+
+Traditional Staining (H&amp;E) Virtual Staining (AI-Enabled)
+
+Physical Process Chemical binding of dyes Computational prediction
+
+Specimen State Fixed &amp; Dead Native &amp; Alive
+
+Preparation Time 12-24 hours (Manual labour) millisecond (GPU Processing)
+
+Reagents Formalin, Xylene, Dyes Label-free
+
+Destructive Destructive (Sample is consumed) Non-destructive
+
+Cost High (Man power) Low(initial software/hardware 
+
+cost)
+
+Consistency Human-variable (Batch effects) Standardized (Mathematically 
+
+exact</p></details><nav aria-label="本页复习入口"><a href="#p69">上一页</a></nav></article><script>const form=document.querySelector('form');form.addEventListener('submit',e=>{e.preventDefault();const id='p'+form.querySelector('input').valueAsNumber;if(document.getElementById(id))location.hash=id;});const match=location.hash.match(/^#p(\d+)$/);if(match)form.querySelector('input').value=match[1];</script></main></body></html>

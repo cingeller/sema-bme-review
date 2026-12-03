@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BME6145 · HW1 与 HW2 中英详解</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f1;color:#192b36;font:17px/1.8 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(12px,4vw,38px)}header,section,article{border-radius:12px;padding:clamp(14px,3vw,28px);margin-bottom:16px}header{background:#123c46;color:white}header a{color:#d4f6e9}h1,h2,h3,h4{line-height:1.35;margin:.2em 0 .55em}h4{margin-top:1.6em}a{color:#125760;text-underline-offset:.18em}a:focus-visible{outline:2px solid #307d71;outline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:5px 20px;margin:.7em 0}section{border:1px solid #d6e2dd;background:#fbfdfc}article{background:white;border:1px solid #d7e0dc;margin-top:1em}p{margin:.55em 0}.parallel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:.8em 0}.parallel div{padding:.6em .85em;border:1px solid #dce7e5;background:#f4f8f7;border-radius:7px}.answer{padding:.6em .85em;border-left:4px solid #24725b;background:#eaf5ee}.note{padding:.5em .85em;background:#eef4fb;color:#28495f}table{border-collapse:collapse;margin:8px 0;width:100%;font-variant-numeric:tabular-nums}th,td{border:1px solid #d8e1df;text-align:left;padding:6px 10px}thead th,tbody th{background:#f2f7f5}td.fixed,th.fixed{background:#e2f0fa}.scroll{overflow-x:auto}figure{margin:1em 0}figure img{width:min(100%,840px);height:auto;border:1px solid #dee4e2;border-radius:6px}figcaption{font-size:.9em;color:#46616b}pre{max-width:100%;overflow:auto;background:#eff3f3;padding:.7em;font:inherit;line-height:1.5}.nav-group{padding:.5em 0}
+</style><link rel="stylesheet" href="../sema-mobile.css"><script src="../sema-mobile.js" defer></script></head><body><div id="sema-top" aria-hidden="true"></div><nav class="sema-mobile-nav" aria-label="手机快捷导航"><a href="../index.html">SEMA 首页</a><a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html">本课入口</a><a href="#sema-top">页首</a></nav><main><header><nav><a href="../index.html">← SEMA 复习首页</a><a href="%E6%9C%9F%E6%9C%AB%E9%97%AD%E5%8D%B7%E5%A4%8D%E4%B9%A0.html">6145 期末闭卷复习</a><a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html">6145 逐句课件</a></nav><h1>BME6145 · HW1 与 HW2 中英详解</h1><p>两份作业均可离线查看。原始 PDF 保留完整英文题面；下文把每个小问的英文要点、中文题意、计算和英文参考答案排在一起。解法依据题纸、课件和教材核对。</p><nav aria-label="作业题号"><a href="#hw1">HW1</a><a href="#hw1q1">神经网络</a><a href="#hw1q2">模糊逻辑</a><a href="#hw1q3">模拟退火</a><a href="#hw2">HW2</a><a href="#hw2q1">遗传算法</a><a href="#hw2q2">人工蜂群</a></nav></header><section id="hw1"><h2>HW1 · 神经网络、模糊逻辑、模拟退火</h2><p><a href="02%20Homework/BME6145-2026B-HW1Q.pdf">老师原题 PDF · 2 页</a></p>
+<article id="hw1q1"><h3>1 · 神经网络前向传播</h3>
+<div class="parallel"><div lang="en"><b>English question</b><p>Consider a neural network system for a binary classification task for disease diagnosis. Input: x₁=0.7, x₂=0.3. Use ReLU for the hidden layer and sigmoid for the output layer. Calculate z⁽¹⁾, a⁽¹⁾, z⁽²⁾ and ŷ.</p></div><div><b>中文题意</b><p>这是一个二分类网络。用给定输入、权重和偏置算两层的前向传播。z 表示还没过激活函数的分数，a 表示过了激活函数的输出。题目要四个量，最终的 ŷ 只是最后一步。</p></div></div>
+<pre>W⁽¹⁾ = [0.2  0.5; 0.1  0.2]     b⁽¹⁾ = [0.3; 0.4]
+W⁽²⁾ = [0.4  0.6]               b⁽²⁾ = 0.1</pre>
+<ol>
+<li><b>隐藏层有两个神经元。</b>矩阵第一行只用于第一个神经元，第二行用于第二个。每行按输入的顺序相乘，再加该行自己的偏置。z₁=0.2×0.7+0.5×0.3+0.3=0.59；z₂=0.1×0.7+0.2×0.3+0.4=0.53。</li>
+<li><b>把两个分数分别过 ReLU。</b>ReLU(t)=max(0,t)。0.59 和 0.53 都是正数，所以它们原样传出。</li>
+<li><b>输出层吃的是隐藏层的输出。</b>z⁽²⁾=0.4×0.59+0.6×0.53+0.1=0.236+0.318+0.1=0.654。</li>
+<li><b>把输出分数过 sigmoid。</b>σ(t)=1/(1+e⁻ᵗ)，代入 0.654 得 ŷ≈0.65791。若另设 0.5 阈值，会判为类别 1；原题只要求 ŷ。</li>
+</ol><p class="answer" lang="en"><strong>English answer</strong> z⁽¹⁾=[0.59, 0.53]ᵀ and a⁽¹⁾=ReLU(z⁽¹⁾)=[0.59, 0.53]ᵀ. Then z⁽²⁾=0.654 and ŷ=σ(0.654)≈0.65791.</p>
+<p class="note">易错点：偏置在激活前加。第二层乘 a⁽¹⁾，这里数值恰和 z⁽¹⁾ 一样，因为两个 z 都大于零。<a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/LN02.html">回看 LN02 神经网络</a></p></article>
+<article id="hw1q2"><h3>2 · 体温隶属度、规则和离散重心</h3>
+<p>三个测量值是 <strong>36.5°C、37.0°C、38.5°C</strong>。a 把数值变成各个集合的隶属度；b 用隶属度触发规则；c 是另一组风险数据，求单个分数。</p>
+<h4 id="hw1q2a">2(a) · Fuzzification 模糊化</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>Fuzzify the readings into Low (≤36°C), Normal (at 37°C, from 36°C to 38°C), and High (≥38°C). Conduct fuzzification by membership functions for Low, Normal and High.</p></div><div><b>中文题意</b><p>对每个实测温度，分别读出它属于「低」「正常」「高」的程度，三类都要填。</p></div></div>
+<p>题纸给了 36、37、38 三个锚点，过渡形状要先说明。这里采用老师 LN04 的分段线性例，把 A、B、C 设为 36、37、38。横轴是温度 t，纵轴 μ(t) 从 0 到 1。比如 36.5 恰好走完 36 到 37 的一半：正常度升到 0.5，低温度降到 0.5。</p>
+<figure><img src="../images/9fcfada2e0af2d581a58053262ec746c.webp" alt="三条隶属函数：低温从36度的1降到37度的0，正常在37度为1，高温从37度的0升到38度的1" loading="lazy" decoding="async"><figcaption>依据 LN04 的肩形与三角形绘制。虚线标三个测量温度。</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>函数</th><th>左段</th><th>中段</th><th>右段</th></tr></thead><tbody>
+<tr><th>μ<sub>Low</sub>(t)</th><td>t≤36 时为 1</td><td>36&lt;t&lt;37 时为 (37−t)/(37−36)</td><td>t≥37 时为 0</td></tr>
+<tr><th>μ<sub>Normal</sub>(t)</th><td>t≤36 或 t≥38 时为 0</td><td>36&lt;t≤37 时为 (t−36)/(37−36)</td><td>37&lt;t&lt;38 时为 (38−t)/(38−37)</td></tr>
+<tr><th>μ<sub>High</sub>(t)</th><td>t≤37 时为 0</td><td>37&lt;t&lt;38 时为 (t−37)/(38−37)</td><td>t≥38 时为 1</td></tr></tbody></table></div>
+<p class="answer" lang="en"><strong>English answer</strong> Using the piecewise-linear shoulder and triangular functions, (Low, Normal, High) is (0.5, 0.5, 0) at 36.5°C, (0, 1, 0) at 37.0°C, and (0, 0, 1) at 38.5°C.</p>
+
+<h4 id="hw1q2b">2(b) · Fuzzy inference 模糊推理</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>If Temperature is Normal, then Treatment is No Required. If Temperature is High, then Treatment is Recommended. Apply the rules to the readings.</p></div><div><b>中文题意</b><p>规则 1：正常则「无需处理」。规则 2：高则「建议处理」。用第 a 问的隶属度判断三次测量分别触发哪条规则、强度多少。</p></div></div>
+<p>每条规则只有一个前件，触发强度就是那个集合的 μ。比如 36.5°C 的 Low=0.5，但规则表没有「Low → 某项处理」这一条，因此只能把 Normal=0.5 传给规则 1。</p>
+<table><thead><tr><th>温度</th><th>无需处理 · 规则 1</th><th>建议处理 · 规则 2</th></tr></thead><tbody><tr><th>36.5°C</th><td>0.5</td><td>0</td></tr><tr><th>37.0°C</th><td>1.0</td><td>0</td></tr><tr><th>38.5°C</th><td>0</td><td>1.0</td></tr></tbody></table>
+<p class="answer" lang="en"><strong>English answer</strong> The “not required” rule fires at 0.5 and 1.0 for 36.5°C and 37.0°C, respectively. The “recommended” rule fires at 1.0 for 38.5°C. These are outputs of the given fuzzy rule set.</p>
+<h4 id="hw1q2c">2(c) · Centroid 去模糊化</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>For disease risk, Low=0.6, Medium=0.3 and High=0.1. Use the centroid method with xᵢ=1, 2, 3 and interpret the crisp output.</p></div><div><b>中文题意</b><p>低、中、高风险的位置分别是 1、2、3，权重分别是 0.6、0.3、0.1。把三类压成一个介于 1 到 3 的数，再解释这个数的位置。</p></div></div>
+<p>把三个位置当作尺上的刻度，隶属度当在该刻度上的重量。先分别乘位置与权重，再除以总重量。分子 1×0.6+2×0.3+3×0.1=1.5，分母 0.6+0.3+0.1=1.0，重心得 <b>1.5</b>。</p>
+<p class="answer" lang="en"><strong>English answer</strong> x*=(1×0.6+2×0.3+3×0.1)/(0.6+0.3+0.1)=1.5. The score lies halfway between the low and medium reference levels, in the lower part of the 1–3 range.</p>
+<p class="note">1.5 是风险量表上的分数。「Low」和「Medium」是锚点；若题目没有另设分类阈值，写「介于低与中之间」即可。<a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/LN04.html">回看 LN04</a> · <a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/LN05.html">LN05 应用</a></p></article>
+<article id="hw1q3"><h3>3 · Simulated annealing 模拟退火</h3>
+<p class="note">统一用 ΔE=新距离−旧距离。题面每对地点只给一个距离，按双向相同处理。比较同一小问的旧路线和新路线时用同一张距离表。</p>
+<h4 id="hw1q3a">3(a) · 生成邻居，重新算路线</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>Determine the initial and one neighbouring step with initial tour A-B-C-D-A, and then swap C and D.</p></div><div><b>中文题意</b><p>初始路线从 A 出发，访问 B、C、D 并回 A。交换 C、D 得一条邻居路线，分别算总距离。</p></div></div>
+<p>距离表 A–B=12、B–C=10、C–D=15、D–A=20、A–C=25、B–D=30（m）。题目说 swap C and D，意思是它们调换顺序。新路线 A→B→D→C→A 中，倒着走的 D–C 仍按 15 m。</p>
+<p class="answer" lang="en"><strong>English answer</strong> The initial tour costs 12+10+15+20=57 m. The neighbour A–B–D–C–A costs 12+30+15+25=82 m. Its cost increase in part (a) is 25 m.</p>
+<h4 id="hw1q3b">3(b) · 降低成本，直接接受</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>Use P=e<sup>−ΔE/T</sup> with T=1000 and ΔE=−10. Is it acceptable if the acceptance level is 1?</p></div><div><b>中文题意</b><p>这问直接给新的 ΔE=−10 和 T=1000。按题提示代入，再判定接受门槛为 1 时是否收下这次变化。</p></div></div>
+<p>先看符号：−10 代表新路线更短，退火直接接受。如果按题目要求展示公式，e<sup>−(−10)/1000</sup>=e<sup>0.01</sup>≈1.01005。原始指数可超过 1；有效概率为 min(1,1.01005)=1。</p>
+<p class="answer" lang="en"><strong>English answer</strong> Since ΔE is negative, accept the move with certainty. The raw exponential is 1.01005, and the effective acceptance probability is 1.</p>
+<h4 id="hw1q3c">3(c) · 增加成本，按概率和门槛判断</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>The new cost increases by ΔE=20, and T=500. What is the acceptance probability and will the move be accepted if the acceptance level is 1?</p></div><div><b>中文题意</b><p>这次代价增加 20，温度为 500。求接受概率，再和题给的门槛 1 比。</p></div></div>
+<p>指数是 −20/500=−0.04，P=e<sup>−0.04</sup>≈0.960789。若比较值是题给的 1，0.960789&lt;1，所以这次拒绝。平常做随机退火，会抽 u∈[0,1)；若 u&lt;P 就可能接受。</p>
+<p class="answer" lang="en"><strong>English answer</strong> P≈0.96079. The move is rejected at the stated acceptance level of 1 because P is below 1.</p>
+<h4 id="hw1q3d">3(d) · Geometric cooling 等比降温</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>Given T₀=1000, cooling factor α=0.85 and 20 iterations, find the temperature using the geometric cooling schedule.</p></div><div><b>中文题意</b><p>初始温度 1000，每迭代一次保留当前温度的 85%。问已经降温 20 次后剩多少。</p></div></div>
+<p>第一轮 1000×0.85=850，第二轮 850×0.85=722.5。连乘 20 次就是 T₂₀=1000×0.85²⁰≈<b>38.75953</b>。</p>
+<p class="answer" lang="en"><strong>English answer</strong> T₂₀=T₀α²⁰=1000(0.85)²⁰≈38.76.</p>
+<h4 id="hw1q3e">3(e) · 第二张表，交换 B、D</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>Starting from A-B-C-D-A, swap B and D using the second distance table. Calculate the new cost and indicate whether the change is acceptable at an early stage.</p></div><div><b>中文题意</b><p>这小问换了数据。从 A–B–C–D–A 出发，交换 B、D 后回到 A。比较旧和新路线，并解释早期是否接受。</p></div></div>
+<p>新表 A–B=5、B–C=8、C–D=12、D–A=10、A–C=9、B–D=15（m）。原路线 5+8+12+10=<b>35 m</b>。新路线 A→D→C→B→A，10+12+8+5=<b>35 m</b>。它恰是原路线反向，仍经过同四条边；A–C 和 B–D 两条根本没走。</p>
+<p class="answer" lang="en"><strong>English answer</strong> The reversed tour costs 35 m, equal to the initial cost. ΔE=0 and P=e⁰=1, so the move is accepted. Its acceptance does not depend on high temperature.</p>
+<p class="note">早期高温主要影响 ΔE&gt;0 的情形。这个邻居是平局。<a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/LN06.html">回看 LN06 模拟退火</a> · <a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/LN07.html">LN07 应用</a></p></article></section>
+
+<section id="hw2"><h2>HW2 · 遗传算法与人工蜂群</h2><p><a href="02%20Homework/BME6145-2026B-HW2Q.pdf">老师原题 PDF · 2 页</a></p>
+<article id="hw2q1"><h3>1 · Genetic algorithm 遗传算法优化体检路线</h3>
+<p>目标是访问 0、1、2、3、4、5 六间房各一次，再回到起点。染色体只存访问顺序；计算路程时才补最后一段回程。</p>
+<h4 id="hw2q1a">1(a) · Initial population 初始种群</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>There are four permutations of six health-check rooms labelled 0–5. What method generates the sequences?</p></div><div><b>中文题意</b><p>题目已给四个合法排列，问该用什么初始化方法生成这类路线。</p></div></div>
+<p>从 [0,1,2,3,4,5] 出发，随机洗牌或不放回抽取 6 次生成一条路线。每个房间在一条染色体中必须刚好出现一次。重复生成，若题目要求四条不同的序列就去重，直至拿到四条。</p>
+<p class="answer" lang="en"><strong>English answer</strong> Use permutation encoding and random initialization. Shuffle the six distinct room IDs without replacement for each individual. Keep four distinct permutations.</p>
+<h4 id="hw2q1b">1(b) · Fitness 适应度</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>Calculate each route’s fitness using f(x)=1/total_distance and the given distance matrix.</p></div><div><b>中文题意</b><p>按原题距离表查每条边，把回起点的那条也加上，再取总距离的倒数。按双向相同读表。</p></div></div>
+<div class="scroll"><table><thead><tr><th>个体</th><th>闭合路线</th><th>逐段相加</th><th>总长</th><th>1/总长</th></tr></thead><tbody>
+<tr><th>1</th><td>0→2→3→4→1→5→0</td><td>15+30+25+20+30+15</td><td>135</td><td>0.00740741</td></tr>
+<tr><th>2</th><td>1→3→5→0→2→4→1</td><td>25+20+15+15+35+20</td><td>130</td><td>0.00769231</td></tr>
+<tr><th>3</th><td>4→3→2→0→5→1→4</td><td>25+30+15+15+30+20</td><td>135</td><td>0.00740741</td></tr>
+<tr><th>4</th><td>5→2→1→4→3→0→5</td><td>15+35+20+25+20+15</td><td>130</td><td>0.00769231</td></tr></tbody></table></div>
+<p>例如个体 2 最后写到 4，实际还要从 4 回 1，再加 20。倒数设计是为了让越短的路线适应度越大。</p>
+<p class="answer" lang="en"><strong>English answer</strong> The four total distances are 135, 130, 135 and 130. Their fitness values are 1/135, 1/130, 1/135 and 1/130, respectively.</p>
+<h4 id="hw2q1c">1(c) · Tournament selection 锦标赛选择</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>Use tournament selection with individuals 1 and 2, then 3 and 4. Explain why the two parents are selected.</p></div><div><b>中文题意</b><p>把个体 1 和 2 分为第一场、3 和 4 分为第二场。每场挑适应度更高的一个做父代。</p></div></div>
+<p>第一场：1/130&gt;1/135，取个体 2。第二场也是 1/130&gt;1/135，取个体 4。把赢家重新命名为 P₁=个体 2、P₂=个体 4，后续别把 P₁ 误抄成个体 1。</p>
+<p class="answer" lang="en"><strong>English answer</strong> Individual 2 wins the first tournament and individual 4 wins the second. Each has a shorter route and therefore higher reciprocal-distance fitness than its opponent.</p>
+<h4 id="hw2q1d">1(d) · Order crossover 顺序交叉</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>Apply Order Crossover (OX) to the selected parents and produce two offspring using positions 3 to 5.</p></div><div><b>中文题意</b><p>按教材顺序交叉，把父代其中一条的第 3、4、5 格固定下来。另一条父代提供其余房间的顺序。格子从 1 数，房间标签依然从 0 到 5。</p></div></div>
+<p>教材的填法：固定中段后，从另一个父代的第 6 格开始循环读（6→1→2→3→4→5）。已经在固定段里的房间跳过。空位也从第 6 格填，再回第 1、2 格。</p>
+<div class="scroll"><table><thead><tr><th>序列</th><th>1</th><th>2</th><th class="fixed">3</th><th class="fixed">4</th><th class="fixed">5</th><th>6</th></tr></thead><tbody>
+<tr><th>P₁ = 个体 2</th><td>1</td><td>3</td><td class="fixed">5</td><td class="fixed">0</td><td class="fixed">2</td><td>4</td></tr>
+<tr><th>P₂ = 个体 4</th><td>5</td><td>2</td><td class="fixed">1</td><td class="fixed">4</td><td class="fixed">3</td><td>0</td></tr>
+<tr><th>C₁</th><td>4</td><td>3</td><td class="fixed">5</td><td class="fixed">0</td><td class="fixed">2</td><td>1</td></tr>
+<tr><th>C₂</th><td>0</td><td>2</td><td class="fixed">1</td><td class="fixed">4</td><td class="fixed">3</td><td>5</td></tr></tbody></table></div>
+<ol><li><b>C₁：</b>固定 [5,0,2]。读 P₂ 得 [0,5,2,1,4,3]，删掉固定段出现过的号，剩 [1,4,3]。依次写到 6、1、2 格。</li><li><b>C₂：</b>固定 [1,4,3]。读 P₁ 得 [4,1,3,5,0,2]，剩 [5,0,2]。依次写到 6、1、2 格。</li></ol>
+<p class="answer" lang="en"><strong>English answer</strong> With positions 3–5 fixed and cyclic filling from position 6, the offspring are C₁=[4,3,5,0,2,1] and C₂=[0,2,1,4,3,5].</p>
+<h4 id="hw2q1e">1(e) · Swap mutation 交换变异</h4>
+<div class="parallel"><div lang="en"><b>English question</b><p>Perform a swap mutation on both offspring using positions 2 and 6.</p></div><div><b>中文题意</b><p>对两个子代各自交换第 2、6 格里的房间。题里的 2 和 6 是位置，房间编号里没有 6。</p></div></div>
+<p>C₁ 的第 2 格是 3、第 6 格是 1，对调。C₂ 的第 2 格是 2、第 6 格是 5，对调。其他四格按原样保留。</p>
+<p class="answer" lang="en"><strong>English answer</strong> The mutated offspring are C₁′=[4,1,5,0,2,3] and C₂′=[0,5,1,4,3,2]. Each still contains all six room IDs exactly once.</p>
+<p class="note"><a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/LN08.html">LN08 遗传算法</a> · <a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/LN09.html">LN09 应用</a> · <a class="sema-local-only" aria-disabled="true" title="此附件在桌面资料库中">教材 §8.7.3 顺序交叉例题</a></p></article>
+<article id="hw2q2"><h3>2 · Artificial Bee Colony 人工蜂群的三个食物源</h3>
+<div class="parallel"><div lang="en"><b>English question</b><p>Minimize f(x₁,x₂,x₃)=10x₁²+15x₂²+12x₃² subject to xᵢ≥0 and x₁+x₂+x₃=100. The initial food sources are S₁=(30,40,30), S₂=(50,20,30), S₃=(20,50,30). Calculate fitness and identify the best food source to exploit further.</p></div><div><b>中文题意</b><p>把 100 套物资分给三个诊所。三种方案都是非负整数且总和为 100。先算每种运输成本，再换算适应度，找雇佣蜂最值得继续搜索附近的初始方案。</p></div></div>
+<ol><li><b>检查可行性。</b>三个方案分别相加都是 100。若以后产生的新方案不满足约束，须先处理其可行性才能公平比较。</li><li><b>平方后再乘系数。</b>比如 S₂ 的第二项是 15×20²=6,000。不要把 15×20 一起平方。</li><li><b>从成本变成适应度。</b>LN10 的 ABC 例使用 cost≥0 时 fit=1/(1+cost)。此题三种成本都为正，用这一支。成本越低，分母越小，适应度越大。</li></ol>
+<div class="scroll"><table><thead><tr><th>方案</th><th>代入</th><th>成本</th><th>ABC 适应度</th></tr></thead><tbody>
+<tr><th>S₁</th><td>9,000+24,000+10,800</td><td>43,800</td><td>1/43,801 ≈ 2.28305×10⁻⁵</td></tr>
+<tr><th>S₂</th><td>25,000+6,000+10,800</td><td>41,800</td><td>1/41,801 ≈ 2.39229×10⁻⁵</td></tr>
+<tr><th>S₃</th><td>4,000+37,500+10,800</td><td>52,300</td><td>1/52,301 ≈ 1.91201×10⁻⁵</td></tr></tbody></table></div>
+<p class="answer" lang="en"><strong>English answer</strong> The costs are 43,800, 41,800 and 52,300. Using fit=1/(1+cost), S₂=(50,20,30) has the highest fitness, about 2.39229×10⁻⁵. It is the best of the three initialized food sources for further exploitation.</p>
+<p class="note">这是三个初始候选中的最佳。ABC 还会在候选附近搜索。HW2 第 1 题的 GA 明确用 1/距离，本题的 ABC 按课件用 1/(1+成本)。<a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/LN10.html">LN10 群体智能</a> · <a href="%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/LN11.html">LN11 应用</a></p></article></section>
+</main></body></html>
