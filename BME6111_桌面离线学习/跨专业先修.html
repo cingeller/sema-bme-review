@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../sema-mobile.css"><style>*{box-sizing:border-box}body{font:17px/1.65 "Microsoft YaHei",sans-serif;color:#263332;margin:auto;padding:14px}header,article{margin:12px 0;padding:clamp(14px,4vw,34px)}
+body{background:#f6f4eb;color:#263332;max-width:1160px}
+header,article,.unit-guide{background:#fffdf7;border:1px solid #e5e2d5;border-radius:12px}
+h1,h2,h3{color:#263332}h2{margin:.55rem 0}h3{margin:1rem 0 .35rem;font-size:1.03em}
+p,.mini-work li{line-height:1.72}a,summary{color:#285a55} a,button{touch-action:manipulation}
+.study-links{display:flex;flex-wrap:wrap;gap:.35rem .65rem}.study-links a{padding:.35rem .45rem;line-height:1.45}
+.study-links a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #357669;outline-offset:3px}
+.unit-guide{margin:1.1rem 0;padding:clamp(14px,3vw,30px);scroll-margin-top:77px}
+.unit-guide .method{background:#faf2d6;padding:.7rem .85rem;border-radius:.55rem}
+.term-list{color:#415650;font-size:.92em}.page-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:1.2rem;align-items:start}
+.page-grid>*,.page-grid .read{min-width:0;overflow-wrap:anywhere}
+.page-grid img{width:100%;height:auto;border-radius:.4rem}.page-grid figure{margin:0}
+.page-meta{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center}
+.page-meta label{font-size:.9em;display:flex;gap:.35rem;align-items:center;min-height:40px;cursor:pointer}
+.unit-jump,.study-note{color:#435951;font-size:.91em}.topic-range{font-size:.85em;color:#5e6959}
+.deep-answer{margin:.8rem 0 0;background:#f1f5ee;border-radius:.45rem;padding:.6rem .8rem}
+.exercise{padding:.6rem .8rem;background:#f6f3e5;border-radius:.45rem;margin:.7rem 0}
+.exercise details{background:#fffaf1;margin:.45rem 0 0}
+.exercise ol{padding-inline-start:1.35rem}.exercise button{background:#fffdf6;color:#29423a;border:1px solid #c1c9b8;border-radius:.4rem;padding:.4rem .65rem;font:inherit;min-height:42px;margin-top:.4rem}
+.exercise button[aria-pressed=true]{background:#e4ebdd}.exercise button[hidden]{display:none}
+.exercise fieldset{border:0;padding:0;margin:.45rem 0;min-width:0}
+.exercise fieldset label{display:flex;align-items:baseline;gap:.5rem;padding:.35rem .22rem;min-height:42px;cursor:pointer}
+.exercise .grade{display:block;margin:.45rem 0}
+.tutorial-sheet{margin:1rem 0;border-top:1px solid #e7dfc8;padding-top:1rem;scroll-margin-top:78px}
+.tutorial-sheet.kit{border-top:0}.tutorial-q{padding:.55rem 0;scroll-margin-top:80px}
+.tutorial-q h4{margin:.85rem 0 .3rem}.question-original{background:#f7f3e1;border-left:3px solid #d3b95f;padding:.45rem .75rem}
+.mini-work{padding-left:1.3rem}.original-panel .answer-paper{margin-top:.65rem}
+.article-index{margin-top:.8rem}
+.article-index nav a{min-width:40px;text-align:center}
+.study-compare{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88em}
+.study-compare th,.study-compare td{border-bottom:1px solid #e0dfd2;padding:.4rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.study-compare thead{background:#f4ead0}
+article[id],section[id]{scroll-margin-top:76px}
+@media(min-width:900px){.page-grid .original-panel{position:sticky; top:76px}}
+@media(max-width:900px){.page-grid{grid-template-columns:1fr;gap:.55rem}body{padding:9px}.page-grid figure{margin:.2rem 0}}
+</style><title>BME6111 · 跨专业先修</title><body data-study="basics"><header><nav class="study-links"><a href="%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html">回 BME6111 目录</a><a href="../index.html">回 SEMA 首页</a></nav><h1>BME6111 · 跨专业先修</h1></header><article id="basic-1"><h2>电压、电流、电阻</h2><p lang="en">Voltage, current and resistance</p><p>用斜坡来想电位，A 点和 B 点的高度差才是你要给出的电压。电流 I 是通过的电荷变化率，电阻 R 是电流通过时的阻碍。欧姆定律 V=IR 的 R 用 Ω，I 用 A，V 用 V。</p><div class="exercise" id="base-q1"><p>10 μA 流经 200 kΩ，压降多少？</p><output class="grade" aria-live="polite"></output><details><summary>展开答案与理由</summary><p>10×10⁻⁶×200×10³=2 V。μA×kΩ 的倍率是 10⁻³。</p></details><button type="button" data-miss="base-q1" data-question="10 μA 流经 200 kΩ，压降多少？" aria-pressed="false" hidden>记入错题</button></div><p><a href="N03.html#p33">Note 03 第 33 页</a> · <a href="N07.html#p33">Note 07 第 33 页</a></p></article><article id="basic-2"><h2>分压、输入阻抗和电桥</h2><p lang="en">Voltage divider, input impedance and Wheatstone bridge</p><p>串联的两个电阻经过同一电流，两端压降按电阻大小分配。对地中点电压取下方电阻占总电阻的比例。两支路组成电桥时先分别求中点再相减。一个放大器接入后也带输入阻抗，可能改变进到设备的电压。</p><div class="exercise" id="base-q2"><p>3 V 串接上 100 Ω、下 200 Ω，中点电压？</p><output class="grade" aria-live="polite"></output><details><summary>展开答案与理由</summary><p>3×200/(100+200)=2 V。输出若改量在上段两端就是 1 V。</p></details><button type="button" data-miss="base-q2" data-question="3 V 串接上 100 Ω、下 200 Ω，中点电压？" aria-pressed="false" hidden>记入错题</button></div><p><a href="N03.html#p18">Note 03 第 18 页</a> · <a href="N07.html#p34">Note 07 第 34 页</a></p></article><article id="basic-3"><h2>斜率、零偏与百分比</h2><p lang="en">Slope, offset and strain</p><p>斜率问输入动一点、输出动多少。y=mx+b 中 m 是斜率，b 是零输入输出。应变 ε=ΔL/L 是无量纲比值：0.1% 等于 0.001，而 1 με 等于 10⁻⁶。把百分号先除以 100，随后再乘应变系数。</p><div class="exercise" id="base-q3"><p>标称 100 mm 的试片伸长 0.1 mm，应变是多少？</p><output class="grade" aria-live="polite"></output><details><summary>展开答案与理由</summary><p>ε=0.1/100=0.001=0.1%=1000 με。</p></details><button type="button" data-miss="base-q3" data-question="标称 100 mm 的试片伸长 0.1 mm，应变是多少？" aria-pressed="false" hidden>记入错题</button></div><p><a href="N01.html#p41">Note 01 第 41 页</a> · <a href="N07.html#p31">Note 07 第 31 页</a></p></article><article id="basic-4"><h2>拍、秒、频率与谐波</h2><p lang="en">Beat, period, frequency and harmonic</p><p>bpm 表示每分钟重复次数，Hz 表示每秒重复次数。一拍持续的秒数是周期 T，频率 f=1/T。波形尖锐的心搏可由基波和许多谐波组成，所以检查采样率时要先问最高保留哪一项。</p><div class="exercise" id="base-q4"><p>心率 90 bpm 是几 Hz？第 4 谐波呢？</p><output class="grade" aria-live="polite"></output><details><summary>展开答案与理由</summary><p>90/60=1.5 Hz；第 4 谐波 4×1.5=6 Hz。</p></details><button type="button" data-miss="base-q4" data-question="心率 90 bpm 是几 Hz？第 4 谐波呢？" aria-pressed="false" hidden>记入错题</button></div><p><a href="N02.html#p22">Note 02 第 22 页</a> · <a href="N04.html#p8">Note 04 第 8 页</a> · <a href="N06.html#p13">Note 06 第 13 页</a></p></article><article id="basic-5"><h2>向量、正负方向和投影</h2><p lang="en">Vector, polarity and projection</p><p>把感兴趣的轴画出来，再像用光投影一样看箭头沿该轴的分量。cos0°=1，cos90°=0，cos180°=−1。若题目给信号向量为 mV/m 还给导联长度，就要乘实际长度，使单位变成 mV。</p><div class="exercise" id="base-q5"><p>向量大小 3、和导联成 60°，归一化轴的分量？</p><output class="grade" aria-live="polite"></output><details><summary>展开答案与理由</summary><p>3cos60°=1.5。若它与正向成 120°，结果 −1.5。</p></details><button type="button" data-miss="base-q5" data-question="向量大小 3、和导联成 60°，归一化轴的分量？" aria-pressed="false" hidden>记入错题</button></div><p><a href="N02.html#p34">Note 02 第 34 页</a> · <a href="N08.html#p26">Note 08 第 26 页</a></p></article><article id="basic-6"><h2>放大倍数和分贝</h2><p lang="en">Gain and decibels</p><p>增益是输出与输入的比例。说 dB 要先看比的是振幅还是功率。同阻抗下功率与电压平方成正比，所以振幅比用 20log₁₀，功率比用 10log₁₀。比值小于 1 得负 dB，大于 1 得正 dB。</p><div class="exercise" id="base-q6"><p>振幅信号/噪声比是 2，是多少 dB？</p><output class="grade" aria-live="polite"></output><details><summary>展开答案与理由</summary><p>20log₁₀2≈6.02 dB。</p></details><button type="button" data-miss="base-q6" data-question="振幅信号/噪声比是 2，是多少 dB？" aria-pressed="false" hidden>记入错题</button></div><p><a href="N03.html#p11">Note 03 第 11 页</a> · <a href="N03.html#p12">Note 03 第 12 页</a></p></article><article id="basic-7"><h2>电活动、机械收缩和血流</h2><p lang="en">Electrical activation, contraction and circulation</p><p>心脏电信号启动收缩，收缩后产生压力变化和外周脉搏。ECG 的电波、袖带的压力和 PPG 的光学脉波来自同一次生理事件的不同阶段。按“电激发→泵血→压力波传播→外周搏动”去对齐，不同传感器的峰时刻可以有延迟。</p><div class="exercise" id="base-q7"><p>ECG 的 R 峰和手指 PPG 的峰总能同一时刻吗？</p><output class="grade" aria-live="polite"></output><details><summary>展开答案与理由</summary><p>通常有时差，包含机械与传播过程，以及两个特征点定义差。</p></details><button type="button" data-miss="base-q7" data-question="ECG 的 R 峰和手指 PPG 的峰总能同一时刻吗？" aria-pressed="false" hidden>记入错题</button></div><p><a href="N02.html#p17">Note 02 第 17 页</a> · <a href="N01.html#p25">Note 01 第 25 页</a> · <a href="N07.html#p49">Note 07 第 49 页</a></p></article><article id="basic-8"><h2>压力、速度、体积流量和守恒</h2><p lang="en">Pressure, velocity, flow rate and conservation</p><p>压力是每单位面积的力，速度是距离/时间，流量是体积/时间。在同一截面，体积流量等于平均速度乘面积。守恒题画一个包围区，列流入−流出=累积+消耗。在氧的稳态题，差额就是组织耗氧量。</p><div class="exercise" id="base-q8"><p>截面积 2 cm²，平均流速 10 cm/s，流量？</p><output class="grade" aria-live="polite"></output><details><summary>展开答案与理由</summary><p>20 cm³/s=20 mL/s=1.2 L/min。</p></details><button type="button" data-miss="base-q8" data-question="截面积 2 cm²，平均流速 10 cm/s，流量？" aria-pressed="false" hidden>记入错题</button></div><p><a href="N07.html#p6">Note 07 第 6 页</a> · <a href="N08.html#p7">Note 08 第 7 页</a> · <a href="N08.html#p11">Note 08 第 11 页</a></p></article><article><h2>本页错题</h2><p>展开答案后，可以手动记入本浏览器的错题清单。</p><ul data-mistakes><li>暂无错题</li></ul></article><script>
+(() => {
+  const rootKey = 'sema.bme6111.v1.';
+  const scope = document.body.getAttribute('data-study');
+  const memory = {};
+  const read = name => {
+    try { return JSON.parse(localStorage.getItem(rootKey + name) || '{}'); }
+    catch { return memory[name] || {}; }
+  };
+  const write = (name, value) => {
+    memory[name] = value;
+    try { localStorage.setItem(rootKey + name, JSON.stringify(value)); } catch {}
+  };
+  const progress = read('progress.' + scope);
+  const boxes = [...document.querySelectorAll('[data-learned]')];
+  const tally = document.querySelector('[data-tally]');
+  const report = () => {
+    if (tally) tally.textContent = boxes.filter(box => box.checked).length + ' / ' + boxes.length + ' 页已勾选';
+  };
+  for (const box of boxes) {
+    box.checked = Boolean(progress[box.dataset.learned]);
+    box.addEventListener('change', () => {
+      progress[box.dataset.learned] = box.checked;
+      write('progress.' + scope, progress);
+      report();
+    });
+  }
+  report();
+  const wrong = read('wrong.' + scope);
+  const list = document.querySelector('[data-mistakes]');
+  const buttons = [...document.querySelectorAll('[data-miss]')];
+  const redraw = () => {
+    if (!list) return;
+    list.replaceChildren();
+    for (const button of buttons) {
+      const on = Boolean(wrong[button.dataset.miss]);
+      button.setAttribute('aria-pressed', String(on));
+      button.textContent = on ? '从错题移除' : '记入错题';
+      if (!on) continue;
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + button.dataset.miss;
+      a.textContent = button.dataset.question;
+      li.append(a);
+      list.append(li);
+    }
+    if (!list.childElementCount) {
+      const li = document.createElement('li');
+      li.textContent = '暂无错题';
+      list.append(li);
+    }
+  };
+  for (const button of buttons) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      wrong[button.dataset.miss] = !wrong[button.dataset.miss];
+      write('wrong.' + scope, wrong);
+      redraw();
+    });
+  }
+  for (const test of document.querySelectorAll('[data-expected]')) {
+    for (const input of test.querySelectorAll('input[type=radio]')) {
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        const isRight = input.value === test.dataset.expected;
+        const status = test.querySelector('.grade');
+        status.textContent = isRight ? '答对了，可展开理由核对。' : '答案不对，已记入错题。可展开理由。';
+        if (isRight) delete wrong[test.id];
+        else wrong[test.id] = true;
+        write('wrong.' + scope, wrong);
+        redraw();
+      });
+    }
+  }
+  redraw();
+})();
+</script></body></html>
