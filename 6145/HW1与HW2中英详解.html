@@ -75,12 +75,12 @@ W⁽²⁾ = [0.4  0.6]               b⁽²⁾ = 0.1</pre>
 <p>例如个体 2 最后写到 4，实际还要从 4 回 1，再加 20。倒数设计是为了让越短的路线适应度越大。</p>
 <p class="answer" lang="en"><strong>English answer</strong> The four total distances are 135, 130, 135 and 130. Their fitness values are 1/135, 1/130, 1/135 and 1/130, respectively.</p>
 <h4 id="hw2q1c">1(c) · Tournament selection 锦标赛选择</h4>
-<div class="parallel"><div lang="en"><b>English question</b><p>Use tournament selection with individuals 1 and 2, then 3 and 4. Explain why the two parents are selected.</p></div><div><b>中文题意</b><p>把个体 1 和 2 分为第一场、3 和 4 分为第二场。每场挑适应度更高的一个做父代。</p></div></div>
+<div class="parallel"><div lang="en"><b>English question</b><p>Use tournament selection with individuals 1 and 2, then 3 and 4. Explain why the two parents are selected.</p></div><div><b>中文题意</b><p>把个体 1 和 2 分为第一场、3 和 4 分为第二场。每场挑适应度更高的一个做母代。</p></div></div>
 <p>第一场：1/130&gt;1/135，取个体 2。第二场也是 1/130&gt;1/135，取个体 4。把赢家重新命名为 P₁=个体 2、P₂=个体 4，后续别把 P₁ 误抄成个体 1。</p>
 <p class="answer" lang="en"><strong>English answer</strong> Individual 2 wins the first tournament and individual 4 wins the second. Each has a shorter route and therefore higher reciprocal-distance fitness than its opponent.</p>
 <h4 id="hw2q1d">1(d) · Order crossover 顺序交叉</h4>
-<div class="parallel"><div lang="en"><b>English question</b><p>Apply Order Crossover (OX) to the selected parents and produce two offspring using positions 3 to 5.</p></div><div><b>中文题意</b><p>按教材顺序交叉，把父代其中一条的第 3、4、5 格固定下来。另一条父代提供其余房间的顺序。格子从 1 数，房间标签依然从 0 到 5。</p></div></div>
-<p>教材的填法：固定中段后，从另一个父代的第 6 格开始循环读（6→1→2→3→4→5）。已经在固定段里的房间跳过。空位也从第 6 格填，再回第 1、2 格。</p>
+<div class="parallel"><div lang="en"><b>English question</b><p>Apply Order Crossover (OX) to the selected parents and produce two offspring using positions 3 to 5.</p></div><div><b>中文题意</b><p>按教材顺序交叉，把母代其中一条的第 3、4、5 格固定下来。另一条母代提供其余房间的顺序。格子从 1 数，房间标签依然从 0 到 5。</p></div></div>
+<p>教材的填法：固定中段后，从另一个母代的第 6 格开始循环读（6→1→2→3→4→5）。已经在固定段里的房间跳过。空位也从第 6 格填，再回第 1、2 格。</p>
 <div class="scroll"><table><thead><tr><th>序列</th><th>1</th><th>2</th><th class="fixed">3</th><th class="fixed">4</th><th class="fixed">5</th><th>6</th></tr></thead><tbody>
 <tr><th>P₁ = 个体 2</th><td>1</td><td>3</td><td class="fixed">5</td><td class="fixed">0</td><td class="fixed">2</td><td>4</td></tr>
 <tr><th>P₂ = 个体 4</th><td>5</td><td>2</td><td class="fixed">1</td><td class="fixed">4</td><td class="fixed">3</td><td>0</td></tr>
