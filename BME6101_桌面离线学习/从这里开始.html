@@ -1,6 +1,42 @@
 <!doctype html><html lang="zh-CN"><link rel="stylesheet" href="../sema-mobile.css"><script src="../sema-mobile.js" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 *{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:14px;background:#eaf1f3;color:#192f3b;font:18px/1.72 "Microsoft YaHei",sans-serif}header,article,main{background:white;padding:clamp(16px,4vw,40px);margin:18px 0;border-radius:11px}a,summary{color:#104f77}a:hover{text-decoration:underline}summary{cursor:pointer}h1,h2,h3{line-height:1.34}h3{font-size:20px;margin:18px 0 4px}header p{margin:8px 0}article{scroll-margin-top:14px}.orig{display:block;width:100%;max-height:720px;object-fit:contain;border:1px solid #d2dde4}nav a{display:inline-block;padding:3px 8px}table{width:100%;border-collapse:collapse}td,th{padding:8px 9px;border-bottom:1px solid #dce5e9;vertical-align:top;text-align:left;overflow-wrap:anywhere}td:first-child{width:47%;color:#294b63}details,aside{padding:12px 15px;margin:12px 0;background:#f0f6fa}dl{margin:8px}dt{font-weight:bold}dd{margin:0 0 12px 18px}.quiet{color:#4a616b;font-size:.9em}.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}p{margin:9px 0}@media(max-width:560px){body{padding:5px}td{padding:4px;font-size:15px}}@media print{article{break-before:page}nav{display:none}}
-</style><title>BME6101 离线学习</title><div id="sema-top" aria-hidden="true"></div><nav class="sema-mobile-nav" aria-label="手机快捷导航"><a href="../index.html">SEMA 首页</a><a href="#sema-top">页首</a></nav><header><h1>BME6101 · 从原课件逐页学</h1>
+
+body{background:#f6f4ea;color:#203831;max-width:1120px}
+header,main,article,.study-unit{background:#fffdf6;border:1px solid #e8e1d0;border-radius:13px}
+h1,h2,h3{color:#203831}
+.study-unit{padding:clamp(14px,3.2vw,30px);margin:1rem 0}
+.study-links{display:flex;gap:.25rem .6rem;flex-wrap:wrap;margin:.3rem 0}
+.study-links a{display:inline-flex;align-items:center;min-height:42px;padding:.25rem .5rem;color:#285d56}
+.study-nav,.study-unit,article[id],section[id]{scroll-margin-top:80px}
+.study-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:start;gap:clamp(.65rem,2vw,1.3rem)}
+.study-grid>*{min-width:0;overflow-wrap:anywhere}
+.study-grid figure{margin:0}
+.study-grid img{display:block;width:100%;height:auto;border-radius:.45rem;border:1px solid #e1e3d5}
+.study-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem}
+.study-meta label{display:flex;align-items:center;min-height:40px;gap:.45rem;font-size:.9em}
+.study-card{background:#f5f2e6;border-radius:.55rem;padding:.7rem .9rem;margin:.65rem 0}
+.study-wrong{border-left:3px solid #b39b59;background:#fbf4db}
+.study-exam{border-left:3px solid #719984;background:#eef3e7}
+.study-grid .read h3:first-child{margin-top:0}
+.study-grid .read h3,.study-unit h3{font-size:1.02em}
+.study-answer{margin:.65rem 0;padding:.5rem .7rem;background:#f3f4e9;border-radius:.45rem}
+.study-terms dt{font-weight:650;margin-top:.35rem}
+.study-terms dd{margin-left:0;padding-bottom:.2rem}
+.study-details{background:#f3f4ec;border-radius:.45rem}
+.study-glossary input{width:min(100%,36rem);display:block;padding:.5rem;border-radius:.4rem;font:inherit;border:1px solid #9ba897}
+.study-lead{max-width:75ch}
+.study-page-nav{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin-top:.8rem}
+.study-diagram{margin:.65rem 0;background:#f6f7ef;border:1px solid #dce4d4;border-radius:.65rem;padding:.7rem}
+.study-diagram canvas{width:100%;height:auto;display:block;margin:.45rem 0}
+.study-diagram input{display:block;width:min(100%,35rem);margin:.4rem 0}
+.study-diagram output{display:block;color:#2c5045;min-height:1.35em;font-size:.89em}
+.study-diagram figcaption{font-size:.89em}
+.hw-study{padding:1rem 0;border-top:1px solid #e4decf}
+.study-question{scroll-margin-top:80px}
+.study-wide{max-width:80ch}
+@media(min-width:960px){.study-grid>.study-source{position:sticky;top:74px}}
+@media(max-width:900px){.study-grid{grid-template-columns:1fr}body{padding:8px}}
+</style><meta name="study-revision" content="bme6101-foundations-v1"><title>BME6101 离线学习</title><div id="sema-top" aria-hidden="true"></div><nav class="sema-mobile-nav" aria-label="手机快捷导航"><a href="../index.html">SEMA 首页</a><a href="#sema-top">页首</a></nav><header><h1>BME6101 · 跨专业逐页详解</h1><p>先从单位、应力应变和流体学起，再按目标选择某讲。原课件与该页的读法并排，手机竖排。</p><nav class="study-links"><a href="%E8%B7%A8%E4%B8%93%E4%B8%9A%E5%85%88%E4%BF%AE.html">先修教程，从零学起</a><a href="%E7%A4%BA%E6%84%8F%E5%9B%BE%E4%B8%8E%E4%BA%92%E5%8A%A8.html">互动示意图</a><a href="%E4%B8%93%E4%B8%9A%E8%8B%B1%E6%B1%89%E6%9C%AF%E8%AF%AD.html">专业英汉术语</a><a href="%E4%BD%9C%E4%B8%9A123%E4%B8%8E%E8%80%81%E5%B8%88%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99.html">作业 1–3 原题并排解</a></nav>
 <aside id="sema-entry" style="margin:14px 0;font-size:1rem;line-height:1.7"><a href="../index.html">← SEMA复习资料</a>　·　<strong><a href="%E4%BD%9C%E4%B8%9A123%E4%B8%8E%E8%80%81%E5%B8%88%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99.html">作业 1、2、3 与老师补充资料详解</a></strong></aside>
 
 <p>这里收齐 16 份 PDF 的 611 张原页，包括 MATLAB 和傅里叶各分册。双击本页即可离线使用。每张原图对应原 PDF 页码，打开大图可自行缩放。</p><p><a href="%E7%BB%BC%E5%90%88%E9%A2%98%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html">综合题中英详解</a>　·　<a href="BME6101_%E6%A8%AA%E5%90%91%E5%9B%9B%E6%A0%8F%E5%8F%8C%E9%9D%A2%E9%80%9F%E6%9F%A5%E8%A1%A8.pdf">横向四栏双面速查表</a></p></header><main><h2>把相关的几讲连起来学</h2><h3>先把一条拉伸曲线读对</h3><p>讲义曲线告诉你斜率、屈服、极限值分别在哪里。再对作业原表把第一行换算成应力与应变。</p><p><a href="L01.html#p29">从对应课件开始</a> · <a href="%E7%BB%BC%E5%90%88%E9%A2%98%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html#c13">接着看中英手算</a></p><h3>同样的力，为什么换个材料或形状就不一样</h3><p>把 E 的定义接到 Ashby 指数。老师的梁题先消掉可变截面 b，再比较 E 和密度。</p><p><a href="L04I.html#p20">从对应课件开始</a> · <a href="%E7%BB%BC%E5%90%88%E9%A2%98%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html#c4">接着看中英手算</a></p><h3>从一条 X 射线走到打印支架</h3><p>先看一条 X 射线怎样变成投影，再理解多角度的投影怎样成像。做综合题时还要分割、造三维模型、设孔隙率和刚度。</p><p><a href="L09III.html#p9">从对应课件开始</a> · <a href="%E7%BB%BC%E5%90%88%E9%A2%98%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html#c10">接着看中英手算</a></p><h3>从转速走到最短铣削时间</h3><p>同一题先认每齿进给和每分钟进给，再用粗糙度判断最高进给能不能用。</p><p><a href="L08.html#p43">从对应课件开始</a> · <a href="%E7%BB%BC%E5%90%88%E9%A2%98%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html#c9">接着看中英手算</a></p><h3>从粉末熔合走到激光切穿</h3><p>先按题意选熔合或汽化门槛，再分清半宽、全宽、平面速度及穿透速度。</p><p><a href="L12.html#p30">从对应课件开始</a> · <a href="%E7%BB%BC%E5%90%88%E9%A2%98%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html#c11">接着看中英手算</a></p><h2>按原讲次打开所有页</h2><div class="jump"><a href="L01.html">Lecture 01 · 医疗器件与基本应力应变（46 页）</a><a href="L02.html">Lecture 02 · 泊松比、黏度与流动（25 页）</a><a href="L03.html">Lecture 03 · 生物材料、聚合物与陶瓷（50 页）</a><a href="L04I.html">Lecture 04I · 材料选择、Ashby 图、磨损与降解（32 页）</a><a href="L04II.html">Lecture 04II · MATLAB 基础与作图（36 页）</a><a href="L05.html">Lecture 05 · 金属成形、切削与连接（70 页）</a><a href="L06.html">Lecture 06 · 金属加工与表面性能补充（69 页）</a><a href="L07.html">Lecture 07 · 聚合物成型、注塑与吹塑（37 页）</a><a href="L08.html">Lecture 08 · 可制造性与机加工（44 页）</a><a href="L09I.html">Lecture 09I · 傅里叶级数（26 页）</a><a href="L09II.html">Lecture 09II · 傅里叶变换（13 页）</a><a href="L09III.html">Lecture 09III · 离散变换与 CT 重建（17 页）</a><a href="L09IV.html">Lecture 09IV · MRI 原理与编码（29 页）</a><a href="L10.html">Lecture 10 · CNC 与过程优化（36 页）</a><a href="L11.html">Lecture 11 · 逆向工程和支架设计（49 页）</a><a href="L12.html">Lecture 12 · 电纺与激光加工（32 页）</a></div></main></html>

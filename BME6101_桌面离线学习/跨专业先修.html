@@ -1,0 +1,254 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}body{margin:auto;padding:14px;font:17px/1.7 "Microsoft YaHei",sans-serif}header,article,main{margin:14px 0;padding:clamp(14px,4vw,36px)}a,summary{color:#285d56}summary{cursor:pointer}li{margin:.35rem 0}figure{margin:0}
+body{background:#f6f4ea;color:#203831;max-width:1120px}
+header,main,article,.study-unit{background:#fffdf6;border:1px solid #e8e1d0;border-radius:13px}
+h1,h2,h3{color:#203831}
+.study-unit{padding:clamp(14px,3.2vw,30px);margin:1rem 0}
+.study-links{display:flex;gap:.25rem .6rem;flex-wrap:wrap;margin:.3rem 0}
+.study-links a{display:inline-flex;align-items:center;min-height:42px;padding:.25rem .5rem;color:#285d56}
+.study-nav,.study-unit,article[id],section[id]{scroll-margin-top:80px}
+.study-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:start;gap:clamp(.65rem,2vw,1.3rem)}
+.study-grid>*{min-width:0;overflow-wrap:anywhere}
+.study-grid figure{margin:0}
+.study-grid img{display:block;width:100%;height:auto;border-radius:.45rem;border:1px solid #e1e3d5}
+.study-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem}
+.study-meta label{display:flex;align-items:center;min-height:40px;gap:.45rem;font-size:.9em}
+.study-card{background:#f5f2e6;border-radius:.55rem;padding:.7rem .9rem;margin:.65rem 0}
+.study-wrong{border-left:3px solid #b39b59;background:#fbf4db}
+.study-exam{border-left:3px solid #719984;background:#eef3e7}
+.study-grid .read h3:first-child{margin-top:0}
+.study-grid .read h3,.study-unit h3{font-size:1.02em}
+.study-answer{margin:.65rem 0;padding:.5rem .7rem;background:#f3f4e9;border-radius:.45rem}
+.study-terms dt{font-weight:650;margin-top:.35rem}
+.study-terms dd{margin-left:0;padding-bottom:.2rem}
+.study-details{background:#f3f4ec;border-radius:.45rem}
+.study-glossary input{width:min(100%,36rem);display:block;padding:.5rem;border-radius:.4rem;font:inherit;border:1px solid #9ba897}
+.study-lead{max-width:75ch}
+.study-page-nav{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin-top:.8rem}
+.study-diagram{margin:.65rem 0;background:#f6f7ef;border:1px solid #dce4d4;border-radius:.65rem;padding:.7rem}
+.study-diagram canvas{width:100%;height:auto;display:block;margin:.45rem 0}
+.study-diagram input{display:block;width:min(100%,35rem);margin:.4rem 0}
+.study-diagram output{display:block;color:#2c5045;min-height:1.35em;font-size:.89em}
+.study-diagram figcaption{font-size:.89em}
+.hw-study{padding:1rem 0;border-top:1px solid #e4decf}
+.study-question{scroll-margin-top:80px}
+.study-wide{max-width:80ch}
+@media(min-width:960px){.study-grid>.study-source{position:sticky;top:74px}}
+@media(max-width:900px){.study-grid{grid-template-columns:1fr}body{padding:8px}}
+</style><meta name="study-revision" content="bme6101-foundations-v1"><title>BME6101 · 跨专业先修详解</title><header><nav class="study-links"><a href="%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html">回 BME6101 目录</a><a href="../index.html">回 SEMA 首页</a></nav><h1>BME6101 · 跨专业先修详解</h1></header><article><h2>先补这一讲缺的基础</h2><p>每节从概念、图、公式走到换数据和下一讲，算过再展开答案。</p><nav class="study-links"><a href="#base-1">单位、比例与数量级</a><a href="#base-2">先会看受力，再看应力应变曲线</a><a href="#base-3">横向变形、剪切和完全约束的热应力</a><a href="#base-4">流体黏度、压力流与管径四次方</a><a href="#base-5">材料、微观结构与温度</a><a href="#base-6">Ashby 指数从哪里来</a><a href="#base-7">从毛坯到成品：成形、去除、连接</a><a href="#base-8">车铣术语、切削时间和功率</a><a href="#base-9">周期、傅里叶与离散采样</a><a href="#base-10">从 X 射线投影到 CT；MRI 怎么编码</a><a href="#base-11">可行解、制造优化与支架孔结构</a><a href="#base-12">电纺、热扩散和激光门槛</a></nav></article><article id="base-1"><h2>1. 单位、比例与数量级</h2><p lang="en" class="quiet">Units, ratios and orders of magnitude</p><p class="study-lead">先问要比较谁：力是总量，面积是分摊的地方，长度变化需与原长相比。把数字移进公式前，先让同类单位一致。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>1 mm=0.001 m，面积要平方，所以 1 mm²=10⁻⁶ m²；体积要立方，1 mm³=10⁻⁹ m³。</li><li>1 N/mm²=10⁶ Pa=1 MPa。若用 N 与 mm²，算出的应力直接读 MPa。</li><li>百分数等价于除以 100，0.2%=0.002。两个相同长度单位相除会消掉单位。</li></ol><figure class="study-diagram" data-6101-diagram="units"><figcaption><strong>为什么面积换算要平方</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="为什么面积换算要平方">为什么面积换算要平方</canvas><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">1000 N 除以 20 mm²=50 MPa。全换 SI，20 mm²=20×10⁻⁶ m²，σ=50×10⁶ Pa，结果一致；这能检查是否漏掉面积平方。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　最常见是把 20 mm² 当 0.020 m²，或直接把 0.2% 写成 0.2。以后到热应力、切削去除率、CT 路径长度都会再用这个习惯。</p><details class="study-answer"><summary>3000 N 作用于 60 mm²，用 MPa 和 Pa 各写一次。</summary><p>50 MPa=50,000,000 Pa。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L01.html#p26">Lecture 01 · PDF 第 26 页</a><a href="L04II.html#p36">Lecture 04II · PDF 第 36 页</a><a href="#base-2">继续下一节</a></nav></article><article id="base-2"><h2>2. 先会看受力，再看应力应变曲线</h2><p lang="en" class="quiet">Loading, stress and strain</p><p class="study-lead">力决定施加载荷，面积决定每块材料分到多少；初始长度决定同一伸长量算多大的相对变化。很多题都是从这些定义转到曲线。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>在杆上标两端相反的拉力 F 和垂直于它的截面 A₀，用 σ=F/A₀。</li><li>标原长 L₀ 和现长 L，用 ε=(L−L₀)/L₀。先把 ε 放横轴、σ 放纵轴。</li><li>弹性初段的斜率是 E；继续拉进入塑性后卸载会留残余变形；工程应力最高点是 UTS。</li><li>题要 0.2% 偏移屈服时，从 ε=0.002 作与弹性初段平行的直线，读交点的应力。</li></ol><figure class="study-diagram" data-6101-diagram="stress"><figcaption><strong>同力，不同截面积</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="同力，不同截面积">同力，不同截面积</canvas><label>原始截面积（mm²）<input type="range" min="10" max="50" step="5" value="20"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">例：A₀=20 mm²、F=1000 N、L₀=50 mm、ΔL=0.10 mm，σ=50 MPa，ε=0.002。若仍在线弹性，E=50/0.002=25,000 MPa=25 GPa。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　E 控制初段变形，屈服与 UTS 是曲线上的应力值。真实应力用当时截面积，作业 1 要工程应力用原面积。</p><details class="study-answer"><summary>同样 F 和原长，面积缩半；若材料相同仍在线弹性，σ 与 ΔL 怎么变？</summary><p>应力变两倍，由 ΔL=FL₀/(EA₀) 可知伸长也变两倍。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L01.html#p26">Lecture 01 · PDF 第 26 页</a><a href="L01.html#p29">Lecture 01 · PDF 第 29 页</a><a href="L01.html#p33">Lecture 01 · PDF 第 33 页</a><a href="#base-3">继续下一节</a></nav></article><article id="base-3"><h2>3. 横向变形、剪切和完全约束的热应力</h2><p lang="en" class="quiet">Poisson&#x27;s ratio, shear and thermal constraint</p><p class="study-lead">用三幅想象图分开：橡皮筋被拉而变窄；卡片组被侧推而斜；热杆想胀但被刚性挡块顶住。三者都要先画边界。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>拉长 εaxial 为正，横向缩短 εtrans 为负，ν=−εtrans/εaxial。</li><li>固体的剪切应变 γ≈x/h；在小变形线弹性下 τ=Gγ。各向同性时 G=E/[2(1+ν)]。</li><li>自由杆加热的热应变 εth=αΔT；完全轴向固定时总应变为零，写 0=σ/E+αΔT。</li><li>拉伸取正，升温应得到压应力 σ=−EαΔT，降温则换方向。</li></ol><figure class="study-diagram" data-6101-diagram="thermal"><figcaption><strong>自由热胀与完全固定</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="自由热胀与完全固定">自由热胀与完全固定</canvas><label>升温（K）<input type="range" min="0" max="50" step="5" value="20"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">E=110 GPa、α=8.6×10⁻⁶/K，完全约束，每升 1 K 时 |σ|=110000×8.6×10⁻⁶=0.946 MPa。基于题设约束和线弹性；温度场复杂时需另外建模。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　泊松比是方向间的应变比例，热膨胀系数带温度倒数。作业 2 的热应力比较依赖双方都“完全固定”的假设。</p><details class="study-answer"><summary>同一材料加热但两端自由，可以写 σ=−EαΔT 吗？</summary><p>不能；均匀自由升温模型有热应变、无约束热应力。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L01.html#p46">Lecture 01 · PDF 第 46 页</a><a href="L02.html#p4">Lecture 02 · PDF 第 4 页</a><a href="L02.html#p7">Lecture 02 · PDF 第 7 页</a><a href="#base-4">继续下一节</a></nav></article><article id="base-4"><h2>4. 流体黏度、压力流与管径四次方</h2><p lang="en" class="quiet">Viscosity, pressure-driven flow and hydraulic resistance</p><p class="study-lead">一层液体在另一层上滑动。流体剪应力随层间速度梯度而变，不以已位移了几毫米来定。压力差或移动壁可提供驱动。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>牛顿流体写 τ=μdu/dy，μ 单位 Pa·s。</li><li>上板动、下板静且无压差时，Couette 速度在两壁条件之间线性。</li><li>圆管静止壁、压力驱动时，管壁 u=0，中心最快，稳态剖面呈抛物线。</li><li>看题是否满足牛顿、稳态、刚性圆管、充分发展层流等条件，再用 Q=πR⁴ΔP/(8μL)。Lecture 02 p.25 还要求按课程给出的低 Re 条件作检查。</li></ol><figure class="study-diagram" data-6101-diagram="flow"><figcaption><strong>层流剖面和管半径</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="层流剖面和管半径">层流剖面和管半径</canvas><label>圆管半径（mm）<input type="range" min="0.5" max="2.5" step="0.25" value="1"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">同长、同黏度、同压差下，半径从 1 mm 改成 1.5 mm，Q 比例是 1.5⁴≈5.06 倍；这一非线性使小管径改变对流量影响很大。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　Q 是每秒体积，u 是某位置的速度；平均速度来自 Q/A。管道给直径 D 时 R=D/2，不能用直径直接代四次方。</p><details class="study-answer"><summary>若 R 翻倍、μ 也翻倍，其余不变，Q 变几倍？</summary><p>16/2=8 倍。比例题先写 Q∝R⁴/μ。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L02.html#p18">Lecture 02 · PDF 第 18 页</a><a href="L02.html#p23">Lecture 02 · PDF 第 23 页</a><a href="L02.html#p25">Lecture 02 · PDF 第 25 页</a><a href="L03.html#p7">Lecture 03 · PDF 第 7 页</a><a href="#base-5">继续下一节</a></nav></article><article id="base-5"><h2>5. 材料、微观结构与温度</h2><p lang="en" class="quiet">Materials, microstructure and transitions</p><p class="study-lead">材料不是只按金属、陶瓷、聚合物分类就结束。还要问结构怎样决定性能，器件的工作环境又会怎样改变这些性能。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>金属承载能力常高，但查腐蚀与磨损；陶瓷常硬、耐磨，但关注脆断；聚合物可柔顺或易成形，温度与时标影响响应。</li><li>表面是组织或流体最先接触到的部分，钝化或磨损会改变条件而不一定改体相 E。</li><li>聚合物中 Tg 是非晶链段活动变化，Tm 是晶区熔化；半结晶材料可有二者。</li><li>生物相容性要依任务、接触组织与时间评价。</li></ol><figure class="study-diagram" data-6101-diagram="material"><figcaption><strong>温度与链段活动概念图</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="温度与链段活动概念图">温度与链段活动概念图</canvas><label>状态 0 较冷、1 过 Tg、2 晶区已熔<input type="range" min="0" max="2" step="1" value="1"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">例如要做轻且耐弯折的临时导管，先列弯曲柔顺性、接触和灭菌，再选工艺可行的材料。另一件耐磨关节配副条件不同，不能照抄材料。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　高分子数均 M_n 按链的数量加权；给的是质量份额时先换算物质的量。Lecture 04I 的材料指数会把个别性能连同几何约束放在一个问题里。</p><details class="study-answer"><summary>超过 Tg 但尚未到 Tm，半结晶材料必定已全部熔化吗？</summary><p>不一定。非晶段运动增强，晶区可尚存。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L03.html#p15">Lecture 03 · PDF 第 15 页</a><a href="L03.html#p24">Lecture 03 · PDF 第 24 页</a><a href="L03.html#p38">Lecture 03 · PDF 第 38 页</a><a href="L03.html#p42">Lecture 03 · PDF 第 42 页</a><a href="#base-6">继续下一节</a></nav></article><article id="base-6"><h2>6. Ashby 指数从哪里来</h2><p lang="en" class="quiet">From design constraints to material indices</p><p class="study-lead">性能图的选材线不是拿尺随便画的。先写零件的目标和约束，再用几何自由变量把问题推成“只比材料”的式子。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>对轴向拉杆、长度固定 L，设质量最小，m=ρAL。</li><li>约束刚度 k≥kmin，且 k=EA/L，因此 A≥kmin L/E。</li><li>最轻可行杆取边界 A=kmin L/E，代入 m=(kminL²)ρ/E。</li><li>题给常量不变，想使质量小，就选 E/ρ 大的可用材料。若题是弯曲梁，另写 δ∝1/(EI)，把截面的可变尺寸换进 I 后再消元。</li></ol><figure class="study-diagram" data-6101-diagram="ashby"><figcaption><strong>同斜率材料指数线</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="同斜率材料指数线">同斜率材料指数线</canvas><label>示意等指标线位移<input type="range" min="1" max="25" step="1" value="10"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">补充比较 A: E=80 GPa、ρ=4；B: E=110 GPa、ρ=7（密度同单位）。E/ρ 分别 20 与 15.7，按上述拉杆刚度约束，A 可做到更轻，即使 E 本身较小。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　载荷、可变几何和失效模式改变会产生不同指数。不能把所有“轻且刚”一概背成 E/ρ；正指数的对数等值线也要根据坐标轴重新推。</p><details class="study-answer"><summary>若材料 E 翻倍、ρ 也翻倍，其拉杆质量目标有改善吗？</summary><p>本题指数 E/ρ 不变，同约束下的理论最小质量相同。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L04I.html#p15">Lecture 04I · PDF 第 15 页</a><a href="L04I.html#p17">Lecture 04I · PDF 第 17 页</a><a href="L04I.html#p20">Lecture 04I · PDF 第 20 页</a><a href="#base-7">继续下一节</a></nav></article><article id="base-7"><h2>7. 从毛坯到成品：成形、去除、连接</h2><p lang="en" class="quiet">Forming, material removal and joining</p><p class="study-lead">一道工序通常只负责一类问题。通过形状、材料状态、尺寸和表面任务来分配制件步骤。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>若材料在固态受力改变形状，先考虑锻造、轧制、挤压；若靠熔体填模凝固，属于铸造路线。</li><li>塑料注塑：塑化→充模→保压→冷却→顶出。吹塑用已软化的管坯充气做中空薄壳。</li><li>切削是移除材料。车削常让工件转，铣削常让多齿刀转，钻孔制孔，镗和铰常修整已有孔。</li><li>连接把不同件成组；紧公差或表面要求要预留后加工与检测。</li></ol><figure class="study-diagram" data-6101-diagram="process"><figcaption><strong>注塑机一轮怎样走</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="注塑机一轮怎样走">注塑机一轮怎样走</canvas><label>夹紧（0）、充模（1）、保压（2）、冷却（3）、顶出（4）<input type="range" min="0" max="4" step="1" value="1"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">例：不规则金属件先做接近成品形状的毛坯，再加工关键孔和配合面，最后检测并装配。反之若先把配合面磨到高精度，后续高温或大变形可能让误差重来。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　“铸件能做”和“能稳定做到装配公差”是不同判断。Lecture 08 DFM 还要查刀具能否进入、夹持基准、拔模、圆角与费用。</p><details class="study-answer"><summary>为什么中空塑料瓶常优先比较吹塑而不是直接从实心料切？</summary><p>吹塑从可膨胀管坯形成中空薄壳，材料利用和生产节拍通常更适合该几何。仍须核对材料与尺寸要求。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L05.html#p36">Lecture 05 · PDF 第 36 页</a><a href="L05.html#p48">Lecture 05 · PDF 第 48 页</a><a href="L05.html#p58">Lecture 05 · PDF 第 58 页</a><a href="L07.html#p21">Lecture 07 · PDF 第 21 页</a><a href="L08.html#p10">Lecture 08 · PDF 第 10 页</a><a href="#base-8">继续下一节</a></nav></article><article id="base-8"><h2>8. 车铣术语、切削时间和功率</h2><p lang="en" class="quiet">Cutting speed, feed, time and power</p><p class="study-lead">先分清刀刃相对料表跑多快，以及零件沿刀路前进多快。两者是不同方向、不同公式。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>切速 V_c=πDN；D 用 mm、N 用 rpm，若要 m/min 除 1000。</li><li>每齿进给 f_z 乘齿数 z 和转速 N，得到铣削工作台进给 V_f，单位 mm/min。车削常给每转进给 f_rev，则 V_f=f_rev N。</li><li>切削时间 t=L_eff/V_f，L_eff 要包含题设要求的进刀/越程等。</li><li>MRR=切宽×切深×V_f。若单位切削能 u 是 J/mm³，把 MRR 从 mm³/min 除 60 转 mm³/s，再乘 u 得 W。</li></ol><figure class="study-diagram" data-6101-diagram="feed"><figcaption><strong>刀齿转动和工作台走刀</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="刀齿转动和工作台走刀">刀齿转动和工作台走刀</canvas><label>主轴转速（rpm）<input type="range" min="400" max="2000" step="100" value="1000"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">例：四齿、1000 rpm、f_z=0.05 mm/tooth，V_f=200 mm/min。切削轨迹 100 mm 用 0.5 min；若截面切宽 10、切深 2 mm，MRR=4000 mm³/min≈66.7 mm³/s，u=2 J/mm³ 时约 133 W。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　快不一定可用：按题给的粗糙度分支、机床功率及导刀条件查上限。Lecture 10 在这个基础上优化时间或成本，作业 2 还要区分两个刀具是否同时走。</p><details class="study-answer"><summary>若 f_z 不变，转速翻倍且每次都符合约束，固定路径的时间如何变？</summary><p>进给速度翻倍，纯切削时间减半。若题给齿数和其他参数不变。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L08.html#p29">Lecture 08 · PDF 第 29 页</a><a href="L08.html#p38">Lecture 08 · PDF 第 38 页</a><a href="L08.html#p40">Lecture 08 · PDF 第 40 页</a><a href="L08.html#p43">Lecture 08 · PDF 第 43 页</a><a href="L10.html#p25">Lecture 10 · PDF 第 25 页</a><a href="#base-9">继续下一节</a></nav></article><article id="base-9"><h2>9. 周期、傅里叶与离散采样</h2><p lang="en" class="quiet">Period, Fourier analysis and discrete sampling</p><p class="study-lead">把复杂波形拆成一串不同频率的简单波，像把一个和弦按音高拆开。先看是周期信号还是有限观测，再决定要算哪一套表示。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>一次重复用 T 秒，f₀=1/T，ω₀=2πf₀。</li><li>周期信号可写成零频平均值与各整数倍基频的谐波；高频项有助描述尖边。</li><li>非周期一般转到连续频谱，系数含幅度与相位；不要忘记采用哪一种 Fourier 约定。</li><li>取 N 点、每秒 fs 点，DFT 网格间隔 Δf=fs/N，FFT 是计算算法。按索引约定判断零频在哪。</li></ol><figure class="study-diagram" data-6101-diagram="fourier"><figcaption><strong>叠加谐波让边缘变陡</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="叠加谐波让边缘变陡">叠加谐波让边缘变陡</canvas><label>保留的奇次项数<input type="range" min="1" max="12" step="1" value="3"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">例：采样 100 Hz、N=200，观测时长约 2 s，频率格点间距 0.5 Hz。若采样率不变而分析窗口增加，间距变细，但不是 fs/2 的频带上限变大。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　T=秒，f=Hz，ω=rad/s。小心原讲义中平均项的 a₀ 或 a₀/2 记号，按那一页写法做积分。CT 会用一维变换生成频域切片。</p><details class="study-answer"><summary>周期 0.25 s，第 3 谐波的 f 和 ω 分别是多少？</summary><p>f₀=4 Hz，第 3 次 f=12 Hz，ω=24π rad/s。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L09I.html#p2">Lecture 09I · PDF 第 2 页</a><a href="L09I.html#p9">Lecture 09I · PDF 第 9 页</a><a href="L09II.html#p8">Lecture 09II · PDF 第 8 页</a><a href="L09III.html#p5">Lecture 09III · PDF 第 5 页</a><a href="#base-10">继续下一节</a></nav></article><article id="base-10"><h2>10. 从 X 射线投影到 CT；MRI 怎么编码</h2><p lang="en" class="quiet">CT projections and MRI spatial encoding</p><p class="study-lead">一条 X 射线只记录沿路径累积的衰减。想知道衰减发生在什么位置，要从多个角度观测，再按数学关系反推。MRI 的数据由不同的物理过程产生。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>CT 先记入射 I₀ 和探测 I。投影 p=−ln(I/I₀)=∫μds，越挡光 I 越小，p 越大。</li><li>一次角度的投影做一维变换，填进二维频域的一条方向切片。</li><li>切片是径向采样，要转到规则笛卡尔网格，插值后才能做二维 IFFT。</li><li>MRI 用磁化响应，梯度把位置编码成频率或累计相位，最后也可用逆变换重建，但输入数据的意义不同。</li></ol><figure class="study-diagram" data-6101-diagram="ct"><figcaption><strong>一束 X 射线的路径积分</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="一束 X 射线的路径积分">一束 X 射线的路径积分</canvas><label>均匀材料厚度（cm）<input type="range" min="1" max="7" step="1" value="3"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">均匀材料 μ=0.2 cm⁻¹、穿过 3 cm 得 p=0.6 和 I/I₀≈0.549。把两层厚度不同的区域串联时，先分别算 μ_iΔs_i，再相加。二维码式的“CT像素值”不是某次测得的 I。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　导入影像再做支架时，先确认单位和切片方向，分割出目标几何。CT 和 MRI 都有频域处理，不能因此把它们写成同一种探测机制。</p><details class="study-answer"><summary>若 I/I₀=0.25，p 是正还是负，约多少？</summary><p>p=−ln(0.25)=ln4≈1.386，为正。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L09III.html#p9">Lecture 09III · PDF 第 9 页</a><a href="L09III.html#p13">Lecture 09III · PDF 第 13 页</a><a href="L09III.html#p16">Lecture 09III · PDF 第 16 页</a><a href="L09IV.html#p24">Lecture 09IV · PDF 第 24 页</a><a href="#base-11">继续下一节</a></nav></article><article id="base-11"><h2>11. 可行解、制造优化与支架孔结构</h2><p lang="en" class="quiet">Feasible design, process optimisation and scaffold pores</p><p class="study-lead">“选一个最好值”前先说何谓可行；支架题也先明确几何、孔的用途和承载，再决定目标。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>把任务分成变量、目标与约束，例如可调进给、希望时间最短、但表面粗糙度不得超过上限。</li><li>先算每个候选是否可行，筛完再比较目标。最优可能落在某个约束刚好等号的边界。</li><li>支架孔隙率 φ=V_void/V_total。孔连通性问空隙能不能彼此相通；孔径另是单孔尺度。</li><li>若课件给 E=E₀(1−φ)ⁿ，按指定指数比较结构刚度，并明确 φ 用 0–1。</li></ol><figure class="study-diagram" data-6101-diagram="pore"><figcaption><strong>孔隙率怎样带进刚度模型</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="孔隙率怎样带进刚度模型">孔隙率怎样带进刚度模型</canvas><label>孔隙率（%）<input type="range" min="10" max="90" step="5" value="60"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">例：φ=0.60、E₀=2 GPa。若 n=2，有效 E=2×0.4²=0.32 GPa；若 n=3，则 0.128 GPa。指数是模型假定，不能由孔隙率单独推出。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　孔隙率目标和刚度约束可能冲突。Lecture 11 p.37 的经验式与架构有关；作业 3 看题给的形状、孔隙和加载方向，不能默认所有支架同一指数。</p><details class="study-answer"><summary>候选 A 的孔隙率更大但低于最低刚度要求，候选 B 满足两约束，能否因 A 孔多就选它？</summary><p>不能。A 当前不可行；B 先进入可行集，再按目标排序。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L10.html#p25">Lecture 10 · PDF 第 25 页</a><a href="L10.html#p27">Lecture 10 · PDF 第 27 页</a><a href="L11.html#p35">Lecture 11 · PDF 第 35 页</a><a href="L11.html#p37">Lecture 11 · PDF 第 37 页</a><a href="#base-12">继续下一节</a></nav></article><article id="base-12"><h2>12. 电纺、热扩散和激光门槛</h2><p lang="en" class="quiet">Electrospinning, thermal diffusion and laser thresholds</p><p class="study-lead">材料的几何和结构改变要消耗能量。分清电纺靠电场拉伸带电射流，而激光加工靠功率输入与热扩散来达到目标状态。</p><h3>把概念从头拆开</h3><ol class="study-wide"><li>电纺看喷头、电场、射流、收集器，追溶剂挥发或材料凝固过程。</li><li>热模型先区分能量 Q（J）与功率 q（W），再用题给吸收条件确认真正输入。单位长度能量尺度 q/v 要保证速度单位匹配。</li><li>在课件简化模型里，熔合门槛含升温至 T_m 和熔化潜热；汽化移除还采用 T_v 和汽化潜热。</li><li>从中心到边界是一侧的半宽；若材料与扫描对称，完整宽度为 2R。横向扫描速度与深度穿透速度要分开。</li></ol><figure class="study-diagram" data-6101-diagram="laser"><figcaption><strong>熔合阈值与全宽 2R</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="熔合阈值与全宽 2R">熔合阈值与全宽 2R</canvas><label>相对扫描速度（示意刻度）<input type="range" min="8" max="33" step="1" value="14"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure><h3>换一组数据走一遍</h3><p class="study-wide">例：相同吸收功率 20 W，扫描速度 4 mm/s 给 5 J/mm；速度改为 8 mm/s 则 2.5 J/mm。这里只能定趋势，实际温度与宽度还取决于热导、扩散、光斑和阈值模型。</p><p class="study-card study-wrong"><strong>容易卡住的地方</strong>　问题写 laser sintering 时先按熔合模型理解；若题又给 Tv/Lv，可在解答中明确采用的工艺假设，只有题意要求汽化移除时才代汽化模型。详见作业 3 入口与 Lecture 12 原页。</p><details class="study-answer"><summary>某温度边界离中心 0.15 mm，问全宽？题只要求熔合，是否一定使用汽化潜热？</summary><p>对称全宽 0.30 mm；按课件熔合模型使用熔化潜热和熔点。</p></details><h3>后续用到哪</h3><nav class="study-links"><a href="L12.html#p11">Lecture 12 · PDF 第 11 页</a><a href="L12.html#p23">Lecture 12 · PDF 第 23 页</a><a href="L12.html#p26">Lecture 12 · PDF 第 26 页</a><a href="L12.html#p30">Lecture 12 · PDF 第 30 页</a><a href="%E4%BD%9C%E4%B8%9A123%E4%B8%8E%E8%80%81%E5%B8%88%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99.html">进作业原题练习</a></nav></article><script>(() => {
+ const colors={ink:'#243c36',green:'#2e766b',orange:'#a84a18',blue:'#285d89',grid:'#dfe6dd',light:'#e9f0e4'};
+ const line=(c,xy,color=colors.ink,width=2)=>{
+  c.beginPath();c.strokeStyle=color;c.lineWidth=width;
+  xy.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();
+ };
+ const text=(c,t,x,y,color=colors.ink,size=17)=>{
+  c.fillStyle=color;c.font=size+'px Microsoft YaHei, sans-serif';c.fillText(t,x,y);
+ };
+ const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ const arrow=(c,x,y,u,v,color=colors.blue)=>{
+  line(c,[[x,y],[u,v]],color,2.8);
+  const a=Math.atan2(v-y,u-x);
+  line(c,[[u-10*Math.cos(a-.55),v-10*Math.sin(a-.55)],[u,v],[u-10*Math.cos(a+.55),v-10*Math.sin(a+.55)]],color,2.8);
+ };
+ const labelAxis=(c,x,y,X,Y,lx,ly)=>{
+  arrow(c,x,y,X,y,colors.ink);arrow(c,x,y,x,Y,colors.ink);
+  text(c,lx,X-100,y+24);text(c,ly,x+9,Y+10);
+ };
+ const num=(v,d=2)=>Number(v.toFixed(d));
+ const basics={
+  units(c,v) {
+    text(c,'毫米到米：长度的比例',34,39);
+    text(c,'1 mm',41,106,colors.blue,21);arrow(c,154,98,285,98);text(c,'10⁻³ m',316,106,colors.green,21);
+    text(c,'横、竖都要变：面积倍率是两次相乘',34,159);
+    rect(c,68,181,77,77,colors.light);line(c,[[68,181],[145,181],[145,258],[68,258],[68,181]],colors.green);
+    text(c,'1 mm²',76,228);arrow(c,174,218,285,218);
+    text(c,'10⁻⁶ m²',316,228,colors.green,21);text(c,'因此 N/mm² = MPa',311,267,colors.blue);
+    return '同一个截面积用 m² 表示时，长度的 10⁻³ 需要平方。';
+  },
+  stress(c,v) {
+    const force=1000, L0=50,E=25000, sigma=force/v, eps=sigma/E, elong=L0*eps;
+    text(c,'同样施力，比较不同截面积',33,31);
+    const ht=13+v*1.35;
+    rect(c,145,103-ht/2,300,ht,colors.light);
+    line(c,[[145,103-ht/2],[445,103-ht/2],[445,103+ht/2],[145,103+ht/2],[145,103-ht/2]],colors.green);
+    arrow(c,145,103,84,103);arrow(c,445,103,506,103);
+    text(c,'1000 N',62,75);text(c,'1000 N',482,75);
+    text(c,'面积 '+v+' mm²',238,104,colors.ink,15);
+    text(c,'同材同长；E = 25 GPa（线弹性示例）',37,197);
+    text(c,'应力 F/A₀ = '+num(sigma)+' MPa',38,239,colors.blue,23);
+    text(c,'伸长 FL₀/(EA₀) = '+num(elong,3)+' mm',38,277,colors.green,22);
+    return '截面积 '+v+' mm²，应力 '+num(sigma)+' MPa，伸长 '+num(elong,3)+' mm。拉力相同，面积减小，应力和伸长都增加。';
+  },
+  curve(c,v) {
+    const ox=66, oy=257;
+    labelAxis(c,ox,oy,574,27,'工程应变 ε','工程应力 σ');
+    const shape=[[ox,oy],[121,155],[184,140],[228,130],[335,81],[411,61],[482,106]];
+    line(c,shape,colors.green,4);
+    const shift=Math.round(v*24);
+    const offset=x=>oy-(x-ox-shift)*102/55;
+    line(c,[[ox+shift,oy],[160+shift,offset(160+shift)]],colors.orange,2.4);
+    for(let k=1;k<shape.length;k++){
+      const [ax,ay]=shape[k-1], [bx,by]=shape[k];
+      const a=ay-offset(ax), b=by-offset(bx);
+      if(a<=0&&b>=0&&a!==b){
+        const f=-a/(b-a), x=ax+f*(bx-ax), y=ay+f*(by-ay);
+        c.beginPath();c.fillStyle=colors.orange;c.arc(x,y,5,0,2*Math.PI);c.fill();
+        break;
+      }
+    }
+    text(c,'初段斜率 E',113,91,colors.green);text(c,'UTS：最高点',383,42,colors.green);
+    text(c,'偏移线',166+shift/2,122,colors.orange);text(c,'断裂',485,105);
+    text(c,'偏移从这里起',75+shift,244,colors.orange,15);
+    return '示意曲线。橙线与绿色初始弹性段平行，横轴平移后再找和实验曲线的交点。考试常用 0.2%＝0.002；图形夸大以方便观察。';
+  },
+  thermal(c,v) {
+    text(c,'同样升温，两种轴向边界',35,35);
+    text(c,'自由伸长',39,82,colors.green);
+    rect(c,176,64,196+v*2,25,colors.light);
+    arrow(c,365,111,431+v*1.1,111);
+    text(c,'L 增加，σ≈0',40,121);
+    text(c,'两端固定',41,185,colors.orange);
+    rect(c,165,157,12,73,colors.ink);rect(c,423,157,12,73,colors.ink);
+    rect(c,177,175,246,24,colors.light);
+    arrow(c,142,187,177,187,colors.orange);arrow(c,460,187,421,187,colors.orange);
+    text(c,'总应变 = 0，σ = −EαΔT',40,260,colors.orange,22);
+    return '示例升温 '+v+' K。若 E=100 GPa、α=10⁻⁵/K，固定时 σ='+(-v)+' MPa，自由杆只产生热伸长。';
+  },
+  flow(c,v) {
+    const R=v,y=143,rpx=55+v*13;
+    text(c,'管道轴向剖面与相对速度',25,31);
+    line(c,[[80,y-rpx],[541,y-rpx]],colors.ink);
+    line(c,[[80,y+rpx],[541,y+rpx]],colors.ink);
+    line(c,[[80,y],[541,y]],colors.grid);
+    for(let k=-5;k<=5;k++){const kf=k/5;const len=24+185*(1-kf*kf);
+      if(Math.abs(k)<5)arrow(c,203,y+kf*rpx,203+len,y+kf*rpx);
+      else text(c,'u=0',208,y+kf*rpx+(k<0?19:-8),colors.ink,14);
+    }
+    text(c,'中心最快',400,y-14,colors.blue);
+    text(c,'Q / Q₁ = '+num(R**4)+'（R₁ = 1 mm）',40,278,colors.green,21);
+    return '半径 '+R+' mm，同压差、黏度与管长下，相对 1 mm 半径的流量为 '+num(R**4)+' 倍。箭头只显示速度剖面形状。';
+  },
+  ashby(c,v) {
+    labelAxis(c,77,244,571,38,'log ρ','log E');
+    for(let i=0;i<3;i++){
+      const f=23*i+v;
+      line(c,[[126,234-f],[488,75-f]],i===1?colors.orange:colors.grid,2.8);
+    }
+    const dot=(x,y,color,t)=>{c.beginPath();c.fillStyle=color;c.arc(x,y,7,0,2*Math.PI);c.fill();text(c,t,x+12,y-8,color);};
+    dot(201,137,colors.green,'A');dot(414,112,colors.blue,'B');
+    text(c,'同一斜率的示意线：log E = log ρ + log M',108,281,colors.ink,15);
+    return '该图使用 M=E/ρ 的拉杆刚度例。平移等指标线表示找更大的截距；实际选材仍须先满足约束。';
+  },
+  material(c,v) {
+    text(c,'同一种聚合物，改变温度可改变链段活动',28,38);
+    const warm=v>=1, labels=['较冷：段运动受限','较暖：非晶段更易运动','熔点以上：晶区失去有序结构'];
+    for(let i=0;i<3;i++){
+      const bx=39+193*i;
+      rect(c,bx,72,176,135,i===v?'#e0ebda':'#edf1e9');
+      for(let j=0;j<3;j++){
+        const y=100+j*35;
+        const pts=i===0?[[bx+12,y],[bx+48,y],[bx+92,y],[bx+150,y]]:
+          [[bx+11,y],[bx+45,y+(i===1?10:17)],[bx+69,y-9],[bx+119,y+8],[bx+160,y-7]];
+        line(c,pts,i===v?colors.green:colors.grid,2.8);
+      }
+      text(c,labels[i],bx,231,i===v?colors.orange:colors.ink,13);
+    }
+    text(c,warm?'先问是哪一类结构在变，再读热分析曲线。':'温度变化不代表所有聚合物在同一点熔融。',38,275,colors.ink,16);
+    return labels[v]+'。模型是非晶段活动与晶区有序性的教学对照，没有指定具体材料温度。';
+  },
+  process(c,v) {
+    const steps=['夹紧','充模','保压','冷却','顶出'];
+    text(c,'注塑周期图',35,38);
+    for(let i=0;i<steps.length;i++){
+      const bx=34+117*i;
+      rect(c,bx,113,93,73,i===v?'#e1ebdb':'#eff1e9');
+      text(c,steps[i],bx+16,155,i===v?colors.green:colors.ink,19);
+      if(i<steps.length-1)arrow(c,bx+93,148,bx+113,148);
+    }
+    text(c,'顺序按课件拆分；保压结束与浇口冻结有关。',39,249,colors.ink,17);
+    const why=['先防止型腔分型面被打开','熔体进入型腔','在浇口可传压时补缩','零件降到适合顶出的温度','开模，把已经成形的件提出'];
+    return steps[v]+'：'+why[v]+'。';
+  },
+  feed(c,v) {
+    text(c,'旋转看切速，平移看工作台进给',30,40);
+    for(let i=0;i<4;i++){const a=i*Math.PI/2;
+      arrow(c,170+50*Math.cos(a),130+50*Math.sin(a),170+70*Math.cos(a),130+70*Math.sin(a),colors.green);
+    }
+    c.beginPath();c.arc(170,130,48,0,2*Math.PI);c.strokeStyle=colors.blue;c.lineWidth=3;c.stroke();
+    text(c,'4 齿',148,136);
+    rect(c,60,210,476,33,colors.light);arrow(c,299,194,518,194);
+    text(c,'工作台走刀',379,181,colors.blue);
+    text(c,'转速 '+v+' rpm；每齿 0.05 mm',290,106,colors.green);
+    text(c,'Vf = '+num(v*.2)+' mm/min',290,142,colors.ink,24);
+    return 'Fz=0.05 mm/tooth，4 齿，工作台进给 '+num(v*.2)+' mm/min。同一有效路径 100 mm，纯切削时间 '+num(100/(v*.2),3)+' min。';
+  },
+  fourier(c,v) {
+    labelAxis(c,48,155,581,35,'时间','相对振幅');
+    const poly=[];
+    for(let i=0;i<=400;i++){
+      const t=i/400*4*Math.PI-.3;
+      let y=0;for(let k=0;k<v;k++){const j=2*k+1;y+=Math.sin(j*t)/j;}
+      poly.push([52+i*1.28,155-73*(4/Math.PI)*y]);
+    }
+    line(c,poly,colors.green,3);
+    text(c,'保留的奇次项数：'+v,66,257,colors.blue,21);
+    text(c,'示意：周期不变，边沿变陡，跳变附近仍有振铃',67,283,colors.ink,15);
+    return '目前用 '+v+' 个奇次谐波作方波逼近。每增加一项，能看到更快的边沿变化。';
+  },
+  ct(c,v) {
+    text(c,'一束 X 射线从左到右穿过均匀材料',26,35);
+    rect(c,234,74,22+v*25,131,colors.light);
+    arrow(c,75,137,227,137,colors.blue);arrow(c,259+v*25,137,540,137,colors.orange);
+    text(c,'I₀',133,114,colors.blue,23);text(c,'I',464,114,colors.orange,23);
+    text(c,'厚度 '+v+' cm',236,171);
+    text(c,'μ = 0.2 cm⁻¹',253,209);
+    text(c,'p = '+num(0.2*v)+'，I/I₀ = '+num(Math.exp(-.2*v),3),37,266,colors.green,23);
+    return '材料厚度 '+v+' cm；射线累积投影 '+num(.2*v)+'，透射强度比例 '+num(Math.exp(-.2*v),3)+'。这一条射线只知道总衰减。';
+  },
+  pore(c,v) {
+    text(c,'同一母材；改变孔隙率',28,36);
+    rect(c,44,70,205,178,colors.green);
+    const cells=[...Array(30)].map((_,i)=>i).sort((a,b)=>(a*17)%31-(b*17)%31);
+    const holes=Math.round(30*v/100);
+    for(let k=0;k<holes;k++){const i=cells[k];rect(c,52+(i%6)*32,78+Math.floor(i/6)*34,30,32,'#fffdf4');}
+    text(c,'白色：空隙（数量近似图）',32,276);
+    const solid=1-v/100;
+    text(c,'孔隙率 = '+v+'%',294,105,colors.blue,22);
+    text(c,'实体分数 = '+num(solid,2),294,145,colors.green,22);
+    text(c,'若 n=2，E/E₀ = '+num(solid**2,3),294,188,colors.ink,19);
+    text(c,'孔是否相通还要看实际几何',283,232,colors.orange,15);
+    return '孔隙率 '+v+'%，相对刚度示例为 '+num(solid**2,3)+'，使用课件平方模型。实际值还依架构与加载方向。';
+  },
+  laser(c,v) {
+    labelAxis(c,63,256,578,22,'横向位置','温升（示意）');
+    const peak=173;
+    const w=1000/v+24;
+    const x0=322;
+    const dat=[];
+    for(let x=64;x<=575;x+=3)dat.push([x,253-peak*Math.exp(-(((x-x0)/w)**2))]);
+    line(c,dat,colors.green,4);
+    const threshold=120,y=253-threshold;
+    line(c,[[68,y],[565,y]],colors.orange,2);
+    text(c,'熔合阈值',450,y-9,colors.orange);
+    const dx=w*Math.sqrt(Math.log(peak/threshold));
+    line(c,[[x0-dx,y],[x0-dx,250]],colors.blue);
+    line(c,[[x0+dx,y],[x0+dx,250]],colors.blue);
+    arrow(c,x0,227,x0+dx,227);
+    text(c,'R',x0+12,216,colors.blue);
+    return '扫描速度 '+v+'（相对刻度）。此图只示意截面较窄时如何读温度阈值；实际宽度须按课件模型或实验计算。全宽=2R。';
+  }
+ };
+ for(const block of document.querySelectorAll('[data-6101-diagram]')){
+    const c=block.querySelector('canvas').getContext('2d');
+    const draw=basics[block.getAttribute('data-6101-diagram')];
+    if(!draw||!c)continue;
+    const slider=block.querySelector('input');
+    const out=block.querySelector('output');
+    const refresh=()=>{
+      c.clearRect(0,0,620,300);
+      rect(c,0,0,620,300,'#fbfcf7');
+      out.textContent=draw(c,slider?Number(slider.value):1);
+    };
+    slider?.addEventListener('input',refresh);refresh();
+ }
+})();
+</script></html>

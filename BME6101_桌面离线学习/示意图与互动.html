@@ -1,0 +1,254 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}body{margin:auto;padding:14px;font:17px/1.7 "Microsoft YaHei",sans-serif}header,article,main{margin:14px 0;padding:clamp(14px,4vw,36px)}a,summary{color:#285d56}summary{cursor:pointer}li{margin:.35rem 0}figure{margin:0}
+body{background:#f6f4ea;color:#203831;max-width:1120px}
+header,main,article,.study-unit{background:#fffdf6;border:1px solid #e8e1d0;border-radius:13px}
+h1,h2,h3{color:#203831}
+.study-unit{padding:clamp(14px,3.2vw,30px);margin:1rem 0}
+.study-links{display:flex;gap:.25rem .6rem;flex-wrap:wrap;margin:.3rem 0}
+.study-links a{display:inline-flex;align-items:center;min-height:42px;padding:.25rem .5rem;color:#285d56}
+.study-nav,.study-unit,article[id],section[id]{scroll-margin-top:80px}
+.study-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:start;gap:clamp(.65rem,2vw,1.3rem)}
+.study-grid>*{min-width:0;overflow-wrap:anywhere}
+.study-grid figure{margin:0}
+.study-grid img{display:block;width:100%;height:auto;border-radius:.45rem;border:1px solid #e1e3d5}
+.study-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem}
+.study-meta label{display:flex;align-items:center;min-height:40px;gap:.45rem;font-size:.9em}
+.study-card{background:#f5f2e6;border-radius:.55rem;padding:.7rem .9rem;margin:.65rem 0}
+.study-wrong{border-left:3px solid #b39b59;background:#fbf4db}
+.study-exam{border-left:3px solid #719984;background:#eef3e7}
+.study-grid .read h3:first-child{margin-top:0}
+.study-grid .read h3,.study-unit h3{font-size:1.02em}
+.study-answer{margin:.65rem 0;padding:.5rem .7rem;background:#f3f4e9;border-radius:.45rem}
+.study-terms dt{font-weight:650;margin-top:.35rem}
+.study-terms dd{margin-left:0;padding-bottom:.2rem}
+.study-details{background:#f3f4ec;border-radius:.45rem}
+.study-glossary input{width:min(100%,36rem);display:block;padding:.5rem;border-radius:.4rem;font:inherit;border:1px solid #9ba897}
+.study-lead{max-width:75ch}
+.study-page-nav{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin-top:.8rem}
+.study-diagram{margin:.65rem 0;background:#f6f7ef;border:1px solid #dce4d4;border-radius:.65rem;padding:.7rem}
+.study-diagram canvas{width:100%;height:auto;display:block;margin:.45rem 0}
+.study-diagram input{display:block;width:min(100%,35rem);margin:.4rem 0}
+.study-diagram output{display:block;color:#2c5045;min-height:1.35em;font-size:.89em}
+.study-diagram figcaption{font-size:.89em}
+.hw-study{padding:1rem 0;border-top:1px solid #e4decf}
+.study-question{scroll-margin-top:80px}
+.study-wide{max-width:80ch}
+@media(min-width:960px){.study-grid>.study-source{position:sticky;top:74px}}
+@media(max-width:900px){.study-grid{grid-template-columns:1fr}body{padding:8px}}
+</style><meta name="study-revision" content="bme6101-foundations-v1"><title>BME6101 · 示意图与互动</title><header><nav class="study-links"><a href="%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html">回 BME6101 目录</a><a href="../index.html">回 SEMA 首页</a></nav><h1>BME6101 · 示意图与互动</h1></header><article><p>带刻度的控件可直接滑动；图下方写出数值或物理解释。所有图用于理解模型。</p><nav class="study-links"><a href="#diagram-units">为什么面积换算要平方</a><a href="#diagram-stress">同力，不同截面积</a><a href="#diagram-curve">在曲线上画偏移屈服线</a><a href="#diagram-thermal">自由热胀与完全固定</a><a href="#diagram-flow">层流剖面和管半径</a><a href="#diagram-material">温度与链段活动概念图</a><a href="#diagram-ashby">同斜率材料指数线</a><a href="#diagram-process">注塑机一轮怎样走</a><a href="#diagram-feed">刀齿转动和工作台走刀</a><a href="#diagram-fourier">叠加谐波让边缘变陡</a><a href="#diagram-ct">一束 X 射线的路径积分</a><a href="#diagram-pore">孔隙率怎样带进刚度模型</a><a href="#diagram-laser">熔合阈值与全宽 2R</a></nav></article><article id="diagram-units"><h2>为什么面积换算要平方</h2><figure class="study-diagram" data-6101-diagram="units"><figcaption><strong>为什么面积换算要平方</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="为什么面积换算要平方">为什么面积换算要平方</canvas><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-stress"><h2>同力，不同截面积</h2><figure class="study-diagram" data-6101-diagram="stress"><figcaption><strong>同力，不同截面积</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="同力，不同截面积">同力，不同截面积</canvas><label>原始截面积（mm²）<input type="range" min="10" max="50" step="5" value="20"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-curve"><h2>在曲线上画偏移屈服线</h2><figure class="study-diagram" data-6101-diagram="curve"><figcaption><strong>在曲线上画偏移屈服线</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="在曲线上画偏移屈服线">在曲线上画偏移屈服线</canvas><label>示意偏移量（相对刻度）<input type="range" min="1" max="4" step="1" value="2"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-thermal"><h2>自由热胀与完全固定</h2><figure class="study-diagram" data-6101-diagram="thermal"><figcaption><strong>自由热胀与完全固定</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="自由热胀与完全固定">自由热胀与完全固定</canvas><label>升温（K）<input type="range" min="0" max="50" step="5" value="20"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-flow"><h2>层流剖面和管半径</h2><figure class="study-diagram" data-6101-diagram="flow"><figcaption><strong>层流剖面和管半径</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="层流剖面和管半径">层流剖面和管半径</canvas><label>圆管半径（mm）<input type="range" min="0.5" max="2.5" step="0.25" value="1"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-material"><h2>温度与链段活动概念图</h2><figure class="study-diagram" data-6101-diagram="material"><figcaption><strong>温度与链段活动概念图</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="温度与链段活动概念图">温度与链段活动概念图</canvas><label>状态 0 较冷、1 过 Tg、2 晶区已熔<input type="range" min="0" max="2" step="1" value="1"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-ashby"><h2>同斜率材料指数线</h2><figure class="study-diagram" data-6101-diagram="ashby"><figcaption><strong>同斜率材料指数线</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="同斜率材料指数线">同斜率材料指数线</canvas><label>示意等指标线位移<input type="range" min="1" max="25" step="1" value="10"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-process"><h2>注塑机一轮怎样走</h2><figure class="study-diagram" data-6101-diagram="process"><figcaption><strong>注塑机一轮怎样走</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="注塑机一轮怎样走">注塑机一轮怎样走</canvas><label>夹紧（0）、充模（1）、保压（2）、冷却（3）、顶出（4）<input type="range" min="0" max="4" step="1" value="1"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-feed"><h2>刀齿转动和工作台走刀</h2><figure class="study-diagram" data-6101-diagram="feed"><figcaption><strong>刀齿转动和工作台走刀</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="刀齿转动和工作台走刀">刀齿转动和工作台走刀</canvas><label>主轴转速（rpm）<input type="range" min="400" max="2000" step="100" value="1000"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-fourier"><h2>叠加谐波让边缘变陡</h2><figure class="study-diagram" data-6101-diagram="fourier"><figcaption><strong>叠加谐波让边缘变陡</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="叠加谐波让边缘变陡">叠加谐波让边缘变陡</canvas><label>保留的奇次项数<input type="range" min="1" max="12" step="1" value="3"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-ct"><h2>一束 X 射线的路径积分</h2><figure class="study-diagram" data-6101-diagram="ct"><figcaption><strong>一束 X 射线的路径积分</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="一束 X 射线的路径积分">一束 X 射线的路径积分</canvas><label>均匀材料厚度（cm）<input type="range" min="1" max="7" step="1" value="3"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-pore"><h2>孔隙率怎样带进刚度模型</h2><figure class="study-diagram" data-6101-diagram="pore"><figcaption><strong>孔隙率怎样带进刚度模型</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="孔隙率怎样带进刚度模型">孔隙率怎样带进刚度模型</canvas><label>孔隙率（%）<input type="range" min="10" max="90" step="5" value="60"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><article id="diagram-laser"><h2>熔合阈值与全宽 2R</h2><figure class="study-diagram" data-6101-diagram="laser"><figcaption><strong>熔合阈值与全宽 2R</strong> · 教学示意</figcaption><canvas width="620" height="300" role="img" aria-label="熔合阈值与全宽 2R">熔合阈值与全宽 2R</canvas><label>相对扫描速度（示意刻度）<input type="range" min="8" max="33" step="1" value="14"></label><output aria-live="polite">可用本节文字与算式阅读图中的关系。</output></figure></article><script>(() => {
+ const colors={ink:'#243c36',green:'#2e766b',orange:'#a84a18',blue:'#285d89',grid:'#dfe6dd',light:'#e9f0e4'};
+ const line=(c,xy,color=colors.ink,width=2)=>{
+  c.beginPath();c.strokeStyle=color;c.lineWidth=width;
+  xy.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();
+ };
+ const text=(c,t,x,y,color=colors.ink,size=17)=>{
+  c.fillStyle=color;c.font=size+'px Microsoft YaHei, sans-serif';c.fillText(t,x,y);
+ };
+ const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ const arrow=(c,x,y,u,v,color=colors.blue)=>{
+  line(c,[[x,y],[u,v]],color,2.8);
+  const a=Math.atan2(v-y,u-x);
+  line(c,[[u-10*Math.cos(a-.55),v-10*Math.sin(a-.55)],[u,v],[u-10*Math.cos(a+.55),v-10*Math.sin(a+.55)]],color,2.8);
+ };
+ const labelAxis=(c,x,y,X,Y,lx,ly)=>{
+  arrow(c,x,y,X,y,colors.ink);arrow(c,x,y,x,Y,colors.ink);
+  text(c,lx,X-100,y+24);text(c,ly,x+9,Y+10);
+ };
+ const num=(v,d=2)=>Number(v.toFixed(d));
+ const basics={
+  units(c,v) {
+    text(c,'毫米到米：长度的比例',34,39);
+    text(c,'1 mm',41,106,colors.blue,21);arrow(c,154,98,285,98);text(c,'10⁻³ m',316,106,colors.green,21);
+    text(c,'横、竖都要变：面积倍率是两次相乘',34,159);
+    rect(c,68,181,77,77,colors.light);line(c,[[68,181],[145,181],[145,258],[68,258],[68,181]],colors.green);
+    text(c,'1 mm²',76,228);arrow(c,174,218,285,218);
+    text(c,'10⁻⁶ m²',316,228,colors.green,21);text(c,'因此 N/mm² = MPa',311,267,colors.blue);
+    return '同一个截面积用 m² 表示时，长度的 10⁻³ 需要平方。';
+  },
+  stress(c,v) {
+    const force=1000, L0=50,E=25000, sigma=force/v, eps=sigma/E, elong=L0*eps;
+    text(c,'同样施力，比较不同截面积',33,31);
+    const ht=13+v*1.35;
+    rect(c,145,103-ht/2,300,ht,colors.light);
+    line(c,[[145,103-ht/2],[445,103-ht/2],[445,103+ht/2],[145,103+ht/2],[145,103-ht/2]],colors.green);
+    arrow(c,145,103,84,103);arrow(c,445,103,506,103);
+    text(c,'1000 N',62,75);text(c,'1000 N',482,75);
+    text(c,'面积 '+v+' mm²',238,104,colors.ink,15);
+    text(c,'同材同长；E = 25 GPa（线弹性示例）',37,197);
+    text(c,'应力 F/A₀ = '+num(sigma)+' MPa',38,239,colors.blue,23);
+    text(c,'伸长 FL₀/(EA₀) = '+num(elong,3)+' mm',38,277,colors.green,22);
+    return '截面积 '+v+' mm²，应力 '+num(sigma)+' MPa，伸长 '+num(elong,3)+' mm。拉力相同，面积减小，应力和伸长都增加。';
+  },
+  curve(c,v) {
+    const ox=66, oy=257;
+    labelAxis(c,ox,oy,574,27,'工程应变 ε','工程应力 σ');
+    const shape=[[ox,oy],[121,155],[184,140],[228,130],[335,81],[411,61],[482,106]];
+    line(c,shape,colors.green,4);
+    const shift=Math.round(v*24);
+    const offset=x=>oy-(x-ox-shift)*102/55;
+    line(c,[[ox+shift,oy],[160+shift,offset(160+shift)]],colors.orange,2.4);
+    for(let k=1;k<shape.length;k++){
+      const [ax,ay]=shape[k-1], [bx,by]=shape[k];
+      const a=ay-offset(ax), b=by-offset(bx);
+      if(a<=0&&b>=0&&a!==b){
+        const f=-a/(b-a), x=ax+f*(bx-ax), y=ay+f*(by-ay);
+        c.beginPath();c.fillStyle=colors.orange;c.arc(x,y,5,0,2*Math.PI);c.fill();
+        break;
+      }
+    }
+    text(c,'初段斜率 E',113,91,colors.green);text(c,'UTS：最高点',383,42,colors.green);
+    text(c,'偏移线',166+shift/2,122,colors.orange);text(c,'断裂',485,105);
+    text(c,'偏移从这里起',75+shift,244,colors.orange,15);
+    return '示意曲线。橙线与绿色初始弹性段平行，横轴平移后再找和实验曲线的交点。考试常用 0.2%＝0.002；图形夸大以方便观察。';
+  },
+  thermal(c,v) {
+    text(c,'同样升温，两种轴向边界',35,35);
+    text(c,'自由伸长',39,82,colors.green);
+    rect(c,176,64,196+v*2,25,colors.light);
+    arrow(c,365,111,431+v*1.1,111);
+    text(c,'L 增加，σ≈0',40,121);
+    text(c,'两端固定',41,185,colors.orange);
+    rect(c,165,157,12,73,colors.ink);rect(c,423,157,12,73,colors.ink);
+    rect(c,177,175,246,24,colors.light);
+    arrow(c,142,187,177,187,colors.orange);arrow(c,460,187,421,187,colors.orange);
+    text(c,'总应变 = 0，σ = −EαΔT',40,260,colors.orange,22);
+    return '示例升温 '+v+' K。若 E=100 GPa、α=10⁻⁵/K，固定时 σ='+(-v)+' MPa，自由杆只产生热伸长。';
+  },
+  flow(c,v) {
+    const R=v,y=143,rpx=55+v*13;
+    text(c,'管道轴向剖面与相对速度',25,31);
+    line(c,[[80,y-rpx],[541,y-rpx]],colors.ink);
+    line(c,[[80,y+rpx],[541,y+rpx]],colors.ink);
+    line(c,[[80,y],[541,y]],colors.grid);
+    for(let k=-5;k<=5;k++){const kf=k/5;const len=24+185*(1-kf*kf);
+      if(Math.abs(k)<5)arrow(c,203,y+kf*rpx,203+len,y+kf*rpx);
+      else text(c,'u=0',208,y+kf*rpx+(k<0?19:-8),colors.ink,14);
+    }
+    text(c,'中心最快',400,y-14,colors.blue);
+    text(c,'Q / Q₁ = '+num(R**4)+'（R₁ = 1 mm）',40,278,colors.green,21);
+    return '半径 '+R+' mm，同压差、黏度与管长下，相对 1 mm 半径的流量为 '+num(R**4)+' 倍。箭头只显示速度剖面形状。';
+  },
+  ashby(c,v) {
+    labelAxis(c,77,244,571,38,'log ρ','log E');
+    for(let i=0;i<3;i++){
+      const f=23*i+v;
+      line(c,[[126,234-f],[488,75-f]],i===1?colors.orange:colors.grid,2.8);
+    }
+    const dot=(x,y,color,t)=>{c.beginPath();c.fillStyle=color;c.arc(x,y,7,0,2*Math.PI);c.fill();text(c,t,x+12,y-8,color);};
+    dot(201,137,colors.green,'A');dot(414,112,colors.blue,'B');
+    text(c,'同一斜率的示意线：log E = log ρ + log M',108,281,colors.ink,15);
+    return '该图使用 M=E/ρ 的拉杆刚度例。平移等指标线表示找更大的截距；实际选材仍须先满足约束。';
+  },
+  material(c,v) {
+    text(c,'同一种聚合物，改变温度可改变链段活动',28,38);
+    const warm=v>=1, labels=['较冷：段运动受限','较暖：非晶段更易运动','熔点以上：晶区失去有序结构'];
+    for(let i=0;i<3;i++){
+      const bx=39+193*i;
+      rect(c,bx,72,176,135,i===v?'#e0ebda':'#edf1e9');
+      for(let j=0;j<3;j++){
+        const y=100+j*35;
+        const pts=i===0?[[bx+12,y],[bx+48,y],[bx+92,y],[bx+150,y]]:
+          [[bx+11,y],[bx+45,y+(i===1?10:17)],[bx+69,y-9],[bx+119,y+8],[bx+160,y-7]];
+        line(c,pts,i===v?colors.green:colors.grid,2.8);
+      }
+      text(c,labels[i],bx,231,i===v?colors.orange:colors.ink,13);
+    }
+    text(c,warm?'先问是哪一类结构在变，再读热分析曲线。':'温度变化不代表所有聚合物在同一点熔融。',38,275,colors.ink,16);
+    return labels[v]+'。模型是非晶段活动与晶区有序性的教学对照，没有指定具体材料温度。';
+  },
+  process(c,v) {
+    const steps=['夹紧','充模','保压','冷却','顶出'];
+    text(c,'注塑周期图',35,38);
+    for(let i=0;i<steps.length;i++){
+      const bx=34+117*i;
+      rect(c,bx,113,93,73,i===v?'#e1ebdb':'#eff1e9');
+      text(c,steps[i],bx+16,155,i===v?colors.green:colors.ink,19);
+      if(i<steps.length-1)arrow(c,bx+93,148,bx+113,148);
+    }
+    text(c,'顺序按课件拆分；保压结束与浇口冻结有关。',39,249,colors.ink,17);
+    const why=['先防止型腔分型面被打开','熔体进入型腔','在浇口可传压时补缩','零件降到适合顶出的温度','开模，把已经成形的件提出'];
+    return steps[v]+'：'+why[v]+'。';
+  },
+  feed(c,v) {
+    text(c,'旋转看切速，平移看工作台进给',30,40);
+    for(let i=0;i<4;i++){const a=i*Math.PI/2;
+      arrow(c,170+50*Math.cos(a),130+50*Math.sin(a),170+70*Math.cos(a),130+70*Math.sin(a),colors.green);
+    }
+    c.beginPath();c.arc(170,130,48,0,2*Math.PI);c.strokeStyle=colors.blue;c.lineWidth=3;c.stroke();
+    text(c,'4 齿',148,136);
+    rect(c,60,210,476,33,colors.light);arrow(c,299,194,518,194);
+    text(c,'工作台走刀',379,181,colors.blue);
+    text(c,'转速 '+v+' rpm；每齿 0.05 mm',290,106,colors.green);
+    text(c,'Vf = '+num(v*.2)+' mm/min',290,142,colors.ink,24);
+    return 'Fz=0.05 mm/tooth，4 齿，工作台进给 '+num(v*.2)+' mm/min。同一有效路径 100 mm，纯切削时间 '+num(100/(v*.2),3)+' min。';
+  },
+  fourier(c,v) {
+    labelAxis(c,48,155,581,35,'时间','相对振幅');
+    const poly=[];
+    for(let i=0;i<=400;i++){
+      const t=i/400*4*Math.PI-.3;
+      let y=0;for(let k=0;k<v;k++){const j=2*k+1;y+=Math.sin(j*t)/j;}
+      poly.push([52+i*1.28,155-73*(4/Math.PI)*y]);
+    }
+    line(c,poly,colors.green,3);
+    text(c,'保留的奇次项数：'+v,66,257,colors.blue,21);
+    text(c,'示意：周期不变，边沿变陡，跳变附近仍有振铃',67,283,colors.ink,15);
+    return '目前用 '+v+' 个奇次谐波作方波逼近。每增加一项，能看到更快的边沿变化。';
+  },
+  ct(c,v) {
+    text(c,'一束 X 射线从左到右穿过均匀材料',26,35);
+    rect(c,234,74,22+v*25,131,colors.light);
+    arrow(c,75,137,227,137,colors.blue);arrow(c,259+v*25,137,540,137,colors.orange);
+    text(c,'I₀',133,114,colors.blue,23);text(c,'I',464,114,colors.orange,23);
+    text(c,'厚度 '+v+' cm',236,171);
+    text(c,'μ = 0.2 cm⁻¹',253,209);
+    text(c,'p = '+num(0.2*v)+'，I/I₀ = '+num(Math.exp(-.2*v),3),37,266,colors.green,23);
+    return '材料厚度 '+v+' cm；射线累积投影 '+num(.2*v)+'，透射强度比例 '+num(Math.exp(-.2*v),3)+'。这一条射线只知道总衰减。';
+  },
+  pore(c,v) {
+    text(c,'同一母材；改变孔隙率',28,36);
+    rect(c,44,70,205,178,colors.green);
+    const cells=[...Array(30)].map((_,i)=>i).sort((a,b)=>(a*17)%31-(b*17)%31);
+    const holes=Math.round(30*v/100);
+    for(let k=0;k<holes;k++){const i=cells[k];rect(c,52+(i%6)*32,78+Math.floor(i/6)*34,30,32,'#fffdf4');}
+    text(c,'白色：空隙（数量近似图）',32,276);
+    const solid=1-v/100;
+    text(c,'孔隙率 = '+v+'%',294,105,colors.blue,22);
+    text(c,'实体分数 = '+num(solid,2),294,145,colors.green,22);
+    text(c,'若 n=2，E/E₀ = '+num(solid**2,3),294,188,colors.ink,19);
+    text(c,'孔是否相通还要看实际几何',283,232,colors.orange,15);
+    return '孔隙率 '+v+'%，相对刚度示例为 '+num(solid**2,3)+'，使用课件平方模型。实际值还依架构与加载方向。';
+  },
+  laser(c,v) {
+    labelAxis(c,63,256,578,22,'横向位置','温升（示意）');
+    const peak=173;
+    const w=1000/v+24;
+    const x0=322;
+    const dat=[];
+    for(let x=64;x<=575;x+=3)dat.push([x,253-peak*Math.exp(-(((x-x0)/w)**2))]);
+    line(c,dat,colors.green,4);
+    const threshold=120,y=253-threshold;
+    line(c,[[68,y],[565,y]],colors.orange,2);
+    text(c,'熔合阈值',450,y-9,colors.orange);
+    const dx=w*Math.sqrt(Math.log(peak/threshold));
+    line(c,[[x0-dx,y],[x0-dx,250]],colors.blue);
+    line(c,[[x0+dx,y],[x0+dx,250]],colors.blue);
+    arrow(c,x0,227,x0+dx,227);
+    text(c,'R',x0+12,216,colors.blue);
+    return '扫描速度 '+v+'（相对刻度）。此图只示意截面较窄时如何读温度阈值；实际宽度须按课件模型或实验计算。全宽=2R。';
+  }
+ };
+ for(const block of document.querySelectorAll('[data-6101-diagram]')){
+    const c=block.querySelector('canvas').getContext('2d');
+    const draw=basics[block.getAttribute('data-6101-diagram')];
+    if(!draw||!c)continue;
+    const slider=block.querySelector('input');
+    const out=block.querySelector('output');
+    const refresh=()=>{
+      c.clearRect(0,0,620,300);
+      rect(c,0,0,620,300,'#fbfcf7');
+      out.textContent=draw(c,slider?Number(slider.value):1);
+    };
+    slider?.addEventListener('input',refresh);refresh();
+ }
+})();
+</script></html>
