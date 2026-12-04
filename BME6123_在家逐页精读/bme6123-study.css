@@ -47,3 +47,7 @@
  .study-materials td{display:grid;grid-template-columns:3.75rem minmax(0,1fr);gap:.45rem}
  .study-materials td::before{content:attr(data-col);font-weight:650;color:#496154}
 }
+.study-concepts .study-concept-term-en{display:block;color:#4b6457;font-size:.88em;font-weight:600;line-height:1.35;margin-top:.16rem}
+.study-concepts dd.study-concept-en{padding-top:.42rem;margin-top:.42rem;border-top:1px solid #dfe4d5;color:#344a40;font-size:.93em;line-height:1.55}
+body:has(#hw-english:checked) .study-concept-zh{display:none}
+body:has(#hw-english:checked) .study-concepts dd.study-concept-en{margin-top:.25rem;padding-top:0;border:0}
