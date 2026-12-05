@@ -75,7 +75,12 @@ body:has(.study6145-body){max-width:1260px}
 .study6145-body .photo-index a {display:inline-flex;min-height:42px;align-items:center;margin-right:.65rem}
 .study6145-body .supplement {margin:.8rem 0}
 .study6145-body .supplement>summary {cursor:pointer;font-weight:650}
-</style><title>BME6145 逐句读原课</title><div id="sema-top" aria-hidden="true"></div><nav class="sema-mobile-nav" aria-label="手机快捷导航"><a href="../../index.html">SEMA 首页</a><a href="#sema-top">页首</a></nav><div class="study6145-body"><header class="hero"><a href="../../index.html">回 SEMA 首页</a><h1>BME6145 期末复习</h1>
+</style><style>
+.sema-entry-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#11234e;color:#eff9ff;border-left:5px solid #63def4;padding:5px 12px;margin:0 0 14px;font:700 15px/1.3 system-ui,'Microsoft YaHei',sans-serif}
+.sema-entry-strip a{display:inline-flex;align-items:center;min-height:44px;color:#b1f5ff;font-weight:780;text-decoration:underline;text-underline-offset:.18em}
+.sema-entry-strip a:focus-visible{outline:2px solid #d3f5fe;outline-offset:3px}
+.sema-entry-strip strong{color:#fff;font:800 14px/1.2 Arial,sans-serif;letter-spacing:.08em}
+</style><title>BME6145 逐句读原课</title><div id="sema-top" aria-hidden="true"></div><nav class="sema-mobile-nav" aria-label="手机快捷导航"><a href="#sema-top">页首</a></nav><div class="study6145-body"><nav class="sema-entry-strip" aria-label="课程导航"><a href="../../index.html">← 回 SEMA 首页</a><strong>BME6145</strong></nav><header class="hero"><h1>BME6145 期末复习</h1>
 <p>按专题读原理，再看一张原图、对照这张的解题步骤。课堂照片可以按编号直接定位，逐页课件可按讲次打开。</p>
 <nav class="quick" aria-label="按专题学习"><a href="#nn">神经网络 · 先逐行乘，再做激活</a><a href="#fuzzy">模糊逻辑 · 隶属度、规则与重心</a><a href="#anneal">模拟退火 · 判方向，再算接受概率</a><a href="#ga">遗传算法 · 母代、交叉、变异分别做</a><a href="#cnn">CNN · 卷积一格、池化一格</a><a href="#swarm">群体智能 · 蚁群先算分，再除总分</a></nav><nav class="jump-links"><a href="#lectures">逐页课件</a><a href="%E7%85%A7%E7%89%87.html">98 张课堂照片逐张解答</a><a href="#numerics">数值核算表</a><a href="#extras">作业和原资料</a></nav></header><article class="study-nav priority" id="nn"><h2>神经网络 · 先逐行乘，再做激活 <span class="tag">必背公式</span></h2>
 <h3>为什么这样做</h3><p>把权重表的每一行看成一张独立评分表。三项输入用两张评分表，所以先得到两个 z。</p><p>偏置是每张评分表的起始分，所有乘积加起来之后只加一次。</p><p>激活是把 z 交给事先指定的转换器。sigmoid、tanh、ReLU 用的是不同规则；下一层要读 a，不能回到最初的 x。</p><h3>公式和符号</h3><p class="study-formula">zⱼ = ∑ᵢ wⱼᵢxᵢ + bⱼ；aⱼ = f(zⱼ)；sigmoid(z) = 1/(1+e^(−z))；ReLU(z) = max(0,z)。</p><p>x 是按顺序摆好的输入；同一行 w 是一个神经元的权重，b 是该神经元的偏置。z 是激活前，a 是激活后。</p>
