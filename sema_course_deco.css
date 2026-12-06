@@ -1,0 +1,90 @@
+/* SEMA course pages: the study dashboard's palette, tuned for long reading. */
+html{color-scheme:dark;--sema-page:#1a2332;--sema-panel:#1e2d3d;--sema-deep:#162435;--sema-nav:#253b58;--sema-gold:#c69738;--sema-copper:#9c8048;--sema-bright:#f1ce83;--sema-ink:#e8dcc8;--sema-muted:#a8b7c8;--sema-line:#c697386b;--sema-serif:"Cinzel","Noto Serif SC","Songti SC","SimSun",serif}
+html:has(.sema-course-home){background:var(--sema-page);scroll-padding-top:68px;scrollbar-color:#a4854b var(--sema-deep)}
+html body:has(>.sema-course-home){color:var(--sema-ink);background:radial-gradient(ellipse at 100% 0,#253b58 0,transparent 36rem),var(--sema-page);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;max-width:1280px;margin-inline:auto;padding-inline:clamp(12px,3vw,36px)}
+body>.sema-course-home{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin:0 auto 14px;padding:5px 9px;border:0;border-bottom:4px double var(--sema-gold);border-radius:0;background:#21344c;color:var(--sema-ink);max-width:1120px}
+body>.sema-course-home a{font-weight:650;font-size:.88rem;line-height:1.35;display:inline-flex;align-items:center;min-height:40px;padding:3px 8px;color:var(--sema-bright);text-decoration:none}
+body>.sema-course-home a:last-child{margin-left:auto}body>.sema-course-home strong{font-family:var(--sema-serif);letter-spacing:.09em;color:var(--sema-bright);margin-right:auto}
+body:has(>.sema-course-home)>.sema-mobile-nav{position:static;border-radius:0}
+body:has(>.sema-course-home) :where(.study-links,.study-page-nav,nav:not(.sema-course-home)){gap:.4rem .7rem}
+body:has(>.sema-course-home) :is(header,main,article,section,.card,.task,.study-unit,.breaks>div,.hw-slide,.hw-end){
+ background-color:var(--sema-panel);color:var(--sema-ink);border-color:var(--sema-line);border-radius:3px
+}
+body:has(>.sema-course-home) :is(header,article,.card,.task,.study-unit,.hw-slide,.hw-end){box-shadow:0 4px 14px #0b111c40}
+body:has(>.sema-course-home) header,body:has(>.sema-course-home)>h1{
+ position:relative;isolation:isolate;border:1px solid var(--sema-gold);
+ box-shadow:inset 0 0 0 3px #192836,inset 0 0 0 4px #c6973859;
+ background:linear-gradient(112deg,#192736 27%,#253b58 85%)
+}
+body:has(>.sema-course-home)>h1{padding:clamp(16px,4vw,38px);margin-block:14px 22px}
+body:has(>.sema-course-home) header::after{
+ content:"";position:absolute;z-index:-1;inset:4px;pointer-events:none;
+ background:repeating-conic-gradient(from 240deg at 94% 100%,#c697384d 0 .25deg,transparent .35deg 11deg);
+ mask-image:linear-gradient(90deg,transparent 38%,#000)
+}
+body:has(>.sema-course-home) :is(h1,h2,h3,h4){color:var(--sema-bright);font-family:var(--sema-serif);line-height:1.35}
+body:has(>.sema-course-home) h1{color:var(--sema-ink);text-wrap:balance}
+body:has(>.sema-course-home) :is(a,summary){color:var(--sema-bright);text-underline-offset:.19em}
+body:has(>.sema-course-home) :is(a,summary,button,input,select):focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
+body:has(>.sema-course-home) :is(nav:not(.sema-course-home) a,button){text-decoration:none;color:var(--sema-bright);background:#253b58;border:1px solid var(--sema-line);border-radius:2px;padding:.34rem .55rem;display:inline-flex;align-items:center;min-height:38px;transition:background .3s ease,color .3s ease,border-color .3s ease}
+body:has(>.sema-course-home) :is(nav a,button):hover{border-color:var(--sema-bright);background:#314963}
+body:has(>.sema-course-home) :is(nav a,button):active{background:var(--sema-bright);color:#192536}
+body:has(>.sema-course-home) :is(.sub,.small,.quiet,.tags,.muted,.meta,figcaption,header p){color:var(--sema-muted)}
+body:has(>.sema-course-home) :is(.notes,.en,.dual,.study-note,.study-card,.study-answer,.study-details,details,.study-wrong,.study-exam,blockquote,.tag,pre,.task,form){
+ background:#213247;color:var(--sema-ink);border-color:var(--sema-line);border-radius:2px
+}
+body:has(>.sema-course-home) :is(.study-wrong,.study-exam,.notes,.en){border:1px solid var(--sema-line)}
+body:has(>.sema-course-home) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+ color:var(--sema-ink);background:var(--sema-deep);border:1px solid var(--sema-line)
+}
+body:has(>.sema-course-home) input::placeholder,body:has(>.sema-course-home) textarea::placeholder{color:var(--sema-muted)}
+body:has(>.sema-course-home) input:where([type=checkbox],[type=radio]){accent-color:var(--sema-gold)}
+body:has(>.sema-course-home) :is(td,th){border-color:#718097;color:var(--sema-ink);background:#1e2d3d}
+body:has(>.sema-course-home) th{color:var(--sema-bright);background:#2b415a}
+body:has(>.sema-course-home) th a{color:var(--sema-bright)}
+body:has(>.sema-course-home) img{border-color:var(--sema-line)}
+body:has(>.sema-course-home) :where(figure img,.study-source img,.hw-pair img){background:#fff}
+body:has(>.sema-course-home) .sema-return:focus{outline-offset:0}
+body:has(>.sema-course-home) .sema-ink-fab{background:#26394a;color:var(--sema-bright);border-color:var(--sema-gold)}
+body:has(>.sema-course-home) .sema-title-divider{display:flex;align-items:center;gap:10px;color:var(--sema-bright);font-size:.54rem;margin:12px 0 8px}
+.sema-title-divider::before,.sema-title-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c6973826,var(--sema-gold))}
+.sema-title-divider::after{transform:scaleX(-1)}
+/* BME5110: source figure beside its explanation, with matching anchors. */
+.sema5110-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start}
+.sema5110-pair>*,.sema5110-route>*{min-width:0}
+.sema5110-pair figure{margin:0}.sema5110-pair img{width:100%;height:auto;max-width:100%}
+.sema5110-read{max-width:72ch}.sema5110-read .notes{margin-block:.3rem .55rem}
+.sema5110-read h3{font-size:1.04rem;margin:.65rem 0 .23rem}
+.sema5110-read h3:first-child{margin-top:0}.sema5110-page-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
+.sema5110-page-title label{font-size:.86rem;font-family:"Noto Sans SC",sans-serif;min-height:34px;display:inline-flex;align-items:center;gap:5px}
+.sema5110-prereq dl{margin-block:12px}.sema5110-prereq dt{font-weight:700;color:var(--sema-bright);margin-top:.8rem}.sema5110-prereq dd{margin:2px 0 0;max-width:75ch}
+.sema5110-route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.sema5110-route li{margin-block:.3rem}
+.sema5110-example li{margin-block:.4rem}
+.sema5110-prereq{scroll-margin-top:62px}
+body:has(>.sema-course-home) .sema5110-jump{position:static;max-width:100%;flex-wrap:wrap}
+#page-number{max-width:86px}
+@media(max-width:767px){
+ body>.sema-course-home{margin-inline:0}
+ .sema5110-pair,.sema5110-route{grid-template-columns:minmax(0,1fr)}
+ .sema5110-read{max-width:none}
+ body:has(>.sema-course-home) :is(article,section){max-width:100%;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){body:has(>.sema-course-home) *{scroll-behavior:auto!important;transition:none!important}}
+@media print{
+ html:has(.sema-course-home){color-scheme:light;background:white}
+ body:has(>.sema-course-home),body:has(>.sema-course-home) *{background-color:white!important;color:#151515!important;box-shadow:none!important}
+ .sema-course-home,body:has(>.sema-course-home) header::after,.sema-title-divider{display:none!important}
+ body:has(>.sema-course-home) :is(header,article,section){background-image:none}
+ .sema5110-pair{display:block}
+}
+/* Legacy page palettes are overridden only on course pages. */
+html:root:has(.sema-course-home){color-scheme:dark;--ink:#e8dcc8;--muted:#a8b7c8;--surface:#1e2d3d;--bg:#1a2332;--line:#c697386b;--link:#f1ce83;--yellow:#253b58;--green:#213247;--blue:#213247;--rose:#382c32}
+html:root body:has(>.sema-course-home) :is(details summary,.prompt,.used){color:var(--sema-bright)}
+html:root body:has(>.sema-course-home) :is(.answer,.key,.note){background:#213247;color:var(--sema-ink)}
+html:root body:has(>.sema-course-home) .sema-image-bar{background:#213247;color:var(--sema-ink)}
+html:root body:has(>.sema-course-home) .sema-image-viewport{background:#e8e2d5}
+html:root body:has(>.sema-course-home) .sema-local-only{color:var(--sema-muted)}
+.sema5110-topic{margin:-2px 0 14px;padding:0 0 12px;border-bottom:1px solid var(--sema-line)}
+.sema5110-topic h3{margin:.15rem 0 .35rem}.sema5110-topic p{margin:.25rem 0 0;max-width:75ch}
+@media print{html:root body:has(>.sema-course-home) :is(details summary,.prompt,.used,.answer,.key,.note){color:#151515;background:white}}
