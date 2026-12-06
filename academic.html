@@ -374,20 +374,8 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 }
 
 </style>
-<!-- SEMA character icon -->
-<link rel="icon" type="image/png" sizes="64x64" href="sema-icon/ryoma-icon.png">
-<link rel="apple-touch-icon" href="sema-icon/ryoma-icon.png">
-<style>
- .wordmark .ryoma-mark{display:block;flex:none;width:42px;height:42px;object-fit:contain;image-rendering:pixelated}
- .wordmark .ryoma-still{display:none}
- @media(prefers-reduced-motion:reduce){
-  .wordmark .ryoma-motion{display:none}
-  .wordmark .ryoma-still{display:block}
- }
-</style>
-<!-- /SEMA character icon -->
 </head><body><main>
-<header class="topbar"><a class="wordmark" href="index.html"><img class="ryoma-mark ryoma-motion" src="sema-icon/ryoma-study.gif" width="42" height="42" alt=""><img class="ryoma-mark ryoma-still" src="sema-icon/ryoma-icon.png" width="42" height="42" alt=""><span class="wordmark-en">SEMA</span><span>工作台</span></a><nav class="workspace-switch" aria-label="工作台"><a href="index.html">学习工作台</a><a href="academic.html" aria-current="page">学术工作台</a></nav></header>
+<header class="topbar"><a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span><span class="wordmark-en">SEMA</span><span>工作台</span></a><nav class="workspace-switch" aria-label="工作台"><a href="index.html">学习工作台</a><a href="academic.html" aria-current="page">学术工作台</a></nav></header>
 <div class="academic-overview">
 <section class="academic-intro" aria-labelledby="academic-heading"><h1 id="academic-heading">学术工作台</h1><p>生物医学工程 · 从追踪文献到记下自己的研究想法。</p><a class="academic-button primary" href="http://127.0.0.1:8765/">打开电脑本机版</a><p class="small" style="margin-top:.65rem">完整工具在运行学术服务的电脑上打开。手机可在本页计时、写简记和访问期刊。</p></section>
 <section class="panel academic-focus" aria-labelledby="focus-heading"><h2 id="focus-heading">专注计时</h2><p class="focus-display" id="focus-time" role="timer">25:00</p><div class="actions"><button class="primary" type="button" id="focus-start">开始</button><button type="button" id="focus-work">专注 25 分钟</button><button type="button" id="focus-rest">休息 5 分钟</button></div><p id="focus-status" class="small" role="status"></p></section>
