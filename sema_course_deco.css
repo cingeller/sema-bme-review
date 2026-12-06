@@ -91,16 +91,16 @@ html:root body:has(>.sema-course-home) .sema-local-only{color:var(--sema-muted)}
 
 /* Keep specialized course callouts legible when switching their legacy palettes. */
 html body:has(>.sema-course-home) :is(.page-meta .size,.page-terms dt,.page-terms dt span,.unit-jump,.topic-range,.term-list,.method,.study-learn,.study-refs,.study-concept-zh,.hw-slide h2 small,.hw-note .hw-meta,.hw-cn,.hw-wrong,.study-chain){color:#bccbd9!important}
-html body:has(>.sema-course-home) :is(.hw-cn strong,.hw-wrong strong,.study-chain strong,.hw-tf strong,.study-prompt strong,.study-mark,.hw-links a,.hw-hub a,.jump-links a){color:#f4d58c!important}
+html body:has(>.sema-course-home) :is(.hw-cn strong,.hw-wrong strong,.study-chain strong,.hw-tf strong,.study-prompt strong,.study-mark){color:#f4d58c!important}
 html body:has(>.sema-course-home) :is(.study-write,.study-answer,.deep-answer,.exercise,.page-wrong,.page-exam,.exact-answer,.hw-end,.hw-links){
  background:#23364c!important;color:var(--sema-ink)!important;border-color:var(--sema-line)!important
 }
-html body:has(>.sema-course-home) :is(.study-write strong,.study-answer summary,.deep-answer h3,.exercise label,.exercise label span,.page-wrong strong,.page-exam strong,.exact-answer h3,.hw-end h2,.hw-links label){
+html body:has(>.sema-course-home) :is(.study-write strong,.study-answer summary,.deep-answer h3,.exercise label,.exercise label span,.page-wrong strong,.page-exam strong,.exact-answer h3,.hw-end h2){
  color:#f4d58c!important
 }
 html body:has(>.sema-course-home) :is(.study-answer p,.deep-answer p,.exercise p,.hw-end p){color:var(--sema-ink)!important}
 html body:has(>.sema-course-home) :is(.study-formula,.priority .study-formula){background:#422f31!important;color:#ffdfb0!important;border-color:#b88162!important}
-html body:has(>.sema-course-home) :is(.study-formula strong,.hero a){color:#ffdfb0!important}
+html body:has(>.sema-course-home) .study-formula strong{color:#ffdfb0!important}
 @media print{
  html body:has(>.sema-course-home) :is(.study-write,.study-answer,.deep-answer,.exercise,.page-wrong,.page-exam,.exact-answer,.hw-end,.hw-links,.study-formula,.priority .study-formula){background:#fff!important;color:#151515!important;border-color:#aaa!important}
  html body:has(>.sema-course-home) :is(.page-terms dt,.page-terms dt span,.study-concept-zh,.hw-slide h2 small,.hw-note .hw-meta,.hw-cn,.hw-wrong,.study-chain,.study-formula strong,.deep-answer p,.study-write strong,.exercise p){color:#151515!important}
