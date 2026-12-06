@@ -315,3 +315,102 @@ html:root body.atlas-course .atlas-lecture-card:is(:hover,:focus-visible){border
  }
  html:root body.atlas-course .hw-hub :is(.hw-links>a,.hw-links>label){width:100%;font-size:.91rem;padding-inline:.35rem}
 }
+
+
+/* Shared surface treatments for hubs, directories, and study modules. */
+:root{
+ --atlas-glass:rgb(42 58 74/.85);
+ --atlas-card-border:rgba(198,151,56,.3);
+ --atlas-card-hover-border:rgba(212,174,100,.76);
+ --atlas-card-hover-shadow:0 12px 36px rgba(0,0,0,.44);
+}
+@media screen{
+ html:root body.atlas-page h1{letter-spacing:.15em;overflow-wrap:anywhere}
+ html:root body.atlas-page .atlas-title-frame{
+  position:relative;isolation:isolate;border:1px solid var(--atlas-line);
+  box-shadow:inset 0 0 0 4px #16253680,inset 0 0 0 5px #c6973840,var(--atlas-shadow);
+  backdrop-filter:blur(12px)
+ }
+ html:root body.atlas-page .atlas-title-frame:not(.dashboard-hero){
+  background:
+   linear-gradient(90deg,#1a2b3aef 0%,#192c3bc9 50%,#1a2b3aef 100%),
+   var(--atlas-scene) center 48%/cover no-repeat,
+   var(--atlas-card);
+ }
+ html:root body.atlas-page .atlas-title-frame::after{content:none}
+ html:root body.atlas-page header.atlas-title-frame{
+  padding-inline:clamp(23px,3.65vw,52px);
+ }
+ html:root body.atlas-page .atlas-title-frame h1{text-shadow:0 2px 14px #0c1a27}
+ html:root body.atlas-page .atlas-title-frame .atlas-heading-rays{
+  display:block;width:min(218px,62%);height:20px;margin:5px auto 5px;
+  background:repeating-conic-gradient(from 268deg at 50% 167%,#f1d293bc 0 .72deg,transparent 1deg 11deg);
+  mask-image:radial-gradient(ellipse at 50% 127%,#000 8%,transparent 69%);opacity:.85
+ }
+ html:root body.atlas-page .atlas-title-frame .atlas-corners i{
+  width:clamp(23px,3vw,48px);opacity:.69
+ }
+ html:root body.atlas-page .dashboard-hero .atlas-corners i{width:clamp(32px,4vw,63px)}
+ html:root body.atlas-page .atlas-title-frame:not(.dashboard-hero):is(header,section)>h1,
+ html:root body.atlas-page h1.atlas-title-frame{text-align:center}
+ html:root body.atlas-page :is(.panel,.atlas-lecture-card,main>section,.study6145-body>.study-nav,
+  article,.hw-hub,.hw-slide,.hw-end,.study-unit,.foundation-part,.parallel>div,.question-original,
+  .breaks>div,.directory-button):not(.atlas-title-frame){
+  background:var(--atlas-glass);border:1px solid var(--atlas-card-border);
+  box-shadow:var(--atlas-shadow);backdrop-filter:blur(12px);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background-color .24s ease
+ }
+ html:root body.atlas-page :is(.atlas-lecture-card,.directory-button,.parallel>div){
+  background-image:linear-gradient(145deg,#5a80933b,transparent 65%)
+ }
+ html:root body.atlas-page .atlas-lecture-card :is(.atlas-card-title,.atlas-card-meta){color:#f4ebd8}
+ html:root body.atlas-page .atlas-lecture-card .atlas-card-meta{color:#d4e1e9}
+ html:root body.atlas-page .atlas-title-frame h1+.atlas-heading-rays{margin-top:0}
+ html:root body.atlas-page :is(.atlas-title-frame,.atlas-lecture-grid) a{text-underline-offset:.23em}
+ html:root body.atlas-page :is(.atlas-lecture-links a,#atlas-side-navigation>a,.sema-course-home>a){
+  position:relative;overflow:hidden;isolation:isolate
+ }
+ html:root body.atlas-page :is(.atlas-lecture-links a,#atlas-side-navigation>a,.sema-course-home>a)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(106deg,transparent 24%,#f9d98c33 44%,#fff1ca62 50%,transparent 68%);
+  transform:translateX(-125%);transition:transform .48s cubic-bezier(.2,.7,.24,1)
+ }
+ html:root body.atlas-page :is(.atlas-lecture-links a,#atlas-side-navigation>a,.sema-course-home>a):is(:hover,:focus-visible)::after{transform:translateX(125%)}
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html:root body.atlas-page :is(.panel,.atlas-lecture-card,main>section,.study6145-body>.study-nav,
+  article,.hw-hub,.hw-slide,.hw-end,.study-unit,.foundation-part,.parallel>div,.question-original,
+  .breaks>div,.directory-button,.atlas-title-frame):hover:not(:has(:is(.panel,.atlas-lecture-card,article,
+  .parallel>div,.directory-button,.foundation-part):hover)){
+  transform:translateY(-4px);border-color:var(--atlas-card-hover-border);box-shadow:var(--atlas-card-hover-shadow)
+ }
+}
+@media screen and (max-width:767px){
+ html:root body.atlas-page header.atlas-title-frame{padding-inline:clamp(15px,4.4vw,24px)}
+ html:root body.atlas-page .atlas-title-frame .atlas-corners i{width:26px;opacity:.55}
+ html:root body.atlas-page .atlas-title-frame .atlas-heading-rays{height:15px}
+}
+@media (prefers-reduced-motion:reduce){
+ html:root body.atlas-page :is(.panel,.atlas-title-frame,.atlas-lecture-card,main>section,.study6145-body>.study-nav,
+  article,.hw-hub,.hw-slide,.hw-end,.study-unit,.foundation-part,.parallel>div,.question-original,
+  .breaks>div,.directory-button){transition:none;transform:none}
+ html:root body.atlas-page :is(.atlas-lecture-links a,#atlas-side-navigation>a,.sema-course-home>a)::after{transition:none}
+}
+
+@media screen{
+ html:root body.atlas-page .atlas-title-frame h1,
+ html:root body.atlas-page h1.atlas-title-frame{letter-spacing:.15em}
+ html:root body.atlas-page .atlas-resource-card{
+  background:var(--atlas-glass);border:1px solid var(--atlas-card-border);
+  box-shadow:var(--atlas-shadow);backdrop-filter:blur(12px);
+  padding:14px 20px;border-radius:6px
+ }
+}
+
+@media screen{
+ html:root body.atlas-course .atlas-quick-review{padding:clamp(14px,2.4vw,30px);margin-block:16px;border-radius:8px}
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html:root body.atlas-course .atlas-resource-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+ html:root body.atlas-course .atlas-resource-card:hover{transform:translateY(-4px);border-color:var(--atlas-card-hover-border);box-shadow:var(--atlas-card-hover-shadow)}
+}

@@ -1,18 +1,25 @@
-/* Stagger the overview; deep links and reduced motion enter immediately. */
+
+/* Stagger the title and the first reading modules. Deep links remain steady. */
 (() => {
   if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const body = document.body;
-  const selectors = body.classList.contains('study-deco')
-    ? ['.dashboard-hero','.today-panel','.deco-countdown','.progress-panel']
+  const title = document.querySelector('.atlas-title-frame');
+  if (!title) return;
+  const modules = body.classList.contains('study-deco')
+    ? ['.today-panel', '.deco-countdown', '.progress-panel'].map(selector => document.querySelector(selector))
     : body.classList.contains('atlas-academic')
-    ? ['.academic-intro','.academic-focus','.academic-overview + .panel']
-    : ['.atlas-course-scene'];
-  selectors.forEach((selector,index) => {
-    const el=document.querySelector(selector);
-    if(!el || el.getBoundingClientRect().top>=innerHeight) return;
-    el.style.setProperty('--atlas-delay',index*100+'ms');
-    el.classList.add('atlas-arrive');
-    el.addEventListener('animationend',()=>el.classList.remove('atlas-arrive'),{once:true});
+    ? ['.academic-focus', '.academic-overview + .panel'].map(selector => document.querySelector(selector))
+    : [...document.querySelectorAll('.atlas-lecture-grid,main>section,article,.hw-hub,.hw-slide,.study-unit,.study-nav,.study-block,.atlas-resource-card')];
+  const entrance = [title];
+  for (const module of modules) {
+    if (!module || entrance.some(element => element === module || element.contains(module) || module.contains(element))) continue;
+    entrance.push(module);
+    if (entrance.length === 4) break;
+  }
+  entrance.forEach((element, index) => {
+    element.style.setProperty('--atlas-delay', String(index * 100) + 'ms');
+    element.classList.add('atlas-arrive');
+    element.addEventListener('animationend', () => element.classList.remove('atlas-arrive'), {once:true});
   });
 })();
 
