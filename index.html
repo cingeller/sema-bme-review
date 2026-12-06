@@ -345,6 +345,24 @@ input,textarea{background:#162435;color:var(--ink);border-color:var(--line)}text
 .panel[data-ready],.panel[aria-labelledby]{isolation:isolate}
 body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:1}
 @media(min-width:768px){.deco-aux{grid-template-columns:minmax(230px,1fr) minmax(0,1.9fr);align-items:start}}
+/* Size this group by its own available space, since it shares the row with the review panel. */
+.deco-aux>.panel[aria-labelledby="quick-library"]{container:review-shortcuts / inline-size}
+.deco-aux .quick-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.deco-aux .quick-nav>a{
+ font-size:.95rem;line-height:1.25;min-height:46px;padding:8px 11px;
+ white-space:nowrap;gap:7px
+}
+.deco-aux .quick-nav>a::after{
+ width:7px;height:7px;border-width:1.5px;transform:rotate(45deg);margin-inline-end:2px
+}
+.deco-aux .quick-nav>a:active::after{border-color:currentColor}
+.deco-aux .quick-nav>#hero-count{font-variant-numeric:tabular-nums}
+@container review-shortcuts (min-width:31rem){
+ .deco-aux .quick-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container review-shortcuts (max-width:15rem){
+ .deco-aux .quick-nav{grid-template-columns:minmax(0,1fr)}
+}
 /* 工作台进场沿纵向移动，窄屏也保持页面宽度稳定。 */
 @media(prefers-reduced-motion:no-preference){
  .workspace-fallback main{animation:deco-enter var(--ease) both}
