@@ -116,3 +116,52 @@ html body:has(>.sema-course-home) :is(.study-concepts dt,.study-concepts .study-
   background:white!important;color:#151515!important
  }
 }
+
+
+/* Wide slide reader. The original slide gets most of a wide viewport. */
+html body:has(>.sema-course-home):has(:is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair)){
+ width:100%;
+ max-width:1880px;
+ padding-inline:clamp(8px,1.45vw,27px);
+}
+body:has(>.sema-course-home):has(:is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair))>.sema-course-home{
+ max-width:none;
+}
+body:has(>.sema-course-home) :is(main,.study6145-body):has(:is(.sema5110-pair,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair)){
+ width:100%;
+ max-width:none;
+ padding-inline:0;
+}
+body:has(>.sema-course-home) article:has(>:is(.sema5110-pair,.study-grid,.page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair)){
+ margin-block:0 clamp(11px,1.2vw,20px);
+ padding:clamp(11px,1.35vw,22px);
+}
+body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair){
+ display:grid;
+ grid-template-columns:minmax(0,1fr) clamp(290px,30%,484px);
+ gap:clamp(12px,1.4vw,25px);
+ align-items:start;
+}
+body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair)>*{
+ min-width:0;
+}
+body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair) figure{
+ width:100%;
+ max-width:none;
+ margin:0;
+}
+body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair) figure img{
+ display:block;
+ width:100%;
+ max-width:none;
+ height:auto;
+}
+body:has(>.sema-course-home) .sema5110-page-title h2{margin-block:.12em .55em}
+@media(max-width:999px){
+ body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair){
+   grid-template-columns:minmax(0,1fr);
+ }
+}
+@media print{
+ body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair){display:block}
+}
