@@ -1,0 +1,81 @@
+/* Directory controls for BME6111. Colors follow SEMA's sea-blue and brass palette. */
+.sema-6111-directory{--directory-cut:15px;--directory-glow:#f3d384;--directory-base:#23364b;--directory-accent:#ac8b4b}
+body.sema-6111-directory>.sema-entry-strip{display:none}
+body.sema-6111-directory #sema-entry{
+ display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+ background:#1c2d40;color:#e8dcc8;border:1px solid #a389594d;border-radius:2px;
+ padding:8px 12px;margin-block:2px 17px!important
+}
+.sema-6111-directory #sema-entry a{padding:5px 2px;line-height:1.5;text-decoration:underline}
+.sema-6111-directory .directory-quick,.sema-6111-directory .directory-notes{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+.sema-6111-directory .directory-quick{margin-block:14px 0}
+.sema-6111-directory .directory-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sema-6111-directory .directory-notes{margin-block:14px 2px}
+html body.sema-6111-directory :is(.directory-quick,.directory-notes)>a.directory-button{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 10px;
+ align-items:center;column-gap:12px;min-height:56px;padding:11px 15px 11px 20px;
+ border:0;border-radius:0;background:none;color:#f3e2b9;text-decoration:none;
+ transition:transform 160ms ease,color 160ms ease;
+}
+html body.sema-6111-directory .directory-notes>a.directory-button{min-height:90px}
+.sema-6111-directory .directory-button::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ clip-path:polygon(0 0,calc(100% - var(--directory-cut)) 0,100% var(--directory-cut),100% 100%,0 100%);
+ background:var(--directory-accent);
+ transition:background 160ms ease;
+}
+.sema-6111-directory .directory-button::after{
+ content:"";position:absolute;inset:1px;z-index:-1;pointer-events:none;
+ clip-path:polygon(0 0,calc(100% - var(--directory-cut) + 1px) 0,100% calc(var(--directory-cut) - 1px),100% 100%,0 100%);
+ background:
+   linear-gradient(#dbb76e,#dbb76e) left center/3px 30% no-repeat,
+   linear-gradient(124deg,#28415a 0%,var(--directory-base) 57%,#1e2f43 100%);
+ transition:background-color 160ms ease,opacity 160ms ease;
+}
+.sema-6111-directory .directory-button.is-primary::before{background:#e8c577}
+.sema-6111-directory .directory-button.is-primary::after{
+ background:linear-gradient(#ffdf9a,#ffdf9a) left center/4px 45% no-repeat,linear-gradient(120deg,#634e31,#483a30);
+}
+.sema-6111-directory .directory-button__main{min-width:0;display:grid;gap:5px;overflow-wrap:anywhere}
+.sema-6111-directory .directory-button__top{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 13px}
+.sema-6111-directory .directory-button__id{
+ color:#f8d98f;font:700 .89rem/1.35 var(--sema-serif);letter-spacing:.12em;text-transform:uppercase
+}
+.sema-6111-directory .directory-button__pages{color:#c9d2df;font-size:.85rem;font-variant-numeric:tabular-nums}
+.sema-6111-directory .directory-button__title{font-size:1rem;line-height:1.42;font-weight:650}
+.sema-6111-directory .directory-button__arrow{
+ width:9px;height:9px;justify-self:end;border:solid currentColor;border-width:1.5px 1.5px 0 0;
+ transform:rotate(45deg);transition:transform 180ms ease;
+}
+@media(hover:hover) and (pointer:fine){
+ html body.sema-6111-directory :is(.directory-quick,.directory-notes)>a.directory-button:hover{transform:translateY(-2px);color:#fff1ca}
+ .sema-6111-directory .directory-button:hover::before{background:#f0cf7e}
+ .sema-6111-directory .directory-button:hover::after{background:
+   linear-gradient(#ffe1a0,#ffe1a0) left center/4px 46% no-repeat,
+   linear-gradient(122deg,#34536c,#2a4056 64%,#263b50)}
+ .sema-6111-directory .directory-button:hover .directory-button__arrow{transform:translateX(2px) rotate(45deg)}
+}
+html body.sema-6111-directory :is(.directory-quick,.directory-notes)>a.directory-button:active{transform:translateY(1px);color:#201e20}
+.sema-6111-directory .directory-button:active::before{background:#ffe3a8}
+.sema-6111-directory .directory-button:active::after{
+ background:linear-gradient(#6e4e2b,#6e4e2b) left center/4px 42% no-repeat,linear-gradient(120deg,#f4d998,#d4ac61);
+}
+.sema-6111-directory .directory-button:active :is(.directory-button__id,.directory-button__pages){color:#2f251e}
+html body.sema-6111-directory :is(.directory-quick,.directory-notes)>a.directory-button:focus-visible{outline:2px solid #ffe2a1;outline-offset:4px}
+@media(max-width:880px){
+ .sema-6111-directory :is(.directory-quick,.directory-notes){grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+}
+@media(max-width:520px){
+ .sema-6111-directory :is(.directory-quick,.directory-notes){grid-template-columns:minmax(0,1fr)}
+ html body.sema-6111-directory .directory-notes>a.directory-button{min-height:72px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sema-6111-directory .directory-button,.sema-6111-directory .directory-button__arrow{transition:none!important;transform:none!important}
+}
+@media print{
+ .sema-6111-directory .directory-button::before,.sema-6111-directory .directory-button::after,.sema-6111-directory .directory-button__arrow{display:none}
+ html body.sema-6111-directory :is(.directory-quick,.directory-notes)>a.directory-button{border:1px solid #bbb;color:#222}
+}
+html body.sema-6111-directory header a:not(.directory-button){color:#f1ce83}
