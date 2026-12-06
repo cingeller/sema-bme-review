@@ -370,7 +370,33 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 }
 
 </style>
-<link rel="stylesheet" href="sema-atlas.css?v=5"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'"><script src="sema-atlas.js?v=4" defer></script></head>
+<link rel="stylesheet" href="sema-atlas.css?v=5"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'"><script src="sema-atlas.js?v=4" defer></script>
+<style>
+/* The homepage poster keeps its own cropped lighting so reading pages retain their quieter background. */
+@media screen{
+ html:root body.atlas-study .dashboard-hero.atlas-title-frame{
+  min-height:clamp(340px,33vw,435px);
+  background:
+    linear-gradient(90deg,#101e2daa 0%,#0e1c2d50 28%,#0e1e2c58 64%,#101d2eb5 100%),
+    linear-gradient(0deg,#0b1726bc 0%,transparent 44%,#141e2d16 100%),
+    url("sema-atlas/sunken-harbor.webp") center 25%/cover no-repeat,
+    #1a2332;
+ }
+ html:root body.atlas-study .dashboard-hero::before{opacity:.36}
+ html:root body.atlas-study .dashboard-hero .hero-copy{text-shadow:0 2px 5px #081520,0 5px 16px #081520}
+}
+@media screen and (max-width:930px){
+ html:root body.atlas-study .dashboard-hero.atlas-title-frame{
+  min-height:clamp(235px,44vw,340px);
+  background:
+    linear-gradient(90deg,#0b1726b5 0%,#101e2d6b 53%,#10213399 100%),
+    linear-gradient(0deg,#0b1726b9 0%,transparent 58%),
+    url("sema-atlas/sunken-harbor.webp") center 34%/cover no-repeat,
+    #1a2332;
+ }
+}
+</style>
+</head>
 <body id="sema-top" class="study-deco atlas-page atlas-study" data-atlas-version="5"><div class="atlas-ambient" aria-hidden="true"><div class="atlas-beam"></div><div class="atlas-bubbles"><i style="--x:11%;--lag:-4s;--size:4px"></i><i style="--x:27%;--lag:-12s;--size:6px"></i><i style="--x:75%;--lag:-7s;--size:4px"></i><i style="--x:91%;--lag:-15s;--size:7px"></i><i style="--x:96%;--lag:-1s;--size:5px"></i></div><svg class="atlas-waves" viewBox="0 0 1200 130" preserveAspectRatio="none" fill="none"><path d="M0 65C153 18 252 106 425 70s256-62 425 1 240 27 350-10v100H0Z" fill="currentColor" opacity=".5"/><path d="M0 83c179-29 248 39 419 9s285-62 442 5 222 2 339-9" stroke="#97bac8" opacity=".45"/></svg></div>
 <!-- 固定侧栏。窄屏自动收起为编号栏，手机显示顶部横栏。 -->
 <button class="atlas-drawer-trigger" type="button" aria-label="网站导航" aria-expanded="false" aria-controls="atlas-side-navigation"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><nav id="atlas-side-navigation" class="deco-rail" aria-label="学习工作台导航">
