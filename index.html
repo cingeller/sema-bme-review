@@ -352,6 +352,18 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 }
 
 </style>
+<!-- SEMA character icon -->
+<link rel="icon" type="image/png" sizes="64x64" href="sema-icon/ryoma-icon.png">
+<link rel="apple-touch-icon" href="sema-icon/ryoma-icon.png">
+<style>
+ .wordmark .ryoma-mark{display:block;flex:none;width:42px;height:42px;object-fit:contain;image-rendering:pixelated}
+ .wordmark .ryoma-still{display:none}
+ @media(prefers-reduced-motion:reduce){
+  .wordmark .ryoma-motion{display:none}
+  .wordmark .ryoma-still{display:block}
+ }
+</style>
+<!-- /SEMA character icon -->
 </head>
 <body id="sema-top" class="study-deco">
 <!-- 固定侧栏。窄屏自动收起为编号栏，手机显示顶部横栏。 -->
@@ -362,7 +374,7 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
   <a href="#all-courses" aria-label="资料库"><span class="rail-n" aria-hidden="true">III.</span><span class="rail-text">资料库</span></a>
   <a href="#progress" aria-label="进度"><span class="rail-n" aria-hidden="true">IV.</span><span class="rail-text">进度</span></a>
 </nav>
-<main><header class="topbar"><a class="wordmark" href="#sema-top"><span class="wordmark-mark" aria-hidden="true"></span><span class="wordmark-en">SEMA</span><span>复习资料</span></a><nav class="workspace-switch" aria-label="工作台"><a href="?#sema-top" aria-current="page">学习工作台</a><a href="academic.html">学术工作台</a></nav><time class="date" id="study-date"></time></header>
+<main><header class="topbar"><a class="wordmark" href="#sema-top"><img class="ryoma-mark ryoma-motion" src="sema-icon/ryoma-study.gif" width="42" height="42" alt=""><img class="ryoma-mark ryoma-still" src="sema-icon/ryoma-icon.png" width="42" height="42" alt=""><span class="wordmark-en">SEMA</span><span>复习资料</span></a><nav class="workspace-switch" aria-label="工作台"><a href="?#sema-top" aria-current="page">学习工作台</a><a href="academic.html">学术工作台</a></nav><time class="date" id="study-date"></time></header>
 <section class="dashboard-hero" aria-labelledby="hero-heading">
   <div class="hero-copy"><h1 id="hero-heading">学习工作台</h1><p class="deco-subtitle" lang="en">STUDY WORKBENCH · GOLDEN AGE</p><p id="next-exam" class="next-exam"></p><p id="time-caption" class="time-caption"></p><p id="back-to-today" class="back-link" hidden><a href="?#today">返回今天</a></p></div>
   <div class="hero-meter"><div class="deco-lighthouse" aria-hidden="true"><svg viewBox="0 0 72 75" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M14 66h44M21 62h30m-25-4 4-34h12l4 34zM28 24h16V13H28zM26 13l10-6 10 6M32 58v-9h8v9M36 13v11M27 38h18M20 11l-12-3m12 9H4m16 6L8 26m44-15 12-3m-12 9h16m-16 6 12 3"/><path d="M10 72h52M16 46l-5 8m45-8 5 8" opacity=".45"/></svg></div><p class="meter-label">计划净学习</p><p class="meter-value"><strong id="daily-minutes">—</strong><span>分钟</span></p></div>
