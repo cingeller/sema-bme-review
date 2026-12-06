@@ -9,8 +9,6 @@
   position:absolute; inset:0; display:block; width:100%; height:100%;
   border:0!important; box-shadow:none!important; padding:0!important; border-radius:0!important;
   background:none!important; cursor:pointer; pointer-events:auto;
-  /* Give the artwork room without stealing clicks from the left navigation. */
-  clip-path:polygon(29% 9%,48% 0,78% 0,81% 17%,70% 25%,88% 39%,99% 66%,91% 100%,0 100%,0 78%,17% 66%,25% 30%);
 }
 .navigator-portrait:focus-visible {outline:none;filter:drop-shadow(0 0 7px #ffe0a1)}
 .navigator-breath {
@@ -23,20 +21,20 @@
   position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain;
 }
 .navigator-body {
-  clip-path:polygon(0 0,100% 0,100% 100%,15% 100%,19% 92%,19% 84%,22% 76%,25% 69%,27% 62%,32% 56%,40% 48%,0 48%);
+  clip-path:polygon(44% 0,100% 0,100% 100%,0 100%,0 66%,35% 66%,43% 55%,48% 49%,53% 45%,52% 42%,47% 38%,42% 34%,44% 29%,44% 21%,46% 17%,46% 0);
 }
 .navigator-tail {
-  clip-path:polygon(0 46%,42% 46%,35% 56%,30% 62%,28% 69%,25% 76%,22% 84%,22% 92%,18% 100%,0 100%);
-  transform-origin:38% 49%;
+  clip-path:polygon(0 0,46% 0,46% 17%,44% 21%,44% 29%,42% 34%,47% 38%,53% 41%,57% 43%,56% 46%,51% 49%,46% 54%,42% 58%,38% 66%,0 66%);
+  transform-origin:53% 44%;
 }
 .navigator-eyes {opacity:0}
 .navigator.is-blinking .navigator-eyes {opacity:1}
 .navigator-caption {
-  position:absolute;bottom:20px;left:28px; color:#f6dfad;
+  position:absolute;bottom:20px;left:20px; color:#f6dfad;
   font-size:.86rem;text-shadow:0 2px 5px #0b1723,0 1px 9px #0b1723;
 }
 .navigator-bubble {
-  position:absolute; top:13%; left:63%; width:max-content; max-width:min(210px,55vw);
+  position:absolute; top:12%; left:74%; width:max-content; max-width:min(210px,55vw);
   padding:9px 12px; color:#ffe8bd; background:#132435;
   border:1px solid #ba9658; border-radius:5px;
   font-size:.9rem;line-height:1.5;opacity:0; transform:translateY(5px);
