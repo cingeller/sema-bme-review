@@ -229,7 +229,7 @@ textarea::placeholder{color:#536a89}
  @keyframes workspace-out{to{opacity:.35;transform:translateX(-5px)}}
 }
 @media(prefers-reduced-motion:reduce){::view-transition-old(*),::view-transition-new(*){animation:none!important}.motion-flare{display:none}}
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@600;700&amp;display=swap" media="print" onload="this.media='all'">
+</style>
 <style>
 /* 01 · 主题色与字体。离线时回退到系统字体。 */
 :root{color-scheme:dark;--bg:#1a2332;--panel:#1e2d3dd9;--gold:#c69738;--champagne:#d4af37;--ink:#e8dcc8;--quiet:#8a9bb0;--nav:#253b58;--warning:#c0392b;--line:#c6973870;--cyan:#f0cc77;--bright:#d4af37;--quiet-surface:#202f42;--font:"Noto Sans SC","Microsoft YaHei",sans-serif;--serif:"Cinzel","Noto Serif SC","Songti SC",SimSun,serif;--rail:220px;--ease:300ms ease}
@@ -352,19 +352,19 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 }
 
 </style>
-</head>
-<body id="sema-top" class="study-deco">
+<link rel="stylesheet" href="sema-atlas.css?v=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'"><script src="sema-atlas.js?v=1" defer></script></head>
+<body id="sema-top" class="study-deco atlas-page atlas-study" data-atlas-version="1"><div class="atlas-ambient" aria-hidden="true"><div class="atlas-beam"></div><div class="atlas-bubbles"><i style="--x:11%;--lag:-4s;--size:4px"></i><i style="--x:27%;--lag:-12s;--size:6px"></i><i style="--x:75%;--lag:-7s;--size:4px"></i><i style="--x:91%;--lag:-15s;--size:7px"></i><i style="--x:96%;--lag:-1s;--size:5px"></i></div><svg class="atlas-waves" viewBox="0 0 1200 130" preserveAspectRatio="none" fill="none"><path d="M0 65C153 18 252 106 425 70s256-62 425 1 240 27 350-10v100H0Z" fill="currentColor" opacity=".5"/><path d="M0 83c179-29 248 39 419 9s285-62 442 5 222 2 339-9" stroke="#97bac8" opacity=".45"/></svg></div>
 <!-- 固定侧栏。窄屏自动收起为编号栏，手机显示顶部横栏。 -->
 <nav class="deco-rail" aria-label="学习工作台导航">
-  <p class="rail-brand" aria-hidden="true">SEMA</p>
+  <p class="rail-brand atlas-rail-brand" aria-hidden="true"><svg class="atlas-crest" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M7 36 36 7l29 29-29 29L7 36Z"/><circle cx="36" cy="36" r="22"/><path d="m26 57 5-27h10l5 27M30 30v-8h12v8m-15-8 9-5 9 5M22 57h28M36 22v8m-4 27v-8h8v8M24 24l-9-4m9 9-11 1m35-6 9-4m-9 9 11 1M36 7v7M7 36h6m46 0h6m-29 22v7"/><path d="m36 2 2 3-2 3-2-3 2-3Z" fill="currentColor"/></svg><span>SEMA</span></p>
   <a href="#sema-top" aria-label="总览" aria-current="location"><span class="rail-n" aria-hidden="true">I.</span><span class="rail-text">总览</span></a>
   <a href="#study-plan" aria-label="计划"><span class="rail-n" aria-hidden="true">II.</span><span class="rail-text">计划</span></a>
   <a href="#all-courses" aria-label="资料库"><span class="rail-n" aria-hidden="true">III.</span><span class="rail-text">资料库</span></a>
   <a href="#progress" aria-label="进度"><span class="rail-n" aria-hidden="true">IV.</span><span class="rail-text">进度</span></a>
 </nav>
 <main><header class="topbar"><a class="wordmark" href="#sema-top"><span class="wordmark-mark" aria-hidden="true"></span><span class="wordmark-en">SEMA</span><span>复习资料</span></a><nav class="workspace-switch" aria-label="工作台"><a href="?#sema-top" aria-current="page">学习工作台</a><a href="academic.html">学术工作台</a></nav><time class="date" id="study-date"></time></header>
-<section class="dashboard-hero" aria-labelledby="hero-heading">
-  <div class="hero-copy"><h1 id="hero-heading">学习工作台</h1><p class="deco-subtitle" lang="en">STUDY WORKBENCH · GOLDEN AGE</p><p id="next-exam" class="next-exam"></p><p id="time-caption" class="time-caption"></p><p id="back-to-today" class="back-link" hidden><a href="?#today">返回今天</a></p></div>
+<section class="dashboard-hero" aria-labelledby="hero-heading"><span class="atlas-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div class="hero-copy"><h1 id="hero-heading">学习工作台</h1><div class="atlas-heading-rays" aria-hidden="true"></div><p class="deco-subtitle" lang="en">STUDY WORKBENCH · GOLDEN AGE</p><p id="next-exam" class="next-exam"></p><p id="time-caption" class="time-caption"></p><p id="back-to-today" class="back-link" hidden><a href="?#today">返回今天</a></p></div>
   <div class="hero-meter"><div class="deco-lighthouse" aria-hidden="true"><svg viewBox="0 0 72 75" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M14 66h44M21 62h30m-25-4 4-34h12l4 34zM28 24h16V13H28zM26 13l10-6 10 6M32 58v-9h8v9M36 13v11M27 38h18M20 11l-12-3m12 9H4m16 6L8 26m44-15 12-3m-12 9h16m-16 6 12 3"/><path d="M10 72h52M16 46l-5 8m45-8 5 8" opacity=".45"/></svg></div><p class="meter-label">计划净学习</p><p class="meter-value"><strong id="daily-minutes">—</strong><span>分钟</span></p></div>
 </section>
 <div class="deco-divider" aria-hidden="true">◆</div>

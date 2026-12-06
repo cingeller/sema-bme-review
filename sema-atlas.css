@@ -1,0 +1,209 @@
+/* SEMA atmospheric shared theme. The lettering, ornament and artwork are original. */
+:root{
+ --atlas-sea:#1a2332;--atlas-deep:#101b29;--atlas-card:#2a3a4a;--atlas-gold:#c69738;
+ --atlas-brass:#e8c77f;--atlas-ink:#e8e0d0;--atlas-muted:#b6c6d2;
+ --atlas-edge:rgba(198,151,56,.3);--atlas-line:rgba(198,151,56,.4);
+ --atlas-shadow:0 8px 32px rgba(0,0,0,.3);--atlas-rail:240px;
+ --atlas-text:"Noto Serif SC","Songti SC","Noto Sans CJK SC","Microsoft YaHei",serif;
+ --atlas-title:Cinzel,"Noto Serif SC","Songti SC","Microsoft YaHei",serif;
+ --atlas-scene:url("sema-atlas/archives.webp");
+ --atlas-corner:url("sema-atlas/corner.svg");
+}
+html:root:has(.atlas-page){background:var(--atlas-sea);color-scheme:dark}
+html:root body.atlas-page{
+ isolation:isolate;background:var(--atlas-sea);
+ color:var(--atlas-ink);font-family:var(--atlas-text);line-height:1.68
+}
+body.atlas-page ::selection{background:#e9ca82;color:#182535}
+body.atlas-page :is(h1,h2,h3,h4){font-family:var(--atlas-title);text-wrap:balance}
+body.atlas-page h1{letter-spacing:.15em;line-height:1.2}
+body.atlas-page :is(h2,h3){letter-spacing:.045em}
+body.atlas-page h2{scroll-margin-top:24px}
+body.atlas-page :focus-visible{outline:2px solid #ffe4a1!important;outline-offset:4px}
+/* Water and metal ornament. Nothing here accepts pointer input. */
+.atlas-ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+ background:radial-gradient(ellipse at 50% -14%,#4d8f9d53 0,transparent 54%),radial-gradient(ellipse at 96% 89%,#2647556e,transparent 49%),var(--atlas-sea)}
+.atlas-beam{position:absolute;width:150vmax;aspect-ratio:1;top:0;left:50%;transform:translate(-50%,-50%) rotate(-26deg);
+ background:conic-gradient(from 30deg,transparent 0 325deg,#9bd8e5 335deg,#e4f2e0 343deg,transparent 351deg);opacity:.05;
+ animation:atlas-beacon 39s linear infinite}
+@keyframes atlas-beacon{to{transform:translate(-50%,-50%) rotate(334deg)}}
+.atlas-waves{position:absolute;inset:auto 0 0;width:100%;height:clamp(56px,13vh,132px);opacity:.24;color:#416c79}
+.atlas-waves path{animation:atlas-tide 13s ease-in-out infinite alternate}
+.atlas-waves path:nth-child(2){animation-delay:-6s}
+@keyframes atlas-tide{to{transform:translateY(14px)}}
+.atlas-bubbles i{position:absolute;width:var(--size,5px);aspect-ratio:1;border:1px solid #a5dbe0;
+ border-radius:50%;left:var(--x);bottom:-25px;opacity:0;animation:atlas-rise 17s linear infinite;animation-delay:var(--lag)}
+@keyframes atlas-rise{0%{transform:translateY(0);opacity:0}18%,78%{opacity:.19}100%{transform:translate(26px,-95vh);opacity:0}}
+.atlas-corners{position:absolute;inset:8px;pointer-events:none;z-index:2}
+.atlas-corners i{position:absolute;width:clamp(27px,4vw,64px);aspect-ratio:1;background:var(--atlas-corner) center/100% no-repeat;opacity:.58}
+.atlas-corners i:nth-child(1){top:0;left:0}.atlas-corners i:nth-child(2){top:0;right:0;transform:scaleX(-1)}
+.atlas-corners i:nth-child(3){bottom:0;left:0;transform:scaleY(-1)}.atlas-corners i:nth-child(4){bottom:0;right:0;transform:scale(-1)}
+/* Rail and reading navigation */
+body.atlas-page :is(.deco-rail,.sema-course-home,.atlas-work-rail){
+ background:linear-gradient(157deg,#162435,#101b29 75%);
+ border-color:var(--atlas-line);color:var(--atlas-ink);box-shadow:none
+}
+body.atlas-page .atlas-rail-brand{
+ display:grid;justify-items:center;gap:7px;color:#f4d69b;text-decoration:none;
+ font:700 1.28rem/1.35 var(--atlas-title);letter-spacing:.2em;text-align:center;
+ padding:15px 6px 20px;margin:0 0 12px
+}
+.atlas-crest{width:61px;height:61px;display:block;color:#dfbb70}
+.atlas-rail-links,.atlas-work-rail-list{width:100%;display:grid;gap:3px}
+.atlas-rail-links a,.atlas-work-rail-list a,body.atlas-page .deco-rail>a{position:relative;isolation:isolate;overflow:hidden}
+body.atlas-page .atlas-course-code{
+ font:700 .92rem/1.4 var(--atlas-title);letter-spacing:.13em;
+ display:inline-flex;align-items:center;justify-content:center;margin:0;color:#edcd8b
+}
+body.atlas-page .atlas-work-rail{display:none}
+.atlas-rail-links a,.atlas-work-rail-list a{
+ position:relative;justify-self:stretch;display:flex;min-height:44px;align-items:center;
+ gap:9px;padding:7px 11px;color:#d7dfdf;text-decoration:none;font-size:.94rem
+}
+.atlas-rail-links small{font:700 .83rem/1.3 var(--atlas-title);color:#e8c582}
+.atlas-rail-links a[aria-current],.atlas-work-rail-list a[aria-current]{
+ background:#304156;border:1px solid #c697386e;color:#fff0cc
+}
+body.atlas-page :is(.deco-rail>a,.atlas-rail-links a,.atlas-work-rail-list a)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(106deg,transparent 30%,#f9d98c35 46%,#fff1ca65 50%,transparent 65%);
+ transform:translateX(-125%);transition:transform 520ms cubic-bezier(.2,.7,.24,1)
+}
+body.atlas-page :is(.deco-rail>a,.atlas-rail-links a,.atlas-work-rail-list a):is(:hover,:focus-visible)::after{transform:translateX(125%)}
+body.atlas-page .atlas-course-divider{
+ position:relative;width:100%;height:1px;margin:8px 0 12px;background:linear-gradient(90deg,transparent,var(--atlas-line),transparent)
+}
+.atlas-course-divider::after{
+ content:"";position:absolute;left:calc(50% - 2.5px);top:-2px;width:5px;aspect-ratio:1;transform:rotate(45deg);background:#dfb869
+}
+@media(min-width:1280px){
+ body.atlas-page.study-deco{--rail:var(--atlas-rail)}
+ html:root body.atlas-page:is(.atlas-course,.atlas-academic){
+   width:auto;max-width:none;margin:0 0 0 var(--atlas-rail);padding-inline:clamp(15px,1.65vw,30px)
+ }
+ body.atlas-page.atlas-academic>main,body.atlas-page.study-deco>main{max-width:1790px}
+ body.atlas-page.study-deco>main{padding-inline:clamp(18px,2.55vw,47px)}
+ body.atlas-page :is(.deco-rail,.sema-course-home,.atlas-work-rail){
+  position:fixed;display:flex;flex-direction:column;align-items:stretch;gap:6px;
+  inset:0 auto 0 0;width:var(--atlas-rail);box-sizing:border-box;max-width:none;min-height:100dvh;z-index:12;
+  margin:0;padding:22px 17px;border:0;border-right:4px double var(--atlas-line);
+  overflow-y:auto;scrollbar-width:thin;
+ }
+ body.atlas-page :is(.deco-rail,.sema-course-home,.atlas-work-rail)::before{
+  content:"";position:absolute;right:6px;top:0;bottom:0;width:10px;opacity:.42;pointer-events:none;
+  background:repeating-linear-gradient(135deg,transparent 0 20px,#c697387a 20px 21px,transparent 22px 36px);
+  mask-image:linear-gradient(transparent 6%,#000 15%,#000 85%,transparent 94%)
+ }
+ body.atlas-page>.sema-course-home>a:not(.atlas-rail-brand){margin:0;color:#f5d894;min-height:43px}
+ body.atlas-page .atlas-course-code{margin:1px 0 3px;text-align:center}
+ body.atlas-page.study-deco .rail-brand{display:grid}
+ body.atlas-page .deco-rail>a{
+  display:flex;min-height:49px;margin:0;padding-inline:10px;align-items:center;
+  border:0;border-bottom:1px solid #c697383e;color:#e0dfd8;background:none;
+ }
+ body.atlas-page .deco-rail>a[aria-current]{background:#2e4054;color:#ffdfa0;box-shadow:inset 3px 0 #c69738}
+}
+@media(max-width:1279px){
+ body.atlas-page .atlas-wide-only{display:none!important}
+ body.atlas-page .sema-course-home .atlas-course-code{font-size:.8rem;letter-spacing:.08em}
+}
+@media(min-width:768px) and (max-width:1279px){
+ body.atlas-page.study-deco{--rail:68px}
+ body.atlas-page.study-deco .rail-brand{display:grid;padding:9px 0;font-size:0;margin:0}
+ body.atlas-page.study-deco .rail-brand .atlas-crest{width:38px;height:38px}
+ body.atlas-page.study-deco .deco-rail{padding-inline:8px}
+ body.atlas-page.study-deco .deco-rail .rail-text{display:none}
+ body.atlas-page.study-deco .deco-rail>a{justify-content:center;padding-inline:0}
+}
+/* Main surfaces use translucent panels. Only major entry panels animate. */
+html:root body.atlas-page :is(.panel,.academic-intro,.atlas-course-scene,.atlas-header-card){
+ background-color:rgb(42 58 74/.78);border:1px solid var(--atlas-edge);box-shadow:var(--atlas-shadow);
+ backdrop-filter:blur(12px);transition:transform 240ms ease,box-shadow 240ms ease,border-color 240ms ease
+}
+html:root body.atlas-page.atlas-course :is(article,main,section):not(.atlas-ambient):not(.atlas-course-scene){
+ border-color:var(--atlas-edge)
+}
+html:root body.atlas-course :is(article,section):not(.atlas-course-scene){background-color:#233343}
+body.atlas-course article[id]{scroll-margin-top:14px}
+body.atlas-course :is(.atlas-course-scene,.atlas-header-card){position:relative;isolation:isolate}
+body.atlas-course .atlas-course-scene{
+ background:linear-gradient(90deg,#162433 0%,#152635c7 43%,#15263565 85%),var(--atlas-scene) center 49%/cover;
+ padding:clamp(20px,3.2vw,43px)
+}
+html:root body.atlas-course .atlas-header-card:is(header,h1){
+ background:linear-gradient(119deg,#192737,#293e50 80%);color:var(--atlas-ink)
+}
+html:root body.atlas-course header :is(a,p,strong){color:#e4e2d5}
+html:root body.atlas-course header a:not(.directory-button){color:#f2d18e}
+body.atlas-page :is(.dashboard-hero,.academic-intro){
+ position:relative;isolation:isolate;
+ background:linear-gradient(90deg,#101b28bd 0%,#13212b6b 38%,#13212b68 61%,#101b28cf 100%),
+ linear-gradient(0deg,#1323349e,transparent 56%),var(--atlas-scene) center 53%/cover no-repeat;
+ border:1px solid var(--atlas-line);
+ box-shadow:inset 0 0 0 5px #15233290,inset 0 0 0 6px #c697385e,var(--atlas-shadow)
+}
+body.atlas-page.study-deco .dashboard-hero{grid-template-columns:minmax(0,1fr) minmax(0,3.1fr) minmax(0,1fr);gap:13px;min-height:320px;padding:32px 28px}
+body.atlas-page.study-deco .hero-copy{grid-column:2;text-align:center;text-shadow:0 3px 15px #081520}
+body.atlas-page.study-deco .hero-copy h1{font-size:clamp(2.25rem,4.4vw,4.3rem);letter-spacing:.15em;color:#fff3d8}
+body.atlas-page.study-deco .hero-meter{grid-column:3;min-width:0;align-self:end;padding-bottom:7px;text-shadow:0 2px 7px #0b1825}
+body.atlas-page.study-deco .dashboard-hero::before{
+ inset:0;transform:none;mask-image:radial-gradient(ellipse at 50% 100%,#000 0,transparent 69%);
+ background:repeating-conic-gradient(from 220deg at 50% 110%,#e6c88261 0 .21deg,transparent .29deg 8deg)
+}
+body.atlas-page.study-deco .dashboard-hero::after{opacity:.1}
+body.atlas-page.study-deco .deco-subtitle{letter-spacing:.22em;color:#f8d18c}
+body.atlas-page.study-deco .next-exam{color:#ffe6a8}
+body.atlas-page.study-deco .time-caption{color:#d3e1e7}
+.atlas-heading-rays{
+ width:min(220px,75%);height:29px;margin:4px auto 5px;opacity:.79;
+ background:repeating-conic-gradient(from 268deg at 50% 160%,#eec778 0 .76deg,transparent 1deg 14deg);
+ mask-image:radial-gradient(ellipse at 50% 135%,#000,transparent 67%)
+}
+body.atlas-page .deco-divider{color:#f6d78f;margin-block:15px 22px}
+body.atlas-page .deco-divider::before,body.atlas-page .deco-divider::after{height:1px;background:linear-gradient(90deg,transparent,#d8af64)}
+body.atlas-page .today-panel{border-top:1px solid #c697387d}
+body.atlas-page :is(.deco-countdown,.progress-panel) h2{color:#f3d392}
+body.atlas-page .academic-intro{min-height:270px;padding-block:26px}
+body.atlas-page .academic-intro p{color:#f0e9db;text-shadow:0 2px 6px #0a1622}
+body.atlas-page .academic-intro h1{text-shadow:0 3px 13px #091827}
+@media(hover:hover) and (pointer:fine){
+ html:root body.atlas-page :is(.dashboard-grid>.panel,.deco-side>.panel,.deco-aux>.panel,.academic-overview>.panel,.academic-intro,.atlas-course-scene):hover{
+  transform:translateY(-4px);border-color:#d4ae64b3;box-shadow:0 12px 36px #060e1bb3
+ }
+ body.atlas-page .panel:focus-within{transform:none}
+}
+body.atlas-page .atlas-arrive{animation:atlas-arrive 510ms cubic-bezier(.17,.72,.25,1) both;animation-delay:var(--atlas-delay,0ms)}
+@keyframes atlas-arrive{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+/* Keep the slide itself as wide as practical beside the navigation rail. */
+@media(min-width:1280px) and (max-width:1560px){
+ body.atlas-course :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair){
+  grid-template-columns:minmax(0,1fr) minmax(248px,28%);
+ }
+}
+@media(max-width:930px){
+ body.atlas-page.study-deco .dashboard-hero{grid-template-columns:minmax(0,1fr) auto;min-height:233px;padding:22px 15px}
+ body.atlas-page.study-deco .hero-copy{grid-column:1;text-align:left}
+ body.atlas-page.study-deco .hero-meter{grid-column:2}
+ body.atlas-page.study-deco .hero-copy h1{font-size:clamp(1.55rem,6vw,2.9rem);letter-spacing:.12em}
+ body.atlas-page.study-deco .atlas-heading-rays{margin-left:0}
+}
+@media(max-width:767px){
+ body.atlas-page.study-deco .deco-rail{background:#142232;border-bottom:4px double var(--atlas-line)}
+ body.atlas-page .atlas-waves{opacity:.13}
+ body.atlas-page.study-deco .topbar{margin-bottom:12px}
+ body.atlas-page.atlas-course .sema-course-home{background:#142232}
+ body.atlas-page.atlas-course article[id]{scroll-margin-top:71px}
+ body.atlas-page .atlas-crest{width:44px;height:44px}
+ body.atlas-page :is(.panel,.academic-intro,.atlas-course-scene){backdrop-filter:blur(7px)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.atlas-page :is(.atlas-beam,.atlas-waves path,.atlas-bubbles i,.atlas-arrive,.workspace-fallback main){animation:none!important}
+ body.atlas-page :is(.deco-rail>a,.atlas-rail-links a,.atlas-work-rail-list a)::after{transition:none!important}
+ body.atlas-page :is(.panel,.academic-intro,.atlas-course-scene):hover{transform:none!important}
+}
+@media print{
+ .atlas-ambient,.atlas-corners,.atlas-work-rail,.atlas-heading-rays{display:none!important}
+ html:root body.atlas-page{margin:0!important;background:#fff!important;color:#151515!important}
+ body.atlas-page :is(.dashboard-hero,.academic-intro,.atlas-course-scene,.atlas-header-card){background:#fff!important;color:#151515!important;box-shadow:none!important}
+ body.atlas-page h1{color:#151515!important}
+}
