@@ -272,6 +272,8 @@ html:root body.atlas-course .atlas-lecture-card:is(:hover,:focus-visible){border
  }
  body.atlas-page .atlas-drawer-trigger:hover,body.atlas-page .atlas-drawer-trigger[aria-expanded=true]{background:#eccc88;color:#172536}
  body.atlas-page #atlas-side-navigation{
+  /* Course page toolbars may wrap, but a fixed-height drawer stays in one vertical column. */
+  flex-flow:column nowrap;overflow-x:hidden;
   padding-top:74px;justify-content:flex-start;transform:translateX(-100%);visibility:hidden;
   box-shadow:12px 0 34px #050d19ad;transition:transform .24s ease,visibility 0s linear .24s;overflow-y:auto;
  }
@@ -281,7 +283,7 @@ html:root body.atlas-course .atlas-lecture-card:is(:hover,:focus-visible){border
   transform:none;visibility:visible;transition-delay:0s
  }
  body.atlas-page #atlas-side-navigation.atlas-drawer-dismissed{transform:translateX(-100%);visibility:hidden}
- body.atlas-page #atlas-side-navigation>*{flex:none}
+ body.atlas-page #atlas-side-navigation>*{flex:none;min-width:0;max-width:100%}
  body.atlas-page .atlas-rail-brand{padding-top:0;margin-bottom:4px}
  body.atlas-page #atlas-side-navigation .atlas-mobile-directory{display:none}
  body.atlas-page #atlas-side-navigation .atlas-rail-directory{
@@ -293,6 +295,7 @@ html:root body.atlas-course .atlas-lecture-card:is(:hover,:focus-visible){border
   display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:0;min-height:44px;padding:6px 8px;
   text-decoration:none;color:#e8e0d0;border:1px solid transparent;border-radius:4px;font-size:.85rem;line-height:1.5
  }
+ .atlas-lecture-links a span{overflow-wrap:anywhere}
  .atlas-lecture-links a small{color:#eac57d;line-height:1.2}
  body.atlas-page .atlas-lecture-links>a:is(:hover,:focus-visible,[aria-current]){background:#2c4056;border-color:#8d784f}
 }
