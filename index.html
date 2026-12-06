@@ -397,35 +397,104 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 }
 </style>
 
+
 <style>
-/* The homepage attendant occupies a dedicated grid column so the art never covers the reading controls. */
-@media screen{
- html:root body.atlas-study .dashboard-hero.atlas-title-frame{
-  grid-template-columns:minmax(115px,1fr) minmax(0,2.85fr) minmax(175px,1.4fr);
-  grid-template-rows:minmax(0,1fr);
-  padding-block:18px
+/* 首页的角色展台和学习入口共用同一幅海港背景。 */
+@media screen {
+ html:root body.atlas-study .dashboard-hero.atlas-title-frame {
+  grid-template-columns:minmax(0,1.16fr) minmax(0,1fr) auto;
+  grid-template-areas:"stage heading meter" "stage links links";
+  align-content:center; align-items:start; column-gap:clamp(16px,3vw,46px); row-gap:19px;
+  min-height:clamp(435px,40vw,580px); padding:clamp(18px,3vw,42px);
+  background:
+   linear-gradient(90deg,#10213133 0%,#0f1f2b39 40%,#0b1724eb 68%,#0b1724 100%),
+   linear-gradient(0deg,#0a1422b5,transparent 58%),
+   url("sema-atlas/sunken-harbor.webp") center 38%/cover no-repeat,#1a2332;
  }
- html:root body.atlas-study .dashboard-hero .hero-copy{grid-column:2;grid-row:1;min-width:0;z-index:1}
- html:root body.atlas-study .dashboard-hero .hero-meter{grid-column:1;grid-row:1;justify-self:center;align-self:end;text-align:center;z-index:1}
- html:root body.atlas-study .dashboard-hero .hero-meter .deco-lighthouse{margin-inline:auto}
- .hero-attendant{grid-column:3;grid-row:1;margin:0;min-width:0;align-self:stretch;display:grid;align-content:center;justify-items:center;gap:3px;position:relative;z-index:1}
- .hero-attendant img{display:block;width:auto;height:clamp(290px,28vw,378px);max-width:100%;object-fit:contain;filter:drop-shadow(0 7px 12px #08131bd9)}
- .hero-attendant figcaption{color:#f4d79f;font-size:.82rem;font-weight:650;line-height:1.4;text-shadow:0 2px 6px #0b1521}
- .hero-attendant figcaption span{margin-inline-start:.35rem;color:#e4decc;font:600 .76rem/1.4 var(--atlas-title)}
-}
-@media screen and (max-width:930px){
- html:root body.atlas-study .dashboard-hero.atlas-title-frame{
-  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:8px 5px;
-  padding:14px clamp(12px,3.5vw,24px);min-height:clamp(250px,44vw,340px)
+ html:root body.atlas-study .dashboard-hero .hero-copy {grid-area:heading;min-width:0}
+ html:root body.atlas-study .dashboard-hero .hero-meter {grid-area:meter;align-self:start}
+ .workbench-stage {grid-area:stage;min-width:0;min-height:330px;position:relative}
+ .workbench-stage::before {
+  content:"";position:absolute;inset:-5% -8%;pointer-events:none;
+  background:radial-gradient(ellipse at 47% 40%,#8ddff11d,transparent 64%);
  }
- html:root body.atlas-study .dashboard-hero .hero-copy{grid-column:1;grid-row:1;text-align:left;align-self:center}
- html:root body.atlas-study .dashboard-hero .hero-meter{grid-column:1;grid-row:2;justify-self:start;align-self:end;text-align:left;min-height:0;padding:0;gap:3px}
- html:root body.atlas-study .dashboard-hero .hero-meter .deco-lighthouse{display:none}
- .hero-attendant{grid-column:2;grid-row:1 / 3}
- .hero-attendant img{height:clamp(188px,60vw,280px)}
+ .workbench-links {grid-area:links;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .workbench-links a {
+  position:relative;display:flex;align-items:center;min-height:47px;padding:9px 29px 9px 13px;
+  border:1px solid #ad8b546b;background:#1c3142ed;color:#ffe3a9;
+  font-weight:700;text-decoration:none;line-height:1.35;
+  transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease;
+ }
+ .workbench-links a::after {content:"";position:absolute;right:13px;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+ .workbench-links .workbench-primary {grid-column:1/-1;min-height:58px;background:#e0b965;color:#172331;border-color:#f6d58c;font-size:1.13rem}
+ .workbench-links a:active {transform:translateY(2px)}
+ .workbench-links a:focus-visible {outline:2px solid #ffe6b2;outline-offset:3px}
+ html:root body.atlas-study .workbench-review {grid-template-columns:minmax(0,1fr)}
 }
-@media print{.hero-attendant{display:none}}
+@media screen and (max-width:770px) {
+ html:root body.atlas-study .dashboard-hero.atlas-title-frame {
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"heading meter" "links links";
+  gap:14px;padding:14px;min-height:0;
+  background:linear-gradient(#0b1725ee 0%,#122338bc 61%,#0b1725a8),url("sema-atlas/sunken-harbor.webp") center bottom/auto 100% no-repeat,#1a2332;
+ }
+ .workbench-stage {display:none}
+ .workbench-links a {padding-left:9px;min-height:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+ .workbench-links a {transition:none}
+ .workbench-links a:active {transform:none}
+}
+@media print {.workbench-stage,.workbench-links {display:none!important}}
+
+/* 用连续场景托住左右两组内容，勾勒入口，不给整个首屏套框。 */
+@media screen {
+ html:root body.atlas-study .dashboard-hero.atlas-title-frame {
+  border:0;box-shadow:none;column-gap:clamp(12px,3vw,44px);
+  grid-template-columns:minmax(0,1.19fr) minmax(0,1fr) auto;
+ }
+ html:root body.atlas-study .dashboard-hero .atlas-corners {display:none}
+ html:root body.atlas-study .dashboard-hero::before {opacity:.16}
+ .workbench-links {grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);gap:10px}
+ .workbench-links a {
+  isolation:isolate;border:0;background:none;color:#ffe6ba;
+  min-height:49px;padding-inline:16px 31px;
+  transition:color 150ms ease,transform 210ms cubic-bezier(.2,.7,.3,1);
+ }
+ .workbench-links a::before {
+  content:"";position:absolute;z-index:-1;inset:0;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);
+  background:linear-gradient(104deg,#dbc17b00 21%,#dbc17b66 48%,#dbc17b00 75%) -120% 0 / 42% 100% no-repeat,
+    linear-gradient(102deg,#375469,#1d3242 75%,#29414e);
+  box-shadow:inset 0 1px #d0ad6b66,inset 3px 0 #ddbc74c0;
+  transition:background-position 420ms ease,filter 180ms ease;
+ }
+ .workbench-links .workbench-primary {color:#18232b;background:none;min-height:65px}
+ .workbench-links .workbench-primary::before {
+  background:linear-gradient(104deg,transparent 21%,#fff3d0ad 48%,transparent 75%) -120% 0 / 42% 100% no-repeat,
+    linear-gradient(100deg,#f0d69d,#d6ac5c 68%,#f0ce84);
+  box-shadow:inset 0 1px #fff0c9,inset 4px 0 #f8dfa5;
+ }
+ .workbench-links a:is(:hover,:focus-visible,:active) {background:none;color:#fff4d8}
+ .workbench-links .workbench-primary:is(:hover,:focus-visible,:active) {color:#18232b}
+ .workbench-links a:is(:hover,:focus-visible,:active)::before {background-position:240% 0,0 0;filter:brightness(1.16)}
+ .workbench-links a:active {transform:translateY(2px) scale(.99)}
+ .workbench-links :is(a:focus-visible) {outline-offset:2px}
+}
+@media screen and (hover:hover) and (pointer:fine) {
+ .workbench-links a:hover:not(:active) {transform:translateY(-2px)}
+}
+@media screen and (max-width:770px) {
+ html:root body.atlas-study .dashboard-hero.atlas-title-frame {grid-template-columns:minmax(0,1fr) auto}
+
+}
+@media(prefers-reduced-motion:reduce) {
+ .workbench-links a,.workbench-links a::before {transition:none}
+ .workbench-links a:is(:hover,:active) {transform:none}
+}
+
 </style>
+
 </head>
 <body id="sema-top" class="study-deco atlas-page atlas-study" data-atlas-version="5"><div class="atlas-ambient" aria-hidden="true"><div class="atlas-beam"></div><div class="atlas-bubbles"><i style="--x:11%;--lag:-4s;--size:4px"></i><i style="--x:27%;--lag:-12s;--size:6px"></i><i style="--x:75%;--lag:-7s;--size:4px"></i><i style="--x:91%;--lag:-15s;--size:7px"></i><i style="--x:96%;--lag:-1s;--size:5px"></i></div><svg class="atlas-waves" viewBox="0 0 1200 130" preserveAspectRatio="none" fill="none"><path d="M0 65C153 18 252 106 425 70s256-62 425 1 240 27 350-10v100H0Z" fill="currentColor" opacity=".5"/><path d="M0 83c179-29 248 39 419 9s285-62 442 5 222 2 339-9" stroke="#97bac8" opacity=".45"/></svg></div>
 <!-- 固定侧栏。窄屏自动收起为编号栏，手机显示顶部横栏。 -->
@@ -440,7 +509,17 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 <section class="atlas-title-frame dashboard-hero" aria-labelledby="hero-heading"><span class="atlas-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   <div class="hero-copy"><h1 id="hero-heading">学习工作台</h1><div class="atlas-heading-rays" aria-hidden="true"></div><p class="deco-subtitle" lang="en">STUDY WORKBENCH · GOLDEN AGE</p><p id="next-exam" class="next-exam"></p><p id="time-caption" class="time-caption"></p><p id="back-to-today" class="back-link" hidden><a href="?#today">返回今天</a></p></div>
   <div class="hero-meter"><div class="deco-lighthouse" aria-hidden="true"><svg viewBox="0 0 72 75" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M14 66h44M21 62h30m-25-4 4-34h12l4 34zM28 24h16V13H28zM26 13l10-6 10 6M32 58v-9h8v9M36 13v11M27 38h18M20 11l-12-3m12 9H4m16 6L8 26m44-15 12-3m-12 9h16m-16 6 12 3"/><path d="M10 72h52M16 46l-5 8m45-8 5 8" opacity=".45"/></svg></div><p class="meter-label">计划净学习</p><p class="meter-value"><strong id="daily-minutes">—</strong><span>分钟</span></p></div>
-<figure class="hero-attendant"><img src="sema-atlas/oxys.webp" width="1024" height="1536" alt="奥克叙斯的二次元全身立绘，身穿深蓝港口工装，佩有罗盘和铜钥匙"><figcaption>奥克叙斯 <span lang="en">Oxys</span></figcaption></figure>
+
+  <div class="workbench-stage" aria-hidden="true"></div>
+  <nav class="workbench-links" aria-label="学习快捷入口">
+    <a class="workbench-primary" href="#today">今日学习任务</a>
+    <a href="#materials">今日资料</a>
+    <a href="#recall">回忆自检</a>
+    <a href="#summary">学习总结</a>
+    <a href="#progress" id="hero-count">今日进度</a>
+    <a href="#all-courses">全部课程</a>
+    <a href="#study-plan">复习计划</a>
+  </nav>
 </section>
 <div class="deco-divider" aria-hidden="true">◆</div>
 
@@ -457,7 +536,7 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 </section><aside class="panel progress-panel" aria-labelledby="progress"><!-- 科目完成率和今日完成率分别显示，均沿用原有勾选。 -->
 <h2 id="progress" data-section="03">复习进度</h2>
 <div class="deco-ring" id="deco-ring" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="deco-percent" aria-hidden="true">0%</span></div>
-<p class="small" id="deco-current-course"></p><p id="today-progress" aria-live="polite">今日进度</p><div class="visual-progress" id="visual-progress" aria-hidden="true"><i></i></div><progress class="progress-native" id="today-bar" max="1" value="0" aria-label="今日学习进度"></progress><ul class="progress-table" id="course-progress"></ul><p class="small" id="storage-note">进度按 12 月 6 日新版任务统计。勾选和总结保存在当前浏览器。</p></aside></div></div><div class="deco-aux"><aside class="panel" aria-labelledby="quick-library"><h2 id="quick-library" data-section="04">资料与自检入口</h2><nav class="quick-nav" aria-label="复习快捷入口"><a href="#materials">今日资料</a><a href="#recall">回忆自检</a><a href="#summary">学习总结</a><a href="#progress" id="hero-count">今日进度</a></nav></aside><section id="review-panel" class="panel" aria-labelledby="review"><span class="section-accent" aria-hidden="true"></span><h2 id="review">今日资料与自检</h2>
+<p class="small" id="deco-current-course"></p><p id="today-progress" aria-live="polite">今日进度</p><div class="visual-progress" id="visual-progress" aria-hidden="true"><i></i></div><progress class="progress-native" id="today-bar" max="1" value="0" aria-label="今日学习进度"></progress><ul class="progress-table" id="course-progress"></ul><p class="small" id="storage-note">进度按 12 月 6 日新版任务统计。勾选和总结保存在当前浏览器。</p></aside></div></div><div class="deco-aux workbench-review"><section id="review-panel" class="panel" aria-labelledby="review"><span class="section-accent" aria-hidden="true"></span><h2 id="review">今日资料与自检</h2>
 
 <section id="materials"><details><summary>今日资料</summary><ul id="today-materials"></ul></details></section>
 <section class="recall" id="recall"><h3>回忆自检</h3><p class="small">先遮住答案，用自己的话答。能给出条件、理由或独立算出，再标记完成。</p><div id="recall-list"></div></section>
@@ -730,4 +809,9 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
   if(initialLink){highlight(initialLink);lockUntil=performance.now()+350}else queue();
 })();
 </script>
+
+
+
+
+
 </body></html>

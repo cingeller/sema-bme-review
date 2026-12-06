@@ -520,3 +520,15 @@ html:root body.atlas-course .atlas-lecture-card:is(:hover,:focus-visible){border
  html:root body.atlas-course .atlas-title-frame>.quick.atlas-lecture-grid,
  html:root body.atlas-course .atlas-course-start{grid-template-columns:minmax(0,1fr)}
 }
+
+/* 同站界面间短暂淡入，保持浏览器的返回、锚点和直接链接。 */
+@media screen and (prefers-reduced-motion:no-preference) {
+ @view-transition {navigation:auto}
+ ::view-transition-old(root) {animation:sema-page-out 110ms ease-out both}
+ ::view-transition-new(root) {animation:sema-page-in 240ms cubic-bezier(.2,.7,.3,1) both}
+ @keyframes sema-page-out {to {opacity:0}}
+ @keyframes sema-page-in {from {opacity:0;transform:translateY(5px)}}
+}
+@media screen {
+ body.atlas-page a:focus-visible,body.atlas-page button:focus-visible {outline-offset:3px}
+}
