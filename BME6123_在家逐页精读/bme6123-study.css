@@ -83,3 +83,44 @@ body:has(#hw-english:checked) .study-slide-terms {display:none}
   position:sticky;top:22px;align-self:start;
  }
 }
+
+/* Chinese page notes share the existing English-only mode. */
+html:root body.atlas-course .study-page-guide {
+ background:#eef4ff; border:1px solid #adc2e1; border-left:3px solid #375ba1;
+ color:#172e52; padding:14px 16px; font-size:.99rem; line-height:1.8; overflow-wrap:anywhere;
+}
+html:root body.atlas-course .study-page-guide :is(h3,h4,p,li,dt,dd,summary,strong) {color:#172e52}
+.study-page-guide h3 {font-size:1.1rem}
+.study-page-guide h4 {margin:1rem 0 .4rem; border-bottom:1px solid #b5c9e6}
+.study-page-guide ol {padding-inline-start:1.35rem}
+.study-page-guide li+li {margin-top:.45rem}
+.study-page-guide :is(.study-page-check,details) {margin-top:.65rem; padding:.42rem .62rem; border:1px solid #aabfe0; background:#f9fbff}
+.study-page-guide summary {cursor:pointer; font-weight:700}
+.study-page-guide .study-orbitals {font-family:monospace; background:#fff; border:1px solid #b5c9e6; padding:.45rem}
+.study-coverage {max-width:72ch; margin:.5rem 0 1.2rem}
+@media screen and (min-width:900px) {
+ html:root body.atlas-course article:has(.study-atom-guide)>.hw-pair {
+  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:start;
+ }
+ html:root body.atlas-course article:has(.study-atom-guide)>.hw-pair>figure {
+  position:sticky; top:22px; align-self:start;
+ }
+}
+
+html:root body.atlas-course .study-teacher-mark {
+ border:1px solid #ac8538; border-left:4px solid #ac8538; padding:.45rem .72rem;
+ margin:.25rem 0 .85rem; background:#fff8e8; color:#44341c;
+}
+html:root body.atlas-course .study-teacher-mark p {color:#44341c;margin:.18rem 0}
+html:root body.atlas-course .study-teacher-mark .study-teacher-label {color:#65450d;font-weight:750}
+.study-teacher-index {
+ border:1px solid #b4c4e5;border-top:3px solid #3156aa;padding:clamp(.75rem,2vw,1.4rem);
+ margin:0 0 1.6rem;background:#f4f7fe;color:#203556;scroll-margin-top:4rem;
+}
+.study-teacher-index h2 {margin-top:0}
+.study-teacher-index p {max-width:80ch}
+.study-teacher-lecture {border-top:1px solid #bfcdea}
+.study-teacher-lecture summary {cursor:pointer;padding:.55rem .35rem;font-weight:700}
+.study-teacher-lecture ul {margin:0 0 .75rem;padding-inline-start:1.5rem}
+.study-teacher-lecture li {margin:.35rem 0}
+.study-teacher-lecture small {display:inline-block;white-space:nowrap}
