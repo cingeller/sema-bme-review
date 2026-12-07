@@ -1,0 +1,277 @@
+/* Homepage-only art direction. The shared course styles remain independent. */
+@media screen {
+  html:root:has(body.sema-saints) {background:#fcfcfc;color-scheme:light}
+  html:root body.sema-saints {
+    --saints-paper:#fcfcfc;
+    --saints-paper-alt:#f1f2f4;
+    --saints-blue:#2c4dd0;
+    --saints-blue-light:#a4bfe2;
+    --saints-blue-dark:#233fa8;
+    --saints-gold:#d2b584;
+    --saints-ink:#020101;
+    background:var(--saints-paper);
+    color:var(--saints-ink);
+    font-family:Inter,"Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  html:root body.sema-saints > main {max-width:1440px}
+  html:root body.sema-saints [hidden] {display:none!important}
+  html:root body.sema-saints :is(h1,h2,h3,h4,.wordmark) {
+    font-family:Inter,"Noto Sans SC","Microsoft YaHei",sans-serif;
+    letter-spacing:-.015em;
+    text-shadow:none;
+  }
+  html:root body.sema-saints .blueprint-topbar {
+    min-height:62px;
+    border-bottom:2px solid var(--saints-blue);
+    background:var(--saints-paper);
+    padding:8px 0;
+  }
+  html:root body.sema-saints :is(.wordmark,.wordmark-en,.topbar .date) {color:var(--saints-blue-dark)}
+  html:root body.sema-saints .wordmark-en {font-family:"Cormorant Garamond",Georgia,serif;font-size:1.8rem}
+  html:root body.sema-saints .topbar .date {font:500 .75rem/1.4 "JetBrains Mono",monospace}
+  html:root body.sema-saints .blueprint-topbar .workspace-switch,
+  html:root body.sema-saints .blueprint-topbar .workspace-switch a {
+    border-radius:0;box-shadow:none;text-shadow:none;border-color:var(--saints-blue-light);
+  }
+  html:root body.sema-saints .blueprint-topbar .workspace-switch {background:var(--saints-paper-alt)}
+  html:root body.sema-saints .blueprint-topbar .workspace-switch a[aria-current] {background:var(--saints-blue);color:white}
+  html:root body.sema-saints .atlas-drawer-trigger {border-radius:0;border-color:var(--saints-blue-light);color:var(--saints-blue-dark)}
+  html:root body.sema-saints .blueprint-hero.dashboard-hero.atlas-title-frame {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);
+    grid-template-areas:"heading links" "heading metrics";
+    align-content:stretch;align-items:stretch;gap:16px;
+    min-height:0;margin-top:18px;padding:0 0 15px;
+    border:0;border-bottom:2px solid var(--saints-blue);
+    border-radius:0;box-shadow:none;background:none;
+    backdrop-filter:none;
+  }
+  html:root body.sema-saints .blueprint-stage {
+    display:block;grid-column:1;grid-row:1/3;min-height:0;
+    overflow:hidden;background:#f5f7fa;border:1px solid var(--saints-blue-light);
+  }
+  html:root body.sema-saints .blueprint-stage::before {content:none}
+  html:root body.sema-saints .blueprint-stage svg {
+    inset:0;width:100%;height:100%;opacity:1;
+  }
+  html:root body.sema-saints .blueprint-hero .hero-copy {
+    grid-area:heading;position:relative;z-index:1;align-self:start;
+    padding:clamp(27px,5vw,62px) clamp(16px,3vw,43px) 24px;
+    min-width:0;
+  }
+  html:root body.sema-saints .blueprint-hero .hero-copy h1 {
+    display:table;margin:0;padding:8px 13px;
+    background:var(--saints-ink);color:var(--saints-gold);
+    font:700 clamp(1.2rem,2.3vw,2.05rem)/1.25 "Noto Serif SC","Songti SC",serif;
+    letter-spacing:.075em;
+  }
+  html:root body.sema-saints .blueprint-hero .deco-subtitle {
+    display:table;margin:14px 0 10px;padding:0 10px 7px 0;
+    color:var(--saints-ink);background:#fcfcfced;
+    font:700 clamp(2.45rem,5.1vw,5rem)/.83 "Cormorant Garamond",Georgia,serif;
+    letter-spacing:-.047em;
+  }
+  html:root body.sema-saints .blueprint-hero :is(.next-exam,.time-caption) {
+    width:fit-content;max-width:100%;margin:4px 0;padding:1px 5px;
+    background:#fcfcf5ed;color:#253457;font-size:clamp(.75rem,1.2vw,.93rem);
+  }
+  html:root body.sema-saints .blueprint-hero .hero-meter {display:none}
+  html:root body.sema-saints .blueprint-hero .back-link a {
+    margin-top:8px;padding:4px 9px;min-height:0;
+    border-color:var(--saints-blue-light);border-radius:0;background:var(--saints-paper);color:var(--saints-blue-dark);
+  }
+  html:root body.sema-saints .workbench-links {
+    grid-area:links;display:flex;flex-direction:column;gap:1px;
+    padding:0;border:1px solid var(--saints-blue-light);
+    background:var(--saints-blue-light);
+  }
+  .saints-shortcuts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px}
+  html:root body.sema-saints .workbench-links a {
+    min-height:57px;min-width:0;gap:10px;padding:8px 23px 8px 12px;
+    border:0;border-radius:0;color:var(--saints-ink);background:var(--saints-paper);
+  }
+  html:root body.sema-saints .workbench-links a::before {content:none}
+  html:root body.sema-saints .workbench-links a :is(svg,small) {color:#334778}
+  html:root body.sema-saints .workbench-links a strong {font-size:1rem}
+  html:root body.sema-saints .workbench-links a:hover {background:#e7edfc}
+  html:root body.sema-saints .workbench-links .workbench-primary {
+    min-height:105px;padding:16px 30px 16px 16px;
+    background:var(--saints-blue);color:white;
+  }
+  html:root body.sema-saints .workbench-links .workbench-primary:hover {background:var(--saints-blue-dark)}
+  html:root body.sema-saints .workbench-links .workbench-primary :is(strong,small,svg) {color:white}
+  html:root body.sema-saints .workbench-links .workbench-primary strong {font-size:clamp(1.4rem,2.8vw,2.2rem);line-height:1.08}
+  html:root body.sema-saints #workbench-next {font-size:.84rem;line-height:1.5}
+  .saints-metrics {
+    grid-area:metrics;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);
+    gap:1px;min-width:0;border:1px solid var(--saints-blue-light);background:var(--saints-blue-light);
+  }
+  html:root body.sema-saints .saints-metrics .deco-countdown {
+    display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);
+    gap:2px 9px;margin:0;padding:10px 12px;
+    min-height:0;background:#eff3ff;border:0;box-shadow:none;
+  }
+  html:root body.sema-saints .saints-metrics .deco-countdown h2 {
+    grid-column:1/-1;margin:0;color:#202d4e;font-size:.9rem;
+  }
+  html:root body.sema-saints .saints-metrics .deco-countdown h2::after {content:none}
+  html:root body.sema-saints .saints-metrics .deco-count {
+    color:var(--saints-blue);margin:0;font:700 clamp(1.65rem,3vw,2.9rem)/1 "JetBrains Mono",monospace;
+    border:0;box-shadow:none;
+  }
+  html:root body.sema-saints .saints-metrics .deco-count::after {content:none}
+  html:root body.sema-saints .saints-metrics .deco-caption {align-self:center;margin:0;font-size:.62rem;color:#354c7d}
+  html:root body.sema-saints .saints-metrics :is(.deco-course,.deco-countdown small) {
+    grid-column:1/-1;margin:0;color:#253c6b;font-size:.75rem;
+  }
+  html:root body.sema-saints .saints-metrics .bp-header-progress {
+    display:grid;align-content:start;gap:5px;
+    color:#253c6b;background:var(--saints-paper);padding:10px 12px;white-space:normal;
+  }
+  html:root body.sema-saints .saints-metrics #bp-count {
+    grid-row:2;color:var(--saints-blue);
+    font-size:clamp(1.5rem,2.7vw,2.5rem);line-height:1.06;
+  }
+  html:root body.sema-saints .saints-metrics progress {
+    width:100%;height:6px;
+    background:repeating-linear-gradient(90deg,#abbce0 0 8.5%,#e8edf8 8.5% 10%);
+  }
+  html:root body.sema-saints .saints-metrics progress::-webkit-progress-value {background:var(--saints-blue);box-shadow:none}
+  html:root body.sema-saints .deco-divider {display:none}
+  html:root body.sema-saints .dashboard-grid {margin-top:18px}
+  html:root body.sema-saints :is(.panel,.route-surface,.task-card,.course-grid article,.blueprint-chart,.bp-course-dialog) {
+    box-shadow:none;border:1px solid var(--saints-blue-light);border-radius:0;
+    background:#fcfcfc;backdrop-filter:none;
+  }
+  html:root body.sema-saints :is(.panel,.route-surface,.task-card,.course-grid article,.bp-course-dialog)::before {content:none}
+  html:root body.sema-saints .blueprint-chart {margin-block:16px;padding:12px 16px}
+  html:root body.sema-saints .bp-node-mark {color:white;background:#131922}
+  html:root body.sema-saints .bp-node-mark::before {background:#131922}
+  html:root body.sema-saints .bp-node[data-state=current] .bp-node-mark::before {background:var(--saints-blue)}
+  html:root body.sema-saints .bp-node[data-state=done] .bp-node-mark::before {background:var(--saints-gold)}
+  html:root body.sema-saints .bp-node[data-state=done] .bp-node-mark {color:var(--saints-ink)}
+  html:root body.sema-saints .bp-node :is(small) {color:#26345c}
+  html:root body.sema-saints :is(.panel h2,.panel h3,.route-surface h2,.panel .task-title) {color:#152344}
+  html:root body.sema-saints :is(.task-meta,.today-next,.panel .small,.route-hint) {color:#3e5272}
+  html:root body.sema-saints :is(.task-card summary,.panel details,.panel summary,.plan-cell,textarea) {
+    background:#f2f4fa;color:#202d4e;border-color:var(--saints-blue-light);border-radius:0;
+  }
+  html:root body.sema-saints .task-card.current {border-top:3px solid var(--saints-blue)}
+  html:root body.sema-saints .task-card.done {border-top:3px solid var(--saints-gold)}
+  html:root body.sema-saints :is(.actions button,.actions .action,.panel-head nav a,.saints-recall-answer button,.bp-course-dialog button,.bp-open-course) {
+    min-height:44px;box-shadow:none;border:1px solid var(--saints-blue-light);border-radius:0;
+    background:#edf1fc;color:#203992;cursor:pointer;text-shadow:none;
+  }
+  html:root body.sema-saints :is(.actions .primary,.actions button:not([aria-pressed=true]),.saints-recall-answer button:not([aria-pressed=true]),.bp-open-course) {
+    background:var(--saints-blue);color:white;border-color:var(--saints-blue);
+  }
+  html:root body.sema-saints :is(.actions button,.saints-recall-answer button)[aria-pressed=true] {
+    background:var(--saints-gold);color:var(--saints-ink);border-color:#ab8f57;
+  }
+  html:root body.sema-saints .saints-recall-answer {padding:8px 12px 12px}
+  html:root body.sema-saints .saints-recall-answer button {font:inherit;padding:7px 11px}
+  .saints-recall-open,.saints-recall-close {margin-left:.55em;color:#2441a3;font-size:.78em;font-weight:700}
+  details[open] > summary .saints-recall-open,
+  details:not([open]) > summary .saints-recall-close {display:none}
+  .saints-index-controls {
+    display:grid;grid-template-columns:max-content minmax(100px,.64fr) max-content minmax(135px,1fr);
+    align-items:center;gap:8px 12px;padding:12px;border-top:1px solid var(--saints-blue-light);
+  }
+  .saints-index-controls :is(input,select) {
+    width:100%;min-width:0;min-height:44px;padding:6px 9px;
+    border:1px solid var(--saints-blue-light);border-radius:0;background:white;color:#1b2a4f;font:inherit;
+  }
+  .saints-index-controls p {grid-column:1/-1;margin:0;color:#31497b;font-size:.84rem}
+  .saints-mobile-nav {display:none}
+}
+@media screen and (max-width:780px) {
+  html:root body.sema-saints {padding-bottom:calc(53px + env(safe-area-inset-bottom,0px))}
+  html:root body.sema-saints > main {padding-top:0}
+  html:root body.sema-saints #atlas-side-navigation,
+  html:root body.sema-saints .atlas-drawer-trigger {display:none}
+  html:root body.sema-saints .blueprint-topbar {min-height:54px;gap:6px}
+  html:root body.sema-saints .blueprint-topbar .workspace-switch {margin-top:1px}
+  html:root body.sema-saints .blueprint-hero.dashboard-hero.atlas-title-frame {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"heading" "primary" "metrics" "shortcuts";
+    gap:8px;margin-top:10px;padding-bottom:8px;
+  }
+  html:root body.sema-saints .blueprint-stage {grid-column:1;grid-row:1}
+  html:root body.sema-saints .blueprint-hero .hero-copy {padding:15px 11px}
+  html:root body.sema-saints .blueprint-hero .deco-subtitle {font-size:clamp(2rem,9.6vw,3.1rem);margin:7px 0}
+  html:root body.sema-saints .workbench-links {display:contents}
+  html:root body.sema-saints .workbench-primary {grid-area:primary}
+  html:root body.sema-saints .workbench-links .workbench-primary {min-height:74px;padding:9px 24px 9px 11px}
+  .saints-shortcuts {grid-area:shortcuts;border:1px solid var(--saints-blue-light);background:var(--saints-blue-light)}
+  html:root body.sema-saints .saints-shortcuts a {min-height:50px}
+  html:root body.sema-saints .saints-shortcuts a small {display:none}
+  .saints-index-controls {grid-template-columns:max-content minmax(0,1fr)}
+  .saints-mobile-nav {
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;z-index:20;inset:auto 0 0;
+    padding:0 8px env(safe-area-inset-bottom,0px);border-top:2px solid var(--saints-blue);
+    background:var(--saints-paper);
+  }
+  html:root body.sema-saints .saints-mobile-nav a {
+    min-height:49px;display:grid;place-items:center;
+    color:var(--saints-blue-dark);text-decoration:none;font-weight:700;
+  }
+  html:root body.sema-saints .saints-mobile-nav :is(a[aria-current],a:hover) {background:#e2eafd}
+  html:root body.sema-saints :is(#today,#catalog,#recall,#all-courses,#progress,#study-plan,#summary,#materials) {scroll-margin-top:15px}
+}
+@media (prefers-reduced-motion:reduce) {
+  html:root body.sema-saints :is(.workbench-links a,.saints-mobile-nav a,.panel,.task-card) {
+    transition:none!important;animation:none!important;
+  }
+}
+@media print {.saints-mobile-nav {display:none}}
+
+@media screen {
+  html:root body.sema-saints .blueprint-hero .hero-copy .hero-meter {
+    display:flex;justify-content:flex-start;align-items:center;gap:7px;
+    width:max-content;margin-top:7px;padding:2px 5px;
+    background:#fcfcf5ed;color:#253457;
+  }
+  html:root body.sema-saints .blueprint-hero .hero-copy .hero-meter p {
+    margin:0;padding:0;font:600 .75rem/1.35 Inter,"Noto Sans SC",sans-serif;
+  }
+  html:root body.sema-saints .blueprint-hero .hero-copy .hero-meter strong {font:600 .85rem "JetBrains Mono",monospace}
+  html:root body.sema-saints .saints-chapters {
+    position:fixed;inset:auto 0 0;margin:0 auto;
+    width:min(100%,550px);max-width:100%;max-height:85dvh;
+    padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));
+    border:0;border-top:4px solid var(--saints-blue);border-radius:0;
+    background:var(--saints-paper);color:var(--saints-ink);
+  }
+  .saints-chapters::backdrop {background:#14275465}
+  .saints-chapters header {display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .saints-chapters h2 {margin:0;color:#152344;font-size:1.25rem}
+  .saints-chapters ul {list-style:none;padding:0;margin:10px 0}
+  html:root body.sema-saints .saints-chapters :is(a,button) {
+    display:flex;align-items:center;min-height:44px;padding:7px 10px;
+    background:white;color:#223f9f;border:1px solid var(--saints-blue-light);border-radius:0;font:inherit;
+  }
+  html:root body.sema-saints .saints-chapters li+li a {border-top:0}
+}
+
+@media screen {
+  html:root body.sema-saints .blueprint-hero.dashboard-hero.atlas-title-frame {align-content:start}
+  html:root body.sema-saints .blueprint-hero .hero-copy {padding-block:clamp(19px,3vw,45px) 18px}
+  html:root body.sema-saints .blueprint-hero .deco-subtitle {
+    margin-top:11px;padding:5px 9px 8px;
+    background:#fcfcfc!important;color:#141926!important;text-transform:none;
+  }
+  html:root body.sema-saints .blueprint-hero .hero-copy .hero-meter {min-height:0;align-self:auto}
+  html:root body.sema-saints .workbench-links {align-self:start}
+  html:root body.sema-saints .saints-metrics .deco-count[data-soon] {
+    color:var(--saints-blue);text-decoration:none;
+  }
+  html:root body.sema-saints .deco-ring {
+    background:conic-gradient(var(--saints-blue) var(--ring-fill,0%),#dbe5f7 var(--ring-fill,0%) 100%);
+    color:var(--saints-blue-dark);border-color:var(--saints-blue-light);box-shadow:none;
+  }
+  html:root body.sema-saints .deco-ring span {background:var(--saints-paper);color:var(--saints-blue-dark)}
+}
+@media screen and (max-width:780px) {
+  html:root body.sema-saints .blueprint-hero .hero-copy {padding:13px 11px}
+  html:root body.sema-saints .blueprint-hero .deco-subtitle {margin-top:7px;padding:3px 6px 5px}
+  html:root body.sema-saints .saints-metrics .bp-header-progress {justify-content:stretch}
+}
