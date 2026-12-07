@@ -136,3 +136,13 @@ html:root body.atlas-course .source-slide-zh p {color:#172e52;line-height:1.75;m
 .study-source-index summary {cursor:pointer;font-weight:700}
 .study-source-index li {margin:.25rem 0}
 .study-source-index a {display:inline-block;white-space:nowrap;padding:.12rem .27rem}
+
+/* Worked calculation and diagram-reading examples. */
+.study-worked {scroll-margin-top:5rem}
+html:root body.atlas-course .study-worked {
+ border-left:4px solid #3156aa;background:#f1f6ff;color:#20395f;padding:14px 16px;
+}
+html:root body.atlas-course .study-worked :is(li,h3) {color:#20395f}
+.study-worked ol {margin:.55rem 0 0;padding-inline-start:1.3rem}
+.study-worked li {margin:.35rem 0}
+#worked-examples a {white-space:normal}
