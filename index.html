@@ -733,13 +733,15 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 <link rel="stylesheet" href="sema-atlas/saints-home.css?v=2">
 <script src="sema-atlas/saints-home.js?v=2" defer></script>
 <style>
+html:root #home-exam-triage,
 html:root #home-short-answers {
  display:inline-flex;align-items:center;flex-wrap:wrap;gap:.25rem .55rem;
  padding:.55rem .85rem;min-height:44px;box-sizing:border-box;
  border:1px solid #213899;background:#213899;color:#fff;
  font-weight:700;text-decoration:none;letter-spacing:normal;
 }
-html:root #home-short-answers span {color:inherit;font-size:.84em}
+html:root #home-exam-triage span, html:root #home-short-answers span {color:inherit;font-size:.84em}
+html:root #home-exam-triage:is(:hover,:focus-visible),
 html:root #home-short-answers:is(:hover,:focus-visible) {
  background:#162968;color:#fff;outline:2px solid #213899;outline-offset:2px;
 }
@@ -758,7 +760,7 @@ html:root #home-short-answers:is(:hover,:focus-visible) {
   <output id="bp-avatar-dialogue" hidden></output>
  </div><time class="date" id="study-date"></time></header>
 <section class="atlas-title-frame dashboard-hero blueprint-hero" aria-labelledby="hero-heading"><span class="atlas-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <div class="hero-copy"><h1 id="hero-heading">学习工作台</h1><div class="atlas-heading-rays" aria-hidden="true"></div><p class="deco-subtitle" lang="en">Examination<br>Workbench</p><p id="next-exam" class="next-exam"></p><p id="time-caption" class="time-caption"></p><p class="home-exam-entry"><a id="home-short-answers" href="BME6123_%E5%9C%A8%E5%AE%B6%E9%80%90%E9%A1%B5%E7%B2%BE%E8%AF%BB/short-answers.html">BME6123 期末简答 <span>10 题 · 中英对照</span><span aria-hidden="true"> →</span></a></p><p id="back-to-today" class="back-link" hidden><a href="?#today">返回今天</a></p><div class="hero-meter"><div class="deco-lighthouse" aria-hidden="true"><svg viewBox="0 0 72 75" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M14 66h44M21 62h30m-25-4 4-34h12l4 34zM28 24h16V13H28zM26 13l10-6 10 6M32 58v-9h8v9M36 13v11M27 38h18M20 11l-12-3m12 9H4m16 6L8 26m44-15 12-3m-12 9h16m-16 6 12 3"/><path d="M10 72h52M16 46l-5 8m45-8 5 8" opacity=".45"/></svg></div><p class="meter-label">计划净学习</p><p class="meter-value"><strong id="daily-minutes">—</strong><span>分钟</span></p></div></div>
+  <div class="hero-copy"><h1 id="hero-heading">学习工作台</h1><div class="atlas-heading-rays" aria-hidden="true"></div><p class="deco-subtitle" lang="en">Examination<br>Workbench</p><p id="next-exam" class="next-exam"></p><p id="time-caption" class="time-caption"></p><p class="home-exam-entry"><a id="home-short-answers" href="BME6123_%E5%9C%A8%E5%AE%B6%E9%80%90%E9%A1%B5%E7%B2%BE%E8%AF%BB/short-answers.html">BME6123 期末简答 <span>10 题 · 中英对照</span><span aria-hidden="true"> →</span></a> <a id="home-exam-triage" href="BME6123_%E5%9C%A8%E5%AE%B6%E9%80%90%E9%A1%B5%E7%B2%BE%E8%AF%BB/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html#exam-triage">BME6123 考前速复习 <span>十讲逐页取舍</span></a></p><p id="back-to-today" class="back-link" hidden><a href="?#today">返回今天</a></p><div class="hero-meter"><div class="deco-lighthouse" aria-hidden="true"><svg viewBox="0 0 72 75" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M14 66h44M21 62h30m-25-4 4-34h12l4 34zM28 24h16V13H28zM26 13l10-6 10 6M32 58v-9h8v9M36 13v11M27 38h18M20 11l-12-3m12 9H4m16 6L8 26m44-15 12-3m-12 9h16m-16 6 12 3"/><path d="M10 72h52M16 46l-5 8m45-8 5 8" opacity=".45"/></svg></div><p class="meter-label">计划净学习</p><p class="meter-value"><strong id="daily-minutes">—</strong><span>分钟</span></p></div></div>
 
 
   <div class="workbench-stage blueprint-stage">
