@@ -6,7 +6,7 @@
   const breath = figure.querySelector('.navigator-breath');
   const bubble = figure.querySelector('.navigator-bubble');
   const announcement = document.getElementById('navigator-message');
-  const small = matchMedia('(max-width:1099px)');
+  const small = matchMedia('(max-width:1199px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mouse = matchMedia('(hover:hover) and (pointer:fine)');
   const messages = [
@@ -68,6 +68,14 @@
     breath.style.removeProperty('--nav-tilt-x');
   }
 
+  const avatar = document.getElementById('bp-avatar');
+  const avatarDialogue = document.getElementById('bp-avatar-dialogue');
+  avatar?.addEventListener('click', () => {
+    portrait.click();
+    avatarDialogue.textContent = bubble.textContent;
+    avatarDialogue.hidden = false;
+  });
+
   portrait.addEventListener('click', () => {
     const text = messages[messageIndex];
     messageIndex = (messageIndex + 1) % messages.length;
@@ -78,6 +86,7 @@
     bubbleTimer = setTimeout(() => {
       figure.classList.remove('is-speaking');
       announcement.textContent = '';
+      if (avatarDialogue) avatarDialogue.hidden = true;
     }, 3000);
   });
   document.documentElement.addEventListener('pointerleave', resetTilt);

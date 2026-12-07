@@ -370,7 +370,7 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 }
 
 </style>
-<link rel="stylesheet" href="sema-atlas.css?v=5"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'"><script src="sema-atlas.js?v=4" defer></script>
+<link rel="stylesheet" href="sema-atlas.css?v=6"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Noto+Serif+SC:wght@500;600;700&amp;display=swap" media="print" onload="this.media='all'"><script src="sema-atlas.js?v=4" defer></script>
 <style>
 /* The homepage poster keeps its own cropped lighting so reading pages retain their quieter background. */
 @media screen{
@@ -534,8 +534,202 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 }
 </style>
 
-<link rel="stylesheet" href="sema-atlas/navigator.css?v=3">
-<script src="sema-atlas/navigator.js" defer></script>
+<link rel="stylesheet" href="sema-atlas/navigator.css?v=4">
+<script src="sema-atlas/navigator.js?v=2" defer></script>
+
+<style>
+/* Homepage blueprint geometry and interactive course map. */
+@media screen {
+ html:root body.atlas-study .blueprint-hero.dashboard-hero.atlas-title-frame {
+  --bp-blue:#1d4ed8;--bp-ink:#1e293b;--bp-muted:#475569;--bp-line:#bdcde5;
+  grid-template-columns:minmax(205px,.82fr) minmax(0,1.65fr) minmax(100px,.32fr);
+  grid-template-areas:"stage heading meter" "stage map map" "stage links links";
+  align-content:start;column-gap:22px;row-gap:15px;padding:24px;min-height:0;
+  background:linear-gradient(125deg,#f9fbff,#ecf2fb 62%,#f8fbff);
+  color:var(--bp-ink);border:1px solid var(--bp-line);box-shadow:none;
+ }
+ html:root body.atlas-study .blueprint-hero .hero-copy {text-align:left;padding:0;text-shadow:none}
+ html:root body.atlas-study .blueprint-hero .hero-copy h1 {font-size:clamp(2.05rem,4vw,3.55rem);color:#182744;letter-spacing:.025em;margin:0}
+ html:root body.atlas-study .blueprint-hero :is(.deco-subtitle,.next-exam,.time-caption,.meter-label,.meter-value,.meter-value strong) {
+  color:#315587;text-shadow:none;background:none;
+ }
+ html:root body.atlas-study .blueprint-hero .deco-subtitle {font:600 .79rem/1.2 "JetBrains Mono",monospace;letter-spacing:.2em;margin-top:7px}
+ html:root body.atlas-study .blueprint-hero .hero-meter {align-self:start;text-align:right}
+ .blueprint-hero .deco-lighthouse {display:none}
+ .blueprint-stage {position:relative;align-self:stretch;color:#4875b6}
+ .blueprint-stage>svg {position:absolute;left:-5%;bottom:0;width:110%;height:100%;opacity:.38;pointer-events:none}
+ html:root body.atlas-study .blueprint-stage::before {background:radial-gradient(ellipse at 44% 39%,#fff,transparent 62%)}
+ html:root body.atlas-study :is(.workbench-links a:not(.workbench-primary),.workbench-links a,.workbench-links a strong) {color:#1e293b}
+ html:root body.atlas-study .workbench-links a::before {
+  background:linear-gradient(120deg,#ffffff00 35%,#c8ddff 55%,#ffffff00 75%) -120% center / 44% 100% no-repeat,#fafdff;
+  box-shadow:inset 0 1px #b2c4df,inset 2px 0 #9eb5da;
+ }
+ html:root body.atlas-study .workbench-links a:hover::before {background-position:230% center,0 0}
+ html:root body.atlas-study .workbench-links a :is(svg,small) {color:#315587}
+ html:root body.atlas-study .workbench-links a {min-height:52px}
+ html:root body.atlas-study .workbench-links .workbench-primary {min-height:64px}
+ html:root body.atlas-study .workbench-links .workbench-primary::before {background:#1d4ed8;box-shadow:none}
+ html:root body.atlas-study .workbench-links .workbench-primary :is(svg,small,strong),html:root body.atlas-study .workbench-links .workbench-primary::after {color:#fff}
+ html:root body.atlas-study .workbench-links .workbench-primary:hover::before {background:#163ea8}
+ html:root body.atlas-study :is(.dashboard-grid,.deco-aux,.deco-side) {color:#1e293b}
+ html:root body.atlas-study :is(.today-panel,.task-card,.progress-panel,.route-surface,.deco-countdown,.course-grid article) {background:#fff;border-color:#bdcde5;color:#1e293b}
+ html:root body.atlas-study :is(.task-title,.today-next,.task-meta,#storage-note,.route-hint,.meter-label,.summary) {color:#344966}
+ html:root body.atlas-study :is(#review-panel,.task-body,.question,.recall,.notes,.course-grid article) :is(p,small,summary,label) {color:#344966}
+ html:root body.atlas-study :is(.summary textarea,textarea,#recall-list details,#study-plan details,.plan-cell,input[type=date]) {color:#1e293b;background:#f3f7fe;border-color:#b8c9e1}
+ html:root body.atlas-study :is(.course-title,.panel-head nav a,.back-link a,.wordmark,.wordmark-en,.topbar .date) {color:#20427b}
+ html:root body.atlas-study :is(.task-card summary,.task-card .actions button,.action,.atlas-action):focus-visible {outline-color:#2563eb}
+ html:root body.atlas-study .blueprint-topbar {min-height:60px;background:#f9fbff;border-bottom:1px solid #c5d3e6;padding-inline:12px;gap:14px}
+ .bp-header-progress {display:flex;align-items:center;gap:8px;color:#244f87;font:600 .79rem/1.2 Inter,"Microsoft YaHei",sans-serif; white-space:nowrap}
+ .bp-header-progress progress {
+  width:clamp(85px,12vw,210px);height:8px;border:0;appearance:none;
+  background:repeating-linear-gradient(90deg,#c6d5ea 0,#c6d5ea 8.5%,#e9eff8 8.5%,#e9eff8 10%);
+ }
+ .bp-header-progress progress::-webkit-progress-bar {background:transparent}
+ .bp-header-progress progress::-webkit-progress-value {background:#2563eb;box-shadow:1px 0 7px #2563eba0;transition:width .45s ease}
+ .bp-header-progress progress::-moz-progress-bar {background:#2563eb}
+ #bp-count,#blueprint-course-count {font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+ .blueprint-chart {grid-area:map;min-width:0;padding:12px 14px 4px;background:#fcfdff;border:1px solid #c5d3e7}
+ .bp-chart-head {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+ .bp-chart-head h2 {margin:0;color:#1e293b;font-size:1.25rem}
+ #blueprint-course-count {color:#344966;font-size:.77rem}
+ .bp-map {position:relative;height:clamp(152px,16vw,204px);min-width:0}
+ .bp-path,.bp-nodes {position:absolute;inset:0;width:100%;height:100%}
+ .bp-path {pointer-events:none}
+ .bp-path path {fill:none;stroke:#8ba6ce;stroke-width:1.4;stroke-dasharray:4 2}
+ .bp-path path.bp-path-completed {stroke:#2563eb;stroke-width:2;stroke-dasharray:var(--bp-complete,0) 100}
+ .bp-node {
+  position:absolute;left:var(--x);top:var(--y);translate:-50% -25%;
+  display:grid;align-items:center;justify-items:center;gap:4px;
+  min-width:44px;color:#20447c;text-decoration:none;text-align:center;background:transparent;line-height:1.15;
+ }
+ .bp-node small {color:#304664;font-size:clamp(.62rem,1.04vw,.82rem);white-space:nowrap;background:#fcfdffed;padding:2px 4px}
+ .bp-node-mark {
+  display:grid;place-items:center;width:49px;height:46px;position:relative;isolation:isolate;
+  background:#96aece;color:#183c79;font:700 .69rem "JetBrains Mono",monospace;letter-spacing:-.02em;
+  clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%);
+  transition:background-color .16s,color .16s,transform .16s;
+ }
+ .bp-node-mark::before {
+  content:"";position:absolute;inset:2px;z-index:-1;background:#fff;clip-path:inherit;
+ }
+ .bp-node:is(:hover,:focus-visible) .bp-node-mark,.bp-node[data-state=current] .bp-node-mark {
+  background:#2563eb;color:#1744b6;filter:drop-shadow(0 0 5px #7fa7ef);
+ }
+ .bp-node[data-state=done] .bp-node-mark {background:#1e4fc3;color:white}
+ .bp-node[data-state=done] .bp-node-mark::before {background:#1e4fc3}
+ .bp-node:active .bp-node-mark {transform:scale(.95)}
+ .bp-course-dialog {
+  width:min(620px,calc(100% - 24px));border:1px solid #a8bedc;border-radius:4px;
+  padding:18px;background:#fcfdff;color:#1e293b;box-shadow:0 20px 60px #172c5533;
+ }
+ .bp-course-dialog::backdrop {background:#152d4d62}
+ .bp-dialog-head,.bp-dialog-footer,.bp-dialog-tabs {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ .bp-dialog-head,.bp-dialog-footer {justify-content:space-between}
+ .bp-dialog-head h2 {margin:2px 0 8px;color:#1e293b}
+ #bp-course-code {color:#315587;font:600 .78rem "JetBrains Mono",monospace}
+ .bp-dialog-tabs {border-bottom:1px solid #c5d3e8}
+ .bp-course-dialog button,.bp-open-course {font:inherit;min-height:44px;padding:6px 12px;border:1px solid #b9cce7;background:#f0f5fd;color:#1d4483;cursor:pointer}
+ .bp-dialog-tabs [aria-selected=true] {background:#e4efff;border-bottom:3px solid #2563eb}
+ .bp-open-course {display:inline-flex;align-items:center;background:#1d4ed8;color:white;text-decoration:none}
+ #bp-content {min-height:142px;padding-block:12px}
+ #bp-content p {color:#344966}
+ #bp-content textarea {display:block;width:100%;padding:8px;box-sizing:border-box;min-height:100px;margin:6px 0;font:inherit;color:#1e293b;background:white;border:1px solid #b8c9e1}
+ .bp-transition {display:none}
+ .bp-transition.is-opening {
+  position:fixed;z-index:190;display:grid;place-content:center;justify-items:center;inset:0;
+  pointer-events:all;color:#245ba7;background:#f4f8ff;animation:bp-wash .58s ease both;
+ }
+ .bp-transition svg {width:min(64vw,420px)}
+ .bp-transition svg g {stroke-dasharray:550;animation:bp-draw .45s ease-out both}
+ .bp-transition span {font:700 clamp(1.1rem,3vw,1.7rem) "Noto Serif SC",serif}
+ @keyframes bp-draw {from {stroke-dashoffset:550;opacity:.3}to {stroke-dashoffset:0;opacity:1}}
+ @keyframes bp-wash {0% {opacity:0} 48%,78% {opacity:1} 100% {opacity:0}}
+}
+@media screen and (max-width:1199px) {
+ html:root body.atlas-study .blueprint-hero.dashboard-hero.atlas-title-frame,
+ html:root body.atlas-study .blueprint-hero.dashboard-hero.atlas-title-frame:has(.navigator) {
+  grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading meter" "map map" "links links" "stage stage";
+ }
+ .blueprint-stage>svg {left:0;width:100%}
+ html:root body.atlas-study .blueprint-stage:has(.navigator) {display:block;min-height:0}
+ .blueprint-stage .navigator {height:clamp(145px,30vh,250px)}
+}
+@media screen and (max-width:720px) {
+ html:root body.atlas-study .blueprint-hero.dashboard-hero.atlas-title-frame {padding:13px;gap:12px}
+ .bp-header-progress {flex:1 0 90%;justify-content:flex-end}
+ .bp-map {height:auto}
+ .bp-path {display:none}
+ .bp-nodes {position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding:12px 0}
+ .bp-node {position:static;translate:none;min-width:0;line-height:1.18}
+ .bp-node small {white-space:normal;padding:1px;font-size:.62rem}
+ .bp-node-mark {width:37px;height:37px;font-size:.58rem}
+}
+@media (prefers-reduced-motion:reduce) {
+ .bp-node-mark,.bp-header-progress progress::-webkit-progress-value {transition:none}
+ .bp-transition.is-opening {display:none}
+}
+</style>
+
+<style>
+.bp-avatar-area {display:none}
+@media screen and (max-width:767px) {
+ html:root body.atlas-study .blueprint-hero.dashboard-hero.atlas-title-frame,
+ html:root body.atlas-study .blueprint-hero.dashboard-hero.atlas-title-frame:has(.navigator) {
+  grid-template-areas:"heading meter" "map map" "links links";
+ }
+ html:root body.atlas-study .blueprint-stage:has(.navigator) {display:none}
+ html:root body.atlas-study .blueprint-topbar {position:relative;padding-inline:9px;gap:6px}
+ .bp-avatar-area {display:block;margin-left:auto}
+ .bp-avatar {
+  display:block;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #97b2dc;
+  background:#dce8fb url("sema-atlas/navigator_idle.png?v=5") 92% 7%/270% auto no-repeat;
+  cursor:pointer;
+ }
+ #bp-avatar-dialogue:not([hidden]) {
+  position:absolute;top:100%;right:4px;z-index:20;max-width:min(230px,85vw);
+  display:block;padding:8px 11px;background:white;border:1px solid #8eaedc;
+  color:#1e3a64;box-shadow:0 7px 20px #11345e29;font-size:.87rem;
+ }
+}
+</style>
+
+<style>
+@media screen {
+ html:root body.atlas-study .blueprint-hero .back-link a {
+  color:#1a458b;background:#e5eefc;border:1px solid #a6bee3;box-shadow:none;
+ }
+ html:root body.atlas-study .blueprint-hero .back-link a:hover {background:#d9e7ff;color:#153a77}
+ html:root body.atlas-study .blueprint-hero .hero-meter {
+  grid-column:auto;min-width:0;text-align:right;justify-self:stretch;
+ }
+ html:root body.atlas-study .blueprint-hero .meter-value {
+  justify-content:end;align-items:baseline;flex-wrap:wrap;gap:2px 6px;
+ }
+ html:root body.atlas-study .blueprint-hero .meter-value strong {
+  font:700 clamp(1.65rem,3.2vw,3rem)/1.05 "JetBrains Mono",monospace;
+ }
+ html:root body.atlas-study .blueprint-hero .meter-value span {font-size:.72rem;color:#315587}
+ html:root body.atlas-study .blueprint-topbar .workspace-switch {
+  background:#f4f8ff;border:1px solid #c4d4eb;box-shadow:none;
+ }
+}
+@media screen and (max-width:767px) {
+ html:root body.atlas-study .deco-rail {
+  display:grid;min-height:0;height:auto;padding:2px 8px;
+  grid-template-columns:44px repeat(4,minmax(0,1fr));gap:1px;
+ }
+ html:root body.atlas-study .deco-rail .rail-brand {min-height:0;padding:0;place-items:center}
+ html:root body.atlas-study .deco-rail .rail-brand span {display:none}
+ html:root body.atlas-study .deco-rail .rail-brand .atlas-crest {width:27px;height:27px;color:#2b579b}
+ html:root body.atlas-study .deco-rail>a {
+  min-height:44px;height:auto;padding:4px;gap:2px;white-space:nowrap;font-size:.69rem;
+  box-shadow:none;display:flex;justify-content:center;align-items:center;
+ }
+ html:root body.atlas-study .deco-rail>a[aria-current] {background:#e6effe;box-shadow:inset 0 -2px #2563eb}
+ html:root body.atlas-study>main {padding-top:0}
+ .bp-node {min-height:52px}
+}
+</style>
 </head>
 <body id="sema-top" class="study-deco atlas-page atlas-study" data-atlas-version="5"><div class="atlas-ambient" aria-hidden="true"><div class="atlas-beam"></div><div class="atlas-bubbles"><i style="--x:11%;--lag:-4s;--size:4px"></i><i style="--x:27%;--lag:-12s;--size:6px"></i><i style="--x:75%;--lag:-7s;--size:4px"></i><i style="--x:91%;--lag:-15s;--size:7px"></i><i style="--x:96%;--lag:-1s;--size:5px"></i></div><svg class="atlas-waves" viewBox="0 0 1200 130" preserveAspectRatio="none" fill="none"><path d="M0 65C153 18 252 106 425 70s256-62 425 1 240 27 350-10v100H0Z" fill="currentColor" opacity=".5"/><path d="M0 83c179-29 248 39 419 9s285-62 442 5 222 2 339-9" stroke="#97bac8" opacity=".45"/></svg></div>
 <!-- 固定侧栏。窄屏自动收起为编号栏，手机显示顶部横栏。 -->
@@ -546,12 +740,38 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
   <a href="#all-courses" aria-label="资料库"><span class="rail-n" aria-hidden="true">III.</span><span class="rail-text">资料库</span></a>
   <a href="#progress" aria-label="进度"><span class="rail-n" aria-hidden="true">IV.</span><span class="rail-text">进度</span></a>
 </nav>
-<main><header class="topbar"><a class="wordmark" href="#sema-top"><span class="wordmark-mark" aria-hidden="true"></span><span class="wordmark-en">SEMA</span><span>复习资料</span></a><nav class="workspace-switch" aria-label="工作台"><a href="?#sema-top" aria-current="page">学习工作台</a><a href="academic.html">学术工作台</a></nav><time class="date" id="study-date"></time></header>
-<section class="atlas-title-frame dashboard-hero" aria-labelledby="hero-heading"><span class="atlas-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <div class="hero-copy"><h1 id="hero-heading">学习工作台</h1><div class="atlas-heading-rays" aria-hidden="true"></div><p class="deco-subtitle" lang="en">STUDY WORKBENCH · GOLDEN AGE</p><p id="next-exam" class="next-exam"></p><p id="time-caption" class="time-caption"></p><p id="back-to-today" class="back-link" hidden><a href="?#today">返回今天</a></p></div>
+<main><header class="topbar blueprint-topbar"><a class="wordmark" href="#sema-top"><span class="wordmark-mark" aria-hidden="true"></span><span class="wordmark-en">SEMA</span><span>复习资料</span></a><nav class="workspace-switch" aria-label="工作台"><a href="?#sema-top" aria-current="page">学习工作台</a><a href="academic.html">学术工作台</a></nav><div class="bp-avatar-area">
+  <button type="button" id="bp-avatar" class="bp-avatar" aria-label="和港口领航员聊一句" aria-controls="bp-avatar-dialogue"></button>
+  <output id="bp-avatar-dialogue" hidden></output>
+ </div><div class="bp-header-progress">
+  <span id="bp-progress-label">总进度</span>
+  <progress id="bp-total-progress" max="1" value="0" aria-labelledby="bp-progress-label"></progress>
+  <span id="bp-count">0%</span>
+ </div><time class="date" id="study-date"></time></header>
+<section class="atlas-title-frame dashboard-hero blueprint-hero" aria-labelledby="hero-heading"><span class="atlas-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div class="hero-copy"><h1 id="hero-heading">复习蓝图</h1><div class="atlas-heading-rays" aria-hidden="true"></div><p class="deco-subtitle" lang="en">EXAMINATION</p><p id="next-exam" class="next-exam"></p><p id="time-caption" class="time-caption"></p><p id="back-to-today" class="back-link" hidden><a href="?#today">返回今天</a></p></div>
   <div class="hero-meter"><div class="deco-lighthouse" aria-hidden="true"><svg viewBox="0 0 72 75" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M14 66h44M21 62h30m-25-4 4-34h12l4 34zM28 24h16V13H28zM26 13l10-6 10 6M32 58v-9h8v9M36 13v11M27 38h18M20 11l-12-3m12 9H4m16 6L8 26m44-15 12-3m-12 9h16m-16 6 12 3"/><path d="M10 72h52M16 46l-5 8m45-8 5 8" opacity=".45"/></svg></div><p class="meter-label">计划净学习</p><p class="meter-value"><strong id="daily-minutes">—</strong><span>分钟</span></p></div>
 
-  <div class="workbench-stage" aria-hidden="true"></div>
+  <div class="workbench-stage blueprint-stage" aria-hidden="true">
+  <svg viewBox="0 0 430 470" fill="none" aria-hidden="true">
+   <defs><pattern id="plan-ticks" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0v17" stroke="currentColor" stroke-width=".5" opacity=".45"/></pattern></defs>
+   <rect x="26" y="20" width="378" height="430" rx="1" fill="url(#plan-ticks)"/>
+   <g stroke="currentColor" stroke-width=".85"><path d="M26 20h378v430H26zM20 235h390M215 15v440M38 58L392 412M38 412L392 58M82 20l266 430M348 20L82 450M26 106l378 258M26 364l378-258M28 163l375 144M28 307l375-144" stroke-dasharray="3 5"/><circle cx="215" cy="235" r="151"/><circle cx="215" cy="235" r="113"/><circle cx="215" cy="235" r="69"/><path d="M215 84l131 76v150l-131 76L84 310V160zM215 122l98 56v114l-98 56-98-56V178z"/><path d="M15 20h22M26 9v22m367-11h22M404 9v22M15 450h22m-11-11v22m367-11h22m-11-11v22"/></g>
+  </svg>
+ </div>
+ <section class="blueprint-chart" aria-labelledby="blueprint-map-title">
+  <div class="bp-chart-head">
+   <h2 id="blueprint-map-title">课程路线</h2>
+   <output id="blueprint-course-count"></output>
+  </div>
+  <div class="bp-map" id="blueprint-map">
+   <svg class="bp-path" viewBox="0 0 900 212" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M30 166Q56 157 81 149C153 133 186 147 261 108S366 53 441 101 550 176 621 142 748 44 810 78L870 62" pathLength="100"/>
+    <path class="bp-path-completed" d="M30 166Q56 157 81 149C153 133 186 147 261 108S366 53 441 101 550 176 621 142 748 44 810 78L870 62" pathLength="100"/>
+   </svg>
+   <div class="bp-nodes" id="blueprint-nodes"></div>
+  </div>
+ </section>
   <nav class="workbench-links" aria-label="学习快捷入口">
     <a class="workbench-primary" href="#today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h3l2-2 2 2h3v16H7zM10 11h4m-4 4h4m-4 3h4"/></svg><span><strong>今日学习任务</strong><small id="workbench-next">先做下一项</small></span></a>
     <a href="#materials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3zM7 13h10m-10 3h6"/></svg><span><strong>今日资料</strong><small>按今日任务查阅</small></span></a>
@@ -881,4 +1101,157 @@ document.querySelector('.workbench-links').addEventListener('click', event => {
   <div class="navigator-bubble" aria-hidden="true"></div>
   <span class="navigator-announcement" id="navigator-message" role="status" aria-live="polite"></span>
 </figure>
+<dialog class="bp-course-dialog" id="blueprint-course" aria-labelledby="bp-course-title">
+ <header class="bp-dialog-head">
+  <div><span id="bp-course-code"></span><h2 id="bp-course-title"></h2></div>
+  <form method="dialog"><button class="bp-quiet" type="submit">返回课程路线</button></form>
+ </header>
+ <div class="bp-dialog-tabs" role="tablist" aria-label="课程内容">
+  <button type="button" id="bp-tab-slides" role="tab" aria-selected="true" aria-controls="bp-content" data-view="slides">课件</button>
+  <button type="button" id="bp-tab-analysis" role="tab" aria-selected="false" aria-controls="bp-content" data-view="analysis" tabindex="-1">解析</button>
+  <button type="button" id="bp-tab-notes" role="tab" aria-selected="false" aria-controls="bp-content" data-view="notes" tabindex="-1">笔记</button>
+ </div>
+ <div id="bp-content" role="tabpanel" aria-labelledby="bp-tab-slides"></div>
+ <footer class="bp-dialog-footer"><span id="bp-course-feedback" role="status"></span><a class="bp-open-course" id="bp-course-open" href="#all-courses">进入完整课程</a></footer>
+</dialog>
+<div class="bp-transition" id="bp-transition" aria-hidden="true">
+ <svg viewBox="0 0 600 380" fill="none"><g stroke="currentColor" stroke-width="1">
+  <circle cx="300" cy="190" r="142"/><circle cx="300" cy="190" r="97"/><path d="M30 190H570M300 18v344M124 65l352 250M124 315L476 65M300 48l123 71v142l-123 71-123-71V119z"/>
+ </g></svg>
+ <span id="bp-transition-label"></span>
+</div>
+
+<script>
+(() => {
+ const get = id => document.getElementById(id);
+ const plan = JSON.parse(get('sema-plan-data').textContent);
+ const courseRows = [...document.querySelectorAll('.course-grid > article')];
+ const tasks = Object.values(plan.days).flat();
+ const positions = [[9,66],[29,48],[49,44],[69,63],[90,33]];
+ const dialog = get('blueprint-course');
+ const content = get('bp-content');
+ const tabs = [...dialog.querySelectorAll('[role=tab]')];
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const nodes = [];
+ let selected;
+ let revealTimer;
+ const make = (tag,text) => {
+  const item=document.createElement(tag);
+  if(text)item.textContent=text;
+  return item;
+ };
+ const read = key => {try{return JSON.parse(localStorage.getItem(key))||{};}catch{return {};}};
+ const notesKey='sema.blueprint.notes.v1';
+
+ function renderTab(key) {
+  const tab=tabs.find(item=>item.dataset.view===key);
+  for(const item of tabs){
+   item.setAttribute('aria-selected',String(item===tab));
+   item.tabIndex=item===tab?0:-1;
+  }
+  content.setAttribute('aria-labelledby',tab.id);
+  content.replaceChildren();
+  get('bp-course-feedback').textContent='';
+  if(key==='notes'){
+   const label=make('label','我的复习笔记');
+   label.htmlFor='bp-note';
+   const field=make('textarea');field.id='bp-note';field.value=read(notesKey)[selected.code]||'';
+   const save=make('button','保存笔记');save.type='button';
+   save.onclick=()=>{
+    try{
+     const notes=read(notesKey);notes[selected.code]=field.value;localStorage.setItem(notesKey,JSON.stringify(notes));
+     get('bp-course-feedback').textContent='笔记已保存在当前浏览器。';
+    }catch{get('bp-course-feedback').textContent='当前浏览器无法保存笔记。';}
+   };
+   content.append(label,field,save);
+   return;
+  }
+  if(key==='slides'){
+   const list=make('ul');
+   for(const original of selected.links){
+    const line=make('li');const link=make('a',original.label);link.href=original.href;line.append(link);list.append(line);
+   }
+   content.append(list);
+   return;
+  }
+  const subset=tasks.filter(task=>task.course===selected.code)
+    .filter((task,i,all)=>all.findIndex(other=>other.topic===task.topic)===i).slice(0,6);
+  const list=make('ul');
+  for(const task of subset){
+   const row=make('li'),link=make('a',task.topic);link.href=task.url;row.append(link);list.append(row);
+  }
+  content.append(subset.length?list:make('p','逐页讲解与练习可从完整课程打开。'));
+ }
+ for(const tab of tabs){
+  tab.addEventListener('click',()=>renderTab(tab.dataset.view));
+  tab.addEventListener('keydown',event=>{
+   if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+   event.preventDefault();
+   const i=tabs.indexOf(tab);
+   const target=event.key==='Home'?tabs[0]:event.key==='End'?tabs.at(-1):tabs[(i+(event.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
+   renderTab(target.dataset.view);target.focus();
+  });
+ }
+ function open(item){
+  selected=item;
+  get('bp-course-title').textContent=item.title;
+  get('bp-course-code').textContent=item.code;
+  get('bp-course-open').href=item.href;
+  renderTab('slides');
+  if(reduced.matches){dialog.showModal();return;}
+  clearTimeout(revealTimer);
+  const transition=get('bp-transition');
+  get('bp-transition-label').textContent=item.title;
+  transition.classList.add('is-opening');
+  document.body.inert = true;
+  revealTimer=setTimeout(()=>{
+   document.body.inert=false;
+   transition.classList.remove('is-opening');
+   dialog.showModal();
+  },520);
+ }
+ for(const [i,row] of courseRows.entries()){
+  const main=row.querySelector('.course-title');
+  const title=row.querySelector('p').textContent.trim();
+  const course={code:main.textContent.trim(),title,href:main.getAttribute('href'),links:[]};
+  for(const [idx,source] of [...row.querySelectorAll('a')].entries()){
+   const href=source.getAttribute('href');
+   if(!course.links.some(item=>item.href===href)){
+    course.links.push({href,label:idx===0?'逐页课件与课程资料':source.textContent.trim()});
+   }
+  }
+  const node=make('a');node.className='bp-node';node.href=course.href;
+  const [x,y]=positions[i]||[90,33];
+  node.style.setProperty('--x',x+'%');node.style.setProperty('--y',y+'%');
+  const mark=make('span',course.code.replace('BME',''));mark.className='bp-node-mark';
+  node.append(mark,make('small',title)); get('blueprint-nodes').append(node);
+  node.addEventListener('click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||typeof dialog.showModal!=='function')return;
+   event.preventDefault();open(course);
+  });
+  nodes.push({node,course});
+ }
+ function update(){
+  const done=read('sema.study.dec06.v1').done||{};
+  const totalDone=tasks.filter(t=>done[t.id]).length;
+  const ratio=tasks.length?totalDone/tasks.length:0;
+  get('bp-total-progress').value=ratio;
+  get('bp-count').textContent=Math.round(ratio*100)+'%';
+  let current=false,completed=0;
+  for(const {node,course} of nodes){
+   const group=tasks.filter(t=>t.course===course.code);
+   const doneCount=group.filter(t=>done[t.id]).length;
+   const finished=Boolean(group.length&&doneCount===group.length);
+   node.dataset.state=finished?'done':current?'ready':'current';
+   node.setAttribute('aria-label',course.code+' '+course.title+'，'+doneCount+' / '+group.length+' 项');
+   if(finished)completed++;else current=true;
+  }
+  get('blueprint-course-count').textContent=completed+' / '+nodes.length+' 科完成';
+  get('blueprint-map').style.setProperty('--bp-complete',ratio*100);
+ }
+ const rows=get('course-progress');
+ new MutationObserver(update).observe(rows,{childList:true,subtree:true,characterData:true});
+ update();
+})();
+</script>
 </body></html>

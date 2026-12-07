@@ -532,3 +532,87 @@ html:root body.atlas-course .atlas-lecture-card:is(:hover,:focus-visible){border
 @media screen {
  body.atlas-page a:focus-visible,body.atlas-page button:focus-visible {outline-offset:3px}
 }
+
+/* SEMA blueprint system shared by the workbenches, directories and reading pages. */
+@media screen {
+ html:root:has(.atlas-page) {
+  --atlas-sea:#f0f2f5;--atlas-deep:#e5ecf5;--atlas-card:#fff;--atlas-gold:#2563eb;
+  --atlas-brass:#1d4ed8;--atlas-ink:#1e293b;--atlas-muted:#475569;
+  --atlas-edge:#c7d3e3;--atlas-line:#c7d3e3;--atlas-shadow:0 12px 32px #263a5a0c;
+  --atlas-scene:none;--atlas-corner:none;
+  --atlas-text:Inter,"Noto Sans SC","Microsoft YaHei",sans-serif;
+  --atlas-title:"Cormorant Garamond","Noto Serif SC","Songti SC",serif;
+  color-scheme:light;
+ }
+ html:root body.atlas-page {
+  background:radial-gradient(ellipse at 58% -10%,#fff,transparent 65%),#f0f2f5;
+  color:#1e293b;text-shadow:none;
+  --bg:#f0f2f5;--ink:#1e293b;--text:#1e293b;--muted:#475569;--quiet:#475569;
+  --panel:#fff;--line:#c7d3e3;--gold:#1d4ed8;--cyan:#1d4ed8;--accent:#1d4ed8;
+ }
+ body.atlas-page ::selection {background:#cfddff;color:#1e293b}
+ body.atlas-page :focus-visible {outline-color:#2563eb!important}
+ body.atlas-page :is(h1,h2,h3,h4) {color:#1e293b;letter-spacing:.015em;text-shadow:none}
+ body.atlas-page :is(.atlas-ambient,.atlas-beam,.atlas-bubbles,.atlas-waves,.atlas-corners,.atlas-heading-rays) {display:none!important}
+ html:root body.atlas-page :is(.deco-rail,.sema-course-home,.atlas-work-rail,.atlas-drawer-trigger,#atlas-side-navigation) {
+  color:#1e293b;background:#f9fbff;border-color:#bfcde1;box-shadow:none;
+ }
+ html:root body.atlas-page :is(.deco-rail,.sema-course-home,.atlas-work-rail,#atlas-side-navigation) :is(a,button,summary,span,strong) {
+  color:#1e3a64;text-shadow:none;border-color:#c7d3e3;
+ }
+ html:root body.atlas-page :is(.deco-rail,.sema-course-home,.atlas-work-rail,#atlas-side-navigation) :is(a,button,summary):is(:hover,:focus-visible,[aria-current]) {background:#e3edff;color:#1746a2}
+ html:root body.atlas-page :is(.panel,.academic-intro,.atlas-course-scene,.atlas-header-card,.atlas-lecture-card,.unit-guide,.task-card,.course-grid article,.work-card) {
+  background:#ffffffed;border-color:#c7d3e3;color:#1e293b;text-shadow:none;box-shadow:0 9px 24px #263a5a09;
+ }
+ html:root body.atlas-page.atlas-course :is(main,article,section):not(.atlas-ambient) {
+  color:#1e293b;background-color:#fafdff;border-color:#cbd6e4;
+ }
+ html:root body.atlas-page.atlas-course main {background-color:transparent}
+ html:root body.atlas-page :is(.academic-intro,.atlas-course-scene,.atlas-header-card,.atlas-title-frame)::before,
+ html:root body.atlas-page :is(.academic-intro,.atlas-course-scene,.atlas-header-card,.atlas-title-frame)::after {background-image:none;opacity:0}
+ html:root body.atlas-page :is(.academic-intro,.atlas-course-scene,.atlas-header-card,.atlas-title-frame) :is(h1,h2,h3,p,strong,small,span:not([class])) {
+  color:inherit;text-shadow:none;
+ }
+ html:root body.atlas-page.atlas-course :is(header,.atlas-header-card,.atlas-title-frame,.atlas-course-scene) {
+  background:#f5f8ff;color:#1e293b;border-color:#bfcee3;box-shadow:none;text-shadow:none;
+ }
+ html:root body.atlas-page.atlas-course :is(p,li,figcaption,label,small,td,th,summary,pre,code,.small) {
+  color:#28384e;text-shadow:none;
+ }
+ html:root body.atlas-page.atlas-course :is(details,summary,table,th,td,pre,.callout,.note,.answer,.box,.prompt,.step,.qa,.example) {
+  background-color:#f3f7fd;border-color:#cbd6e4;
+ }
+ html:root body.atlas-page :is(.workspace-switch a,.atlas-actions a,.directory-button,.atlas-action,.atlas-lecture-card,button.action,.actions a,.actions button) {
+  background:#eaf1fc;color:#1746a2;border-color:#c1d0e5;text-shadow:none;box-shadow:none;
+ }
+ html:root body.atlas-page :is(.workspace-switch a,.atlas-actions a,.directory-button,.atlas-action,.atlas-lecture-card,button.action,.actions a,.actions button):is(:hover,:focus-visible,[aria-current="page"]) {
+  color:#123c91;background:#dbe8ff;border-color:#7ea3ec;text-shadow:none;
+ }
+ html:root body.atlas-page :is(.atlas-lecture-title,.atlas-lecture-meta,.atlas-card-go,.directory-button__arrow,.atlas-lecture-index,.deco-count,.deco-caption,.deco-course,.date) {color:#234a85;text-shadow:none}
+ html:root body.atlas-page a:not([class]),html:root body.atlas-page.atlas-course header a:not(.directory-button) {color:#1d4ed8}
+ html:root body.atlas-page :is(.navigator-caption,.navigator-bubble) {color:#17345e;text-shadow:none}
+ html:root body.atlas-page .navigator-bubble,html:root body.atlas-page .navigator-bubble::before {background:#fff;border-color:#2563eb}
+}
+
+@media screen {
+ html:root:has(.atlas-page) {
+  --atlas-glass:#fbfdff;--atlas-card-border:#c7d3e3;--atlas-card-hover-border:#88a9df;
+  --atlas-card-hover-shadow:0 12px 32px #263a5a16;
+ }
+ html:root body.atlas-course :is(.parallel>div,.evidence>div,.line,.question-original,.foundation-part,.study-diagram,aside,.hw-hub .hw-links>label) {
+  background:#f1f6fd;color:#1e293b;border-color:#c4d3e8;
+ }
+ html:root body.atlas-course :is(.parallel>div,.evidence>div,.line,.question-original,.foundation-part,.study-diagram,aside) :is(a,b,strong,figcaption) {color:#244b84}
+ html:root body.atlas-course :is(.atlas-card-code,.atlas-card-title,.atlas-card-meta,.atlas-course-code,.atlas-lecture-card small,.atlas-lecture-card strong,.hw-hub>h1,.reading-meta,.bilingual-label) {color:#243e64!important;text-shadow:none}
+ html:root body.atlas-course :is(.study-links,.foundation-nav,.atlas-actions,.atlas-lecture-links,.directory-quick,.directory-notes,.hw-links,.study-jump-links,.atlas-quick-review) a,
+ html:root body.atlas-course :is(.atlas-course-start,.atlas-lecture-grid) a,
+ html:root body.atlas-course .hw-hub .hw-jumps summary {
+  background:#eaf2fd!important;color:#184285!important;border-color:#adc3e3!important;box-shadow:none;
+ }
+ html:root body.atlas-course :is(.study-links,.foundation-nav,.atlas-actions,.atlas-lecture-links,.directory-quick,.directory-notes,.hw-links,.study-jump-links,.atlas-quick-review) a:is(:hover,:focus-visible),
+ html:root body.atlas-course :is(.atlas-course-start,.atlas-lecture-grid) a:is(:hover,:focus-visible),
+ html:root body.atlas-course .hw-hub .hw-jumps summary:hover {
+  background:#dce9ff!important;color:#133879!important;border-color:#789fdf!important;
+ }
+ html:root body.atlas-course :is(.atlas-card-go,.atlas-lecture-card .atlas-card-go) {background:#f8fbff;color:#1d4ed8;border-color:#a9bee1}
+}

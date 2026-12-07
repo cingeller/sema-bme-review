@@ -56,7 +56,7 @@
 @media (prefers-reduced-motion:reduce) {
   .navigator-breath,.navigator-bubble {transition:none}
 }
-@media (max-width:1099px) {
+@media (max-width:1199px) {
   html:root body.atlas-study .dashboard-hero.atlas-title-frame:has(.navigator) {
     grid-template-columns:minmax(0,1fr) auto;
     grid-template-areas:"heading meter" "links links" "stage stage";
