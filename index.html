@@ -730,8 +730,8 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
  .bp-node {min-height:52px}
 }
 </style>
-<link rel="stylesheet" href="sema-atlas/saints-home.css">
-<script src="sema-atlas/saints-home.js" defer></script>
+<link rel="stylesheet" href="sema-atlas/saints-home.css?v=2">
+<script src="sema-atlas/saints-home.js?v=2" defer></script>
 </head>
 <body id="sema-top" class="study-deco atlas-page atlas-study sema-saints" data-atlas-version="5"><div class="atlas-ambient" aria-hidden="true"><div class="atlas-beam"></div><div class="atlas-bubbles"><i style="--x:11%;--lag:-4s;--size:4px"></i><i style="--x:27%;--lag:-12s;--size:6px"></i><i style="--x:75%;--lag:-7s;--size:4px"></i><i style="--x:91%;--lag:-15s;--size:7px"></i><i style="--x:96%;--lag:-1s;--size:5px"></i></div><svg class="atlas-waves" viewBox="0 0 1200 130" preserveAspectRatio="none" fill="none"><path d="M0 65C153 18 252 106 425 70s256-62 425 1 240 27 350-10v100H0Z" fill="currentColor" opacity=".5"/><path d="M0 83c179-29 248 39 419 9s285-62 442 5 222 2 339-9" stroke="#97bac8" opacity=".45"/></svg></div>
 <!-- 固定侧栏。窄屏自动收起为编号栏，手机显示顶部横栏。 -->
@@ -750,27 +750,63 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
   <div class="hero-copy"><h1 id="hero-heading">学习工作台</h1><div class="atlas-heading-rays" aria-hidden="true"></div><p class="deco-subtitle" lang="en">Examination<br>Workbench</p><p id="next-exam" class="next-exam"></p><p id="time-caption" class="time-caption"></p><p id="back-to-today" class="back-link" hidden><a href="?#today">返回今天</a></p><div class="hero-meter"><div class="deco-lighthouse" aria-hidden="true"><svg viewBox="0 0 72 75" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M14 66h44M21 62h30m-25-4 4-34h12l4 34zM28 24h16V13H28zM26 13l10-6 10 6M32 58v-9h8v9M36 13v11M27 38h18M20 11l-12-3m12 9H4m16 6L8 26m44-15 12-3m-12 9h16m-16 6 12 3"/><path d="M10 72h52M16 46l-5 8m45-8 5 8" opacity=".45"/></svg></div><p class="meter-label">计划净学习</p><p class="meter-value"><strong id="daily-minutes">—</strong><span>分钟</span></p></div></div>
 
 
-  <div class="workbench-stage blueprint-stage" aria-hidden="true">
-   <svg viewBox="0 0 500 460" fill="none" preserveAspectRatio="xMidYMid slice">
-    <defs>
-     <pattern id="plan-ticks" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" stroke="#A4BFE2" stroke-width=".7"/></pattern>
-     <pattern id="saints-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#FCFCFC"/></pattern>
-    </defs>
-    <path fill="url(#plan-ticks)" d="M0 0h500v460H0z"/>
-    <path fill="#2C4DD0" d="M500 23a218 218 0 0 0-218 218v156h63V241A155 155 0 0 1 500 86z"/>
-    <path stroke="#2C4DD0" d="M48 355v-62a176 176 0 1 1 352 0v62M38 106h22m-11-11v22m-11 236h22m-11-11v22"/>
-    <path stroke="#D2B584" d="M269 397V241A231 231 0 0 1 500 10m-79 329 40-23m-40 23v15h15v-15z"/>
-    <text x="464" y="315" fill="#947549" font-family="Georgia, serif" font-size="22">A</text>
-    <path fill="#A4BFE2" d="M313 363h29v29h-29zm-28 29h28v28h-28zm57 0h29v28h-29z"/>
-    <path fill="#E1E9E8" d="M256 392h29v28h-29zm57 28h29v28h-29z"/>
-    <path fill="#2C4DD0" d="M342 363h122v29H342z"/>
-    <path fill="url(#saints-dots)" d="M348 366h108v23H348z"/>
-   </svg>
+  <div class="workbench-stage blueprint-stage">
+    <svg class="saints-arch" viewBox="0 0 680 465" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <pattern id="plan-ticks" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#A4BFE2" stroke-width=".6"/></pattern>
+        <pattern id="saints-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#FCFCFC"/></pattern>
+        <linearGradient id="saints-inner-arch" x2="0%" y2="100%"><stop offset="0" stop-color="#A4BFE2"/><stop offset="1" stop-color="#F0DCE7"/></linearGradient>
+        <path id="saints-star" d="M0-10Q2-2 10 0 2 2 0 10-2 2-10 0-2-2 0-10Z"/>
+      </defs>
+      <path fill="url(#plan-ticks)" opacity=".58" d="M0 0h680v465H0z"/>
+      <path class="saints-outer-rings" stroke="#D2B584" stroke-width="2" d="M79 410V293C79 137 206 10 362 10s283 127 283 283v117M91 410V293C91 143 213 22 362 22s271 121 271 271v117"/>
+      <path fill="#FCFCFC" d="M103 410V293c0-143 116-259 259-259v115c-80 0-144 64-144 144v117Z"/>
+      <path fill="#2C4DD0" d="M621 410V293c0-143-116-259-259-259v115c80 0 144 64 144 144v117Z"/>
+      <path stroke="#2C4DD0" stroke-width="2" d="M103 410V293C103 150 219 34 362 34s259 116 259 259v117"/>
+      <path fill="url(#saints-inner-arch)" stroke="#A4BFE2" stroke-width="2" d="M224 402V293a138 138 0 1 1 276 0v109Z"/>
+      <path class="saints-meteors" stroke="#D2B584" stroke-width="1.2" d="m380 73 132 79M395 66l154 72M411 67l162 39"/>
+      <g class="saints-arch-stars" fill="#D2B584">
+        <use href="#saints-star" x="148" y="212"/><use href="#saints-star" x="196" y="150"/>
+        <use href="#saints-star" x="261" y="103"/><use href="#saints-star" x="318" y="81"/>
+        <use href="#saints-star" x="512" y="152"/><use href="#saints-star" x="549" y="138"/>
+        <use href="#saints-star" x="573" y="106"/>
+      </g>
+      <path fill="#A4BFE2" d="M580 387h21v22h-21zm21 22h23v22h-23zm-45 22h22v22h-22z"/>
+      <path fill="#2C4DD0" d="M174 413h390v26H174z"/>
+      <path fill="url(#saints-dots)" d="M181 417h376v18H181z"/>
+    </svg>
+    <div class="saints-arch-portrait">
+      <svg class="saints-portrait-orbit" viewBox="0 0 250 300" preserveAspectRatio="none" aria-hidden="true">
+        <ellipse cx="125" cy="255" rx="69" ry="13" fill="#A4BFE2" opacity=".54"/>
+        <ellipse cx="125" cy="253" rx="110" ry="29" fill="none" stroke="#2C4DD0" stroke-width="1"/>
+        <g fill="#233FA8" font-family="monospace" font-size="11"><text x="2" y="247">0°</text><text x="218" y="247">180°</text></g>
+        <path class="saints-portrait-frame" d="M27 61V32h29m138 0h29v29m0 135v26h-29m-138 0H27v-26" fill="none" stroke="#2C4DD0" stroke-width="2"/>
+      </svg>
+<figure id="sema-navigator" class="navigator" aria-label="原创港口领航员">
+  <button type="button" class="navigator-portrait" aria-label="和港口领航员聊一句" aria-describedby="navigator-message">
+    <span class="navigator-breath" aria-hidden="true">
+      <!-- Replace the two image URLs together. The same transparent source is clipped into body and tail layers. -->
+      <img class="navigator-tail" src="sema-atlas/navigator_idle.png?v=5" width="1024" height="1536" alt="" decoding="async" draggable="false">
+      <img class="navigator-body" src="sema-atlas/navigator_idle.png?v=5" width="1024" height="1536" alt="" decoding="async" draggable="false">
+      <svg class="navigator-eyes" viewBox="0 0 1024 1536" aria-hidden="true">
+        <path d="M680 134Q695 131 709 137L709 143Q695 149 682 142Z M742 135Q751 132 767 136L765 142Q755 148 742 143Z" fill="#b98f72"/>
+        <path d="M682 138Q694 146 708 141M743 140Q754 147 765 140" fill="none" stroke="#392a21" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </button>
+  <figcaption class="navigator-caption">港口领航员</figcaption>
+  <div class="navigator-bubble" aria-hidden="true"></div>
+  <span class="navigator-announcement" id="navigator-message" role="status" aria-live="polite"></span>
+</figure>
+    </div>
   </div>
   <div class="saints-metrics">
 <section class="panel deco-countdown" aria-labelledby="deco-countdown-title">
   <h2 id="deco-countdown-title" data-section="02">最近考试倒计时</h2>
-  <p id="deco-days" class="deco-count">—</p><p class="deco-caption">DAYS REMAINING</p>
+  <p id="deco-days" class="deco-count">—</p><div class="deco-caption saints-day-measure">
+    <span>DAYS</span>
+    <svg viewBox="0 0 100 17" aria-hidden="true"><path d="M4 1v15m92-15v15M4 8.5h92m-92 0 7-3m-7 3 7 3m85-3-7-3m7 3-7 3" fill="none" stroke="currentColor"/></svg>
+  </div>
   <p id="deco-exam" class="deco-course"></p><small id="deco-count-mode" class="small"></small>
 </section><div class="bp-header-progress">
   <span id="bp-progress-label">总进度</span>
@@ -800,7 +836,18 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
 </section><div class="deco-side"><!-- 倒计时。考试日取自下方计划 JSON，以北京／香港自然日计算。 -->
 <aside class="panel progress-panel" aria-labelledby="progress"><!-- 科目完成率和今日完成率分别显示，均沿用原有勾选。 -->
 <h2 id="progress" data-section="03">复习进度</h2>
-<div class="deco-ring" id="deco-ring" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="deco-percent" aria-hidden="true">0%</span></div>
+<div class="saints-ring-layout">
+ <div class="deco-ring" id="deco-ring" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <svg class="saints-ring-scale" viewBox="0 0 144 144" aria-hidden="true"><defs><path id="saints-ring-tick" d="M72 2v9"/></defs><g fill="none" stroke="#2C4DD0" stroke-width="1.15"><use href="#saints-ring-tick" transform="rotate(0 72 72)"/><use href="#saints-ring-tick" transform="rotate(30 72 72)"/><use href="#saints-ring-tick" transform="rotate(60 72 72)"/><use href="#saints-ring-tick" transform="rotate(90 72 72)"/><use href="#saints-ring-tick" transform="rotate(120 72 72)"/><use href="#saints-ring-tick" transform="rotate(150 72 72)"/><use href="#saints-ring-tick" transform="rotate(180 72 72)"/><use href="#saints-ring-tick" transform="rotate(210 72 72)"/><use href="#saints-ring-tick" transform="rotate(240 72 72)"/><use href="#saints-ring-tick" transform="rotate(270 72 72)"/><use href="#saints-ring-tick" transform="rotate(300 72 72)"/><use href="#saints-ring-tick" transform="rotate(330 72 72)"/></g></svg>
+  <div class="saints-ring-content" aria-hidden="true">
+   <small>当前课程</small><strong class="saints-ring-code" id="saints-ring-code">—</strong><small>完成率</small><span id="deco-percent">0%</span>
+  </div>
+ </div>
+ <svg class="saints-ring-annotation" viewBox="0 0 95 48" aria-hidden="true">
+  <path d="M2 41h18l37-19m0-13h26v26H57z" fill="none" stroke="#D2B584" stroke-width="1.2"/>
+  <text x="70" y="29" fill="#927345" font-family="Georgia,serif" font-size="20" text-anchor="middle">P</text>
+ </svg>
+</div>
 <p class="small" id="deco-current-course"></p><p id="today-progress" aria-live="polite">今日进度</p><div class="visual-progress" id="visual-progress" aria-hidden="true"><i></i></div><progress class="progress-native" id="today-bar" max="1" value="0" aria-label="今日学习进度"></progress><ul class="progress-table" id="course-progress"></ul><p class="small" id="storage-note">进度按 12 月 6 日新版任务统计。勾选和总结保存在当前浏览器。</p></aside></div></div> <section class="blueprint-chart" aria-labelledby="blueprint-map-title">
   <div class="bp-chart-head">
    <h2 id="blueprint-map-title">课程路线</h2>
@@ -904,8 +951,8 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
     list.replaceChildren();
     materials.replaceChildren();
     checks.replaceChildren();
-    el('today-progress').textContent=tasks.length?'完成 '+done+' / '+tasks.length+' 项':'当天无任务';
-    el('hero-count').textContent=tasks.length?'今日 '+done+' / '+tasks.length:'今日进度';
+    el('today-progress').textContent=tasks.length?'今日任务 '+done+' / '+tasks.length+' 项':'今日任务 · 当天无安排';
+    el('hero-count').textContent=tasks.length?'今日任务 '+done+' / '+tasks.length:'今日任务';
     const visual=el('visual-progress');
     visual.style.setProperty('--completion',String(tasks.length?done/tasks.length:0));
     if(focused){
@@ -1081,6 +1128,7 @@ body.study-deco :is(.today-panel,.deco-countdown,.progress-panel):hover{z-index:
     ring.setAttribute('aria-valuenow',percent);
     ring.setAttribute('aria-label',code+' 复习计划完成率');
     get('deco-percent').textContent = percent+'%';
+    get('saints-ring-code').textContent = code;
     get('deco-current-course').textContent = code+' · 已完成 '+complete+' / '+total+' 项';
   };
   new MutationObserver(update).observe(rows,{childList:true,subtree:true});
@@ -1127,22 +1175,7 @@ document.querySelector('.workbench-links').addEventListener('click', event => {
 });
 </script>
 
-<figure id="sema-navigator" class="navigator" aria-label="原创港口领航员" hidden>
-  <button type="button" class="navigator-portrait" aria-label="和港口领航员聊一句" aria-describedby="navigator-message">
-    <span class="navigator-breath" aria-hidden="true">
-      <!-- Replace the two image URLs together. The same transparent source is clipped into body and tail layers. -->
-      <img class="navigator-tail" data-src="sema-atlas/navigator_idle.png?v=5" width="1024" height="1536" alt="" decoding="async" draggable="false">
-      <img class="navigator-body" data-src="sema-atlas/navigator_idle.png?v=5" width="1024" height="1536" alt="" decoding="async" draggable="false">
-      <svg class="navigator-eyes" viewBox="0 0 1024 1536" aria-hidden="true">
-        <path d="M680 134Q695 131 709 137L709 143Q695 149 682 142Z M742 135Q751 132 767 136L765 142Q755 148 742 143Z" fill="#b98f72"/>
-        <path d="M682 138Q694 146 708 141M743 140Q754 147 765 140" fill="none" stroke="#392a21" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </span>
-  </button>
-  <figcaption class="navigator-caption">港口领航员</figcaption>
-  <div class="navigator-bubble" aria-hidden="true"></div>
-  <span class="navigator-announcement" id="navigator-message" role="status" aria-live="polite"></span>
-</figure>
+
 <dialog class="bp-course-dialog" id="blueprint-course" aria-labelledby="bp-course-title">
  <header class="bp-dialog-head">
   <div><span id="bp-course-code"></span><h2 id="bp-course-title"></h2></div>
@@ -1157,9 +1190,23 @@ document.querySelector('.workbench-links').addEventListener('click', event => {
  <footer class="bp-dialog-footer"><span id="bp-course-feedback" role="status"></span><a class="bp-open-course" id="bp-course-open" href="#all-courses">进入完整课程</a></footer>
 </dialog>
 <div class="bp-transition" id="bp-transition" aria-hidden="true">
- <svg viewBox="0 0 600 380" fill="none"><g stroke="currentColor" stroke-width="1">
-  <circle cx="300" cy="190" r="142"/><circle cx="300" cy="190" r="97"/><path d="M30 190H570M300 18v344M124 65l352 250M124 315L476 65M300 48l123 71v142l-123 71-123-71V119z"/>
- </g></svg>
+ <svg viewBox="0 0 840 450" fill="none">
+  <defs><pattern id="saints-transition-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#2C4DD0"/></pattern></defs>
+  <g class="saints-transition-drafting">
+   <path d="M57 224h727m-364-176v350M98 127h224v171H98zm396 23h211v170H494z" stroke="#2C4DD0" stroke-width="1.3"/>
+   <path d="M0 0h295l-86 70H0zM840 450H551l97-80h192z" fill="#2C4DD0"/>
+   <path d="M118 178h175v100H118zM523 179h167v108H523z" fill="url(#saints-transition-dots)"/>
+   <path d="M122 183h26m-13-13v26m512 79h27m-14-13v26" stroke="#2C4DD0"/>
+   <circle cx="96" cy="225" r="11" fill="#020101"/><circle cx="706" cy="224" r="11" fill="#020101"/>
+  </g>
+  <g class="saints-transition-orbit">
+   <path d="M150 195h65v65h-65zm65 65h65v65h-65zm350-154h66v66h-66zm66 66h66v65h-66zm-169 80h64v65h-64z" fill="#ABCAD9" opacity=".58"/>
+   <path d="M150 260h65v65h-65zm415-88h66v65h-66z" fill="#E1E9E8"/>
+   <ellipse cx="420" cy="258" rx="284" ry="70" stroke="#2C4DD0" stroke-width="1.6" transform="rotate(-9 420 258)"/>
+   <circle cx="420" cy="219" r="79" stroke="#D2B584" stroke-width="2"/>
+   <path d="M599 141l49-24m0-8h16v16h-16z" stroke="#D2B584"/>
+  </g>
+ </svg>
  <span id="bp-transition-label"></span>
 </div>
 
@@ -1250,7 +1297,7 @@ document.querySelector('.workbench-links').addEventListener('click', event => {
    document.body.inert=false;
    transition.classList.remove('is-opening');
    dialog.showModal();
-  },520);
+  },640);
  }
  for(const [i,row] of courseRows.entries()){
   const main=row.querySelector('.course-title');
@@ -1288,7 +1335,7 @@ document.querySelector('.workbench-links').addEventListener('click', event => {
    node.setAttribute('aria-label',course.code+' '+course.title+'，'+doneCount+' / '+group.length+' 项');
    if(finished)completed++;else current=true;
   }
-  get('blueprint-course-count').textContent=completed+' / '+nodes.length+' 科完成';
+  get('blueprint-course-count').textContent='已完成课程 '+completed+' / '+nodes.length;
   get('blueprint-map').style.setProperty('--bp-complete',ratio*100);
  }
  const rows=get('course-progress');

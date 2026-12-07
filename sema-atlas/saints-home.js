@@ -84,3 +84,53 @@
   });
   sheet.querySelector('.saints-chapter-all').addEventListener('click', () => sheet.close());
 })();
+
+(() => {
+  const figure = document.getElementById('sema-navigator');
+  const portrait = figure?.querySelector('.navigator-portrait');
+  if (!portrait) return;
+  const bubble = figure.querySelector('.navigator-bubble');
+  const output = document.getElementById('navigator-message');
+  const lines = ['急什么。先挑一件，做完再回来。','清单在这儿。你先把最难的那题拿下。','休息一口气，下一项慢慢来。'];
+  let index = 0;
+  let hide;
+  portrait.addEventListener('click', () => {
+    const text = lines[index];
+    index = (index + 1) % lines.length;
+    bubble.textContent = text;
+    output.textContent = text;
+    figure.classList.add('is-speaking');
+    clearTimeout(hide);
+    hide = setTimeout(() => {
+      figure.classList.remove('is-speaking');
+      output.textContent = '';
+    }, 3000);
+  });
+})();
+
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const overlay = document.getElementById('bp-transition');
+  const label = document.getElementById('bp-transition-label');
+  let navigating = false;
+  document.addEventListener('click', event => {
+    const link = event.target.closest('.course-grid .course-title, #bp-course-open, #saints-chapter-list a');
+    if (!link || event.defaultPrevented || navigating || reduced.matches || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
+    if (link.getAttribute('href').startsWith('#')) return;
+    event.preventDefault();
+    navigating = true;
+    label.textContent = (link.closest('dialog')?.querySelector('h2')?.id === 'bp-course-title'
+      ? document.getElementById('bp-course-title').textContent : link.textContent).trim();
+    link.closest('dialog')?.close();
+    overlay.classList.add('is-opening');
+    setTimeout(() => {
+      overlay.classList.remove('is-opening');
+      window.location.assign(link.href);
+    }, 620);
+  });
+  addEventListener('pageshow', () => {
+    navigating = false;
+    overlay.classList.remove('is-opening');
+  });
+})();
