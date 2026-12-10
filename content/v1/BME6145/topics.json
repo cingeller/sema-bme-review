@@ -415,6 +415,78 @@
         "At (0,0), the low-tip rule fires with max(1,1)=1. The slide calculation uses a triangle with vertices (0,0), (0,1), (13,0), giving 13/3≈4.33%. At (10,10), if both good memberships are 1 and the other memberships vanish, only the high-tip rule fires. Its centroid depends on the high set and is below the right endpoint if the set has nonzero area to its left. Centroid balances first moments. Bisector halves the area. SOM, MOM and LOM select the smallest, mean and largest output at the maximum membership.",
         "输入 (0,0) 时，OR 规则以 max(1,1)=1 激活低小费。按课件标注的底长 13 计算，三角形面积为 6.5，重心为 13/3≈4.33%。输入 (10,10) 时，若两个「好」均为 1 且其他隶属度均为 0，则只触发高小费规则；具体值取决于高档曲线。课件流程图标注 0–100%，小费算例横轴标注 0–25%，上述数值按算例的百分比刻度。对同一聚合图，centroid 求面积重心，bisector 把面积左右平分，SOM、MOM、LOM 分别取最高隶属度对应横坐标的最小值、平均值、最大值。"
       ]
+    ],
+    "c5": [
+      [
+        "Tutorial 3 p1–8 · 接受准则与终止",
+        "教材 p78–95",
+        "For minimization, Δ=f(s′)−f(s). Accept downhill or equal moves. For Δ>0 accept if U<exp(−Δ/T), where U is uniform on [0,1). Keep the best state seen separately from the current state.",
+        "最小化时计算 Δ=f(s′)−f(s)。Δ≤0 直接接受，Δ>0 以 exp(−Δ/T) 的概率接受。例如补充手算 Δ=2、T=1 时概率约 0.1353，T=10 时约 0.8187。每轮先从当前点生成邻居，再决定是否移动，再降温。当前解允许变差，历史最优另存。达到最低温度或步数上限时退出。"
+      ],
+      [
+        "Tutorial 3 p9–14 · Rastrigin 与三种冷却",
+        "教材 p78–95",
+        "The 2-D Rastrigin objective is 20+x²+y²−10cos(2πx)−10cos(2πy), minimized at (0,0). Slide 14 reports best objectives 12.354556, 8.046420 and 1.144658 in 1112, 132 and 10000 steps for linear, exponential and logarithmic cooling.",
+        "从 (3.5,3.5) 出发，种子 42，每个坐标扰动范围 [−0.5,0.5]。代入原点验证 f=20−10−10=0，余弦项产生多个局部极小值。线性、指数、对数冷却的该次最优值分别为 12.354556、8.046420、1.144658。前两者先达到最低温，第三者达到步数上限，比较时须同时看计算预算。指数降温 Tₖ=1000×0.9ᵏ，解 Tₖ≤0.001 得 k≥131.13，因此第 132 次降温达到阈值。"
+      ],
+      [
+        "Tutorial 3 p15–24 · Himmelblau 参数实验",
+        "教材 p78–95",
+        "The objective is (x²+y−11)²+(x+y²−7)². At (3,2) both residuals vanish. From (0,0), slide 20 reports best f of 0.015663, 0.123000 and 0.021378 for the three schedules. Distinct positions can be equally optimal.",
+        "两个平方项同时为零即达到全局最低值 0。用 (3,2) 可验算：9+2−11=0，3+4−7=0。课件从 (0,0) 出发时，三种冷却所得最优值分别为 0.015663、0.123000、0.021378。指数 α 从 0.9 提高到 0.99 时冷却更慢，课件的步数从 132 增至 1375。初始点、初温、上限分别控制起始区域、早期接受差解的概率和最大预算。一次随机运行的排序不能推广到所有种子。"
+      ]
+    ],
+    "c6": [
+      [
+        "Tutorial 4 p1–15 · 编码到迭代",
+        "教材 p96–110",
+        "Encode each candidate, evaluate fitness, select parents, construct offspring through crossover and mutation, retain elites, then replace the population. State the stopping criterion explicitly.",
+        "种群包含多个候选。染色体是候选解的编码，基因是其中的元素。适应度决定选择方向。锦标赛在抽中的候选中选最佳；交叉重组两个亲本；变异引入随机扰动；精英直接复制，以保留本代最好解。检查目标、代数上限或停滞条件。"
+      ],
+      [
+        "Tutorial 4 p16–28 · 20 位二进制程序",
+        "教材 p96–110",
+        "The fitness of a 20-bit genome is its number of ones. Select by a three-way tournament, split at one cut, and flip bits independently with the mutation probability. The target fitness is 20.",
+        "random_genome 产生 20 位；fitness=sum(genome)；三元锦标赛选最大适应度。交叉交换切点后的片段，变异以给定概率用 bit XOR 1 翻转每一位。种群大小为 10，先留精英再补子代，最后确认恰为 10。精英需要独立副本，避免后续原地修改。"
+      ],
+      [
+        "Tutorial 4 p29–30 · 原题手算一代",
+        "教材 p96–110",
+        "Cut after bit 3: 101|100 and 010|011 become 101011 and 010100. Their fitnesses are 4 and 2. Flip bit 4 of child 1 to obtain 101111 with fitness 5. The elite parent remains 101100.",
+        "亲本 101100、010011 各有 3 个 1。第三位后切开并交换尾部，得到 101011、010100，分别有 4、2 个 1。题目指定只翻子代一的第 4 位，得 101111，适应度 5。作为精英保留的亲本一仍为 101100。"
+      ],
+      [
+        "Tutorial 4 p31–45 · 连续变量与二维扩展",
+        "教材 p96–110",
+        "For x∈[−10,10], maximize −x² to minimize x². Arithmetic crossover blends real-valued parents. Gaussian mutation perturbs a coordinate; clip it to the valid interval. In 2-D, evaluate −(x²+y²) and update both coordinates.",
+        "实数染色体 [x] 用 −x² 作为适应度，越接近 0 越优。补充手算：父代 −4 与 6，混合系数 0.25 时子代为 0.25×(−4)+0.75×6=3.5，适应度 −12.25。高斯变异后按 [−10,10] 裁剪。二维扩展将染色体改为 [x,y]，评估 −(x²+y²)，对两个坐标做交叉、变异和边界检查。常见错误是排序方向反了、精英被原地改写，以及边界裁剪遗漏。"
+      ]
+    ],
+    "c7": [
+      [
+        "Tutorial 5 p1–12 · 蚁群算法与十城闭合路线",
+        "教材 p111–137",
+        "For unvisited city j, use weight τᵅηᵝ, where η=1/d. Normalize over feasible next cities. Include the return leg in the tour length. Evaporate pheromone and add Q/L along each completed tour. In the reported runs β=1,3,5 all reach 30.935043 after 500 tours.",
+        "每步只在未访问城市中选择，权重为 τᵅ(1/d)ᵝ，再除以所有候选权重之和。最后一座城市返回起点的边计入长度。先对旧信息素乘 1−ρ，再沿每条完整路线按 Q/L 增量更新。10 只蚂蚁×50 轮=500 条路线。课件固定种子 42 的三组 β 最终均为 30.935043，β 的变化主要改变距离对选择的影响和收敛轨迹。"
+      ],
+      [
+        "Tutorial 5 p13–17 · 粒子群与 Rastrigin",
+        "教材 p111–137",
+        "Each position is a complete candidate. Update velocity with inertia, attraction to personal best, and attraction to global best; then update position. Refresh best records only after an improvement.",
+        "粒子的位置是完整的二维候选 (x,y)。速度更新 v′=wv+c₁r₁(p−x)+c₂r₂(g−x)，三项分别为惯性、个体历史最优 p 和群体历史最优 g 的牵引；位置更新 x′=x+v′。先评估新位置再更新历史最优。单轮当前值可能变差，历史全局最优在最小化时只会下降或持平。课件基准为 30 粒子、100 轮、w=0.5、c₁=c₂=1.5、种子 42。"
+      ],
+      [
+        "Tutorial 5 p18–23 · 如何比较参数",
+        "教材 p111–137",
+        "Vary one factor at a time: inertia, swarm size or iteration cap. Compare objective value and number of evaluations. A loop that evaluates N particles for K rounds spends NK evaluations inside the loop; add N if it separately evaluates the initial swarm.",
+        "惯性比较 w=0.2、0.5、0.9；种群比较 10、30、60；迭代比较 10、50、100、200。每次只改一项。30 粒子×100 轮的循环内评估数为 3000；若初始化另评估一次，则总数为 3030。报告应注明计数口径，并比较最优值曲线及评估预算，避免把计算量变化全归因于参数本身。"
+      ],
+      [
+        "Tutorial 5 p24–28 · Ackley 与复用粒子群",
+        "教材 p111–137",
+        "Reuse the PSO movement and memory rules with the Ackley objective and bounds [−5,5]. At (0,0), the exponential terms yield −20−e and the constants cancel them exactly. Compare objective values across seeds before interpreting convergence robustness.",
+        "Ackley 的两个指数项分别来自到原点距离与余弦平均。原点代入得到 −20−e+20+e=0。实验保持 30 粒子、100 轮与原速度更新，替换目标函数和范围 [−5,5]。比较实际输出时同时记录最优位置与函数值。课件的单次随机结果不构成所有运行都能收敛的保证。"
+      ]
     ]
   }
 }
