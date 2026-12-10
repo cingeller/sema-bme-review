@@ -79,3 +79,16 @@ html body.sema-6111-directory :is(.directory-quick,.directory-notes)>a.directory
  html body.sema-6111-directory :is(.directory-quick,.directory-notes)>a.directory-button{border:1px solid #bbb;color:#222}
 }
 html body.sema-6111-directory header a:not(.directory-button){color:#f1ce83}
+
+@media screen {
+ html:root body.sema-6111-directory :is(.directory-quick,.directory-notes) > a.directory-button {
+  color:#fff1ce!important;
+ }
+ html:root body.sema-6111-directory .directory-button__arrow {color:inherit}
+ html:root body.sema-6111-directory :is(.directory-quick,.directory-notes) > a.directory-button:active {
+  color:#2f251e!important;
+ }
+ html:root body.sema-6111-directory header > .study-note {
+  background:#eef4fd;color:#263b5d;border:1px solid #bbcde6;padding:.45rem .7rem;
+ }
+}
