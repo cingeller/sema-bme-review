@@ -1,0 +1,52 @@
+name: Teaching content preview
+
+on:
+  push:
+    branches: [content-review, engineering/v3.1-preview]
+    paths:
+      - 'content/**'
+      - 'preview-template/**'
+      - 'tools/build_content.py'
+      - 'tools/verify_preview.py'
+      - '.github/workflows/teaching-preview.yml'
+  pull_request:
+    branches: [content-review]
+    paths:
+      - 'content/**'
+      - 'preview-template/**'
+      - 'tools/build_content.py'
+      - 'tools/verify_preview.py'
+      - '.github/workflows/teaching-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teaching-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate and render review HTML
+        run: python tools/build_content.py --output "$RUNNER_TEMP/sema-preview"
+      - name: Check generated preview and source isolation
+        run: |
+          python tools/verify_preview.py "$RUNNER_TEMP/sema-preview" --commit "$GITHUB_SHA"
+          git diff --exit-code -- content
+      - name: Save standalone review preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: sema-teaching-preview
+          path: ${{ runner.temp }}/sema-preview
+          if-no-files-found: error
+          retention-days: 7
