@@ -1,33 +1,64 @@
 [
   {
-    "id": "BME6111.foundations",
-    "title": "数学、电路与仪器基础",
+    "id": "BME6111.instrumentation",
+    "title": "测量仪器与静动态特性",
     "status": "proposed-needs-review",
     "lectureIds": [
       "BME6111.N00",
       "BME6111.N01"
     ],
-    "resources": []
+    "resources": [
+      "BME6111.resource.540b887df0ecb8481288"
+    ]
   },
   {
-    "id": "BME6111.biopotential",
-    "title": "生物电位与电极",
+    "id": "BME6111.ecg",
+    "title": "生物电位、心电和放大",
     "status": "proposed-needs-review",
     "lectureIds": [
       "BME6111.N02",
-      "BME6111.N03",
-      "BME6111.N04"
+      "BME6111.N03"
+    ],
+    "resources": [
+      "BME6111.resource.3b7931b874a132a78675",
+      "BME6111.resource.78194f056368cd58cf13"
+    ]
+  },
+  {
+    "id": "BME6111.signals",
+    "title": "频谱、滤波和数字采样",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6111.N04",
+      "BME6111.N06"
     ],
     "resources": []
   },
   {
-    "id": "BME6111.measurements",
-    "title": "生理量测量",
+    "id": "BME6111.electrodes",
+    "title": "电极、脑电和皮层脑电",
     "status": "proposed-needs-review",
     "lectureIds": [
-      "BME6111.N05",
-      "BME6111.N06",
-      "BME6111.N07",
+      "BME6111.N05"
+    ],
+    "resources": []
+  },
+  {
+    "id": "BME6111.pressure",
+    "title": "血压方法与应变电桥",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6111.N07"
+    ],
+    "resources": [
+      "BME6111.resource.6df71e2f466c28c69ebe"
+    ]
+  },
+  {
+    "id": "BME6111.flow",
+    "title": "血流、稀释与超声",
+    "status": "proposed-needs-review",
+    "lectureIds": [
       "BME6111.N08"
     ],
     "resources": []

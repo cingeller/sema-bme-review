@@ -1,0 +1,110 @@
+[
+  {
+    "topicId": "BME6145.neural",
+    "resourceId": "BME6145.resource.b5ceeab5b76611702e71",
+    "name": "BME6145-2026B-HW1Q.pdf",
+    "locator": "Q1",
+    "reason": "二分类神经网络",
+    "status": "matches-problem-text",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6145.fuzzy",
+    "resourceId": "BME6145.resource.b5ceeab5b76611702e71",
+    "name": "BME6145-2026B-HW1Q.pdf",
+    "locator": "Q2",
+    "reason": "模糊体温推理",
+    "status": "matches-problem-text",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6145.annealing",
+    "resourceId": "BME6145.resource.b5ceeab5b76611702e71",
+    "name": "BME6145-2026B-HW1Q.pdf",
+    "locator": "Q3",
+    "reason": "排程与距离代价",
+    "status": "algorithm-needs-check",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6145.genetic",
+    "resourceId": "BME6145.resource.117d4f1df7b73bb6be51",
+    "name": "BME6145-2026B-HW2Q.pdf",
+    "locator": "Q1",
+    "reason": "健康检查顺序优化",
+    "status": "matches-problem-text",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6145.swarm",
+    "resourceId": "BME6145.resource.117d4f1df7b73bb6be51",
+    "name": "BME6145-2026B-HW2Q.pdf",
+    "locator": "Q2",
+    "reason": "医疗包分配",
+    "status": "matches-problem-text",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6111.instrumentation",
+    "resourceId": "BME6111.resource.540b887df0ecb8481288",
+    "name": "Tutorial01_solution.pdf",
+    "locator": "Q1–Q4",
+    "reason": "校准、噪声与传感标定",
+    "status": "tutorial-version-check",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6111.ecg",
+    "resourceId": "BME6111.resource.3b7931b874a132a78675",
+    "name": "Tutorial02_solution.pdf",
+    "locator": "ECG",
+    "reason": "Einthoven 导联三角",
+    "status": "previous-year-header",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6111.ecg",
+    "resourceId": "BME6111.resource.78194f056368cd58cf13",
+    "name": "Tutorial03_solution.pdf",
+    "locator": "IA",
+    "reason": "心电仪表放大器",
+    "status": "matches-problem-text",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6111.pressure",
+    "resourceId": "BME6111.resource.6df71e2f466c28c69ebe",
+    "name": "Tutorial04_solution (updated).pdf",
+    "locator": "bridge",
+    "reason": "应变电桥",
+    "status": "matches-problem-text",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6101.mechanics",
+    "resourceId": "BME6101.resource.c7733a84ee97aa3235c5",
+    "name": "PRACT_BME6101 - Lecture 1 and 2 - Practice - Questions.pdf",
+    "locator": "L1–2",
+    "reason": "拉伸、应力与应变",
+    "status": "previous-year-practice",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6101.materials",
+    "resourceId": "BME6101.resource.331e32b6b44b1dbdbb80",
+    "name": "PROPS_BME6101 - Physical Properties of Biomaterials.pdf",
+    "locator": "Table 9.4",
+    "reason": "物性参考表",
+    "status": "reference-table",
+    "access": "controlled-local"
+  },
+  {
+    "topicId": "BME6101.optimization",
+    "resourceId": "BME6101.resource.adb94a575f02a15e9ea0",
+    "name": "OPT_BME6101 - Lecture 10 - Optimization Example.pdf",
+    "locator": "L10",
+    "reason": "人工膝表面铣削",
+    "status": "matches-title",
+    "access": "controlled-local"
+  }
+]

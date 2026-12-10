@@ -40,3 +40,9 @@ python -m http.server 8761 --bind 127.0.0.1 --directory ../lesson-preview
 - 三科主题提案先做讲次和教材章级对照。Homework、Tutorial、例题、照片的逐题关联及重复知识点仍需主审确认；无证据的字段保留待核。
 
 备份恢复、工程边界和已知缺口见 [工程审计](docs/ARCHITECTURE.md)。教师教材或私人草稿无法从公开分支下载时，请由用户指定私有接收处。
+
+逐题映射的第一批证据见 [题目来源](content/resources/topic-evidence.json)。6145 另有 [跨版主题定位](content/resources/BME6145-version-crosswalk.json)，已按质心法、初温、顺序交叉、蚁群几个术语定位到具体物理页。两套教材的独立逐页图片和文本见本地 `BME6145-book-current-pages.zip` 与 `BME6145-book-previous-pages.zip`。
+
+教学附录：[两科 Cheat Sheet](docs/CHEAT_SHEETS.md) · [UI 接口与 Google AI Studio](docs/FRONTEND_CONTRACT.md) · [验证记录](docs/TESTING.md)。
+
+受控教材图片包另有本地样页记录 `BME6145/books/previous/visual-review-samples.json`。已核对往届 p73 与本届 p102 的顺序交叉父代和交叉点，并关联 LN12a 物理第 66 页。其余批注关系仍按各条记录的状态处理。

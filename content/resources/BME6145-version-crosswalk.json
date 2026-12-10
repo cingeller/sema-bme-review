@@ -1,0 +1,102 @@
+[
+  {
+    "topicId": "BME6145.fuzzy",
+    "term": "centroid method",
+    "current": [
+      57,
+      58,
+      61
+    ],
+    "previous": [
+      39,
+      42
+    ],
+    "evidence": "terminology matched in PDF text",
+    "status": "partial-match-example-not-verified"
+  },
+  {
+    "topicId": "BME6145.annealing",
+    "term": "initial temperature",
+    "current": [
+      79,
+      80,
+      85,
+      94
+    ],
+    "previous": [
+      59,
+      61,
+      66
+    ],
+    "evidence": "terminology matched in PDF text",
+    "status": "partial-match-example-not-verified"
+  },
+  {
+    "topicId": "BME6145.genetic",
+    "term": "order crossover",
+    "current": [
+      102
+    ],
+    "previous": [
+      73,
+      74,
+      82
+    ],
+    "evidence": "terminology matched in PDF text",
+    "status": "partial-match-example-not-verified"
+  },
+  {
+    "topicId": "BME6145.swarm",
+    "term": "ant colony optimization",
+    "current": [
+      113,
+      114,
+      129,
+      131,
+      142
+    ],
+    "previous": [
+      91,
+      92,
+      101,
+      102
+    ],
+    "evidence": "terminology matched in PDF text",
+    "status": "partial-match-example-not-verified"
+  },
+  {
+    "topicId": "BME6145.neural",
+    "term": "LN02 physical pp.36–37 numeric example",
+    "current": [],
+    "previous": [],
+    "evidence": "exact values 25.2 and 0.9419 were not found in either text layer",
+    "status": "not-yet-located-visual-review-pending"
+  },
+  {
+    "topicId": "BME6145.neural",
+    "term": "updated hidden weight",
+    "current": [
+      41
+    ],
+    "previous": [
+      28
+    ],
+    "evidence": "same example value 0.1494",
+    "status": "example-matched"
+  },
+  {
+    "topicId": "BME6145.genetic",
+    "term": "order crossover parent pair and positions",
+    "current": [
+      102
+    ],
+    "previous": [
+      73
+    ],
+    "lecturePages": [
+      "BME6145.LN12a.p066"
+    ],
+    "evidence": "same two parent permutations and same crossover positions",
+    "status": "example-matched"
+  }
+]

@@ -5,36 +5,52 @@
     "status": "proposed-needs-review",
     "lectureIds": [
       "BME6101.L01",
-      "BME6101.L02",
-      "BME6101.L03"
+      "BME6101.L02"
     ],
-    "resources": []
+    "resources": [
+      "BME6101.resource.c7733a84ee97aa3235c5"
+    ]
   },
   {
     "id": "BME6101.materials",
-    "title": "材料与计算基础",
+    "title": "生物材料、选材与表面",
     "status": "proposed-needs-review",
     "lectureIds": [
+      "BME6101.L03",
       "BME6101.L04I",
-      "BME6101.L04II"
+      "BME6101.L05",
+      "BME6101.L06"
+    ],
+    "resources": [
+      "BME6101.resource.331e32b6b44b1dbdbb80"
+    ]
+  },
+  {
+    "id": "BME6101.computing",
+    "title": "矩阵和 MATLAB",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6101.L04II",
+      "BME6101.L09III"
     ],
     "resources": []
   },
   {
     "id": "BME6101.manufacturing",
-    "title": "材料加工、可制造性与切削",
+    "title": "金属与聚合物加工、可制造性",
     "status": "proposed-needs-review",
     "lectureIds": [
       "BME6101.L05",
       "BME6101.L06",
       "BME6101.L07",
-      "BME6101.L08"
+      "BME6101.L08",
+      "BME6101.L10"
     ],
     "resources": []
   },
   {
     "id": "BME6101.imaging",
-    "title": "傅里叶与断层重建",
+    "title": "傅里叶、CT 与 MRI",
     "status": "proposed-needs-review",
     "lectureIds": [
       "BME6101.L09I",
@@ -46,16 +62,19 @@
   },
   {
     "id": "BME6101.optimization",
-    "title": "工艺优化",
+    "title": "数控与工艺优化",
     "status": "proposed-needs-review",
     "lectureIds": [
+      "BME6101.L08",
       "BME6101.L10"
     ],
-    "resources": []
+    "resources": [
+      "BME6101.resource.adb94a575f02a15e9ea0"
+    ]
   },
   {
     "id": "BME6101.scaffold",
-    "title": "逆向工程与支架",
+    "title": "逆向工程、支架、电纺与激光",
     "status": "proposed-needs-review",
     "lectureIds": [
       "BME6101.L11",
