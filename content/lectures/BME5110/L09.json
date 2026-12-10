@@ -1,0 +1,971 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L09",
+  "originalResourceId": "BME5110.L09.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L09.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L09.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/134339a85fe22798cef7b81f4fa6c4eb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p001.b01",
+          "zh": "本讲讲磁共振成像（MRI）。先理解信号怎样产生，再用 T₁、T₂ 解释组织明暗，最后看视野、矩阵和频域采样如何决定图像。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2dbbcb9a2c8eef51a82821de1244c660.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p002.b01",
+          "zh": "计算机发展例用来说明成像系统既有传感硬件，也有大量数据处理。把问题还原为「测得哪一种原始信号，计算机怎样把它变成图像」。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cb88d6db2dd6ab0c0f03858426cc0428.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p003.b01",
+          "zh": "本页将 MRI 放进各种影像方法的目录。X 射线 CT 测透射衰减，超声测回波，核医学记录体内示踪信号；MRI 接收磁共振信号。做识图题先认物理信号来自哪里。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/459be31fbebcf249a8376cc45f2e6eea.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p004.b01",
+          "zh": "这页的高场装置是成像研发例。特斯拉度量主磁场强度；场强改变时，共振频率也变，不能只从数字大就推出所有扫描性能都会同比上升。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f6008e4a38b6d5cda3faddaeeea15cdb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p005.b01",
+          "zh": "核磁共振（NMR）是物理现象，磁共振成像把这个现象加上空间编码来显示图像。图上写的特斯拉 T 是磁感应强度单位，和弛豫时间记号 T₁／T₂ 不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6589eb111910729282cf7e5e76ae81bd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p006.b01",
+          "zh": "课件强调 MRI 以磁共振读取软组织信息，成像不使用 X 射线式的电离辐射。检查装置安全时还有强静磁场、射频加热和梯度等问题，后页会单独解释。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/05c4fdf253c4a09830d0ad85a5b6eeaa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p007.b01",
+          "zh": "本页从核自旋引出进动。可以把氢核磁矩在外场中的运动画成绕主磁场轴旋转的小箭头。许多核的合成磁化构成可观测信号的基础。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e6856792b42be3253748c7ff1d04d859.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p008.b01",
+          "zh": "历史页说明研究者发现组织的磁共振表现可能不同，之后才发展出工程装置与临床成像。把材料或组织特性、空间成像仪器和临床验证看成三个阶段。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1bb0289966bce0a16f0e7705601b9143.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p009.b01",
+          "zh": "三个组件可各用一句说明：主磁体给 B₀，梯度线圈让场随位置改变，射频线圈负责激发或接收。复习时按「准备磁场 → 赋予位置差异 → 取回波形」联系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/010fe09813796a46b7b51093778604b6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p010.b01",
+          "zh": "本页以小磁铁约 0.01 T 与磁共振装置 3 T 对照，按两个示意值相除，约 300 倍。超导磁体用来维持稳定的主磁场；与后面的短时射频激发任务不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/67d7eec0d9f37b3fa7e50586ee46849b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p011.b01",
+          "zh": "梯度线圈在规定方向上让磁场增加或减少，例如 B(z)=B₀+G_z z。位置因而会对应不同进动频率或不同积累相位，重建软件据此分开位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/49c8c0ba33ebc305aae9933b7ac50c45.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p012.b01",
+          "zh": "射频线圈发射时施加短脉冲，使净磁化翻转；接收时由横向磁化的变化在其中感应电压。两个功能可由不同线圈承担，也可用切换连接让一个线圈分别工作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/405afbbb9eb67ea6a9440e187b1818cb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p013.b01",
+          "zh": "系统图可以沿控制方向和信号方向分别走。控制器驱动射频脉冲和梯度时序；回波由接收前端采样，再经重建显示。主磁场属于全程提供参考的硬件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fb8e0d832535489d51a4fe928deb8e52.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p014.b01",
+          "zh": "表中人体与动物系统列不同场强范围，应用场景也不同。比较图像前先核对线圈、组织、序列和采集条件；场强对信噪比有作用，结果仍取决于整体设计。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6556f82922be489a5d008c7677130d68.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p015.b01",
+          "zh": "原页把两种场强获得的图像并排。较高场强可改变可用信号与成像细节。做图题先看比例尺、物体与拍摄设置是否相同，再用对比或可分细节举证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bbfddd57c6ca2dd3a1aa1ac4abdb8123.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p016.b01",
+          "zh": "氢核常用，因为水和脂肪含大量氢，且氢核具有明显的磁共振响应。原图还列了其他可用核种。比较它们的共振频率时，除了磁场还要用各自的旋磁比。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9ca4f8c46582f3a5dccdda33eb50d538.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p017.b01",
+          "zh": "本页的基础示意先找 B₀ 方向，再找沿主场方向的平衡净磁化。将准备、射频激发和接收按时间画开，下一页才能看懂频率与场强的关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/abfe03b2f1cc2be196e78252fea2473b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p018.b01",
+          "zh": "拉莫尔关系 ω₀=γB₀。如果用 γ/2π≈42.58 MHz/T 表示氢核常数，就直接算 f₀≈42.58×B₀ MHz。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L09.p018.b02",
+          "zh": "例如 B₀=3 T，f₀≈127.74 MHz。γ若以 rad/s/T 给出，算完 ω₀ 再除 2π 得 Hz。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/55d7d932b607720d6e7cd9bdd58cd57d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p019.b01",
+          "zh": "B₁ 是射频激发产生的磁场分量。频率接近氢核进动频率时，净磁化被翻离 B₀ 的方向，并获得可检测的横向分量。没有这一分量时接收信号很弱。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d64ba776a48d653ce303877e71e7ea69.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p020.b01",
+          "zh": "主场越强，拉莫尔频率越高。读图时将「旋转得更快」和「检测到多大的信号」分开，信号幅度还取决于组织磁化、线圈和脉冲设置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2d8b5c84b8d841033d38328a9d6984dd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p021.b01",
+          "zh": "T₁ 讲纵向净磁化怎样恢复，T₂ 讲横向磁化的相干性怎样减弱。它们都影响组织的亮暗，但实际对比还由采集时刻与重复激发设置决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3291a3ac768d44451ea9cb270f425aae.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p022.b01",
+          "zh": "T₁ 是纵向的恢复时间常数。理想 90° 激发后用 M_z(t)=M₀(1−e^(−t/T₁))。t=T₁时 1−e⁻¹≈0.632，就是恢复到约 63.2%。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0a2d05bfe9c4f86c25f1a5087bb36383.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p023.b01",
+          "zh": "T₂ 描述横向相干怎样衰减。理想模型 M_xy(t)=M_xy(0)e^(−t/T₂)。t=T₂时约剩 36.8%，t=2T₂时约剩 13.5%。纵向恢复用 1 减指数，横向衰减直接用指数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2a85bc497edce3499cb84c96e4a473d6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p024.b01",
+          "zh": "同一次激发后，纵向往平衡值升回去，横向振幅往零降下去。比较两种组织时分别看恢复和衰减的快慢；图的 63% 与 37% 是不同曲线上各自一个时间常数的数值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/002eecb970432134d579c5efbd3e5e3c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p025.b01",
+          "zh": "T₂* 包含真正的 T₂ 衰减及额外的磁场不均匀去相位，所以常短于 T₂。原图的箭头从开始对齐逐渐散开，合成向量因此变短。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8a552a702b73ae5097f3eb59145ee807.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p026.b01",
+          "zh": "自旋回波常用 90° 脉冲产生横向磁化，再用 180° 脉冲重聚由相对恒定场偏差带来的散相。观察图里「散开 → 翻转 → 重聚」的节奏，可理解回波为什么在稍后出现。组织自身的 T₂ 衰减仍会影响回波。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2a68d2d9a4ebde7356ffb811a3800ae2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p027.b01",
+          "zh": "TR 是相邻重复激发之间的时间，TE 是激发到读到所选回波中心的时间。两者都常用毫秒。TR 改变纵向恢复有多少，TE 助于决定横向衰减后还看得见多少。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/acee92087ede791c909072b9757cb7f3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p028.b01",
+          "zh": "以传统自旋回波的课件思路，较短 TR 和较短 TE 常形成 T₁ 加权；较长 TR 与较长 TE 常形成 T₂ 加权。TE 与 TR 主要改变组织对比，像素大小由视野和采样矩阵等决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ebf6180581707770f09bd47c423afed3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p029.b01",
+          "zh": "像素边长=对应方向视野÷该方向矩阵点数。例：视野 240 mm、矩阵 256×256，边长约 0.938 mm。若切片厚度 4 mm，体素约 0.938×0.938×4 mm³。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/82028559722b8004876b4a3154a851a6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p030.b01",
+          "zh": "固定矩阵大小，把视野由 200 mm 扩到 300 mm，像素边长放大 1.5 倍。切片厚度相同且两个平面方向都按该倍数变化，体素体积增为 2.25 倍。较细的空间结构更容易混在同一像素里。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/362be40421f2a5f702baef601f39b188.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p031.b01",
+          "zh": "k 空间可用表格理解，每格储存一个空间频率采样的复数值。低频靠近中心，提供大尺度轮廓；外围高频有助于保留边缘细节。扫描时间还依赖相位编码行数、重复时间及序列采集安排。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c14d810925d38319d9fe6b5dfaeec9b8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p032.b01",
+          "zh": "这页列血管成像、磁共振波谱、功能性磁共振与化学交换饱和转移。依次问它们要显示血管结构、化学成分、活动相关变化还是分子交换信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/081fc5d0fe18064e0bbddc77a8621d21.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p033.b01",
+          "zh": "磁共振血管成像（MRA）让血管信号和组织背景区分开。可有利用流入效应的方法，也有使用对比剂的方法；读图依据题设的具体序列判断血管为什么亮。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3f3831b55060a7d8f55f62a95cde97f6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p034.b01",
+          "zh": "飞行时间法（TOF）利用流入的新血液经历的激发次数较少，信号相对周围反复受激的静态组织更强。图中从哪侧流入和饱和带放置在哪侧，会影响哪个流向更显眼。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/374ccccdfda8b963ae65a80540417c74.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p035.b01",
+          "zh": "磁共振波谱（MRS）把信号拆成多个频率峰。不同化学环境使同一种核的共振频率稍有偏移，因此可借峰的位置辨成分、借大小及校准估含量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6bcd2b1f3464c1b04d09ab51e54d3109.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p036.b01",
+          "zh": "脑波谱中的水和脂肪信号可能大得多，会盖住弱代谢峰。读图要先辨认大背景是否已被抑制，再在同一频率参考下比较目标峰的位置和面积。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/566132274ac3fde3b4b95bda298ff99a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p037.b01",
+          "zh": "功能性磁共振（fMRI）的 BOLD 对比与氧合和脱氧血红蛋白状态有关。它通过血流和氧合变化推测与任务相关的脑区活动，是给神经活动的间接读出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/82d198fe7ac440ef53e1fe1c47ed291c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p038.b01",
+          "zh": "原图因果链是神经活动增加后局部血流调节，改变氧合／脱氧血红蛋白比例，继而改变磁共振信号。各段之间存在时间差，读曲线时不要把后来的血氧峰当作活动发生的精确时刻。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8410ffd07e4eca1a111e37f1020c55c3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p039.b01",
+          "zh": "化学交换饱和转移（CEST）先用射频降低某些可交换质子组的磁化，再通过它们和水质子的交换把影响带到水峰。图中测到的是水信号下降，用来反映前面被选中的化学环境。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/af305e8635c165d115701da32cdb64d9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p040.b01",
+          "zh": "本页用不同化学基团举 CEST 例子。课件里的交换是质子（proton）交换，原文某处写 Photon 应读为 proton。频率选择帮助定位哪一类质子，最终读出是水峰的变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/709a81963ba09611461dcd38664afda6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p041.b01",
+          "zh": "葡萄糖增强示例把可交换羟基的效应映射到水信号的时间变化。看原图先辨有没有给药前基线，再看之后响应的时间和区域分布；研究用途与已建立的临床判断分开。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dba3976a45306c5fcf12c4482c0219a0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p042.b01",
+          "zh": "钆对比剂可改变附近水质子的弛豫，使某些序列中的信号对比变化。对比图先确认两张图使用相同区域和相应序列，再解释病变范围为何显得不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/78bc978779a972f77e971bbfb9428a7f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p043.b01",
+          "zh": "这页的高斯线用于标示磁场分布。换算 1 T=10,000 G，所以 5 G=0.0005 T。强静磁场可能吸引铁磁物，场的范围还超出机器孔洞。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f5c98793c47c59967ee9f1f44d2431f3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p044.b01",
+          "zh": "植入物在磁场中可能受推力或力矩，射频和梯度也可产生加热等影响。识图题把风险分别对应到产生它的场。实际扫描须由专业人员按植入物的磁共振条件检查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/908c04a116b5f2abc8a28ae98afb2fe4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p045.b01",
+          "zh": "这一页接在植入物风险讨论后。图例可用来练习把物体受力、转动和电磁加热分别说清，再接到下一页的比吸收率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c901ba0f5d85aff3bc54513d1c2b050a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p046.b01",
+          "zh": "比吸收率（SAR）衡量单位质量吸收射频功率，单位 W/kg。课件近似在其他条件不变时与 B₀² 和翻转角平方有关。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L09.p046.b02",
+          "zh": "若某简化题只把翻转角从 90° 减至 45°，贡献因子是 (45/90)²=1/4。真实设备用具体序列和条件评估，公式用于课件里的相对尺度题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dac269a7910b65597dbb0f0450156422.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p047.b01",
+          "zh": "临床应用页把器官与任务对应起来。神经成像、肌骨和其他应用选择序列时，要先知道哪种组织或功能差异能提供可见对比。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/94deb5b41a0abb3b50e00c14078bdbde.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p048.b01",
+          "zh": "优势涉及软组织对比和多种观察参数。限制涉及扫描时长、运动与安全等。若比较两种影像方法，先写题目的目标，再从获取信号、对比和使用条件三方面作答。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c7af2e478cdc8b17b45204896696ed69.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p049.b01",
+          "zh": "提高场强和功能成像扩展了能观察的信息。课件中的分辨率、信噪比要结合线圈和序列设置理解，高场还可能带来新的场不均或射频限制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L09.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/089f45651981b5a341a2379c65e73bee.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L09.p050.b01",
+          "zh": "结尾回看本讲链条：主场使氢核进动 → 射频激发 → 梯度编码 → 采集并重建。原图计算集中在 PDF 18 的频率、22–24 的弛豫和 29–30 的像素／体素。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L02",
+  "originalResourceId": "BME6101.L02.original",
+  "legacyPage": "BME6101_桌面离线学习/L02.html",
+  "topicIds": [
+    "BME6101.mechanics"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L02.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8d3459e77b1215c10647854ab65ade4f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p001.b01",
+          "zh": "本讲分三部分：先续讲多方向受力，再看塑料如何成形，最后把同样的「力如何传递」应用到流体。力学部分要分清材料参数 E、G 与流体参数 μ，三者对应不同实验。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e3b820488d4e162c128a836772d0a698.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p002.b01",
+          "zh": "这页在复习刚体承载和材料变形的区别。刚体模型只追踪合力与合力矩，材料力学还追踪载荷怎样分布到截面，以及长度、角度如何变化。已知外力时，先判断是垂直截面还是沿截面，再选正应力或剪应力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3242a5bda6fc910e652c2289c3ae5135.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p003.b01",
+          "zh": "图中 F 垂直作用于面积 A，均匀轴向载荷下平均正应力 σ=F/A。长度由 L₀ 变成 L，工程应变 ε=(L−L₀)/L₀。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p003.b02",
+          "zh": "算例：F=200 N、A=10 mm²，σ=20 N/mm²=20 MPa。若 L₀=50 mm，拉长 0.1 mm，ε=0.1/50=0.002=0.2%。应力带单位，应变是比值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b42e7d67c06309714bcf7a7b2470ec77.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p004.b01",
+          "zh": "拉长橡胶条时，宽度通常变窄。泊松比 ν=−ε横/ε纵，负号让这种材料得到正的 ν。沿截面作用的力产生平均剪应力 τ=F/A；剪应变描述相对滑动改变了多少角度。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p004.b02",
+          "zh": "若纵向应变 +1%、横向 −0.3%，ν=0.30。剪切图中若上表面水平移动 δ、试件高度 h，小变形下工程剪应变 γ≈δ/h，角度以弧度理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/46c3083604721b437165bcbe2d3e9a16.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p005.b01",
+          "zh": "先看力作用在哪个面，再看箭头朝哪个方向。垂直于该面的分量是正应力，沿着该面的分量是剪应力。同一个小方块的不同面都可受力，所以三维状态需要记录多个分量。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p005.b02",
+          "zh": "做题时把 x、y、z 写在小方块上。比如 x 面上的 y 向分量是剪应力，和 x 面上的 x 向正应力物理意义不同；下标次序按本页定义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/17e7eea5900b383735ed541f365a7735.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p006.b01",
+          "zh": "图里的 BB′ 是剪切后短边的横向位移。把它除以对应边长，可把位移写成无量纲剪应变。小应变推导可略去二阶小量，图中的三角形关系是在用几何把长度变化和小角度联系起来。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p006.b02",
+          "zh": "均匀表示换个位置测性质相同，各向同性表示换个方向测性质相同，线弹性表示在适用范围内应力与应变成比例，且卸载可恢复。推式子前先查这三项假设。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/40fa987ba5d8327beae3973112dc63cd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p007.b01",
+          "zh": "各向同性线弹性材料的剪切模量 G=E/[2(1+ν)]。E 控制拉压的应变，G 控制剪切的应变，泊松比 ν 把横向收缩和纵向伸长连起来。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p007.b02",
+          "zh": "若 E=210 GPa、ν=0.30，则 G=210/2.60≈80.8 GPa。由 τ=Gγ，若 τ=40.4 MPa，先统一单位后得 γ≈0.0005。ν 没有单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7e855184de1b60ee81d04426c2f5c868.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p008.b01",
+          "zh": "这页转到聚合物医疗器件。先把上一段的材料性能与加工过程接起来：如果器件需要柔韧、复杂形状或较低重量，就先看聚合物在使用温度下的性质，再看制造时它怎样熔化和定形。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cbdea00246e30b675e4ad83d4990a321.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p009.b01",
+          "zh": "常见热塑性塑料以颗粒供应，成形前加热软化或熔融，给定形状后再冷却。塑料颗粒是原料形态；成品的几何由模具或喷嘴运动决定。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p009.b02",
+          "zh": "热固性聚合物在固化时形成交联网络，课件里的加热熔融路线主要对应热塑性料。读工艺题时先确认料种，再判断是否可反复软化重塑。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cd927392e191ab01e2788e3c29656a1e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p010.b01",
+          "zh": "熔融沉积成型把材料加热送过喷嘴，按路径铺出一条条线，再堆成多层。图里零件形状来自喷嘴运动与层间叠加。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p010.b02",
+          "zh": "为什么打印方向会影响强度？沿一条材料线受拉主要考验线本身，跨层受拉还考验相邻层的熔合，两个方向容易表现不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/101be235484f4cf821f67c175add4063.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p011.b01",
+          "zh": "从这里开始处理流体。核心问题是：两壁之间或圆管里的流体，各位置流得一样快吗？要回答，需要知道驱动力来自移动边界还是压力差，并写出壁面处流速。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/10459e998dd7856ccef9c03476ecb200.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p012.b01",
+          "zh": "固体受持续剪应力可以停在一个变形形状，流体受持续剪应力会持续变形。液体体积通常较难压缩，气体体积较易随压力改变。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p012.b02",
+          "zh": "因此固体常把应力和应变配对，简单牛顿流体把剪应力和剪切应变率配对。「率」强调变形有多快。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0dffba224c075e8c027649229c123946.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p013.b01",
+          "zh": "流体力学研究流体静止或运动时的规律。静止时可有压力；沿管路运动时，压力差可以克服黏性阻力。读一个流动图要找流向、速度在什么方向上变化，以及壁面设了什么条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f83c76c329af0b7837f8bff036499202.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p014.b01",
+          "zh": "动力黏度 μ 衡量流体对相邻流层相对滑动的阻力。牛顿流体满足 τ=μ·du/dy，其中 u 是沿流向速度，y 是跨流层的坐标，du/dy 表示每跨一小段距离，流速变多少。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p014.b02",
+          "zh": "若 μ=0.002 Pa·s，du/dy=50 s⁻¹，则 τ=0.10 Pa。两者相乘秒会约掉，留下应力单位 Pa。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/944b802f1a8e33ef6c2817bc1ec7fa46.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p015.b01",
+          "zh": "牛顿流体的剪应力与剪切速率成比例，图上斜率是常数 μ。非牛顿流体的表观黏度会随剪切速率等条件变动。本讲为便于推导，覆盖的流体题按给定的牛顿模型处理。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p015.b02",
+          "zh": "若剪切速率翻倍，牛顿模型预测剪应力翻倍。用这条比例解释题图前，先确认流体模型与温度条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/faa8937d58037cb43c279e4444dcab6d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p016.b01",
+          "zh": "黏度进到输运问题后，可以问两种等价的问题：固定压力差能送多少液体，或者固定流量需要多大压力差。相同管道里，黏度越高，维持同样流量所需压差越大。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p016.b02",
+          "zh": "机械泵能否达到所需压差是另一个约束。比较同一种液体的条件时也要看温度，因为黏度可能随温度改变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1f37936e5dde0b47a59238057630b1bf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p017.b01",
+          "zh": "层流图里的流体大体沿平顺流线前行；湍流含有不规则、随时间变化的速度脉动。雷诺数 Re=ρUL/μ 用惯性与黏性之比来帮助判断。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p017.b02",
+          "zh": "ρ 用 kg/m³，U 用 m/s，特征长度 L 用 m，μ 用 Pa·s，单位全部约掉。临界范围依几何和扰动而变；管内问题用题设的判据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/37f3e2433a37bcf5dc5131db9a704df2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p018.b01",
+          "zh": "库埃特流由移动的上板拖动液体，固定下板处流速为 0。无压差、稳态、两板间距 H、牛顿流体时，速度 u(y)=Uy/H，沿板间高度是一条直线。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p018.b02",
+          "zh": "上板 U=0.20 m/s、间隙 H=2 mm=0.002 m，du/dy=100 s⁻¹。若 μ=0.001 Pa·s，剪应力大小为 0.10 Pa；流体对上板的阻力与板的运动方向相反。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e5e8f613deb90d8c2cccbf142cf90e57.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p019.b01",
+          "zh": "泊肃叶流由入口与出口的压力差推动。若壁面静止且无滑移，靠壁流速为零；中心离壁较远、流速最大，因此典型速度剖面呈抛物线。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p019.b02",
+          "zh": "这页和库埃特流都可用牛顿黏性定律。两者曲线形状不同来自驱动力和边界条件：一题看板拖动，一题看压力沿程下降。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d8f79bbf80f7a165d163d978bcf0ccdc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p020.b01",
+          "zh": "直角坐标控制方程是后面平行板推导的起点。稳态去掉时间变化项，充分发展表示剖面沿流向不再改变；平板足够宽时，只保留跨间隙 y 的变化。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p020.b02",
+          "zh": "化简后压强梯度与黏性项平衡。设 G=−dp/dx>0，得到 μd²u/dy²=−G。积分两次后用两壁 u=0 求两个常数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6faba5e075487a371b62afcfa79cbd2e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p021.b01",
+          "zh": "狭缝高 H、宽 W，原点放在中线，则两壁在 y=±H/2。压降梯度 G=Δp/长度。积分后 u(y)=G[(H/2)²−y²]/(2μ)，在两壁代入得 0，在中心得到最大速度。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p021.b02",
+          "zh": "每条薄带面积为 W·dy，把 u(y)W·dy 从 −H/2 积到 H/2，得 Q=GWH³/(12μ)。固定其余量，开口高度翻倍给出 2³=8 倍流量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6d3ecaa01362e4e3f317c7007e939644.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p022.b01",
+          "zh": "圆管改用圆柱坐标，因为管壁到轴线的距离由半径 r 表示。充分发展且轴对称时，速度可写成 u(r)。积分流量时要把每条薄带换成圆环，面积是 2πr·dr。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p022.b02",
+          "zh": "中心没有优先的径向方向，要求速度有限并在中心平滑。固定管壁满足 u(R)=0，这两项条件决定速度剖面。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8494eed6871f604a4418e56f68d86dfa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p023.b01",
+          "zh": "圆管解是 u(r)=G(R²−r²)/(4μ)，其中 r 是图上任意位置到轴线的距离，R 是管半径。把薄圆环的速度乘面积再累加，Q=∫₀ᴿu(r)·2πrdr=πGR⁴/(8μ)。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p023.b02",
+          "zh": "固定长度、压差和黏度，半径由 1 mm 变为 2 mm，流量比为 (2/1)⁴=16。若题给直径，先除以 2；错把直径代成半径会算大 16 倍。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2e072e8b704970123f3c22038da6a829.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p024.b01",
+          "zh": "黏性让流体的压力沿管道下降，因此泵要持续提供压差。把圆管式写成 Δp=Q·R流阻，其中 R流阻=8μℓ/(πr⁴)。这和电路的电压差＝电流×电阻在形式上相同。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p024.b02",
+          "zh": "固定流量时半径减半，需要 16 倍压差。式里的 ℓ 是管长，r 是管半径，R流阻是压差对流量的比，三个量各有单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L02.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0ebdb47acfe0f396cbae9d4b6def60fe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L02.p025.b01",
+          "zh": "Re 小表示在该速度和长度尺度下黏性很重要。计算 Re=ρUℓ/μ 时，管流取直径，宽狭缝按本页的间隙尺度。人体不同部位的速度、尺度和脉动不同，因此要按具体位置与时刻判断。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L02.p025.b02",
+          "zh": "本页特别讨论 Re≪1 的蠕动流。经典圆管泊肃叶解也可用于充分发展、稳态、层流的直圆管牛顿流体；实际血流若明显脉动或入口效应显著，应检查额外假设。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "BME6145.book.current",
+    "name": "Applied Artificial Intelligence in Biomedical Applications-Alan Book 2026-V1.1.pdf",
+    "pages": 148,
+    "sha256": "a870d44bf8ba0c961d8f0edf9a6ae50c12e46d8c29f75a1d420db322ee8b6244",
+    "access": "local-only",
+    "chapters": [
+      {
+        "ordinal": 1,
+        "physicalPageStart": 10,
+        "physicalPageEnd": 28
+      },
+      {
+        "ordinal": 2,
+        "physicalPageStart": 29,
+        "physicalPageEnd": 41
+      },
+      {
+        "ordinal": 3,
+        "physicalPageStart": 42,
+        "physicalPageEnd": 51
+      },
+      {
+        "ordinal": 4,
+        "physicalPageStart": 52,
+        "physicalPageEnd": 62
+      },
+      {
+        "ordinal": 5,
+        "physicalPageStart": 63,
+        "physicalPageEnd": 77
+      },
+      {
+        "ordinal": 6,
+        "physicalPageStart": 78,
+        "physicalPageEnd": 86
+      },
+      {
+        "ordinal": 7,
+        "physicalPageStart": 87,
+        "physicalPageEnd": 95
+      },
+      {
+        "ordinal": 8,
+        "physicalPageStart": 96,
+        "physicalPageEnd": 103
+      },
+      {
+        "ordinal": 9,
+        "physicalPageStart": 104,
+        "physicalPageEnd": 110
+      },
+      {
+        "ordinal": 10,
+        "physicalPageStart": 111,
+        "physicalPageEnd": 128
+      },
+      {
+        "ordinal": 11,
+        "physicalPageStart": 129,
+        "physicalPageEnd": 137
+      },
+      {
+        "ordinal": 12,
+        "physicalPageStart": 138,
+        "physicalPageEnd": 148
+      }
+    ]
+  },
+  {
+    "id": "BME6145.book.previous",
+    "name": "老师写的书--很多例题.pdf",
+    "pages": 113,
+    "sha256": "96ee5f7fea6275e98ae6aeb8965f7a6ce108a36e0f811354be386404faf8e9a4",
+    "access": "local-only",
+    "chapters": [
+      {
+        "ordinal": 1,
+        "physicalPageStart": 2,
+        "physicalPageEnd": 21
+      },
+      {
+        "ordinal": 2,
+        "physicalPageStart": 22,
+        "physicalPageEnd": 29
+      },
+      {
+        "ordinal": 3,
+        "physicalPageStart": 30,
+        "physicalPageEnd": 36
+      },
+      {
+        "ordinal": 4,
+        "physicalPageStart": 37,
+        "physicalPageEnd": 46
+      },
+      {
+        "ordinal": 5,
+        "physicalPageStart": 47,
+        "physicalPageEnd": 56
+      },
+      {
+        "ordinal": 6,
+        "physicalPageStart": 57,
+        "physicalPageEnd": 63
+      },
+      {
+        "ordinal": 7,
+        "physicalPageStart": 64,
+        "physicalPageEnd": 68
+      },
+      {
+        "ordinal": 8,
+        "physicalPageStart": 69,
+        "physicalPageEnd": 78
+      },
+      {
+        "ordinal": 9,
+        "physicalPageStart": 79,
+        "physicalPageEnd": 88
+      },
+      {
+        "ordinal": 10,
+        "physicalPageStart": 89,
+        "physicalPageEnd": 99
+      },
+      {
+        "ordinal": 11,
+        "physicalPageStart": 100,
+        "physicalPageEnd": 109
+      },
+      {
+        "ordinal": 12,
+        "physicalPageStart": 110,
+        "physicalPageEnd": 113
+      }
+    ]
+  }
+]

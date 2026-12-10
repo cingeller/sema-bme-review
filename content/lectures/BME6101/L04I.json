@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L04I",
+  "originalResourceId": "BME6101.L04I.original",
+  "legacyPage": "BME6101_桌面离线学习/L04I.html",
+  "topicIds": [
+    "BME6101.materials"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L04I.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8d3459e77b1215c10647854ab65ade4f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p001.b01",
+          "zh": "这部分从分子量分布复习到阿什比选材图，再讨论磨损、离子释放和组织接触。遇到算式先写哪个量是分母，遇到图表先写比较维度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/048b519e595c3e783694a5ada3cff4dd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p002.b01",
+          "zh": "课件用聚合物分子量作复习。一个样品中可以有许多不同链长，所以用不同加权方式概括平均值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/babcd259eee3a67784683720f7332c1b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p003.b01",
+          "zh": "数均 Mn 以每条分子计数，重均 Mw 以每份质量计权。若用数量 nᵢ，重均也可写 ∑nᵢMᵢ²/∑nᵢMᵢ。已给质量分数时，可直接用分数作权重。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e564b52aee94478535e86dde0730b34c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p004.b01",
+          "zh": "原表第一行质量份额为 (1×800,000)/55,000,000≈0.014545。练习时先由每行「数量×分子量」求相对质量贡献，再除以整列的总质量贡献。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ed7d9326522d4e1cc834ca8bd129621e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p005.b01",
+          "zh": "原数据 ∑nᵢ=121，∑nᵢMᵢ=55,000,000，故 Mn≈454,545 g/mol。∑nᵢMᵢ²=26,620,000,000,000，Mw=484,000 g/mol。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L04I.p005.b02",
+          "zh": "分散度 Mw/Mn≈1.0648；它没有单位，越接近 1 通常表示分子量分布越集中。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9d2a0cdf2432b4481417936c27adf5b0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p006.b01",
+          "zh": "进入选材。先定义器件要做什么、有哪些尺寸或载荷限制，再比较几种材料符合要求的程度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/869fdd96af81e5a987baa2f7968604b7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p007.b01",
+          "zh": "材料不匹配会影响失效风险与全寿命成本。例：初始材料便宜但频繁磨损，替换与维护会增加总成本。题给目标与约束时要按约束筛选再决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e7876e11ff1af2ed23bfdebb16a02b8c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p008.b01",
+          "zh": "经济性、拉伸或压缩强度、刚度、加工、耐久各有不同单位。需要在材料表上先淘汰不达最低要求者，再利用成本或重量这样的目标排序。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e7bf70315b04e78af04c350752b68413.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p009.b01",
+          "zh": "材料分类辅助查找可用属性。先确定金属、陶瓷、聚合物或复合材料大致有哪些备选，但最终仍需用具体性能数据判断同类材料内的差异。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6521882bf186037bb4e54fe987274daf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p010.b01",
+          "zh": "盒子例子说明同一外形可用不同工艺制作。体积、壁厚、转角和数量会造成不同工艺选择；先明确需要一体成形还是允许拼接。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/64b5918919388708dc524ebe7a25f3c5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p011.b01",
+          "zh": "折叠或成形通过改变现有板材的形状得到盒体。原料厚度与弯曲半径有关系，锐角处可能需要避免材料开裂或回弹偏差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dfeb5d5ab93366adc56f1a277ff53ead.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p012.b01",
+          "zh": "深拉靠模具将板材拉成空腔，铸造用流体材料填模后凝固。比较时要看薄壁可实现程度、圆角要求与生产数量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/36d987ce16d54b43e888d63fe9c83a1e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p013.b01",
+          "zh": "比较工艺按同一维度读表，例如单件成本、模具投入、厚度范围与尺寸公差。量大时固定工装费用可以摊到更多零件上。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c4b25ab3c9d57d2c617c93a48a70d081.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p014.b01",
+          "zh": "设计起步先广筛材料与工艺，详细设计后用更精确的性能数据和结构计算验证。要求改变后可以回到较早的候选筛选环节。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ee61cd300e9f31b8007af5cadb91766d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p015.b01",
+          "zh": "材料性能指标把材料属性组合成有用的比较量。轻且刚的设计常将弹性模量 E 与密度 ρ 合成指标，但指数由受力方式和可改变的几何变量决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f8a4da6c2514320e994927fcb12f4636.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p016.b01",
+          "zh": "等指标线 Eᴺ/ρ=C。两边取对数后 Nlog E−log ρ=log C，所以 log E=(log ρ)/N+(log C)/N。图以 logρ 为横轴、logE 为纵轴，斜率就是 1/N。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/708de3ee0ce66e8ed37184c919f48183.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p017.b01",
+          "zh": "阿什比图用材料族的范围标出 E、ρ 等属性。双对数坐标上一格常代表固定倍数。先读轴名与刻度，再用性能指标线比较哪一侧更合适。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1e632bbc69cd88f155af888a724c2232.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p018.b01",
+          "zh": "固定 N>0 时，将等指标线平行向上移动，截距升高对应 C 增大。如果题目要求指标最大，找能接触更上方线的可行材料，仍需检查绝对强度或成本约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e8e004c582a1f7cd06888700ccbd7ab7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p019.b01",
+          "zh": "框架例先定是拉伸、弯曲还是屈曲限制。若某题简化为长度固定的受拉杆、允许调截面、规定拉伸刚度，质量比例为 ρ/E，故比较 E/ρ。管径或壁厚怎么变化会改变框架题的指数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a2bb746e4dcaad83c500b8e7f05a7bae.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p020.b01",
+          "zh": "梁中央受力时受弯。若相似截面只调一个尺度，面积 A 随尺度平方、惯性矩 I 随尺度四次方，于是 I∝A²。固定长度与挠度，质量∝ρ/√E，所以比较 √E/ρ。若只允许改板厚，指数需重新推。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/44ff5ce9264c7574c11c218889f6640d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p021.b01",
+          "zh": "面接触组织时，表面粗糙度影响细胞或组织怎样和材料接触。“材料是哪一族”与“表面加工成了什么状态”应分别描述。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/97edb0d0b1ff0cda56b9c39756e96df5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p022.b01",
+          "zh": "干细胞例提示粗糙度可能改变附着与后续反应。看图先统一尺度和培养条件，再确认输出指标是附着、形态还是分化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1d9639e6f282d6cabd9bb7610158cdb7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p023.b01",
+          "zh": "聚己内酯例把表面粗糙度作为自变量，观察骨相关分化指标。课件数值只对应其制作与实验条件。做题解释时说明随着 roughness 改变，被比较的读数是什么。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1da23b4b13afffe96d4b9e49327c62f4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p024.b01",
+          "zh": "磷酸三钙的样本与上一页材料不同。比较粗糙度之前要看相同的测量指标和单位；抛光表面 0.67 μm 是课件组别之一，不能跨材料直接找统一的最佳值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ecbce1380fa7163ea54d150655568d73.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p025.b01",
+          "zh": "本页公式按课件写为 V=K_wPL/(3H_B)。P 是法向载荷、L 是滑动距离、H_B 是硬度。载荷或距离翻倍时，其他值不动则磨损体积翻倍；硬度变双倍则体积减半。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L04I.p025.b02",
+          "zh": "若 P 用 N、L 用 m、硬度用 Pa，PL/H_B 的单位是 m³。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2c32ceadefc9c8042d046f118304d2e5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p026.b01",
+          "zh": "表的离子释放是单位面积、单位时间的速率。例：1.15 μg/(cm²·周) 的表面暴露 2 cm²，一周释放约 2.30 μg，算平均每天则除以 7。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L04I.p026.b02",
+          "zh": "这个结果是总释放量，不是血中浓度或口服剂量；与下表的摄入口径比较前需有额外的暴露模型。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a397019ac666ccd520161c192b6b7ed5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p027.b01",
+          "zh": "选材程序可写成需求与场景→必要的工程和生物约束→材料筛查→试验验证。某种材料在一个器件适用，不自动代表换场景后仍适用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3868cbf82cce41e8d691ee302039268f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p028.b01",
+          "zh": "聚合物降解可改变链结构，例如链断裂降低分子量，或交联改变网络。观察到强度下降时，仍要对照分子量、结构或化学测量来判断机制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/10d3996a4c49b48b7bef54692e01641f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p029.b01",
+          "zh": "陶瓷中局部溶解可改变表面或促使裂纹扩展。生物活性陶瓷的界面反应有时有设计用途；负载条件下仍应量化强度与裂纹风险。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/55a2f0d916fca150cfa7e5104e14e594.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p030.b01",
+          "zh": "组织可能直接接触材料，也可能形成中间层。组织固定方式取决于表面性质、孔结构、接触时间与载荷，原图关注接触后建立了怎样的界面。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bbb09d9f3e23f5e32bf97887568c737f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p031.b01",
+          "zh": "生物相容性是针对使用条件进行的评价。选材时描述接触部位、使用时长与可接受的宿主反应，再对照机械和化学要求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04I.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/49206f9112b89052f583776ea6768a9d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04I.p032.b01",
+          "zh": "生物效应示意可从局部反应和可能的全身影响分开看。材料的抗腐蚀、力学强度、表面状态和产物释放都可能影响评价，最后需要针对实际器件验证。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

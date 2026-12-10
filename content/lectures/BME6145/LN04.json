@@ -1,0 +1,1028 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN04",
+  "originalResourceId": "BME6145.LN04.original",
+  "legacyPage": "6145/逐句读原课/LN04.html",
+  "topicIds": [
+    "BME6145.fuzzy"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN04.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/020f1c2be4414acdaa4b66d03570ec1e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p001.b01",
+          "zh": "这一讲的主题是模糊逻辑（fuzzy logic）。用一个测量值走过四步：先判断它有多符合「低」「中」「高」，再找触发的规则，合并规则的输出，最后换成可执行的数值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/2f1d630de96dfc9f0266f84b64273b5f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p002.b01",
+          "zh": "这页把模糊逻辑放在计算智能的范围里。模糊逻辑靠隶属函数与规则表达模糊概念；神经网络通常通过数据调参数；优化算法在候选方案间找较好解。三者可以用于同一系统，题目问原理时应先指明是哪一环。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/df45760a9f0e521b489a0f6e44091ac5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p003.b01",
+          "zh": "这一章从「什么叫模糊」开始。先用分类门槛附近的输入来理解，后面的数学是在给这种连续变化指定可计算的规则。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/8e95352ca121ea5fe163d7878782fdf3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p004.b01",
+          "zh": "如果规则只有「温度超过某值就算高」，在门槛两侧只差一点的读数会得到完全不同的判断。模糊逻辑允许评分逐步变化，例如高温隶属度从 0.4 增到 0.5。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/7c8338bf0d513829ad510dcb2f4a0f13.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p005.b01",
+          "zh": "把输入值 x 与标签对应的隶属度 μ(x) 分开写。x 可以有温度或浓度单位，μ(x) 是 0 到 1 的无量纲数。同一 x 可以同时符合两个重叠的词，比如对「中」为 0.6、对「高」为 0.3。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/e25e569eaa38577ba6653fba9c8952fd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p006.b01",
+          "zh": "历史页的主线是从给语言概念定义「程度」，发展到可执行的规则和控制系统。读年代图时区分理论提出与应用落地：有了隶属函数，还需推理和输出步骤才能控制设备。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/2e21ac59c84578fc5b6ab0433adbca33.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p007.b01",
+          "zh": "经典集合对一个输入通常只返回 0 或 1。模糊集合允许中间值。例：某测量点在经典规则中只分到「高」或「不高」，在模糊集合中可以有 μ高=0.7。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p007.b02",
+          "zh": "这里的 0.7 是该点符合已定义标签的程度。要把它解释为事件发生概率，必须另外定义事件及概率模型。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/fc77d8066319a0ac2d47710af471e383.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p008.b01",
+          "zh": "读生医应用时，把输入、语言规则和输出分开。例如监测量作为输入，规则描述哪些量达到不同程度时提高提示，输出是提示分数或动作。每个隶属区间都要随实际应用的数据和定义检查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/230bbe222519b41bc9eb3c0e93dd8659.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p009.b01",
+          "zh": "接下来要学会从图上读隶属度和从分段函数算隶属度。图的横轴是测得的量，纵轴是对指定标签的符合程度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p010",
+      "physicalPage": 10,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/d47f09880aeee73f4040b8cf361ec958.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p010.b01",
+          "zh": "先从横轴定位 x，再竖着走，与每条隶属曲线的交点高度就是那个标签的 μ 值。一条竖线允许碰到好几条曲线；要为每个相关标签各读一个数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p011",
+      "physicalPage": 11,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/844fb95ebaceb35f1a6c1109633d5213.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p011.b01",
+          "zh": "图中 μ₁ 是左肩，μ₂ 是中间三角，μ₃ 是右肩。μ₁ 在 A 到 B 从 1 降到 0；μ₂ 从 A 到 B 升到 1，再从 B 到 C 降为 0；μ₃ 从 B 到 C 升到 1。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p011.b02",
+          "zh": "直线段靠「走了这段距离的多少比例」计算。上升段 (x−左端)/(右端−左端)，下降段 (右端−x)/(右端−左端)。在峰顶 B，μ₂=1；三角形区间外为 0。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p012",
+      "physicalPage": 12,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/99942136a4690fb01045ed22c2b20397.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p012.b01",
+          "zh": "把端点当作快速自检。设 z 是待变换值、最小值 a、最大值 b，且 a<b。希望小值映成 1，则用 (b−z)/(b−a)；希望大值映成 1，则用 (z−a)/(b−a)。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p012.b02",
+          "zh": "沿图从左往右看线段：下降用第一式，上升用第二式。补充算例：区间 10 到 30、z=15，上升结果 5/20=0.25，下降结果 15/20=0.75。两式相加是 1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p013",
+      "physicalPage": 13,
+      "printedPage": "p.13",
+      "figurePaths": [
+        "images/ac516ebc48eaec8dcc7446e6a71b850b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p013.b01",
+          "zh": "这一页是隶属函数部分的例题视频入口。跟视频做时，先暂停在曲线图，自己用横坐标找落在哪一段，再对比老师选的是上升段还是下降段。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p014",
+      "physicalPage": 14,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/f3d8cc9067a9433f496b7b711ff8ceda.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p014.b01",
+          "zh": "原例三角形参数是 (70,85,100)。75 在上坡，(75−70)/(85−70)=1/3；95 在下坡，(100−95)/(100−85)=1/3；105 超出右端，隶属度为 0。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p014.b02",
+          "zh": "75 与 95 同分，因为它们在峰值 85 两边各差 10 度，且两边坡宽相同。「hot」在本题是三角形标签，所以超过 100 后函数按题设归零。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p015",
+      "physicalPage": 15,
+      "printedPage": "p.15",
+      "figurePaths": [
+        "images/1b1397b9fa488689671989f497029d6e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p015.b01",
+          "zh": "湿度 50–70 的「适中」区有一段高度为 1 的平台，所以画出来是梯形。70 到 90 区域，「适中」在下降，「高」在上升。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p015.b02",
+          "zh": "按本页函数代入 x=80，μ适中=(90−80)/20=0.5，μ高=(80−70)/20=0.5，μ低=0。这两个 0.5 可以同时出现。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p016",
+      "physicalPage": 16,
+      "printedPage": "p.16",
+      "figurePaths": [
+        "images/bd9a08b69e1a5940cc6aeb369f524e7b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p016.b01",
+          "zh": "原题先算 A、B，再做集合运算。x=20 时 A=0.5、B=0；x=30 时 A=0.5、B=0；x=45 时 A=0、B=1。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p016.b02",
+          "zh": "并集对每一对取较大值，得到 0.5、0.5、1。交集分别取较小值，三处都是 0。这只说明题目取的三个点交集高度为 0，在 30 到 35 之间仍可有重叠。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bfaf14a4e57f0f9598cb7b243b4a98dc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p017.b01",
+          "zh": "这一章进入模糊化。上一章定义曲线，这一章拿实际读数去查曲线，得到可以喂给推理规则的一组分数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p018",
+      "physicalPage": 18,
+      "printedPage": "p.18",
+      "figurePaths": [
+        "images/0518d569c10a3ed97d3fb90925ea81fe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p018.b01",
+          "zh": "一个明确读数可以同时对多个语言标签有隶属度。模糊化时保留每个相关标签的值，接下来需要哪一个由规则的条件决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p019",
+      "physicalPage": 19,
+      "printedPage": "p.19",
+      "figurePaths": [
+        "images/d3ea235fdf3d2e14a7c1f6df0df9834b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p019.b01",
+          "zh": "把两个集合都画在同一横轴上。对每个 x 分别读出两条曲线的高度，然后才能比较大小。做并集和交集都是在固定 x 的一根竖线上进行。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p020",
+      "physicalPage": 20,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/e620b08ec14c7b82ce422d5dc79ffd82.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p020.b01",
+          "zh": "按这一页的定义，并集逐点取较高曲线，交集逐点取较低曲线；课件写的 Interaction 对应公式中的 Intersection。补集高度是 1 减原高度。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p020.b02",
+          "zh": "例如某 x 处 A 为 0.2、B 为 0.7，则两集合的并是 0.7、交是 0.2，A 的补是 0.8。画整条结果曲线时，原曲线交叉处通常是换用哪一段的位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p021",
+      "physicalPage": 21,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/d116a314d953ec64fd25b84e5be8d016.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p021.b01",
+          "zh": "模糊化的输入是一个实测数，输出是一组隶属度。比如温度读数本身还保留摄氏度，进入规则时分别用它对应的「冷」「舒适」「热」隶属度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p022",
+      "physicalPage": 22,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/fabc2a742e63419ca58e6d0258016493.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p022.b01",
+          "zh": "工程上应先定传感器读数的范围和单位，再挑三角形、梯形等隶属曲线。模糊化时沿各曲线分别读值。若输入量原来以不同单位表示，应先按定义换到曲线的横轴单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p023",
+      "physicalPage": 23,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/d968909f7d6be36fcacc53d8b6862f01.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p023.b01",
+          "zh": "按原例，温度 22°C 的冷、舒适、热隶属度是 (0,0.2,0)。湿度 45% 对干燥为 (50−45)/20=0.25，对适中为 (45−40)/15=1/3，对潮湿为 0。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p023.b02",
+          "zh": "温度与湿度分别查各自的图。课件冷温函数在 10 到 15°C 附近印出的条件有缺口，下一页示例按 10–20°C 的下降段计算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p024",
+      "physicalPage": 24,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/12b1b68d36f2473a84c7122a195dd29c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p024.b01",
+          "zh": "原题按上一页意图读三点。15°C 的冷是 (20−15)/10=0.5，其余为零；35°C 的舒适下降到 (40−35)/10=0.5，同时热上升到 (35−30)/10=0.5；22°C 只有舒适为 0.2。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p025",
+      "physicalPage": 25,
+      "printedPage": "p.26",
+      "figurePaths": [
+        "images/7446eefc36027865aa76ef78100cc6ae.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p025.b01",
+          "zh": "输入变换用来把原始读数变成规则能理解的表示。若先做归一化，记录清楚输入映射的两端，再核对最小值和最大值分别会变成 0 还是 1。归一化后还可按设定曲线求各标签的隶属度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/44be14e06fbf45a69bb825b93c15e035.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p026.b01",
+          "zh": "这里从算隶属度转向写 IF–THEN 规则。箭头左边是输入条件，右边是哪个输出标签会被该规则激活。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p027",
+      "physicalPage": 27,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/8ffa183390eb64dbda105927ebe280ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p027.b01",
+          "zh": "一条规则可以写成「若温度低，则加热高」。用输入的「低」隶属度产生规则激活程度，再通过题设的输出推理方法处理「加热高」的输出曲线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p028",
+      "physicalPage": 28,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/24f70e6a400c7d9c21712202be323b44.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p028.b01",
+          "zh": "原例一：15°C 位于 10–20°C 下降段，应写 μ低=(20−15)/(20−10)=0.5。课件分子写成 15−10，因刚好在中点才碰巧同值。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p028.b02",
+          "zh": "原例二：x=12 时 A=(12−5)/10=0.7、B=(15−12)/5=0.6，所以交集 0.6、并集 0.7、A 的补 0.3。先算隶属度，再做 max、min 或 1−μ。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p029",
+      "physicalPage": 29,
+      "printedPage": "p.30",
+      "figurePaths": [
+        "images/f66bd7eeccd79a0a78fbd44800758af3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p029.b01",
+          "zh": "规则的前件（antecedent）是条件，后件（consequent）是输出结论。遇到多个条件，按本讲常用的算法，AND 取最小，OR 取最大。例如 0.8 AND 0.4 得到规则强度 0.4。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p030",
+      "physicalPage": 30,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/bdf8429df3743b9ca03487bdd15e4064.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p030.b01",
+          "zh": "规则可能同时指向不同输出。例如某一读数对「适中」和「偏高」都有隶属度，因此强度不同的两条规则都可能起作用。先算各自激活强度，再按推理方式聚合；结果取决于输出曲线与合并手段。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p031",
+      "physicalPage": 31,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/7a47f0c66a25784293663a9c9fae512b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p031.b01",
+          "zh": "用临床数据核对规则时，先明确每个案例的输入与对照结果，再看规则输出是否与目标一致。若表现不佳，检查是输入取值范围不合适、隶属曲线分界不当，还是规则覆盖了错误条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/51c2dd9b3e0fc7632ec51daea4acbd22.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p032.b01",
+          "zh": "这一章把「某条规则有多强」继续推到「系统最后如何输出」。要能按顺序写出模糊化、规则求值、聚合和解模糊四步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p033",
+      "physicalPage": 33,
+      "printedPage": "p.34",
+      "figurePaths": [
+        "images/b3f9b515d8c62d76d7fa420ac7b21443.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p033.b01",
+          "zh": "弄清每一个环节的输出类型：模糊化得到输入标签的分数，推理得到各规则的输出信息，聚合得一条综合曲线，解模糊给一个实际数值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p034",
+      "physicalPage": 34,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/224a8ba361da3e40c1b8db6e6fdf1fa8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p034.b01",
+          "zh": "以原页的速度为例，先算「低／中／高」各自的隶属度，再按规则确定每条规则的激活强度。把所有适用规则产生的输出合成一条曲线，最后才用重心等方法算出单一输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p035",
+      "physicalPage": 35,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/80ef5349dd830d97ea0216438126253a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p035.b01",
+          "zh": "课件给定 23°C 时「适中」隶属度 0.8，因此第二条规则以 0.8 激活「中等制冷」，其余两条为零。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p035.b02",
+          "zh": "这里的 0.8 是规则强度。要算真实风扇功率，须知道输出曲线和解模糊方法。课件的「80% effort」属于它的演示设定，例题只给激活程度时不能从 0.8 直接推出设备的真实百分比。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p036",
+      "physicalPage": 36,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/c0a0de9a1531f0f5752f1a010fcc8e82.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p036.b01",
+          "zh": "原题给颗粒物浓度 35 μg/m³，落在 20–50 的中等区。按题中采用的下降表达式，(50−35)/(50−20)=0.5，所以「中速通风」规则强度为 0.5。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p036.b02",
+          "zh": "文字区间本身只告诉你所属标签。课件的 0.5 还用了形状设定；确切通风转速需要指定输出函数和解模糊规则。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5cbc4139bd4509aefbe632c18cac0117.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p037.b01",
+          "zh": "这是解模糊部分的起点。控制器最终需要一个可执行的数值，因此要把已经聚合的输出隶属曲线压成一个代表点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p038",
+      "physicalPage": 38,
+      "printedPage": "p.39",
+      "figurePaths": [
+        "images/26d19579f4afbbd97cfaf2cde957cfb0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p038.b01",
+          "zh": "先圈出要用的解模糊法。重心法使用整个输出分布；最大值族只看最高隶属度对应的位置。即使输入曲线相同，两种代表值也可能不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p039",
+      "physicalPage": 39,
+      "printedPage": "p.40",
+      "figurePaths": [
+        "images/abcd2bc68b61a584040636c06e3253a2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p039.b01",
+          "zh": "离散重心法用 ∑(yᵢμᵢ)/∑μᵢ，把高隶属度的 y 赋予更大权重；连续曲线对应积分。最大值平均法（MOM）对所有最高点的横坐标求平均；最小最大值法（SOM）取其中最小的横坐标。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p039.b02",
+          "zh": "计算重心时分母必须大于零。最高点若是一段连续水平线，平均法取平台的中点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p040",
+      "physicalPage": 40,
+      "printedPage": "p.41",
+      "figurePaths": [
+        "images/6942cdaaeda9d4c04dbad4abbf5b37ba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p040.b01",
+          "zh": "原题先算加权和 5×0.2+15×0.8+25×1+35×0.6+45×0=59；再算权重和 0.2+0.8+1+0.6+0=2.6；最后 59÷2.6≈22.69。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN04.p040.b02",
+          "zh": "分母是权重之和。单位来自 y，隶属度没有单位。数值应落在有非零权重的取样值范围内。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p041",
+      "physicalPage": 41,
+      "printedPage": "p.42",
+      "figurePaths": [
+        "images/385aacd599a163b4e6c3f289ad80e30e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p041.b01",
+          "zh": "原题最大隶属度为 1，对应 30 到 50 的平台。最大值平均法给 (30+50)/2=40，采用最小最大值法才会取 30。平台边界是否包含 50 不改变连续平台的中点；按原式下降段在 x=50 的值也是 1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p042",
+      "physicalPage": 42,
+      "printedPage": "p.43",
+      "figurePaths": [
+        "images/d6aa6ab57c8972c7cb730998f7f6fefc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p042.b01",
+          "zh": "模糊规则的优点是可把「略高」「很低」直接写成带程度的规则。读题时举一条人能看懂的规则，再说明阈值附近如何平滑变化，便把两个特点都讲全。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p043",
+      "physicalPage": 43,
+      "printedPage": "p.44",
+      "figurePaths": [
+        "images/604271409b12e3ab0f4aa581766fa26e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p043.b01",
+          "zh": "难点是规则和隶属函数需要有依据。多个输入各划为若干等级时，规则组合会变多。若同一组数据调参数又测性能，得到的效果容易夸大，应回到规则覆盖和验证条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p044",
+      "physicalPage": 44,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/48a447b775c989e52a8eb0bfddc5692c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p044.b01",
+          "zh": "这页是本讲辅助资料入口。回看时对应两个常见难点：同一输入对多标签可有不同隶属度，规则强度与最终清晰输出之间还有聚合和解模糊。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p045",
+      "physicalPage": 45,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/504eebd1e415a49a1ac5a52679e4fe20.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p045.b01",
+          "zh": "趋势页关注模糊系统如何与其他 AI 方法组合。例如数据可帮助调隶属曲线，输出仍可通过明确规则说明。把研究方向和已在独立数据中验证的效果分开读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p046",
+      "physicalPage": 46,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/17a16464b4291d73b4a16c7f5d92f6a0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p046.b01",
+          "zh": "临床决策例子可按四栏读：测量是什么、语言标签怎样分、哪条规则触发、输出是风险分数还是控制动作。解释题重点是这条对应关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p047",
+      "physicalPage": 47,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/e25fa308bb068c5653d6dcf73301a9a9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p047.b01",
+          "zh": "应用例子页强调同样的模糊逻辑可以服务于不同目标。每看一个案例先写明输出承担什么决策，再看有没有把模糊结果转成阈值或连续值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p048",
+      "physicalPage": 48,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/e5ec7e625dbf748a3438afc40cc6c88e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p048.b01",
+          "zh": "混合系统可以让学习算法调规则参数，或者让模糊规则解释模型后续如何采取动作。答题时用一句话交代各模块分别负责哪一步，避免把输入标签分数当作神经网络的概率输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p049",
+      "physicalPage": 49,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/2781b514f4846435a505ee97336893ee.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p049.b01",
+          "zh": "本页列出授课教师与联络方式。正文中可回查 PDF 14–16 的隶属度算例和 PDF 39–41 的解模糊算例。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN04.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c756f87b1886be79d90e38a2f37419d9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN04.p050.b01",
+          "zh": "本页是讲义结束页。本讲最后一个计算是 PDF 41 的最大值平均法；如果重看全流程，从 PDF 23 的输入读数到 PDF 34 的推理步骤，再到 PDF 40 的加权平均即可串起来。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

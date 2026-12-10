@@ -1,0 +1,204 @@
+[
+  {
+    "id": "BME6145.foundations",
+    "title": "数学与人工智能基础",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6145.LN01"
+    ],
+    "resources": [],
+    "chapterCandidates": [
+      {
+        "resourceId": "BME6145.book.current",
+        "chapterOrdinals": [
+          1
+        ],
+        "status": "chapter-title-candidate"
+      },
+      {
+        "resourceId": "BME6145.book.previous",
+        "chapterOrdinals": [
+          1
+        ],
+        "status": "chapter-title-candidate"
+      }
+    ]
+  },
+  {
+    "id": "BME6145.neural",
+    "title": "神经网络、卷积与检测",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6145.LN02",
+      "BME6145.LN03"
+    ],
+    "resources": [
+      "BME6145.resource.c6072112c5af7ec12463",
+      "BME6145.resource.ba6270fed01dac03fb90"
+    ],
+    "chapterCandidates": [
+      {
+        "resourceId": "BME6145.book.current",
+        "chapterOrdinals": [
+          2,
+          3
+        ],
+        "status": "chapter-title-candidate"
+      },
+      {
+        "resourceId": "BME6145.book.previous",
+        "chapterOrdinals": [
+          2,
+          3
+        ],
+        "status": "chapter-title-candidate"
+      }
+    ]
+  },
+  {
+    "id": "BME6145.fuzzy",
+    "title": "模糊逻辑",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6145.LN04",
+      "BME6145.LN05"
+    ],
+    "resources": [
+      "BME6145.resource.3f5087cd2a858ef98734"
+    ],
+    "chapterCandidates": [
+      {
+        "resourceId": "BME6145.book.current",
+        "chapterOrdinals": [
+          4,
+          5
+        ],
+        "status": "chapter-title-candidate"
+      },
+      {
+        "resourceId": "BME6145.book.previous",
+        "chapterOrdinals": [
+          4,
+          5
+        ],
+        "status": "chapter-title-candidate"
+      }
+    ]
+  },
+  {
+    "id": "BME6145.annealing",
+    "title": "模拟退火",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6145.LN06",
+      "BME6145.LN07"
+    ],
+    "resources": [
+      "BME6145.resource.b4420d7a803b1ebfeb8f"
+    ],
+    "chapterCandidates": [
+      {
+        "resourceId": "BME6145.book.current",
+        "chapterOrdinals": [
+          6,
+          7
+        ],
+        "status": "chapter-title-candidate"
+      },
+      {
+        "resourceId": "BME6145.book.previous",
+        "chapterOrdinals": [
+          6,
+          7
+        ],
+        "status": "chapter-title-candidate"
+      }
+    ]
+  },
+  {
+    "id": "BME6145.genetic",
+    "title": "遗传算法",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6145.LN08",
+      "BME6145.LN09"
+    ],
+    "resources": [
+      "BME6145.resource.f029d33bc2c49313530e"
+    ],
+    "chapterCandidates": [
+      {
+        "resourceId": "BME6145.book.current",
+        "chapterOrdinals": [
+          8,
+          9
+        ],
+        "status": "chapter-title-candidate"
+      },
+      {
+        "resourceId": "BME6145.book.previous",
+        "chapterOrdinals": [
+          8,
+          9
+        ],
+        "status": "chapter-title-candidate"
+      }
+    ]
+  },
+  {
+    "id": "BME6145.swarm",
+    "title": "群体智能",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6145.LN10",
+      "BME6145.LN11"
+    ],
+    "resources": [
+      "BME6145.resource.0a21e522bccd70fc2d6e"
+    ],
+    "chapterCandidates": [
+      {
+        "resourceId": "BME6145.book.current",
+        "chapterOrdinals": [
+          10,
+          11
+        ],
+        "status": "chapter-title-candidate"
+      },
+      {
+        "resourceId": "BME6145.book.previous",
+        "chapterOrdinals": [
+          10,
+          11
+        ],
+        "status": "chapter-title-candidate"
+      }
+    ]
+  },
+  {
+    "id": "BME6145.integration",
+    "title": "综合优化与系统整合",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6145.LN12",
+      "BME6145.LN12a"
+    ],
+    "resources": [],
+    "chapterCandidates": [
+      {
+        "resourceId": "BME6145.book.current",
+        "chapterOrdinals": [
+          12
+        ],
+        "status": "chapter-title-candidate"
+      },
+      {
+        "resourceId": "BME6145.book.previous",
+        "chapterOrdinals": [
+          12
+        ],
+        "status": "chapter-title-candidate"
+      }
+    ]
+  }
+]

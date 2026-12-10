@@ -1,0 +1,1220 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN01",
+  "originalResourceId": "BME6145.LN01.original",
+  "legacyPage": "6145/逐句读原课/LN01.html",
+  "topicIds": [
+    "BME6145.foundations"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN01.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9df55ef8b150dc1c7af1cf63b6f6eb2a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p001.b01",
+          "zh": "导论把人工智能的概念与生物医学应用放在一起，后段给出向量、概率、损失和优化这些后续算法共用的数学。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/b14bd51a48eda71a83fc002c606fd561.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p002.b01",
+          "zh": "教师介绍页列出授课者的经历与所在机构。它交代本课的教学和应用背景。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p003",
+      "physicalPage": 3,
+      "printedPage": "p.2",
+      "figurePaths": [
+        "images/ed0c126d3c6e55f29039d5bfe5eaafd3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p003.b01",
+          "zh": "课程简介面向研究生，重点是把算法选型与设备、医疗数据和实际任务对接。思考每个例子时找出输入、输出和评估方法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/1c353fb642fefc9fd2eaef5700466491.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p004.b01",
+          "zh": "计算智能侧重使用能从数据或反馈适应的求解方法，例如神经网络、模糊逻辑和启发式搜索。三类方法分别改变参数、组合规则或比较候选解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/ebb66cf101aec48b722b70bfeb5705cf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p005.b01",
+          "zh": "课件评分为作业一 10%、期中 20%、作业二 10%、报告 20%、期末 40%，合计 100%。总评就是各项百分制分数乘相应权重后求和。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bfc48d6a7e2ebe759e707a8c21f5a21e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p006.b01",
+          "zh": "第一章进入人工智能基础，先定义任务，再判断需要识别、预测、搜索还是生成输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/14737961b75f55d917c33a5e2c119b64.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p007.b01",
+          "zh": "人工智能系统用规则或数据对输入给出处理结果。医学案例里要优先说明该结果用于筛查、测量、辅助判断还是资源配置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/bfb486cf244b599d0e830f074611e239.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p008.b01",
+          "zh": "课件把逻辑、统计、数据和计算作为基础。逻辑表达已有规则，统计量化不确定性，计算实现推断，数据检验模型是否有效。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p009",
+      "physicalPage": 9,
+      "printedPage": "p.8",
+      "figurePaths": [
+        "images/942cf689bf2aa8e6e1f5e08be01c386b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p009.b01",
+          "zh": "医学任务的模型输入可能是图像、时间序列或结构化表格。输出量与用途一旦确定，评价标准也应和实际任务对齐。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p010",
+      "physicalPage": 10,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/c6a6f4b8790139f1038b55a357958dfa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p010.b01",
+          "zh": "分类用于类别，回归用于连续量，聚类找数据中的相近群组，优化选满足约束的较好方案。算法名称需与输出需求配对。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p011",
+      "physicalPage": 11,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/bdaf6e446dfe787f1264a367939e3f03.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p011.b01",
+          "zh": "图中先用缺失值填补、降噪和归一化预处理，再从图像或生物信号提取特征，然后使用监督学习分类或无监督聚类。最后用交叉验证、受试者工作特征曲线等检查性能，并用可解释方法分析模型。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN01.p011.b02",
+          "zh": "顺序关系很重要。预处理的拟合与选特征应在每一个训练折内完成，再应用到相应验证折，避免验证数据提前影响输入。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p012",
+      "physicalPage": 12,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/0885c0a20d7244c4a6215fa7b7bbc465.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p012.b01",
+          "zh": "伦理页关注数据使用权限、人群差异和实际责任。整体指标可由多数人群主导，需要按关注人群另行核验。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p013",
+      "physicalPage": 13,
+      "printedPage": "p.12",
+      "figurePaths": [
+        "images/7db9ba19b3119f3356133cfd9d569077.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p013.b01",
+          "zh": "医疗应用图包含图像判读、监测或决策辅助。对每种例子应解释原始信号进入模型后会产生何种输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p014",
+      "physicalPage": 14,
+      "printedPage": "p.13",
+      "figurePaths": [
+        "images/f36af53ccb4aa898f978da0810f9cdc9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p014.b01",
+          "zh": "案例页按问题、输入、模型和验证来阅读。比较模型时要看它们是否使用同一标签定义、样本和评价条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1c8762e0d1ad15e6ac0507b197c71328.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p015.b01",
+          "zh": "第二章比较人工智能大范围概念与计算智能方法。了解划分时先看构建规则或适应能力的具体做法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p016",
+      "physicalPage": 16,
+      "printedPage": "p.15",
+      "figurePaths": [
+        "images/dbe8bf63fd5f0afc06d06bb67defb5c0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p016.b01",
+          "zh": "分类图展示多个方法家族。画圈时人工智能是较宽的领域，一种应用可将基于规则与可学习方法放在同一系统。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p017",
+      "physicalPage": 17,
+      "printedPage": "p.16",
+      "figurePaths": [
+        "images/7819a495688c813dd7b3769a2e24da76.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p017.b01",
+          "zh": "人工智能涵盖智能行为与决策，计算智能强调适应、搜索和处理不确定或非线性的问题。两者的区别要用方法特征来说明。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p018",
+      "physicalPage": 18,
+      "printedPage": "p.17",
+      "figurePaths": [
+        "images/9360412a63f28a679d8967a24a11c49c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p018.b01",
+          "zh": "神经网络调权重，模糊逻辑结合语言规则，进化方法用选择与扰动寻优。对照三者的输入与输出，才能解释为什么有的例子适合某一种。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p019",
+      "physicalPage": 19,
+      "printedPage": "p.18",
+      "figurePaths": [
+        "images/249df9e20227d0632c3c2ac8db913180.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p019.b01",
+          "zh": "生物医学例中，预测标签和搜索设备参数是不同任务。前者看新的样本预测如何，后者看结果是否满足约束并改善目标值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bbcd87de875309699d1ab941e44087b8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p020.b01",
+          "zh": "第三章用包含关系整理人工智能、机器学习和深度学习。接下来看学习所用的数据及模型结构。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p021",
+      "physicalPage": 21,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/79389989eceec062dbc825acd13fe6e0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p021.b01",
+          "zh": "机器学习从数据估计规则或参数，深度学习用多层表征逐步变换输入，都是人工智能的一部分。用一张嵌套图可以辨认层级。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p022",
+      "physicalPage": 22,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/e15f682fcbe49bc1abe35b7b8b05b487.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p022.b01",
+          "zh": "监督学习训练中有目标标签，非监督学习从输入中找结构或规律。前者可直接比较预测与标签，后者需要另定结构质量标准。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p023",
+      "physicalPage": 23,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/3132275a2c33a1dcf6364e7163ef43f7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p023.b01",
+          "zh": "每个神经元先加权求和，再应用激活函数。多层结构使后层能够组合前层特征，激活的非线性让组合超出单次线性变换的表达范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p024",
+      "physicalPage": 24,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/787b85a96e17ffd53645029e156bab6f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p024.b01",
+          "zh": "做诊断分类时，分数通过阈值变成判断。阈值不同会改变漏检和误报，所以输出分数与最终类别要分开解释。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p025",
+      "physicalPage": 25,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/72d2f08ef6c60c7e05d500dd88e6e63f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p025.b01",
+          "zh": "准确率是正确数除以总数，敏感度是真阳性占实际阳性的比例，特异度是真阴性占实际阴性的比例。比较指标要先写清分母。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p026",
+      "physicalPage": 26,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/a379f9be5e5f2ba15a28d1602e1b338a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p026.b01",
+          "zh": "临床数据案例应说明资料来源、标签定义和评估分组。若同一患者有多张图，应按患者划分，以免训练看到测试样本的近重复。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2552b29ae2827258ce0c8dbe0c784109.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p027.b01",
+          "zh": "历史章是时间线入口，后续讲规则系统、学习方法与生成模型各自扩展了可解决的任务。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p028",
+      "physicalPage": 28,
+      "printedPage": "p.27",
+      "figurePaths": [
+        "images/96fbbcb6e697ce520bc07cd909673f3e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p028.b01",
+          "zh": "生成模型从数据分布学习生成内容。课件时间线帮助区分图像生成、语言生成和较早的规则处理方法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p029",
+      "physicalPage": 29,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/6248291fc8a9058ccb410c0e8c9afdb1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p029.b01",
+          "zh": "技术演进中数据、算力、训练方法和模型结构共同变化。阅读时间线时把技术进展与它解决的原有限制联系起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p030",
+      "physicalPage": 30,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/10ce71eebf8142942b17aa221831201a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p030.b01",
+          "zh": "医学应用从数字化采集逐步发展到自动分析和辅助决策。评价某次进步时先说明改变的是获取、处理还是使用结果的方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p031",
+      "physicalPage": 31,
+      "printedPage": "p.30",
+      "figurePaths": [
+        "images/914e6db5bcc5b75ffaf7af2efd1f8879.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p031.b01",
+          "zh": "市场百分比要和图给的年份、对象及分母一起读。不同年份的采用率比较和不同类别当年的占比比较是两道题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p032",
+      "physicalPage": 32,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/d6500c3255c1077a598d78bf7df77c28.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p032.b01",
+          "zh": "回顾性资料来自过去已存在的记录。可用于初步比较算法，分析仍要防止标签泄漏和样本选择造成偏差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9f3b8121203e5e337d354ebf9e0b300d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p033.b01",
+          "zh": "这一章列出后续课程的主要方法。先看每个方法所需输入和所调变量，再进入数学算例。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p034",
+      "physicalPage": 34,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/cefed54a6ab725a8695735889920a665.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p034.b01",
+          "zh": "神经网络训练的链条是前向出预测、损失量化误差、反向算梯度、更新参数。最后用独立数据检查预测。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p035",
+      "physicalPage": 35,
+      "printedPage": "p.34",
+      "figurePaths": [
+        "images/cc41f798d81cbfedc79ba8e29b263233.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p035.b01",
+          "zh": "模糊系统先对输入求隶属度，按规则连接各条件，再把聚合后的输出去模糊。隶属度是符合某个术语的程度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p036",
+      "physicalPage": 36,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/5649780a4da130915c0ac6ec866955a4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p036.b01",
+          "zh": "模拟退火在可行解附近随机找候选。改善就接受，变差时有时也接受，接受上坡移动的概率随温度降低而变小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p037",
+      "physicalPage": 37,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/533d91fec347939669c36731ec39e610.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p037.b01",
+          "zh": "遗传算法同时保有多个候选，用适应度选父代，用交叉和变异产生新候选。评分前要确认编码能表示可行方案。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p038",
+      "physicalPage": 38,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/90cab5f041c7d1fc944076ac0401f46b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p038.b01",
+          "zh": "群体智能用多个执行者共享局部与群体经验来搜索。模型能做什么取决于每个执行者的位置代表哪些参数，以及用什么目标评分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p039",
+      "physicalPage": 39,
+      "printedPage": "p.38",
+      "figurePaths": [
+        "images/a08a3482e013b43e5844eceef5fecdd1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p039.b01",
+          "zh": "算法比较可先列目标、数据与约束。需要解释规则时着重读规则输入与输出，需要寻找参数时着重读搜索空间和目标函数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p040",
+      "physicalPage": 40,
+      "printedPage": "p.39",
+      "figurePaths": [
+        "images/28b4e9241866635709d90e8524ff5149.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p040.b01",
+          "zh": "向量是有顺序的数列，矩阵是按行与列排列的数组。矩阵 A 为 m×n、B 为 n×p 时，AB 才能按行列点积得到 m×p。一个元素来自 A 的一行和 B 的一列。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p041",
+      "physicalPage": 41,
+      "printedPage": "p.40",
+      "figurePaths": [
+        "images/7cac426a43daa4f28fd358bd9a6a427f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p041.b01",
+          "zh": "平均值反映中心水平，方差计算各值偏离平均数的平方的平均，标准差开平方回到原单位。总体方差分母一般用 n，样本方差估计总体时常用 n−1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p042",
+      "physicalPage": 42,
+      "printedPage": "p.41",
+      "figurePaths": [
+        "images/7d795ed086dd8a54181b1489e74a85e3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p042.b01",
+          "zh": "公平骰子 1 到 6 各有 1/6，期望为 (1+2+3+4+5+6)/6=3.5。3.5 是长期平均数，可以不属于一次可能掷出的结果。计算条件概率时先限定已知事件构成的样本空间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p043",
+      "physicalPage": 43,
+      "printedPage": "p.42",
+      "figurePaths": [
+        "images/c8f5a7f47892b2676e6bb43130ca6034.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p043.b01",
+          "zh": "sigmoid 把输入压到 0 至 1 之间，z=0 时得 0.5。双曲正切输出在 −1 与 1 之间。修正线性单元保留正输入，负输入输出 0。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p044",
+      "physicalPage": 44,
+      "printedPage": "p.43",
+      "figurePaths": [
+        "images/e165c3c32f5d7045d3a164271d505bac.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p044.b01",
+          "zh": "二元交叉熵对 y=1 只保留 −log p，对 y=0 只保留 −log(1−p)。比如真标签为 1 时，p 越接近 1，损失越趋近 0。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p045",
+      "physicalPage": 45,
+      "printedPage": "p.44",
+      "figurePaths": [
+        "images/ed9d81e4eb1fe6a89299d3e1060839e5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p045.b01",
+          "zh": "均方误差对残差平方后平均，平均绝对误差对残差取绝对值后平均。前者对大误差惩罚更强，单位是原量单位的平方。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p046",
+      "physicalPage": 46,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/8b76476c7c2369e1b334a968dd7f0dc2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p046.b01",
+          "zh": "原题实测 (2,4,6)，预测 (2.5,3.5,5.5)，残差为 (−0.5,0.5,0.5)。逐项平方均为 0.25，再除以 3 得均方误差 0.25。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p047",
+      "physicalPage": 47,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/ab2b3eabd962388fed73f6a57d4a18c2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p047.b01",
+          "zh": "导数表示当前点稍向正方向变动时损失如何变化。多变量时每个变量有自己的偏导数，合起来是梯度。沿负梯度微调会让局部损失下降。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p048",
+      "physicalPage": 48,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/73c9ff10dd141d484957800b565bc00b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p048.b01",
+          "zh": "更新是新值=旧值−学习率×梯度。学习率为正，正梯度使参数减小，负梯度使参数增大；学习率过大时可能越过低点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p049",
+      "physicalPage": 49,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/4e2947bae8d600eddfea71a5b8062b04.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p049.b01",
+          "zh": "原题拟合 (1,2)、(2,2.5)、(3,3)，模型预测为 mx+b。先写三项预测，再写均方误差，学习率定为 0.01。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p050",
+      "physicalPage": 50,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/104c7c1484e2f98ee09e8463616c1beb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p050.b01",
+          "zh": "m=b=0 时，预测全为零，损失 (4+6.25+9)/3≈6.417。对 m 求导为 −(2/3)(1×2+2×2.5+3×3)=−10.667，对 b 求导为 −(2/3)(2+2.5+3)=−5。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN01.p050.b02",
+          "zh": "同时更新得到 m≈0.1067、b=0.05，代回三点预测为约 0.1567、0.2633、0.3700。最终这组点可由 m=0.5、b=1.5 精确拟合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p051",
+      "physicalPage": 51,
+      "printedPage": "p.50",
+      "figurePaths": [
+        "images/d014bb25c139e7944de4778cfa3ea8ef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p051.b01",
+          "zh": "离散质心是 Σxᵢµᵢ/Σµᵢ。补充代入示例，输出 20 和 50 的隶属度为 0.4 和 0.6 时，结果 (20×0.4+50×0.6)/(0.4+0.6)=38。分母为零时题目还需规定无规则激活的处理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6546c9a0beaccdcbee41616291a08677.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p052.b01",
+          "zh": "最后一章进入设备和实际采用问题，重点从怎么算转到模型在什么条件下能有效工作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p053",
+      "physicalPage": 53,
+      "printedPage": "p.52",
+      "figurePaths": [
+        "images/26750460515a2b70a1dc57b1d701f537.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p053.b01",
+          "zh": "新技术例用数据和模型支撑预测、监测或辅助。读图时抓住测量变量、输出与需要做的验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b980c78f9fb29bc49c0b3449a49f7e01.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p054.b01",
+          "zh": "睡眠监测戒指示例展示了连续佩戴设备。传感信号是输入，算法检测或估计睡眠事件是输出，需用相应参考测量比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b004a1c17cd26d34308c177db938175a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p055.b01",
+          "zh": "胎儿监测视频页展示产前设备的使用场景。理解重点是目标信号、噪声背景和设备将信息呈现给谁。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p056",
+      "physicalPage": 56,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/1b43050be8dba6325e7008e1be205dd4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p056.b01",
+          "zh": "预测分析用数据估计后续状态，个性化在预测或决策中保留个体信息。二者都要用新个体或新时段的数据验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p057",
+      "physicalPage": 57,
+      "printedPage": "p.56",
+      "figurePaths": [
+        "images/6811b3754457256f793ff336cea9dbbb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p057.b01",
+          "zh": "把算法放入设备后，采样、预处理、推理延迟及输出显示都要计入。模型成绩和系统工作条件要放在一起检查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p058",
+      "physicalPage": 58,
+      "printedPage": "p.57",
+      "figurePaths": [
+        "images/1d04af5934c4a4b90e5ef79ce6af71fd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p058.b01",
+          "zh": "伦理与监管讨论关注数据使用范围、适用人群和证据。评价时看证据是否覆盖产品声称的用途。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p059",
+      "physicalPage": 59,
+      "printedPage": "p.58",
+      "figurePaths": [
+        "images/5050d6066069771768e4dd7115c967a0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p059.b01",
+          "zh": "市场趋势图须按图标注年份、地区和样本读取。百分比或增长量只有在统计口径一致时才可直接比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p060",
+      "physicalPage": 60,
+      "printedPage": "p.59",
+      "figurePaths": [
+        "images/a0dfc42305b50b403dce2ee752cf68c4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p060.b01",
+          "zh": "采用人工智能涉及数据、设备和工作流程。技术上预测较准仍要确认新数据进来后，结果能否在合适时刻被使用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p061",
+      "physicalPage": 61,
+      "printedPage": "p.60",
+      "figurePaths": [
+        "images/958effd731daeea2f0766100afb2e1a1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p061.b01",
+          "zh": "展望案例按模型作用、所需数据、证据和现实条件阅读。一个示范的适用范围应由其评价设计决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p062",
+      "physicalPage": 62,
+      "printedPage": "p.61",
+      "figurePaths": [
+        "images/fa682fe1fc48a283e41e43348df479c8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p062.b01",
+          "zh": "这页提供讲者姓名、任教信息和课程邮箱。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN01.p063",
+      "physicalPage": 63,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d54f09bdc47b8f8dce6d111f09caaf84.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN01.p063.b01",
+          "zh": "本讲结束页，数学内容集中在向量矩阵、概率、误差、梯度和离散质心。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

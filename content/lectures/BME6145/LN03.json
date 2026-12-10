@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN03",
+  "originalResourceId": "BME6145.LN03.original",
+  "legacyPage": "6145/逐句读原课/LN03.html",
+  "topicIds": [
+    "BME6145.neural"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN03.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8bdf61ffefee6b6fc698582237a90504.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p001.b01",
+          "zh": "本讲从看整幅图属于哪一类，进阶到找出图里有什么、分别在哪里。卷积神经网络先学习局部图案，目标检测再利用这些特征输出位置和类别。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/9c22285126a259837297839e7228ef7e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p002.b01",
+          "zh": "计算智能指能利用数据、经验或规则调整处理方式的一组方法。本讲的适应过程具体表现为调整神经网络权重，让预测逐渐接近训练标签。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/482b19580a89c2c7ec446eb16e649b36.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p003.b01",
+          "zh": "卷积神经网络的起点是把图像看成有行列顺序的矩阵。像素处在什么位置，会影响卷积窗口里和它一起参与计算的像素。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/350a2e9b25fb226b2c1b70599fb32c6b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p004.b01",
+          "zh": "按数据流读结构图。卷积用小窗口提取局部模式，激活提供非线性，池化缩小特征图，末端把特征变成类别或位置。各层的输入就是上一层的输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/87a2dd25e96e8d08ca3d5319c1e9103d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p005.b01",
+          "zh": "图从上到下为卷积层、池化层、归一化层、全连接层。卷积的每张特征图突出一类局部模式，池化缩小空间尺寸，归一化用于让训练中数值尺度更稳定，全连接组合特征作判断。左侧小图比较共享核权重和全连接各自独立的连接。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/1fd97e82db4819e0d4400cb351278a26.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p006.b01",
+          "zh": "网格数据适合卷积，因为相邻像素组成边缘、纹理等局部模式。同一个核在各位置重复使用，可以用同一套权重寻找出现在不同位置的图案。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/ff08b7f33e5661cc58c433f47a8b2e21.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p007.b01",
+          "zh": "把每个窗口与卷积核对应位置相乘后求和，可再加偏置，随后输入激活函数。若输入边长为 n、核边长为 k、步长为 s、两侧各填 p 格，输出边长为 ⌊(n+2p−k)/s⌋+1。最后的 +1 把第一个合法窗口也计进去。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/9774b9298de53a3f732fdc0b57fabffa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p008.b01",
+          "zh": "课件用 5×5 输入、3×3 核、不填充且每次移动一格，横纵各有 5−3+1=3 个位置。首格逐行相乘求和是 (1×0+2×1+3×2)+(0×1+1×0+1×1)+(1×2+2×1+3×0)=8+1+4=13。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p008.b02",
+          "zh": "课件首格把 1×2 算成了 1。按图中不翻转卷积核的约定，完整输出三行分别为 (13,13,11)、(12,11,7)、(14,13,9)。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p009",
+      "physicalPage": 9,
+      "printedPage": "p.8",
+      "figurePaths": [
+        "images/68f53ec38b8f61710f582f32f9547888.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p009.b01",
+          "zh": "把图中左上 3×3 像素块与该页的卷积核对齐，保留各权重的正负，首个点积为 1−3+0−2+1−1=−4。若后接修正线性单元，max(0,−4)=0。负响应由核权重产生，代表这个窗口没有给该核正响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p010",
+      "physicalPage": 10,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/a1558ac44d9edd0418e00a9fab9635c7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p010.b01",
+          "zh": "最大池化取每个窗口的最大响应，平均池化取算术平均。它们都缩小空间网格，邻近位置的小位移有时仍落进同一池化窗口，因此结果可能保持相近。跨过窗口边界时结果仍可能改变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p011",
+      "physicalPage": 11,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/2f0d7066380dcfd432d52f7094c4d77f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p011.b01",
+          "zh": "原题将 4×4 分成四个互不重叠的 2×2 窗口，分别取 max(1,3,4,6)=6、max(2,0,5,1)=5、max(3,2,5,0)=5、max(1,4,7,8)=8。按窗口的原位置摆回去，输出第一行为 (6,5)，第二行为 (5,8)。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p012",
+      "physicalPage": 12,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/1c4f5d04aa344e6b9a7e95e0aa3ea9f1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p012.b01",
+          "zh": "修正线性单元输出 max(0,x)，正值原样通过，负值变为零。若所有层只做线性加权，多层相乘仍是一次线性映射，所以需要激活函数来表达更复杂的关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p013",
+      "physicalPage": 13,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/22d0119d12e5e68da19af61d2f34a03d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p013.b01",
+          "zh": "将核从左上向右逐格移动，每停一次就得到一个输出。第一层可能突出边缘，深层的输入已经是特征图，因此能组合边缘、形状与纹理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p014",
+      "physicalPage": 14,
+      "printedPage": "p.15",
+      "figurePaths": [
+        "images/992afceb7bd03326763534aeaf89ae51.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p014.b01",
+          "zh": "池化是在同一张特征图里缩小长和宽。步长为 2、窗口为 2×2 时，每四个邻近位置汇成一个，极细小的信号也可能在这一步丢失。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p015",
+      "physicalPage": 15,
+      "printedPage": "p.16",
+      "figurePaths": [
+        "images/5d0cee4bd0a7a23b7a868c99516c7056.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p015.b01",
+          "zh": "反向传播计算损失对每个参数的导数，梯度下降用新权重=旧权重−学习率×导数来更新。学习率为正，减号使正导数对应权重减小。卷积核的同一个权重用在许多窗口，反向时这些窗口的贡献相加。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p016",
+      "physicalPage": 16,
+      "printedPage": "p.17",
+      "figurePaths": [
+        "images/4e63c22abfc68c5e943344844db94c41.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p016.b01",
+          "zh": "医学影像里要先明确模型输出是整图类别、病灶框，还是逐像素边界。三个任务用的标签不同，因此也要分别比较分类分数、框重叠或像素重叠。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f0253d7892e8a80956b4cb6d107ec615.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p017.b01",
+          "zh": "本节从卷积特征转向目标检测。通读后面几页时，始终分清框的几何位置、该框含有目标的置信度和目标类别。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p018",
+      "physicalPage": 18,
+      "printedPage": "p.19",
+      "figurePaths": [
+        "images/1c6a14ec348228a6917f38b560106f31.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p018.b01",
+          "zh": "一次前向计算同时产出多个候选框和类别分数。一次看完整幅图意味着模型在一次前向传播中定位多个目标，随后仍可做阈值过滤与重复框合并。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p019",
+      "physicalPage": 19,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/41dd8c2adf5cdeb60b9146e209b1a07d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p019.b01",
+          "zh": "用超声等影像作例子时，框的坐标回答病灶位于哪里，类别回答它被模型判作什么。反光、噪声、弱对比边缘都可能改变检测信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p020",
+      "physicalPage": 20,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/5a20f1357600d57a6500051265e93cf1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p020.b01",
+          "zh": "把图里的预测格子视为责任区。目标中心落在哪一格，该格负责预测它的框。预测框允许伸出格子边缘，因此格线只用来组织输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p021",
+      "physicalPage": 21,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/b700de304c6eb5434eb7bc1c5248905e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p021.b01",
+          "zh": "图像先过特征提取网络，再把特征变成各位置的候选框、置信度和类别分数。多个框可能都覆盖同一目标，最终再结合重叠和分数处理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p022",
+      "physicalPage": 22,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/bb9eac8449fe6095f1edb34597600758.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p022.b01",
+          "zh": "课件的预测框记作 (x,y,w,h,C)。x、y 是格内中心位置，w、h 相对整张图归一化。置信度 C 将存在目标的概率与框的交并比相乘，再乘类别条件概率得到该类别的得分。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p022.b02",
+          "zh": "交并比等于交集面积除并集面积，两个面积各 6 的框相交 4，交并比为 4/(6+6−4)=0.5。右栏损失中定位项和分类项由负责目标的指示变量开关，无目标置信度项另有权重。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p023",
+      "physicalPage": 23,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/6d8484e6d8490cacfdc4e9108edf8895.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p023.b01",
+          "zh": "原页中心与宽高的真实值为 (0.5,0.5,0.4,0.8)，预测 (0.6,0.45,0.5,0.75)，四个差平方相加为 0.01+0.0025+0.01+0.0025=0.025。置信度从真值 1 到预测 0.8，平方差是 0.04。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p023.b02",
+          "zh": "分类真值按图为 (0,1,0)，预测 (0.1,0.9,0)，平方差和为 0.01+0.01+0=0.02。最终加权时应按题给分别乘权重。本页直接用宽高差，第 44 页例则对宽高先开平方。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p024",
+      "physicalPage": 24,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/71e0af103089c0fb575a064b893c24cf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p024.b01",
+          "zh": "7×7 网格题中，框中心在该格内的归一化偏移是 (0.4,0.5)。按零起点格号 (3,4) 换成整图坐标，得到 ((3+0.4)/7,(4+0.5)/7)≈(0.486,0.643)。框宽高 0.3、0.4 已相对整图归一化。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p024.b02",
+          "zh": "存在置信度为 0.85 时，两个类别得分按题设分别为 0.85×0.7=0.595 和 0.85×0.3=0.255。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p025",
+      "physicalPage": 25,
+      "printedPage": "p.26",
+      "figurePaths": [
+        "images/6bf716efae9d8230a8be9b74b7ae156e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p025.b01",
+          "zh": "图中的乳腺超声、脑肿瘤定位、病理组织和床旁成像是几种应用情境。定位框在影像或载玻片图上标出候选区域，图中显示设备再把它交给使用者复核。是否找全要通过独立标注验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p026",
+      "physicalPage": 26,
+      "printedPage": "p.27",
+      "figurePaths": [
+        "images/3291ade243a70bd6fda578fca6c98e1c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p026.b01",
+          "zh": "查准率是真阳性/(真阳性+假阳性)，召回率是真阳性/(真阳性+假阴性)。做检测时通常先用类别和交并比把预测框与标注框配对，再计数。重复框不能给同一个标注增加多个真阳性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p027",
+      "physicalPage": 27,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/9b4e6f851f2095cde87b84277c7ae2cc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p027.b01",
+          "zh": "不同仪器、患者和成像条件会改变输入。比较部署前后时，要说明阈值、漏检与误报，才能说清训练集上的成绩能否适用于实际新样本。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p028",
+      "physicalPage": 28,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/91e3b967208a9c851f599ea0205d26fc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p028.b01",
+          "zh": "原图的中心网格坐标是 (7.5,4.3)，每格对应 32 像素，因此整图中心为 (240,137.6)，约 (240,138) 像素。框宽高已解码为约 (80,100) 像素。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p028.b02",
+          "zh": "按图中置信度 0.85、类别条件概率 0.92，该类分数约 0.782。交并比 0.76 用真实框和预测框另外比较，平均精度和单框得分也是不同指标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/86614a3bed42be750a0d3df3baaed644.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p029.b01",
+          "zh": "第三章把全连接网络拆成能手算的步骤，依次看输入、权重和偏置、激活、误差与权重更新。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p030",
+      "physicalPage": 30,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/cb4f4f4882f2d446fe6690774570bd02.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p030.b01",
+          "zh": "全连接神经元将输入分别乘以对应权重，再把乘积求和并加偏置。后续层读取前一层的输出，训练标签用来计算损失。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p031",
+      "physicalPage": 31,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/db62a65488f4d82cf1175404eccca9cb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p031.b01",
+          "zh": "一个节点的输入 z=w₁x₁+w₂x₂+b，若用 sigmoid，输出为 1/(1+e^(−z))。它把任意实数映到 0 与 1 之间，且导数为输出×(1−输出)，这项会在反传中出现。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p032",
+      "physicalPage": 32,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/42ee294952b3dbc6a0861d532264133f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p032.b01",
+          "zh": "按表，血压范围 110–140，患者 1 血压 120 应归一化为 (120−110)/(140−110)=1/3。原页把 140−110 写成 40。心率用 (80−70)/(100−70)=1/3。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p032.b02",
+          "zh": "用两项 1/3 代入两条隐藏神经元，加权和分别为 0.2/3−0.3/3+0.1≈0.06667 和 0.4/3+0.1/3−0.1≈0.06667，激活均约 0.51666。输出层输入 0.3×0.51666−0.2×0.51666+0.05≈0.10167，对应 sigmoid 输出约 0.52539。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p033",
+      "physicalPage": 33,
+      "printedPage": "p.34",
+      "figurePaths": [
+        "images/663148492c122265943700aa363c9fe7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p033.b01",
+          "zh": "沿上一页订正后的前向值，真标签 1，预测约 0.52539，损失 ½(1−0.52539)²≈0.11263。设输出层误差信号 δ=(ŷ−1)ŷ(1−ŷ)≈−0.11835，两个输出权重梯度各为 δ×0.51666≈−0.06114。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p033.b02",
+          "zh": "学习率 0.1 时新输出权重约 (0.30611,−0.19389)，偏置约 0.06183。隐藏层用同一次前向的旧输出权重回传，首个隐藏层权重梯度为 δ×0.3×0.51666×(1−0.51666)×(1/3)≈−0.00296，新值约 0.20030。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p034",
+      "physicalPage": 34,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/45678cbc4539b6f1cb23dde211854e10.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p034.b01",
+          "zh": "四项做最小最大归一化 (x−min)/(max−min)。按原图代肌钙蛋白 (0.9−0.01)/(50−0.01)≈0.0178，心电评分 6/10=0.6，年龄 (60−20)/(80−20)≈0.6667，血压 (130−90)/(160−90)≈0.5714。原页给网络输出 0.83；由于未列权重，该值无法从这四项独立复算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/443fbda0483b68d52baa053bd2c6c4e3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p035.b01",
+          "zh": "第四章把神经网络的前向和反向放回二维影像。需要接着使用窗口点积、池化和共享权重的概念。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p036",
+      "physicalPage": 36,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/69f99eb0eec7e9aa16bb52958502557b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p036.b01",
+          "zh": "输入中包含一片区域时，局部卷积比较该区域内的形状。后续层将局部响应结合起来，逐渐覆盖更大的范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p037",
+      "physicalPage": 37,
+      "printedPage": "p.38",
+      "figurePaths": [
+        "images/37374ba63a6399b5f4081d8d53168f67.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p037.b01",
+          "zh": "原图的 3×3 核三行都是 (1,0,−1)，因此首个窗口只保留第一列减最后一列。代入 (50−70)+(60−100)+(30−80)=−110。中列权重为零，输入 80、90、60 对这个输出没有贡献。修正线性单元算 max(0,−110)=0。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p038",
+      "physicalPage": 38,
+      "printedPage": "p.39",
+      "figurePaths": [
+        "images/21aad374eea6ea66ccd183f0fd0e109b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p038.b01",
+          "zh": "原图的 4×4 像素从首行 10、20、30、40 每行递增到末行 130、140、150、160。2×2 核上行为 (1,−1)，下行为 (−1,1)，步长为 1 且无填充，输出 3×3。首位置为 10−20−50+60=0。每个窗口的两行水平差都同为 10，因此全部九格输出为 0。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p038.b02",
+          "zh": "本页池化是另外直接对原图做示范。以 2×2 窗口、步长 2 取各块最大值得 (60,80) 和 (140,160) 两行。若池化输入换成前面的全零卷积结果，则取到的最大值仍为 0。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p039",
+      "physicalPage": 39,
+      "printedPage": "p.40",
+      "figurePaths": [
+        "images/ff896c2f4420d3a0fa10d3d3faa1035e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p039.b01",
+          "zh": "原页给输出 F(1,1) 的上游梯度为 2。核左上项 K(0,0) 乘图像左上的 1，因此这一窗口给该权重 2×1=2 的梯度；K(0,1) 对应输入 2，梯度贡献为 4。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p039.b02",
+          "zh": "同一个权重也在其他窗口使用，总梯度要把其他位置的上游梯度乘相应输入后加进来。反向传播的链式法则即把损失到输出、输出到核权重的影响逐段相乘。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p040",
+      "physicalPage": 40,
+      "printedPage": "p.41",
+      "figurePaths": [
+        "images/187ee09de28a583bf241d9a8896f7aab.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p040.b01",
+          "zh": "原图从样本标注少与类别不平衡出发。几何增强增加训练图与标签的变化，迁移学习用已训练参数做起点，正则化与归一化帮助训练，类别加权改变少数类对损失的贡献。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p041",
+      "physicalPage": 41,
+      "printedPage": "p.42",
+      "figurePaths": [
+        "images/780d72aaa00911740ad7ba73c10de932.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p041.b01",
+          "zh": "图中病理切片裁为 224×224 图块，网络用了三层卷积和两层全连接。颜色归一化减轻染色差别，丢弃部分单元与批归一化参与训练。图列出的准确率、敏感度和特异度各有不同分母，拿来比较时要对齐测试样本层级。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/596082fe5646aaf42991f1163f701cff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p042.b01",
+          "zh": "第五章是目标检测算例，对照整图分类，增加了框与真实目标的匹配和定位误差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p043",
+      "physicalPage": 43,
+      "printedPage": "p.44",
+      "figurePaths": [
+        "images/d61a152af5302dbfb23d087d194dc68b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p043.b01",
+          "zh": "用检测网络处理医用影像时，目标大小、形状和成像条件影响预测。若缩放输入，应同步变换标注框；推理输出也要映回原图坐标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p044",
+      "physicalPage": 44,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/90ce8a3903403126fa0ddd774daab4be.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p044.b01",
+          "zh": "总损失拆成中心定位、宽高、含物体置信度、背景置信度和类别五项。负责该真实框的指示量为 1 时才计入定位。宽高先开平方再作差，能让等绝对尺寸误差在较小框上取得较大惩罚。λ_coord 和 λ_noobj 决定各项占比。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p045",
+      "physicalPage": 45,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/4c63d086d847b159b57328cb0e01d65a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p045.b01",
+          "zh": "按课件把第一结节中心 (100,150) 与宽高 (40,40) 除以 416，得约 (0.240,0.360,0.096,0.096)。与预测 (0.250,0.350,0.100,0.090) 比较，中心两差平方和 0.0002，宽高按原页的平方根近似得 0.000136。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN03.p045.b02",
+          "zh": "置信度损失 (1−0.85)²=0.0225，类别损失 (1−0.90)²=0.01。定位权重 5，单框损失约 5×(0.0002+0.000136)+0.0225+0.01=0.03418。这里使用原页的四舍五入值；坐标需先确认都是缩放后的图像尺度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p046",
+      "physicalPage": 46,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/b36cf85a8e89918cefc970f69762b186.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p046.b01",
+          "zh": "检测训练要求每张训练图与对应框标签保持同步。对图做翻转、裁剪或缩放时，坐标也要按同样几何规则改变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p047",
+      "physicalPage": 47,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/b3d5120445867a477fc1217077d9aa23.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p047.b01",
+          "zh": "计算召回率时，分母必须是所有应找到的目标。降低检测阈值通常让更多框留下，可能减少漏检，也可能带来更多误报。效果应用同一测试集和配对规则比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p048",
+      "physicalPage": 48,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/957a9978ce1b7a7bd96a0e0ac0a40511.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p048.b01",
+          "zh": "部署要考虑输入分布变化、推理时间和错误后果。读路线上可先追踪影像、模型输出和人工复核各在哪一步，再判断该环节对应什么误差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9261101e180b895f6688235ba5bbec31.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p049.b01",
+          "zh": "第六章是应用展望索引，后续从结构、硬件、数据和使用流程解释模型如何部署。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p050",
+      "physicalPage": 50,
+      "printedPage": "p.51",
+      "figurePaths": [
+        "images/9de848242320cce83669af9bc8090ae0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p050.b01",
+          "zh": "比较新网络结构时，先看其输入类型和建模范围，再看它用哪种机制整合局部或长距离信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p051",
+      "physicalPage": 51,
+      "printedPage": "p.52",
+      "figurePaths": [
+        "images/6429178bab73a0dd33829738adadb0c4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p051.b01",
+          "zh": "可穿戴设备的输入往往是一段有先后顺序的信号。先明确采样间隔和分析时间窗，再决定每次推理输出一个点、一个时间段或一个事件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p052",
+      "physicalPage": 52,
+      "printedPage": "p.53",
+      "figurePaths": [
+        "images/08bdfb8355a0f63f32e387e3a16d776a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p052.b01",
+          "zh": "数据隐私首先关心谁能看到数据、数据用于何目的。分组性能还需按明确人群分别评估，平均成绩可能掩盖某些人群的误差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p053",
+      "physicalPage": 53,
+      "printedPage": "p.54",
+      "figurePaths": [
+        "images/460115d57538e9140c579764c0e4bdea.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p053.b01",
+          "zh": "可解释性图可以提示模型对哪些区域较敏感。是否定位到真正病灶仍需与独立标注对照。应把关注区域与造成预测的因果解释分开理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p054",
+      "physicalPage": 54,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/2845131a91e417e0edb18a60f8075399.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p054.b01",
+          "zh": "优化要说明目标是准确性、运算资源还是延迟。更复杂的模型可能提升某项指标，同时增加计算量，比较应保持数据和评估条件一致。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p055",
+      "physicalPage": 55,
+      "printedPage": "p.56",
+      "figurePaths": [
+        "images/605248e0ade52bc822a2ced56edac1ee.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p055.b01",
+          "zh": "技术人员与临床专家需先统一检测目标、标注和错误定义，才能让验证结果对应实际使用问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p056",
+      "physicalPage": 56,
+      "printedPage": "p.57",
+      "figurePaths": [
+        "images/8b5294ab8909df3e5d9fe0383d94e0a7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p056.b01",
+          "zh": "个性化与长期监测的重点是有个体基线及时间变化。比较不同人的结果和比较同一个人随时间的变化是不同问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p057",
+      "physicalPage": 57,
+      "printedPage": "p.58",
+      "figurePaths": [
+        "images/c04fad5785d1fa790a45763bf40dc886.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p057.b01",
+          "zh": "这一页是讲者联系方式，专业缩写列为其资格信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN03.p058",
+      "physicalPage": 58,
+      "printedPage": null,
+      "figurePaths": [
+        "images/67c8262417f23a5d15e3fa2f9ca33671.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN03.p058.b01",
+          "zh": "本讲结束页，前面的手算集中在卷积、池化、反向传播和检测框。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

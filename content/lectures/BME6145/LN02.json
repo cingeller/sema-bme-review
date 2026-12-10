@@ -1,0 +1,1100 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN02",
+  "originalResourceId": "BME6145.LN02.original",
+  "legacyPage": "6145/逐句读原课/LN02.html",
+  "topicIds": [
+    "BME6145.neural"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN02.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cd1a78d781514ca5d47211f7f9c20b53.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p001.b01",
+          "zh": "本讲从一个人工神经元讲到多层网络怎样训练。先会手算「输入乘权重、加偏置、过激活」，再在一张计算图里找到损失对某一个权重的变化率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/b1a2441026537c634fda97facad9cb85.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p002.b01",
+          "zh": "计算智能在此是课程分类。神经网络通过调权重建立输入到输出的关系。它与后续模糊逻辑的显式规则、优化算法的候选搜索可以配合使用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/40631dd61a39917c905aebc8c30cc4dd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p003.b01",
+          "zh": "本节先认网络的共同结构。不同任务可以换输入形式、隐藏层和输出头，但读图时都要按箭头从输入追到输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/3831cd854d015d8672aeb720745b9087.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p004.b01",
+          "zh": "神经元可以视为一个小计算器：先把输入按权重相加，再经过激活函数。训练改变参数，推理用已确定的参数计算新输入的预测。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/b58b0d5387d2a2966a5e6eef579f0050.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p005.b01",
+          "zh": "全连接网络让一层各输入连接下一层；卷积网络在空间位置重复使用局部权重；循环网络可将前一步的状态送到后一步。找结构不同之处，主要看连接怎样复用、数据是否有时序。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/eaf04d175d644c9f0ed95d39b4f9d88f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p006.b01",
+          "zh": "市场图反映使用情况。采用率上升说明在给定统计口径下使用更广；验证预测是否准确要看测试数据与指标。两种百分比对应不同分母。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/0fa15a2123fa24727828352ee3be77a3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p007.b01",
+          "zh": "对单个神经元，写 z=w₁x₁+w₂x₂+…+b，再写 a=g(z)。例如输入 (2,3)、权重 (0.5,−1)、偏置 0.2，z=1−3+0.2=−1.8。若用 ReLU，a=0。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/000a17276b70c112c56826e23df09a2e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p008.b01",
+          "zh": "输入向量把同一个样本的特征按固定次序放在一起。权重第 i 项乘输入第 i 项。若样本有三种量，写三个分量；将它们归一化时还要让训练和以后读入的数据沿用同一规则。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p009",
+      "physicalPage": 9,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/842522dae0dbb9148a745acd098fef63.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p009.b01",
+          "zh": "隐藏层的矩阵每一行是一位神经元的权重。先做每行点积，再给该行加对应偏置。两层都是线性或只加偏置时可折叠成一次仿射变换，激活给了模型描述非线性关系的能力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p010",
+      "physicalPage": 10,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/8688a47607c0b6d1f30b218be3a53483.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p010.b01",
+          "zh": "输出层按任务选择。连续值预测通常用线性输出；互斥的多类分类常用 softmax 把分数变成和为 1 的一组值；二分类也可用 sigmoid 给一个分数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p011",
+      "physicalPage": 11,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/cd60d1b352dd899cbe1c5a155c86d4e8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p011.b01",
+          "zh": "Softmax 先对每个原始分数取指数，再除以所有指数之和。补充算例：两个分数是 0 和 ln3，指数是 1 和 3，输出是 0.25 和 0.75。分母要对所有类别求和。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p012",
+      "physicalPage": 12,
+      "printedPage": "p.12",
+      "figurePaths": [
+        "images/b146bf2c74299b5c5e466a9a4190a7e2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p012.b01",
+          "zh": "原回归例：权重 (0.5,1.2,−0.3) 点乘隐藏输出 (3,2,1)，再加偏置 0.75，得 1.5+2.4−0.3+0.75=4.35。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p012.b02",
+          "zh": "原分类例：对 (2,1,0.1) 取指数约 (7.389,2.718,1.105)，和约 11.212，分别除后约 (0.659,0.242,0.099)。三项和约 1 是第一项核对。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p013",
+      "physicalPage": 13,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/5e9cf284d6aa1d88272822bcc6dff211.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p013.b01",
+          "zh": "诊断应用里先写模型输入的信号或影像，再写输出是病例类别、位置还是数值。判定模型有无帮助，需要与题设的参考标准和独立测试数据对照。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p014",
+      "physicalPage": 14,
+      "printedPage": "p.15",
+      "figurePaths": [
+        "images/00590922df80ff5178d370fb981e6365.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p014.b01",
+          "zh": "读影像案例时，标明是整张图分类、定位目标，还是逐像素分割。即使输入都是影像，这三种任务的输出形状与评价方法不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p015",
+      "physicalPage": 15,
+      "printedPage": "p.16",
+      "figurePaths": [
+        "images/05af3dc47938b8373c4af836b87837a8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p015.b01",
+          "zh": "数据量、标签误差、不同采集机构造成的分布变化都会影响泛化。若模型只在同一来源的数据表现好，先检查测试是否独立，以及新来源的输入范围是否变了。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/be949a778f721b7ec7eac5f6d153f472.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p016.b01",
+          "zh": "这一节要看激活函数怎样把净输入 z 变成输出 a。先读横轴 z、纵轴 a，再找输出范围、零点表现和斜率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p017",
+      "physicalPage": 17,
+      "printedPage": "p.18",
+      "figurePaths": [
+        "images/58f337b9b743dedf8ccd5e9bbdefe5ac.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p017.b01",
+          "zh": "Sigmoid 输出介于 0 与 1，tanh 介于 −1 与 1，ReLU 对负输入返回 0、正输入按原值返回。隐藏层需要非线性；输出层还要满足任务规定的数值范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p018",
+      "physicalPage": 18,
+      "printedPage": "p.19",
+      "figurePaths": [
+        "images/628a567f55cf77d4f82aff60eacbf72b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p018.b01",
+          "zh": "Sigmoid 为 1/(1+e^(−z))。先取负号下的 z，再算指数与分母。例：z=2，e^(−2)≈0.1353，所以输出 1/1.1353≈0.881。z=0 时为 0.5，可用来验算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p019",
+      "physicalPage": 19,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/f9d1fd5af7db65ce99ec6edc045adc8e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p019.b01",
+          "zh": "ReLU(z)=max(0,z)。例：输入 (−2,0,3) 逐项得到 (0,0,3)。正半轴斜率是 1，负半轴斜率是 0，因此某隐藏单元若长期落在负半轴，可能一直收不到梯度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p020",
+      "physicalPage": 20,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/a938c54954557d06770a8171a635156a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p020.b01",
+          "zh": "tanh(z)=(eᶻ−e⁻ᶻ)/(eᶻ+e⁻ᶻ)。例 z=1 时，用 2.718 和 0.368 代入，得 2.350/3.086≈0.762。符号应与 z 一致，tanh(−1) 对称地约为 −0.762。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p021",
+      "physicalPage": 21,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/260c20af0b67d1601b0823190dd7d506.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p021.b01",
+          "zh": "原页的 Σ 把一个隐藏节点所有输入的贡献加起来。wⱼᵢ 是输入 i 到节点 j 的权重，bⱼ 只加一次。再对每个 zⱼ 用 ReLU 分别计算。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p021.b02",
+          "zh": "例如两个隐藏节点算出 z=(−0.4,1.2)，则 a=(0,1.2)；下一层接收的是 a。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p022",
+      "physicalPage": 22,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/c0e7698cc3adb459d67027c64395d4db.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p022.b01",
+          "zh": "选择激活看它处在什么层以及任务要什么输出。连续评分可能需要有界范围，回归可能需要超出范围的值；隐藏层主要看能否表达非线性且便于训练。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p023",
+      "physicalPage": 23,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/36d963bc10ee18b0f628197a1d66196e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p023.b01",
+          "zh": "同一净输入送进不同激活会得到不同数值。比较 z=2 时，ReLU=2、sigmoid≈0.881、tanh≈0.964。即使三个函数都随 z 增长，输出大小与梯度也不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p024",
+      "physicalPage": 24,
+      "printedPage": "p.26",
+      "figurePaths": [
+        "images/cd3f2250d1dfd68453e023c2f3ff69a2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p024.b01",
+          "zh": "题问怎样选择时，先判断是二分类、互斥多分类还是连续值回归，再选输出激活。若题目说多标签可同时成立，每一标签可用独立 sigmoid；互斥类别才用共享分母的 softmax。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6fde1082345387d4a26c26102d40e434.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p025.b01",
+          "zh": "这一节用损失函数把多个预测误差浓缩成一个可优化的数值，便于判断下一步调权重该往哪边。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p026",
+      "physicalPage": 26,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/c79369fe4760a8b9b266b0c9225a5655.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p026.b01",
+          "zh": "训练损失把预测和真实标签做比较。它用于优化；评价指标用于回到题目关心的表现。比如用交叉熵训练分类模型，最后仍可报告召回率或特异度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p027",
+      "physicalPage": 27,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/f7825afd9a33b0eba8f464be199aca78.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p027.b01",
+          "zh": "均方误差适用于连续预测，在每个样本上算误差平方再平均。分类交叉熵在正确类别概率很低时惩罚更大。按任务选损失，先看预测值是实数还是类别概率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p028",
+      "physicalPage": 28,
+      "printedPage": "p.30",
+      "figurePaths": [
+        "images/33f8d56ce1951548ebe804e07fbc58c7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p028.b01",
+          "zh": "均方误差 MSE=(1/n)∑(ŷ−y)²。补充算例：预测 2、4、5，对照 1、4、7，误差 1、0、−2，平方 1、0、4，均值 5/3≈1.67。平方后再求平均，正负误差不会相互抵消。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p029",
+      "physicalPage": 29,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/4293c678d369795779175b12e8a20428.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p029.b01",
+          "zh": "若训练误差低而独立测试误差明显更高，可能过拟合。想象模型把训练样本中的偶然噪声也学进了规律。问题可由不同数据划分、正则化等方法检查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p030",
+      "physicalPage": 30,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/87e1b6a8c5667ac4cff098f03c117d68.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p030.b01",
+          "zh": "L₂ 正则化把 λ∑w² 加到原损失。例：两个权重是 2 与 −1，λ=0.1，则惩罚=0.1(4+1)=0.5。求梯度时，对权重 w 额外出现 2λw；是否含 1/2 以题目公式为准。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p031",
+      "physicalPage": 31,
+      "printedPage": "p.34",
+      "figurePaths": [
+        "images/5ba5b1e88a9178b735b64eacd4d33e78.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p031.b01",
+          "zh": "二分类交叉熵 L=−[ylnp+(1−y)ln(1−p)]。若 y=1，只剩 −lnp，p=0.8 约得 0.223，p=0.2 约得 1.609。合页损失常写 max(0,1−ys)，需要使用它规定的 ±1 标签和原始分数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/569978dce76ae555e01ba48123063c4a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p032.b01",
+          "zh": "进入前向传播。按课件矩阵尺寸一步步算，从 x 得到隐藏净输入 z₁，再由激活得 a₁，最后把 a₁ 输出给下一层。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p033",
+      "physicalPage": 33,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/b44675e52349705882553e25bfde58ce.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p033.b01",
+          "zh": "前向传播计算当前预测；反向传播计算损失对参数的梯度；梯度下降按梯度调整参数。三者依次发生，要把「找斜率」与「改参数」分开写。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p034",
+      "physicalPage": 34,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/b542e0f297da038b1ac6ff702d48ec33.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p034.b01",
+          "zh": "原题第一行 0.5×1−0.3×2+0.1=0，第二行 0.8×1+0.6×2−0.1=1.9，故 z₁=(0,1.9)。ReLU 后保持 (0,1.9)。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p034.b02",
+          "zh": "输出层用 0.4×0+1.0×1.9+0.2=2.1。矩阵每一行算一个节点，第二层只用前一层激活后的数值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p035",
+      "physicalPage": 35,
+      "printedPage": "p.39",
+      "figurePaths": [
+        "images/de4dd50a8c82331b4b94a67f2301f560.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p035.b01",
+          "zh": "反向传播沿依赖关系从最后的损失往回求导。最后一层权重先知道它怎样影响输出，前面权重要通过后面每一层传回这条影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p036",
+      "physicalPage": 36,
+      "printedPage": "p.40",
+      "figurePaths": [
+        "images/8cfdcbf1d08df0280d7cd39cb18bf63b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p036.b01",
+          "zh": "这一页问的是三个测量值怎样得到两个隐藏层的中间数。输入按图的顺序为收缩压 120、舒张压 85、心率 75。隐藏层有两个神经元，所以权重表有两行。每一行的三列分别对应这三个输入。每个神经元把这一行的三项乘积相加，最后再加属于自己的偏置。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p036.b02",
+          "zh": "第一个神经元用第一行的 0.2、−0.4、0.1，再加偏置 +0.1。逐项算是 0.2×120=24、(−0.4)×85=−34、0.1×75=7.5。相加得到 24−34+7.5+0.1=−2.4。这里结果为负，是因为扣掉的 34 超过两个正贡献和偏置的总和。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p036.b03",
+          "zh": "第二个神经元用第二行的 −0.5、0.3、0.8，再加偏置 −0.3。逐项算是 (−0.5)×120=−60、0.3×85=25.5、0.8×75=60。两个 60 先抵消，剩下 25.5−0.3=25.2。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p036.b04",
+          "zh": "所以这一页交给下一页的是两个加权和 z₁=−2.4、z₂=25.2。两个 z 都还要分别代进 sigmoid。偏置只加一次，位置在所有乘积求和之后。图里的数字是教学算例，按课件给定输入和权重代入即可。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p037",
+      "physicalPage": 37,
+      "printedPage": "p.41",
+      "figurePaths": [
+        "images/94377bbd75d7692d64ad09c1d4de081b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p037.b01",
+          "zh": "这页接着上一页算。三个测量值已经被第一层合成两个数 z₁=−2.4、z₂=25.2。现在要做三步：先把两个 z 分别转成隐藏层输出，再把两个输出混合成最后一个数，最后把这个数转成 0 到 1 之间的模型预测。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p037.b02",
+          "zh": "第一步，什么是 sigmoid？它是 f(z)=1/(1+e^(−z))。可以先记住 z=0 时 f(z)=1/2。z 为负时，−z 为正，e^(−z)>1，所以分母大于 2，结果低于 0.5。z 很大且为正时，e^(−z) 接近 0，分母接近 1，结果便接近 1。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p037.b03",
+          "zh": "代第一个中间值，−(−2.4)=+2.4，e^2.4≈11.02，所以 a₁=1/(1+11.02)≈0.08317。代第二个中间值，e^(−25.2) 非常小，a₂=1/(1+e^(−25.2))≈1.00。a₁、a₂ 是网络内部输出，接下来它们还要经历第二层。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p037.b04",
+          "zh": "第二步，输出神经元只有两个输入，也就只有两个对应权重。拿 a₁ 乘 0.7，拿 a₂ 乘 −1.2，再加一次偏置 +0.2。按课件先把 a₁ 写成 0.083，得到 0.7×0.083=0.0581、(−1.2)×1=−1.2，故 zₒ=0.0581−1.2+0.2=−0.9419。关键是第二个输出虽然接近 1，却乘着负权重，对最终分数的贡献是 −1.2。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p037.b05",
+          "zh": "第三步，输出层再做一次 sigmoid。负负得正，f(−0.9419)=1/(1+e^0.9419)≈1/(1+2.565)≈0.2805，换成百分数约 28.1%。这个结果小于 0.5，也符合 zₒ 为负的检查。课件末行写 0.279，按原公式和 zₒ 复算约为 0.2805。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p037.b06",
+          "zh": "把全题连起来就是：3 个测量值 → 2 个隐藏层加权和 → 2 个隐藏层输出 → 1 个输出层加权和 → 1 个最终预测值。先分清本步是在做乘加，还是在做激活，再代数就不容易把两个权重乘到原始的三个测量值上。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p038",
+      "physicalPage": 38,
+      "printedPage": "p.42",
+      "figurePaths": [
+        "images/d8e4268f43f735211f83052a42307691.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p038.b01",
+          "zh": "用实际生医数据训练时，样本预处理、标签与评估划分要明确。若同一个人的相近记录出现在训练和测试中，模型可能靠相似样本得到偏乐观的测试结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/83923084df37aef3d715e6d0ba6a7668.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p039.b01",
+          "zh": "梯度下降看当前点附近的损失斜率。斜率告诉「沿哪个方向损失增大」；更新式减去它，目的就是往下降的一侧迈步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p040",
+      "physicalPage": 40,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/1b91ea8912214ff7243df1f0f0001aa2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p040.b01",
+          "zh": "参数更新 w新=w旧−η∂L/∂w。η 是学习率。若 w=1、梯度 −3、η=0.1，w新=1−0.1(−3)=1.3。负梯度对应增加参数，这来自更新式的减号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p041",
+      "physicalPage": 41,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/522eb8e59a2c4032d40cf5e24beecbc9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p041.b01",
+          "zh": "全批量每次用全部训练样本求梯度，随机梯度下降典型每次用单个样本，小批量则用一个子集。一个 epoch 指整套数据经过一遍，实际参数更新次数取决于批大小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p042",
+      "physicalPage": 42,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/6bc3677b76dc38da5ee9a493892f59e3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p042.b01",
+          "zh": "原例 x=2、y=4，起点 w=0.5、b=0，ŷ=1、损失 9。误差函数是 (y−ŷ)²；对 w 求导要乘 ∂ŷ/∂w=x=2，得 −12，对 b 求导乘 1，得 −6。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p042.b02",
+          "zh": "η=0.1 得 w=1.7、b=0.6，再算新 ŷ=1.7×2+0.6=4，损失正好为 0。这是对单个例子的验算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p043",
+      "physicalPage": 43,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/0f1064ce495c9bd70fbb177407c5d891.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p043.b01",
+          "zh": "课件定义 J=(1/2m)∑(ŷ−y)²。平方求导的 2 和分母的 2 约掉。求截距梯度只平均残差，求斜率梯度则先把每个残差乘对应 x 再平均。两个梯度都在旧参数处求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p044",
+      "physicalPage": 44,
+      "printedPage": "p.50",
+      "figurePaths": [
+        "images/bacedf0ba53859d68fa7e5fb6775bf13.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p044.b01",
+          "zh": "用表中四行数据重算，初始预测全为零，截距梯度为 −(2+3+5+7)/4=−4.25，斜率梯度为 −(1×2+2×3+3×5+4×7)/4=−12.75。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p044.b02",
+          "zh": "所以一次更新为 (0.425,1.275)。课件给的 −3 与 −9 是它另设的假定梯度，按表中数据计算应使用前一组。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fe1021365683ebff3c096805aaada18c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p045.b01",
+          "zh": "反向传播使用链式法则。先把预测拆成几个中间变量，然后从损失出发沿箭头反向，每经过一个节点乘该处的局部导数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p046",
+      "physicalPage": 46,
+      "printedPage": "p.53",
+      "figurePaths": [
+        "images/8ce69b3393aaa58d733e8931601220f2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p046.b01",
+          "zh": "正向先保存每层 z 和 a，反向用它们算激活函数导数。比如 sigmoid 的局部斜率等于输出 a 乘 (1−a)，在回传时可直接用已经算出的 a。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p047",
+      "physicalPage": 47,
+      "printedPage": "p.54",
+      "figurePaths": [
+        "images/8f7d26c81365a044ce1c9fc790c710b0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p047.b01",
+          "zh": "δ 指损失对某层净输入 z 的导数。后层的 δ 先经 W 的转置传回前层，再逐元素乘前层激活导数。某层权重的梯度是该层 δ 乘该层的输入转置。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p047.b02",
+          "zh": "课件 δ输出=a−y 需要相应的损失与输出配置，例如 sigmoid 配二分类交叉熵；若更换配置，应重新用链式法则求输出层误差项。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p048",
+      "physicalPage": 48,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/1be1aee2ad5908f7df1bd2ffc2fcf736.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p048.b01",
+          "zh": "此页取二分类交叉熵，L=−[ylnŷ+(1−y)ln(1−ŷ)]。对 ŷ 求导为 −y/ŷ+(1−y)/(1−ŷ)，第二项是正号。课件导数中这一项的符号应改正。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p048.b02",
+          "zh": "乘 sigmoid 导数 ŷ(1−ŷ) 后得到 δ₂=ŷ−y。因此 ∂L/∂w₂=δ₂a₁，∂L/∂b₂=δ₂，回到上层的 ∂L/∂a₁=δ₂w₂。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p049",
+      "physicalPage": 49,
+      "printedPage": "p.56",
+      "figurePaths": [
+        "images/592ded6d6b1406e367674a8d1107afb1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p049.b01",
+          "zh": "接上页，∂L/∂z₁=(δ₂w₂)·ReLU′(z₁)，于是 ∂L/∂w₁=(∂L/∂z₁)x，∂L/∂b₁=∂L/∂z₁。若 z₁<0，ReLU 导数为零，经过这个节点回传的两项都为零。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN02.p049.b02",
+          "zh": "更新时使用这一轮算出的梯度一起更新各层参数。ReLU 在零点数学上无唯一导数，本讲按图采用 0 的约定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p050",
+      "physicalPage": 50,
+      "printedPage": "p.58",
+      "figurePaths": [
+        "images/9a3c13f9892aae92df03dd46f6d550b4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p050.b01",
+          "zh": "训练的计算难点包括数据量与层数造成的内存和耗时，以及很小或很大的梯度使学习不稳定。遇到案例题，先用症状定位问题，如训练很早便停滞，再联系梯度或学习率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p051",
+      "physicalPage": 51,
+      "printedPage": "p.59",
+      "figurePaths": [
+        "images/fbff2571cc1f50b69e1704b32b30db81.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p051.b01",
+          "zh": "案例页可用本讲流程解释：输入经各层得预测，与给定标签算损失，反向求参数更新方向，再用未参与拟合的数据检查效果。说明预测目标与损失如何对应即可建立因果链。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p052",
+      "physicalPage": 52,
+      "printedPage": "p.66",
+      "figurePaths": [
+        "images/4c7af8f4d7aba9e0f0bcd6d0546f3dc6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p052.b01",
+          "zh": "本页为授课教师联络页。若要回看计算，PDF 34 是前向传播，PDF 42–44 是下降更新，PDF 47–49 是反向传播。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN02.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f3245b468dac71a45022f135a37eff5c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN02.p053.b01",
+          "zh": "本页结束本讲。把一题从 x 写到 ŷ，再从损失回到梯度，最后重算更新后的预测，便能完整核对三步各算了什么。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1354 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L06",
+  "originalResourceId": "BME6101.L06.original",
+  "legacyPage": "BME6101_桌面离线学习/L06.html",
+  "topicIds": [
+    "BME6101.manufacturing"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L06.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9d55280e32c064405df5aa93b343d908.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p001.b01",
+          "zh": "这一讲把材料选择接到工艺选择。先解释零件在载荷、磨损和接触下如何变化，再比较塑性成形、铸造、切削与连接的用途。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/44ff5ce9264c7574c11c218889f6640d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p002.b01",
+          "zh": "概览图把材料分类、表面粗糙度和组织附着并列。选材先看整体承担的载荷，也要看细胞或其他零件真正接触的那一层表面。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/72fc6deaa831b2661f8bc93728a0db02.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p003.b01",
+          "zh": "回顾选材要写清功能、不能违反的约束和想优化的目标。功能决定公式，约束用来去掉不合格材料，目标用于比较剩余材料。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ee61cd300e9f31b8007af5cadb91766d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p004.b01",
+          "zh": "性能指数是代入约束后整理出的材料参数组合。例如只剩 E 和密度 ρ 时，信号来自设计对变形和重量的要求，指数的幂次由几何条件决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6c521e7c31cc0eee75bfc8db79e741a3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p005.b01",
+          "zh": "Ashby 图的轴多为对数。若性能指数为 Eᵃ/ρ，固定此值时 log E=(1/a)logρ+常数。先确定横纵轴，才可用这条式子读比较线斜率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9bf9f3242759155e672022f5163f05a0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p006.b01",
+          "zh": "自行车管架在弯曲时靠截面惯性矩提高刚度。管径和壁厚影响截面，材料的 E 和 ρ 影响刚度和重量，必须说明哪些几何量可调。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d0d608a29a7b5424540161dd07b43663.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p007.b01",
+          "zh": "按页中 (V=K_WPL/(3H_B))，P 是法向载荷，L 是滑动距离，H_B 是布氏硬度表示的压力。换成牛顿、米和帕斯卡后，PL/H_B 的单位是 m³。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L06.p007.b02",
+          "zh": "在该稳态模型中固定其余量，距离加倍则磨损体积加倍。比较两件样品前应统一载荷、距离和硬度单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f18da337b858bb80118d290f82dad16b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p008.b01",
+          "zh": "第一张表的数是每面积、每周释放量。若释放率为 r，接触面积 A 且假定速率不变，每日释放量为 rA/7。下面的 µg/L/day 以体积归一化，换算前先明确参照体积，不能把表中两个裸数字直接相减。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e666565596c6b09d5a956ea7edd6dbfb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p009.b01",
+          "zh": "价值分析把成本与功能对应起来。先确定必须完成的功能，再看哪些部件贡献这一功能以及各占多少成本。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/18154bddcf8f5c52745027124fce066d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p010.b01",
+          "zh": "飞机气阀例按功能分摊零件成本。若一件零件服务多个功能，其成本按同一分摊规则计入各项，所有份额之和应回到零件成本。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7c06d000bde8ad312e28f85ac627819a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p011.b01",
+          "zh": "这里从整体材料力学转到表面性质。即使两件零件体材料相同，表面处理不同也会改变摩擦、磨损或细胞接触。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ecdab33054406696fe885f944cd43a9b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p012.b01",
+          "zh": "天然表面在不同位置有高度起伏，细胞接触到的是局部结构。粗糙度大小要和所用测量尺度一起看，小尺度和大尺度可抓到不同起伏。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8379705f4e67a28c6b973e3d09547122.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p013.b01",
+          "zh": "均方根粗糙度先求平均高度，再对每点做高度减平均值、平方、取平均、开平方。平方避免凹处和凸处抵消，开平方恢复高度单位。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L06.p013.b02",
+          "zh": "示例高度为 1、2、3 µm，均值 2 µm，偏差 −1、0、1 µm，均方根 √[(1+0+1)/3]≈0.816 µm。这里按课件用 n 作分母。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f1e071afa10ce1987706e8b4df0dcb9c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p014.b01",
+          "zh": "运动部件接触时，较突出的粗糙峰可能先承受载荷，局部应力和摩擦会随之变化。评价植入物时要区分运动配合面与需要组织附着的表面。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/97edb0d0b1ff0cda56b9c39756e96df5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p015.b01",
+          "zh": "间充质干细胞图把细胞响应与表面粗糙度相联系。看图先找所用材料和表面处理，再看实验响应是附着形态、数量还是分化指标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/75567dad8bcfd376abc1abfe8d91fd6a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p016.b01",
+          "zh": "聚己内酯实验中，约 2–3 µm 的表面与成骨分化促进有关。图中第 10 天后成骨细胞比例下降，可能是其他细胞增长快。比例的分母变化也能造成比例下降。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2dbd952c5c8d70b5e5f4523145a92c20.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p017.b01",
+          "zh": "磷酸三钙例比较抛光的 0.67 µm 和未抛光的 2.78 µm。粗糙度之比约 2.78/0.67=4.15。该实验中的存活和成骨相关反应还会受表面化学、离子释放与附着成分影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/67405393f1c47ca18fc19864d42b94f0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p018.b01",
+          "zh": "本节从弹性响应转到屈服及接触摩擦。前者是材料何时开始永久变形，后者是介面怎样传递切向力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1589f6cca1e1132f0a489ec162cce36f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p019.b01",
+          "zh": "三维胡克定律中 εₓ=[σₓ−ν(σᵧ+σ_z)]/E。x 向应变既受 x 向载荷影响，也含 y、z 向载荷引起的泊松效应。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L06.p019.b02",
+          "zh": "只给 x 向拉应力 σₓ 时，εₓ=σₓ/E，εᵧ=ε_z=−νσₓ/E。线弹性应变能密度为各配对应力应变乘积之和的一半，单位 Pa 等于 J/m³。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5de2365e3d2d54246b37729685cee2f4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p020.b01",
+          "zh": "将应力分成各方向一样的平均正应力和剩余部分。平均部分改变体积，剩余的偏应力改变形状。冯·米塞斯判据将形状改变的能量与屈服联系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f60ae6a96dbcdb4bf3e5404c0fe0f219.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p021.b01",
+          "zh": "静水应力是 (σₓ+σᵧ+σ_z)/3，表示三方向共同的压力或拉力。静水能可写为 3(1−2ν)σ_H²/(2E)。总弹性能减这一项就是畸变能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7104222760912909bfffa84033eed93f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p022.b01",
+          "zh": "整理平方时用 (a−b)²=a²+b²−2ab。三对主应力差的平方相加可把畸变能写成 U_D=(1+ν)[(σₓ−σᵧ)²+(σᵧ−σ_z)²+(σ_z−σₓ)²]/(6E)。三方向相等时每个差为零。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/73f0d1d53dce89bfff2891001ea447b7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p023.b01",
+          "zh": "等效应力 σ_eq=√{[(σₓ−σᵧ)²+(σᵧ−σ_z)²+(σ_z−σₓ)²]/2}。取三向主应力 100、50、0 MPa，等效应力为 √[(2500+2500+10000)/2]≈86.6 MPa。与单轴屈服强度比较才能判定是否达屈服条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/74338596e1142c0be896bf84c68bc73a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p024.b01",
+          "zh": "低接触压力段可用库仑关系 τ_f=µ_f p，其中 p 是压应力的大小。若 µ_f=0.2、p=10 MPa，剪应力上限为 2 MPa。µ_f 无单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e428379354f0fc83c0f43d4820ba2466.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p025.b01",
+          "zh": "课件把一种单向压缩情形与一种单剪情形的畸变能相等，得到 τ=σ/√3≈0.577σ。这个换算是在比较特定应力状态，实际接触还有载荷分布与真实接触面积。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/eedf593524547996f5d9737dbe7766f5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p026.b01",
+          "zh": "压力很高时接触剪应力不能由 µ_f p 无限外推，较软的一侧会先剪切屈服。纯剪下等效应力为 √3τ，所以剪切屈服 τ_y=σ_y/√3。课件若另外定义界面强度 S_f，应按该量的具体定义区分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/30fec329c81b55f08874b64b4de16faf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p027.b01",
+          "zh": "此处开始按加工原理分类。热或力让物质重新排布的成形，与移走材料的切削，以及将零件合在一起的连接，是不同目标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/35ee3f333eb8e17c57e607cc0c4fa348.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p028.b01",
+          "zh": "零件功能要求决定材料和外形，工艺又改变微观结构、尺寸和表面。选取工艺后仍需回验产品功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6fd74e6e4391d652882e7003c60cf142.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p029.b01",
+          "zh": "初级工艺把原料变成粗坯，后续工艺修出尺寸、孔或表面，最后可装配或连接。读工序顺序时要明确每一步对下一步提供什么形状。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9eb1f8cd6e4eaacb8a49af89b9a18b68.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p030.b01",
+          "zh": "挤压用推力过模，拉拔用拉力过模，轧制靠旋转辊压缩，锻造用模或砧施加压应力。四个图的辨别线索是力的方向与零件的截面变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/148655a9d5dc02d7fb5cf7cd336f0aa1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p031.b01",
+          "zh": "不锈钢与钛合金的性质取决于成分，也取决于是否铸造、热锻、冷加工。材料表的状态和工艺必须一起读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a48265eb5f92264992f8c383cafeba1d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p032.b01",
+          "zh": "课件将变形合金的细晶和较均匀结构与冷作强化联系起来。冷加工能提高强度，但塑性和后续变形能力也要一起评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/72d3295df1905201416e3fd851a3454f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p033.b01",
+          "zh": "钛合金例里，热锻可通过材料流动和组织变化得到细晶。铸造先形成液态，凝固后组织还受冷却和后续热处理影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b5cda9788ebabbc018938d463cbc9c75.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p034.b01",
+          "zh": "进入塑性成形时先看变形方向与材料流向。外载超过相应流动条件时才会留下永久形变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e205496134039969fa7cfbc0c78db5ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p035.b01",
+          "zh": "两个旋转辊向内牵引材料并缩小厚度。材料流经辊缝时受压并延长，能否被拖进去与入口处摩擦和接触角有关。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7179c9456eb4895db2265fd447616151.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p036.b01",
+          "zh": "螺纹滚压通过模具压出螺纹形状。读图找固定模、运动模和被夹持的工件，螺纹来自材料塑性流动。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/97b176f92ec9a94b2984c4b17166e05e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p037.b01",
+          "zh": "热轧时材料流动应力较低，同样变形所需载荷通常较小。高温也会带来氧化和冷却收缩，需要同尺寸与表面要求一起比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4a80f917b0dad09f1dca021deb756346.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p038.b01",
+          "zh": "冷轧温度低于再结晶范围时，塑性变形会累积加工硬化。为达到相同变形需要更大载荷，但表面和尺寸控制往往更好。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fc02602538daa3b8c1321691668b7ff8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p039.b01",
+          "zh": "缺陷图要对应缺陷形状和位置。边缘开裂来自边部拉伸等机制，板中或边缘的波浪与沿宽度各处延伸不一致有关。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d7e51694a80dfe7ca13351c8264d290c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p040.b01",
+          "zh": "最大咬入条件由入口受力得 tanα≤µ_f。几何给 cosα=1−Δt/(2R)，小压下时 sinα≈√(Δt/R)，代入得 Δt≤µ_f²R。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L06.p040.b02",
+          "zh": "例如 R=100 mm、µ_f=0.2，则 Δt 上限约 4 mm。辊力另按形成压力乘接触长度再乘宽度估算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/672b0c013115822c3f2ddfd714e5bd91.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p041.b01",
+          "zh": "模型设宽向应变为零，取课件近似 ν=0.5，代得 σ_z=(σₓ+σᵧ)/2。设差 d=σₓ−σᵧ，则三对差平方和为 d²+d²/4+d²/4=1.5d²。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L06.p041.b02",
+          "zh": "屈服时 1.5d²=2σ_yield²，所以差的绝对值为 2σ_yield/√3≈1.155σ_yield。课件取形成压力约 1.2σ_yield，再用接触长度约 √(RΔt) 求辊力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a135e89ba28ce4745631df85cd19d809.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p042.b01",
+          "zh": "单辊力矩估成辊力乘半接触长度，M≈F_R L_C/2。代入 F_R≈1.2σ_yield W L_C 和 L_C²≈RΔt，得 M≈0.6σ_yield WRΔt。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L06.p042.b02",
+          "zh": "若应力用 N/mm²、三个长度用 mm，结果为 N·mm。除以 1,000 换成 N·m。两辊都计入时要逐个核对题目的力矩或功率约定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5bbd89c22dc7754a63529790e3bb5eff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p043.b01",
+          "zh": "挤压图中推杆将材料推过模孔，模孔给出长条制品的截面。截面面积减少且近似体积守恒时，出口长度相应增加。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9466e3a9d3d2f15d34ee8bb0e35ee864.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p044.b01",
+          "zh": "拉拔是夹住出模的一端来拉，模孔将棒线截面缩小。工件承受拉力，因此不能只看减径，还要看材料可承受的拉应力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3c87b9f4d449be0682ed2f26115d9919.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p045.b01",
+          "zh": "锻造图从坯料分配、预成形、终成形走到修边。多余材料可流入飞边，最后修掉；不同工步让材料逐渐填进模腔。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/883140c2a02b4439dc5a35db424b1aba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p046.b01",
+          "zh": "进入铸造章节后关注液态能否填充、凝固如何收缩、最后尺寸能否达标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c7413dc345b233c53ddceb00a27c8aef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p047.b01",
+          "zh": "铸造先制模，再浇入液态材料、凝固、取出并修整。复杂内腔可靠型芯形成，孔隙或收缩可能影响最终尺寸和性能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/49875ec1ad4a3e5b32d55a5e71921713.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p048.b01",
+          "zh": "压铸用压力把熔融金属送入模腔。重复使用模具可以稳定产生相近外形，模具成本和合金的工艺相容性都是选择条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b1c519ddbcae9ec403e5584c8144947a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p049.b01",
+          "zh": "熔模铸造用蜡样复制形状、陶瓷壳保留模腔，移出蜡后再铸金属。每一步都围绕怎样把原形保留到金属件上。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/056b02e2e77525ca31fd88c8f99798d4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p050.b01",
+          "zh": "流程图里注意蜡样阶段、空壳阶段与金属凝固阶段的材料不同。壳体负责在浇注及凝固时保持外形。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0156ee5a3eef4a37f47f5c3b03e2fdcd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p051.b01",
+          "zh": "对比表要同时看形状、成本、表面与尺寸。砂型易于适应较大形状，压铸有产量优势，熔模适合复杂形状与细节。具体选择受材料和规格约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/164aab9646324e4d9e706153e158273b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p052.b01",
+          "zh": "板金从薄板出发，通过剪切、弯曲和拉深获得不同几何。先看厚度是否需要大致保留、材料是否要被分离。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/33de3131c0dba26d0cdfe564ac5b638e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p053.b01",
+          "zh": "冲裁力随剪切强度和剪断面积上升。剪断面积是板厚 t 乘冲头边缘周长 L，近似 F~τ_s tL。圆孔直径 d 时周长用 πd，面积 πd²/4 对应孔的平面大小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2ae453a41e95411576a6e59e0c344d1a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p054.b01",
+          "zh": "拉深将片材拉入凹模形成杯形。材料既在模口弯曲也在面内流动，边缘压力控制不好会导致起皱或破裂。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/384403744876a3b6bd69f9287f5e7492.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p055.b01",
+          "zh": "安排折弯要考虑先弯后的边会不会挡住模具或工作空间。还须考虑回弹，使卸载后的成品角度满足要求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p056",
+      "physicalPage": 56,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6f1b5dda85a6ab2bbe6ab0a6d23eef3a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p056.b01",
+          "zh": "机加工小节关心移走材料的方式。比较工艺时看工具与工件分别如何运动，以及成形面由谁生成。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p057",
+      "physicalPage": 57,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2eebe116723915531a9f729d116d1be0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p057.b01",
+          "zh": "锯削用有齿刀分割，铣削用旋转多刃工具切除，刨削用往复运动形成表面。读示意图先找主切削运动，再看进给。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p058",
+      "physicalPage": 58,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0ee31a4cf283fbdb0a68849af39fda36.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p058.b01",
+          "zh": "锯床广泛用于切断毛坯。比较锯切精度时要说明所用刀具与机构，课件列出的宽范围来自工艺条件差异。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p059",
+      "physicalPage": 59,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6504877cfa0e4f0e9dc3b0244970fcb2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p059.b01",
+          "zh": "立铣与卧铣按主轴方向区分。铣削路径配合刀具旋转可生成不同表面，工件是否装夹稳固会影响尺寸和表面质量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p060",
+      "physicalPage": 60,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2c628365c4afd9ef279d3f4fc1c789e5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p060.b01",
+          "zh": "钻削主要产生孔，铰削以少量去除提高已有孔的精度，镗削可扩大并修整已有孔。先看有没有预孔，再判断哪一步主要要求精度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p061",
+      "physicalPage": 61,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cb118e0175f320b9e0d66d6fd026250d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p061.b01",
+          "zh": "长度与直径之比大时，排屑和刀具导向更难。圆孔从直径 d 到长度 L 的比例 L/d 无单位，代入前须统一长度单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p062",
+      "physicalPage": 62,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3bc1d343dae81410bd3fede692f83c80.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p062.b01",
+          "zh": "车削时工件旋转，刀沿轴向进给，可获得回转表面。车削的径向切深 d 使直径减少 2d，因为直径跨越轴线两侧。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p063",
+      "physicalPage": 63,
+      "printedPage": null,
+      "figurePaths": [
+        "images/08e2083a0a63403e298a3c0daf1a2757.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p063.b01",
+          "zh": "磨削用许多磨粒去除很薄的材料，常作精加工。比粗去除更关注最终表面与尺寸，因此材料去除率通常较小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p064",
+      "physicalPage": 64,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fa41effe9a2834bd87afe92d5ae34546.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p064.b01",
+          "zh": "表格中表面粗糙度单位统一为 µm。铣削列出 1.3–10 µm，精磨列出 0.1–0.6 µm。范围表示工艺条件下的可能结果，使用时要和要求的具体上限核对。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p065",
+      "physicalPage": 65,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8cc017e6ec440722468fd039796721d0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p065.b01",
+          "zh": "这页回到运动配合。粗糙峰会改变真实接触面积、局部载荷和润滑状态，因此加工表面应与运动功能配合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p066",
+      "physicalPage": 66,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0b6ee2ee4018f8b67f496a67e9d0aa6c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p066.b01",
+          "zh": "连接章节要看接头由局部熔融、接触电阻发热，还是固态表面结合形成。再根据材料、厚度和可接受的热影响比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p067",
+      "physicalPage": 67,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3b15be8b40414068a84264441b02e16f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p067.b01",
+          "zh": "等离子弧、电子束和激光束提供局部热源。高能量密度可形成深而窄的接头，比较时要看材料厚度和接头所需形状。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p068",
+      "physicalPage": 68,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1aea83b9914d2a776b9c0046f1e6cbe1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p068.b01",
+          "zh": "电阻焊在受夹紧的部位通电，电阻发热可用 Q≈I²Rt 理解。同一 R 和 t 条件，电流加倍，热量模型值为四倍。焊点或连续焊缝主要由电极接触和运动方式决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L06.p069",
+      "physicalPage": 69,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3df81ba4658fb5eb4ab6f2a048070d16.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L06.p069.b01",
+          "zh": "固态焊接让表面在整体未熔化时结合。扩散焊依赖洁净紧密接触和原子扩散，课件用熔点的一定比例表示温度时，温标应取开尔文。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

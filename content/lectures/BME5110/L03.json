@@ -1,0 +1,967 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L03",
+  "originalResourceId": "BME5110.L03.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L03.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L03.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3ad1fbdc50e58614e0627b4c246fa46d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p001.b01",
+          "zh": "这讲把肾脏当作会选择性处理血浆的器官。前半沿肾单位看过滤、重吸收和分泌，后半用质量守恒把尿中测得的量换算成清除率、肾血浆流量或滤过率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4004e75de7da51116ee7d5bfbb9e06ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p002.b01",
+          "zh": "开场引语讨论好奇心研究的价值。它是课程引入。进入肾脏计算时，从器官结构开始即可接上后面的物质守恒。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1e025f0a9dd7c48c6352a833ca7281c7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p003.b01",
+          "zh": "法拉第与凯莱的例子说明基础研究可以在之后支持工程应用。这个开场与后续生理量公式没有直接换算关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fe4bd189a07868a2ddf7152c3366d335.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p004.b01",
+          "zh": "新闻分享页提供讨论背景。正文的肾系统路线从 PDF 第 6 页开始。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8bf162e7f7913b439e0c6f261db76ac9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p005.b01",
+          "zh": "这一页为过渡图页。接下来的目录把肾脏研究分成结构位置与功能测量两部分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3170bffddb416930ace8fcc25d8c2292.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p006.b01",
+          "zh": "先找两条路线：血液经肾血管进出，尿液从肾走向膀胱及体外。再在路线图中圈出将血浆变成滤液的部位，后面在该处应用守恒。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/238ad6388da3ce30120413ddb31c9e63.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p007.b01",
+          "zh": "肾脏在脊柱两侧、位于腰背较后方。T12、L3 是椎体位置记号，图中用来定位器官大致范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/067d42cc726d6ce576cf93fd6422e885.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p008.b01",
+          "zh": "肾脏形成尿液，输尿管把尿送到膀胱，膀胱暂时储存，尿道让尿排出体外。输尿管和尿道的英文及位置不同，沿箭头从肾脏走一次最容易区分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5a9871830c29da041480e98add2d2076.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p009.b01",
+          "zh": "原页的功能要连到可测量的量：形成尿液移除部分物质，调节水盐平衡影响体液，调节作用也可影响血压。不能用「产生多少尿」直接替代任何一个肾功能量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f34d1dac24aec12606d7fddfba2e1e3a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p010.b01",
+          "zh": "此目录页先进入解剖。读肾切面和肾单位时，始终分清一条是血液留在血管中的路径，另一条是进入小管以后滤液经过的路径。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/68e68669a94e2062d256e6da3e6702da.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p011.b01",
+          "zh": "肾脏得到相对丰富的灌流，为过滤和调节血浆组成提供来源。按课件的量级，若心输出量为 5 L/min，20% 约对应 1 L/min 肾血流。这个例子算的是全血流量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/da244bb4edc0c78bf4c3859e60142e03.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p012.b01",
+          "zh": "切面外层是皮质，内侧是髓质。中央集合通路将尿汇向输尿管。先定位肾血管出入口和输尿管，再看哪边是血、哪边是尿。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/590c256f06093865400ca80b312a0c42.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p013.b01",
+          "zh": "肾单位由肾小体与小管组成。小管周围的毛细血管用于交换，集合管承接多条小管流出的液体。读图时沿箭头给物质从小管回到血液的路径另标一种方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d0d04d1cd718bf25da3687d83756690b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p014.b01",
+          "zh": "皮质型和近髓型肾单位主要从亨利袢伸入髓质的深浅区别。近髓型的长袢有助于建立髓质渗透梯度，之后集合管才能利用梯度调节排出尿的浓度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4b8ecc22e0ee4bdf9e8e34789b1b797c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p015.b01",
+          "zh": "肾小体包含肾小球和肾小囊。血在毛细血管里流动，小分子和水在压力作用下进入囊腔，成为小管入口的原尿。尿中最终排出多少还要看后续的小管处理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d5a4869ab2fa9dda0aa3ff67e9041463.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p016.b01",
+          "zh": "这页从解剖切换到功能。先把每一种物质在哪个位置穿过哪个边界画清楚，后面计算中的正负号就容易判断。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d04adbcf875d828d227f6bf548d1175c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p017.b01",
+          "zh": "排尿不仅把废物移出，也参与水分、电解质与酸碱平衡。把尿形成过程拆成进入小管、返回血液与从血移入小管三种通量，后面可以写成质量平衡。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/db520d189a4f21a4f1e372112877cd17.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p018.b01",
+          "zh": "选择性重吸收（reabsorption）表示已经进入小管的物质又回到血侧。模型比较的关键是从初始滤液到最终排出物之间，哪些需要留下的成分被取回。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2f985d97c55e54b1cebc14c672e1e568.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p019.b01",
+          "zh": "被动过滤从血侧进囊腔；分泌从周围血侧或组织侧进小管；重吸收从小管回到血侧。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L03.p019.b02",
+          "zh": "按单一物质写「排出速率＝过滤速率−重吸收速率＋分泌速率」。做题先标方向，再决定该项加或减。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3bbcbab27bddaa5d6c9c8854467c4858.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p020.b01",
+          "zh": "两种肾单位有类似的进口端功能，也都有重吸收和分泌。差异主要在袢的深度和它们对浓缩尿的贡献。沿图看相同结构的位置，不要只看整张图尺寸。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3baebc7f7716b915b9c378cd0e1de9af.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p021.b01",
+          "zh": "原图缩写依次为 PCT 近端曲小管、LoH 亨利袢、DCT 远端曲小管、CD 集合管。跟着滤液流向念一遍，然后标出哪些位置与毛细血管交换。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e0cc0eee1ca28af8c92c791cd0c126d8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p022.b01",
+          "zh": "能否通过滤过屏障取决于体积、形状与电荷等。用本页举的范围理解趋势：很小分子较易通过，分子越大越受限；相近尺寸时电荷会影响过滤。数字属于课件模型和条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/72e18f10f0f297dca50ef07685d76e41.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p023.b01",
+          "zh": "钠钾泵消耗能量，在膜两侧维持钠、钾梯度。许多小管运输可借钠的梯度带动其他物质移动。看图时先辨认膜的内外侧，再顺箭头追踪两种离子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2c830e10f10863f0ac4459ba46b6e0c6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p024.b01",
+          "zh": "等渗指两边相比时总有效渗透作用相近。若有可透水隔膜、另一侧有效粒子浓度较高，水移动的方向通常朝该侧。课件的 300 mOsm/L 是用来举例的渗透浓度尺度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1991654bf343ef697f9f4a9f849e6cb0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p025.b01",
+          "zh": "肾清除率 Cₓ=UₓV/Pₓ。Uₓ 是尿中浓度、V 是尿流量、Pₓ 是血浆浓度。UₓV 算每分钟排多少物质，再除以每毫升血浆含量，得到每分钟相当于清空多少血浆体积。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L03.p025.b02",
+          "zh": "例如 Uₓ=40 mg/mL、V=1 mL/min、Pₓ=2 mg/mL，Cₓ=20 mL/min。这里是等效体积，不是实际尿量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d9ed9f418642f758dc82bfed4ce61835.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p026.b01",
+          "zh": "把肾脏圈作控制体。在稳态并忽略该示踪物在肾内生成、消耗和积累时，动脉带入的质量流率等于静脉带出的质量流率加尿液带出的质量流率。接下来就是把每股质量流率写成浓度×流量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/527a3466fd6dd7a0d123da005324edcc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p027.b01",
+          "zh": "原页写 RPF=UₓV/(Pₐ−Pᵥ)。Pₐ、Pᵥ 分别是动脉和肾静脉的血浆浓度，浓度差代表每毫升血浆经过时少了多少该物质。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L03.p027.b02",
+          "zh": "算例：尿每分钟排 12 mg，动静脉浓度差 0.025 mg/mL，RPF=12/0.025=480 mL/min。若题目另给血细胞比容 0.40，肾血流量约为 480/(1−0.40)=800 mL/min。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6ff039d621c85a9f98aadf4f25793ca4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p028.b01",
+          "zh": "对氨基马尿酸（PAH）在课件条件下会被过滤并由小管分泌，因此通过肾一次后血浆中剩余比例较低。若可近似令 Pᵥ≈0，清除率可用来估计有效肾血浆流量。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L03.p028.b02",
+          "zh": "若题同时给了 Pᵥ，要按原式用 Pₐ−Pᵥ。剩余浓度可观时，直接只除 Pₐ 得到的值会比按实际动静脉差算的小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a50cac81fa6124e027bfb030c474644d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p029.b01",
+          "zh": "计算肾小球滤过率（GFR）时，要用能自由滤过、且经过小管时基本没有净重吸收或净分泌的标记物。它的「每分钟滤进小管的量」等于「每分钟随尿排走的量」，因此 GFR=UV/P。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L03.p029.b02",
+          "zh": "算例：U=20 mg/mL、V=1 mL/min、P=0.2 mg/mL，得 100 mL/min。算式虽然与清除率长得一样，能否代表 GFR 取决于标记物如何被处理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c9f3254bc8047b3f7d9ce7130523b0ef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p030.b01",
+          "zh": "肾素—血管紧张素—醛固酮系统按三个名字走：肾素启动变化，血管紧张素 II 调节血管并促进醛固酮分泌，醛固酮帮助保留钠。最终可影响体液量与血压。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a3c5b5f274b014c5fd5ba7b2c2df4f6b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p031.b01",
+          "zh": "这页画近肾小球的肾素细胞。可把触发概括成「肾侧感知灌流偏低或接到相应信号」，然后释放肾素。找到入球与出球血管的方向有助于读懂位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b0ac845ebadae1007c97873b218ae5e9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p032.b01",
+          "zh": "肾素把血管紧张素原转成血管紧张素 I，后者再经转换形成血管紧张素 II。醛固酮是随后由肾上腺分泌的激素。把酶、被切开的底物、最后的调节产物分别归位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cd49375b0ad35584e5df79de25fea032.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p033.b01",
+          "zh": "整张路径从肾素启动到血管、肾上腺和肾小管的结果。遇到下降血压的题，沿箭头分开说明较快的血管张力变化与体液保留带来的作用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/632cb5e50fdd294ff6d2b849904e5b43.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p034.b01",
+          "zh": "血液透析装置示意把血侧、透析液侧和分隔它们的半透膜画开。浓度差能驱动物质转移，跨膜压差可用于移除水分。设备还要监测流量与压力，保证两条回路按设定工作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3029c345fafe7bbd49485edc964c1ec2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p035.b01",
+          "zh": "该页按美国和中国的体系各给一个器械分类示例。分类号需和该地区的体系一起读；这道课件题比较两地体系时，写清本页列的地区与名称。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6b0ec1294671fd0ece5bf25b63d42c6f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p036.b01",
+          "zh": "这里用体外膜氧合设备做设计案例。读工程流程先找预期用途、主要风险和必须维持的性能，然后才看何种部件适合满足这些要求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/693e1a190b728b68f257f15ae0a8f58a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p037.b01",
+          "zh": "这页用引导问题把设计顺序放在前面。若题目要求开始设计，先问器械给谁用、在什么场景用、什么故障后果最大，再把这些变成可验证的要求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9764864237be68d8840e6d15a87f2b8c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p038.b01",
+          "zh": "质量体系关心要求、设计、试验与修改之间能否追溯。法规意识体现在一开始就知道用什么证据证明器械满足用途与风险约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/36a8c0d44d437c852d7970dd0845b474.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p039.b01",
+          "zh": "表格并列不同地区的质量与监管框架。复习时从一列内取该地区的术语和机构，图上的共同比例用于讲课程概念；法规的实际适用与当前版本另由对应要求确定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0378f5a97f771ebe63ae524ddfb6455a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p040.b01",
+          "zh": "课件把 ISO 13485:2016 与 YY/T 0287-2017 放在同页，说明质量管理体系标准的对应关系。答题把标准的作用与单台器械的技术性能要求分清。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/31747a8f38346db4118d0fcfdbfe531b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p041.b01",
+          "zh": "设计控制把输入要求、设计输出与验证记录连起来。例：若设备要维持某范围的流量，就在设计输入里说明范围，在试验中按工况记录实际误差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5cb007dd3c2a7f0a7891e2eab98f9d5a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p042.b01",
+          "zh": "早期若漏掉关键要求，后面可能需要连同硬件、验证和文档一起返工。可用「需求改变 → 设计证据失效 → 重新测试」解释为什么前置考虑能减少成本。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/51668ee078542f3145757d79a8e79ccc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p043.b01",
+          "zh": "基本性能（essential performance）是会影响安全或预期用途的重要性能。写要求时以可测措辞表示，比如什么工况必须保持什么功能，并给出可接受的限值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a4fa48ef9dfbfe44d1d4794ae277b837.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p044.b01",
+          "zh": "原页从团队草图走到工程图。草图先沟通结构；工程图要明确关键尺寸、公差与材料，使加工和检验能按同一依据进行。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/498f51b37fad69f03f4d84e9eddad8d7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p045.b01",
+          "zh": "收到样品后用需求逐项验收，发现偏差时先定位是设计、加工还是测量造成，再决定修订哪项工程图或要求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b2153c2f032df3ae485df92cdcbfff70.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p046.b01",
+          "zh": "论坛页提供行业沟通背景。课件中的 LRP 是当地负责人在该语境下的角色，正文做题时优先能写清设计与法规责任怎样连接。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d832d1d3c1a668fb12788c4f31c46a7b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p047.b01",
+          "zh": "这一页为分享图页。临近两页在讨论生医工程师需要怎样把文献、原型与验证工作接在一起。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5ae53cb294ad9e8bda851ca6b5d223cd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p048.b01",
+          "zh": "文献示例讨论慢病管理中的植入式与可穿戴传感器。按场景读它实际监测什么、在哪里采集、测量如何连接到长期使用需求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L03.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/82f43feadb0e9062fea512760c93b660.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L03.p049.b01",
+          "zh": "结尾提醒有了文献证据还需实验、编程和数据分析把设计问题变成可检验结果。对本讲的计算回查第 25–29 页，重点是分子为物质量速率、分母为浓度差或浓度。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

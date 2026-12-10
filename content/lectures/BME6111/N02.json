@@ -1,0 +1,1126 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6111",
+  "lectureId": "BME6111.N02",
+  "originalResourceId": "BME6111.N02.original",
+  "legacyPage": "BME6111_桌面离线学习/N02.html",
+  "topicIds": [
+    "BME6111.biopotential"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6111.N02.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3477f1ce97dd4f79bdc771a9cef883e4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p001.b01",
+          "zh": "本讲先从离子解释细胞膜的电位，再从单个细胞的变化追到通过身体测到的心电。做题留意两个电位参考方向：细胞膜按内减外，导联按正电极减负电极。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3fdfb50d4923e055c62daa260da2ab3b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p002.b01",
+          "zh": "心电图、脑电图、肌电图、视网膜电图都记录生理电活动。其中对应心脏、脑、肌肉和视网膜的是不同来源，因此电极位置与信号幅度也不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/294d476fd05a3b73ae53845d4f2783ee.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p003.b01",
+          "zh": "电压总是两处电位的差。生物体系的电活动来自离子分布和移动。电极能把组织中的电位差传给外部测量系统，后续才进行放大与记录。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2738aa7d3fff80f4ece45560a8841518.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p004.b01",
+          "zh": "静息电位来自离子浓度梯度与膜的选择通透性。离子一边受浓度差驱动，另一边也受电势差影响。单一离子的平衡点是两种驱动力可以抵消的膜电位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1da7b649e0cf3f86450b421e7b2ac770.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p005.b01",
+          "zh": "能斯特方程 E=(RT/zF)ln(C外/C内)，课件规定电位为细胞内相对外。T 用开尔文，z 带正负号，内外浓度用同一单位后取比。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N02.p005.b02",
+          "zh": "37°C 时 RT/F≈26.7 mV；用自然对数时乘这个系数。若改用常用对数，37°C 系数约为 61.5 mV，不能和 26.7 mV 混用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e54da85979d713d28532a2812da74891.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p006.b01",
+          "zh": "按原表浓度计算：钾离子 E≈26.7ln(5/100)=−80.0 mV；钠离子 E≈26.7ln(150/15)=+61.5 mV；钙离子需除以价态 2，约 +123 mV；氯离子 z=−1，E≈−26.7ln(150/13)=−65.3 mV。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N02.p006.b02",
+          "zh": "这几项是单离子平衡电位；要估多种离子共同作用时的膜电位，需考虑通透性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bb6b7cfceb097ae7442935316ff89acb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p007.b01",
+          "zh": "戈德曼方程把各离子浓度按通透性 P 加权。正离子仍按外／内进入式子，负离子氯的内外位置反过来。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N02.p007.b02",
+          "zh": "若假设只有钾通透，其他 P 划为零，分式只剩 [K]外/[K]内，这就还原成上一页的单价钾能斯特关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a194e4c21d5181cea9e0a830d672f31d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p008.b01",
+          "zh": "刺激足够大时可以触发动作电位。先读出静息水平和阈值，再从上升段跟到峰值和回落。动作电位波形是膜电位随时间的变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b29dbc0242b3a89c13edc3006e2920d2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p009.b01",
+          "zh": "动作电位上升时，钠通透性增加使膜电位趋向较正的钠平衡电位。随后钠电流减弱、钾外流帮助电位回落。做题要按先后分开，不能只列钠钾的名字。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d812bc77249a442a48d35b3c4ecfa34f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p010.b01",
+          "zh": "霍奇金—赫胥黎模型把膜画成电容与多个可变化的离子导电通道。电容能储存电荷，导电支路允许离子电流。方程用电流守恒把这些支路加起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b63d9a8c8a0a9c1310515a3b82104ffb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p011.b01",
+          "zh": "图中的 Cₘ 表示膜电容，每种离子的电源对应它的平衡电位。某支路电流常写 Iᵢ=gᵢ(Vₘ−Eᵢ)，gᵢ 是电导。Vₘ=Eᵢ 时这条支路的净驱动力为零。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1014504b948b7c2aaf04dee004030d7c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p012.b01",
+          "zh": "某段膜放电产生局部电流，可使相邻前一小段膜达到阈值，从而触发下一段的动作电位。波往前传播靠的是相邻位置相继激活。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3fbeb2743c81be91760f2f9210f113ea.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p013.b01",
+          "zh": "髓鞘减弱带髓鞘区跨膜电流，轴突的动作电位在郎飞结处再次产生。图看起来像从一个结跳往下一个结，这让信号沿相同长度传播得更快。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0808389ab9fdd84b920efe9999c659c0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p014.b01",
+          "zh": "脑电、肌电和心电的细胞电流在导电组织内传播，在体表产生可测电位。电极放得远会读到许多来源的合成。体表波形和任一细胞膜上的单个动作电位形状可以很不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4e32909ebb6abaa0e4a70906d3e86690.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p015.b01",
+          "zh": "心电图读的是心脏电活动在体表形成的电位差。波形随导联方向与心动周期改变。心电主要帮助检查电活动时序，泵的压力需要其他传感方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/59a6adae31305a6ba26001b6437d627b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p016.b01",
+          "zh": "右心泵连接肺循环，左心泵连接体循环。先把两条循环的去向画清楚，再把电活动顺序和机械输血方向放到同一张心脏图。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/675cba6f414fd7ec692f47925d6d8b50.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p017.b01",
+          "zh": "普通心肌细胞收到电信号后产生收缩。起搏细胞产生节律，传导组织让激活按适当顺序到各处。图上将这些细胞或组织分工写清楚。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c352c94438c8597a3501a7d4c22ded0c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p018.b01",
+          "zh": "窦房结通常启动心搏，电波经过心房到房室结，再传到心室。房室结造成一段延迟，让先行动的心房有时间辅助心室充盈。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3f5c26e45db3bbdd614ce1636d5cdf4f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p019.b01",
+          "zh": "不同细胞的电压曲线反映不同任务。起搏细胞在两次激动之间逐渐爬到阈值；工作心肌可见较明确的静息段和平台。这些细胞波形与体表心电波形需要分别认。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d61745694d3628ace0c7ea6d1a199b7c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p020.b01",
+          "zh": "原图把 P 波配到心房去极化，QRS 配到心室去极化，T 波配到心室复极。心房复极的信号往往在 QRS 附近被更大的心室信号盖住。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/302d02a9e9eddb0bc942d6ead5ed276a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p021.b01",
+          "zh": "视频页用于看电激动在心脏中的传播。暂停时对照「哪个区域刚激活」与「心电波形画到哪」，特别比较心房先行和心室随后激活。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/061d4c5616a7040fa4ced9aa78036cd0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p022.b01",
+          "zh": "R–R 或 P–P 可表示一个周期。若 R–R=0.80 s，心率=60/0.80=75 搏/min。PR（也常写 PQ）从 P 开始到 QRS 开始；QT 从心室去极化开始到 T 波结束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f8e8bdb660d65ad619ce54c93995b5ff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p023.b01",
+          "zh": "十二导联是十二个观察方向，标准方案通常用 10 个电极。六条肢体导联看额面，六条胸导联看横面。判断图时先用边上的 I、II 或 V₁ 等标签识别方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b633630577f2f894c1ea3cb7ffe6117d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p024.b01",
+          "zh": "I=左臂−右臂，II=左腿−右臂，III=左腿−左臂，所以 I+III=II。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N02.p024.b02",
+          "zh": "例：右臂 0.1 mV、左臂 0.4 mV、左腿 0.7 mV，则 I=0.3、II=0.6、III=0.3 mV；代回关系可检查顺序和正负。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ac767e22737cdb09add3af4006a1862a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p025.b01",
+          "zh": "胸导联 V₁ 到 V₆ 的正电极在不同胸壁位置，参考端用威尔逊中心端。因为观察方向和距离不同，同一次心动的波形从前胸到侧面会逐步变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4f34260e0c574bb2e2cda5544d1c7223.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p026.b01",
+          "zh": "威尔逊中心端是右臂、左臂、左腿电位的平均。例：三者为 0.1、0.4、0.7 mV，中心端为 0.4 mV。某胸电极为 0.9 mV，则该胸导联读 0.9−0.4=0.5 mV。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5fb5f256e07ceacbec082132bbeeb3f3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p027.b01",
+          "zh": "用三肢体平均作负参考时，某肢体的信号也参与了参考计算，因此差值的一部分在相减时被减掉。下一页将参考改为另两个肢体的平均，并比较波幅。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/860eea00683cc255a255ec977eb94fe6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p028.b01",
+          "zh": "加压导联用一个电极减另外两个的平均。例：右臂 0.1、左臂 0.4、左腿 0.7 mV，aVR=0.1−(0.4+0.7)/2=−0.45 mV。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N02.p028.b02",
+          "zh": "同一右臂若减三者均值，得 −0.30 mV。两者的比是 1.5，意思是幅度增加 50%，负号仍表示偏转方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2cf69ec1aee55132e72214e4392ede39.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p029.b01",
+          "zh": "监护仪可由固定电极组合得到多条导联。看原图时分出两类：双极肢体导联直接两点相减，加压肢体导联减去另两点的平均。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/775ecab398f53d6d1e4d62789eab7801.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p030.b01",
+          "zh": "aVF 的正端是左腿，参考端是左右臂均值。所以它关注额面上向下的心电向量分量。若向量朝正端，按该图的导联方向记录正偏转。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1f7e1a8ed32668a04bdc3c2403f88729.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p031.b01",
+          "zh": "等效心电偶极可以画成一支有方向的箭头。一个导联只接收这个向量沿自己轴向的部分。箭头越与导联同向，记录到的正向分量越大。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ccfa922c75dc3309e7745c45315cc29f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p032.b01",
+          "zh": "十二导联报告包含对同一次电活动的多个观察。先找报告的单位与走纸速度，再看导联名、波形正负和时间是否对齐。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5bdda41208c18659f6beb8456580b6bb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p033.b01",
+          "zh": "投影图用多个方向观察同一物体。类比心电轴，一个向量在某方向看起来很大，换到近于垂直的方向可能很小。不同投影仍来自同一个基础事件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d68014dd68a82f3b08b9778ec9191e28.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p034.b01",
+          "zh": "标量投影是 A·û=∣A∣cosθ，û 为目标方向的单位向量；若还要写方向，乘 û 得向量投影。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N02.p034.b02",
+          "zh": "例如 A 幅值 1 mV、与导联正轴夹角 60°，投影为 +0.5 mV；若夹角 120°，得到 −0.5 mV。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fd29065d04064b146efb2e0bbe4c4374.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p035.b01",
+          "zh": "三条肢体导联各有自己的正轴。按同一个心电箭头分别计算角度，便可预测三条导联的波幅和正负。若近似垂直导联轴，余弦趋近 0。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7652237a7bf412cbaca1b3016fbe403d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p036.b01",
+          "zh": "图的电位差跟随偶极方向随时间改变。对准导联正极时为正，转向负极时为负；偏转接近零可出现在投影相消或向量接近垂直时。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/13c9b2de5ca039a6a86860054c4e1c32.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p037.b01",
+          "zh": "开始读分阶段示意。每一帧先找刚发生电活动的位置，再找净向量，以及它在同一肢体导联上的投影。这样可以把标记的波峰和传播图对上。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/478e9717565da8e644b3f63a44f2215c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p038.b01",
+          "zh": "继续对照同一个时间点的三条导联。若净向量由上一帧转了方向，某些导联投影会变化很大，另一些可能变化更小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9cc0643c61a960ee14c718806027f2e2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p039.b01",
+          "zh": "在图的中间时刻，看有没有向相反方向的组织贡献同时出现。它们的合成决定瞬时净向量，故波形宽度和峰值都要结合时序理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/898f712243d3776d6e926343c45bd0e8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p040.b01",
+          "zh": "到图示后一阶段时，先判断有没有新的传播方向，再读哪条导联仍有较大投影。各导联共用同一时间基准，能用同一 QRS 时点对齐。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5a86bdc5f0b4e8b8f413cf48cdf4cb5d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p041.b01",
+          "zh": "最后一帧后可把过程串起来：电活动扩大或恢复 → 净偶极改变 → 以各导联方向取投影 → 得到连续波形。记法重点是这一因果顺序。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/45bad76ccdb88b01a343f35b37c109c6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p042.b01",
+          "zh": "回到完整报告时，先认导联的排列，选一条波高足够且时间清晰的导联测节律。另一导联给出的同一搏动时间可以互相核对，波幅则依观察方向而变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5ffe51fe6fb93932dcb3daad5455d7e2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p043.b01",
+          "zh": "原页的心房颤动例子看两条线索：缺少清晰一致的 P 波，R–R 间隔不规则。比较时在原图连续量几个周期，既看房性活动表象，也看心室响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4f206e1b8c180d4646de0d674f6bd641.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p044.b01",
+          "zh": "图中零散的基线波动容易与真正清晰的 P 波混淆。本例重点是 R–R 长短参差。课件中若写 regularly irregular，可优先结合该例图与上一页的 very irregular 来理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a6463d62c73e79e745e671bfbc3521af.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p045.b01",
+          "zh": "房扑时心房活动相对有规律，可出现呈锯齿样重复的扑动波。心室的规律性还取决于通过房室结的比例，不能只从房性频率推出每个心室搏动。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b9d70ff0e6b47f9199c7cfc8f1b31936.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p046.b01",
+          "zh": "观察 QRS 之间是否有多个规则的锯齿波。若题画 4 个房性周期对应 1 个心室周期，就是在考房室传导比例。这个例子可以用数波来理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9cac07eedc4b55eb237f4d7b49e582ff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p047.b01",
+          "zh": "室颤波形在课件例里可见高度无序的电活动，辨认不出反复出现的正常 QRS。答图先指出这种缺少成型波群的特征。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ccbee0a30f000a90e7cdeef9e4f5c0b7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p048.b01",
+          "zh": "有组织的心室电激动能产生协调的泵血；室颤时图中电活动紊乱，机械收缩也失去组织性。解释题把心电形态变化与泵功能后果依顺序连上。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/97c753ef1e50580ead26c2bfd3f36cb6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p049.b01",
+          "zh": "本页介绍快速的室性节律例。看图先检查是否还能辨认规则重复的室性波群，再和前面室颤缺乏可辨波群的例子比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e47ef39dd5311422de6d9fca57da1aba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p050.b01",
+          "zh": "课件用室性快速节律承接到更紊乱的室性活动。比较例图时抓节律、QRS 形状和有没有清晰的房性信号，具体名称按图示题目给定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6edb88a9f39eabcf83242ae05d796847.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p051.b01",
+          "zh": "一度房室传导阻滞的图先找每个 P 波之后有没有 QRS，再量 P 起点到 QRS 起点。这里比较的是传导延迟，并且各搏仍有心室响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2a2df04ff3266599098e831d0e6826c6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p052.b01",
+          "zh": "例如，走纸速度若为 25 mm/s，6 个小格对应 6/25=0.24 s。若图中各 P 波都有 QRS 且 PR 持续延长，可作为课件的一度传导延迟例子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/066496913fa04fcfbb62893fe4919d9f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p053.b01",
+          "zh": "二度传导阻滞的两型都可能有 P 波后缺 QRS。第一型常见 PR 逐渐延长后脱落，第二型可见脱落前可传导各搏的 PR 相对固定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/25c96e442fa3332276564be43ed9ca42.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p054.b01",
+          "zh": "拿原图逐个给 P 波打标，再检查每个后面是否跟着 QRS。标出掉搏前的几次 PR，就能解释为什么同样有漏传，却可以归到不同教学分型。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e4adf5c5d3b4600b4de62d6b414dc999.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p055.b01",
+          "zh": "三度病例把房性节律和室性节律分开走。看 P–P 是否自己规律、R–R 是否另有较慢规律。课件给的速率是示意逸搏模式，要结合图上的波形关系读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p056",
+      "physicalPage": 56,
+      "printedPage": null,
+      "figurePaths": [
+        "images/262ae525b0c7f86d20eec0bdb7b0d613.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p056.b01",
+          "zh": "原图的 P 与 QRS 不保持固定关系。可把两组波分别用笔沿着时间轴标出来，某些 P 可能落在 QRS 前，有些落在其后；这种关系不断变正是图的关键。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N02.p057",
+      "physicalPage": 57,
+      "printedPage": null,
+      "figurePaths": [
+        "images/71dd7cd2114da062fbcdd2dae1b80e2e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N02.p057.b01",
+          "zh": "房室分离描述心房与心室活动在时间上彼此独立。原页画出室率快于房率的情形。这个名称是波形关系的描述；临床上分离可有不同机制，课程题应按图中给的背景作答。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

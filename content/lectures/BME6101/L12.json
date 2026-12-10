@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L12",
+  "originalResourceId": "BME6101.L12.original",
+  "legacyPage": "BME6101_桌面离线学习/L12.html",
+  "topicIds": [
+    "BME6101.scaffold"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L12.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0e84f111174d26d555a27c07403fd9c1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p001.b01",
+          "zh": "本讲把支架结构接到静电纺丝和激光加工。激光计算重点是区分总能量、功率与功率密度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/32414dd67b3a3ee514feb39ba85aa64b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p002.b01",
+          "zh": "逆向工程由实物或影像取得数字形状，后续支架设计还要明确孔结构与材料。外形相同的支架可能有很不同的压缩性能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a0d5122b8075e270e3a5ac20e108ab9e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p003.b01",
+          "zh": "课件将大孔、小孔和纳米孔列为不同尺度。50 µm=0.05 mm，1,000 nm=1 µm。换算后再比较数值才不会把纳米尺度读成微米尺度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/41992be8c147a3b3ea71764bf5600dfe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p004.b01",
+          "zh": "孔隙数量与是否连通是两个变量。液体和细胞要深入支架内部，需要从外部贯通到内部区域的通道。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3ae5520c70fd81dc1e734cb2814281e8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p005.b01",
+          "zh": "随机与设计架构的曲线用 90% 连通阈值统一比较。画水平线找交点，再看两侧对应的孔径，即可比较连通能力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dc9f1c13e7fb957121fe4c8efb4face7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p006.b01",
+          "zh": "P=70% 时固体分数为 0.30。课件模型中 n=2 给 E/E₀=0.09，n=3 给 0.027。按同一 P 比较时，指数越大表示模量下降得越快。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/74bd9e6589318a05dc82f855a86184e5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p007.b01",
+          "zh": "熔融沉积成型通过程序控制喷嘴按路径放料。改变路径线距能控制支架孔和开口方向，但料道之间的结合也会改变力学性能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c7621c5db6be79ad0838cea91df9867b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p008.b01",
+          "zh": "这页是 2016 年有关增材制造标准建设的历史例子。识别提出者、希望统一的规则和应用背景。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/751d9f936b8b11ca2b17b01103c1c520.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p009.b01",
+          "zh": "课件描述三维打印医疗器械审查的历史背景。此处的数字是原页陈述的历史信息，理解时要联系产品用途、材料和制造一致性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0514cda4024c630438eb31b1ed3c6c00.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p010.b01",
+          "zh": "进入静电纺丝。和上一讲的常规纺丝相比，这里的场力将带电流体进一步拉成细纤维。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/36b2350ed50e928fa4c79fb4d86a2195.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p011.b01",
+          "zh": "聚合物流体带电后在电场中形成细射流。沿程的拉伸、流体固化和到达收集器的方式共同决定纤维形状与排列。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d90e8e3e6b84fec036f30cc67838b7bd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p012.b01",
+          "zh": "胶原、壳聚糖或丝素的例子说明材料选择与仿生目的相连。读图应区分纤维直径、网孔尺寸和最终细胞接触环境。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/01ee2585cadaf51f20d05122f5efbc9b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p013.b01",
+          "zh": "双喷头可按时序分别铺不同纤维，形成分层；也可同时铺放，形成混合纤维网。观察两股纤维在图里在哪里汇合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5758954436b8b790cb1a6b41169dc9c2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p014.b01",
+          "zh": "收集器形状和运动改变纤维沉积路径。旋转可增加一个方向的取向，成对电极等几何让电场和收集位置出现方向偏好。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/de91f168177ba5030327af44c5cd2d48.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p015.b01",
+          "zh": "自组装来自分子之间在局部环境中的相互作用。图中亲水和疏水部分的排列会影响分子更适合形成片、纤维或其他形态。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/27d43110c4b944eeda5379a06dcce4a7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p016.b01",
+          "zh": "纺丝与自组装结合时，图中区分整体纤维网和更小的自组装结构。纤维直径与孔尺寸都要在各自尺度上比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/abd59d0b1701e8d1d2a6449e0f953a44.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p017.b01",
+          "zh": "两亲性肽例说明支架可提供相应信号分子的结合位置。把纳米纤维的结构作用与结合位点的功能作用分开读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3059083dc20d23ceaa1d1d786b096b2a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p018.b01",
+          "zh": "激光制造把光能集中到表面。后续过程按温度是否达到熔化或汽化条件来区分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d102a97f9c838e009142624c0709afce.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p019.b01",
+          "zh": "钕掺杂钇铝石榴石激光的 1,064 nm=1.064 µm，二氧化碳激光的 10,600 nm=10.6 µm。连续激光关注持续功率，脉冲激光还区分单脉冲能量、峰值和平均功率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fd77c60168c2e9618b37c16d483f9ae3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p020.b01",
+          "zh": "表面吸收率是入射功率中被材料吸收的比例，乘功率得到吸收功率。读取曲线要留意材料、波长和表面状态一致。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7ea9dd28e5f3ab291cb9f487a2dc602d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p021.b01",
+          "zh": "实验示意依光源、聚焦、样品和测量顺序读。聚焦改变照射面积，因此即使总功率相同，功率密度也可能不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8aec2d76b6c8d84707f9686f50fcf04d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p022.b01",
+          "zh": "表面局部达到足够高温后可能汽化并移除材料。若目标是形成熔池或改变表面组织，只需要在相应区域达到另一过程的温度条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ea151b23e5349226e7e4c8152a316001.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p023.b01",
+          "zh": "瞬时源用总能量 Q，固定连续源用功率 q。空间式里的指数 −r²/(4αt) 要无量纲，因为 αt 是长度平方。r 变大时指数更负，相同时间下温升减小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e404c3e9fda8c3841626bc24b3730400.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p024.b01",
+          "zh": "激光刻蚀可改变表面几何与粗糙度，进而改变细胞的接触环境。读图要把具体加工状态和所测细胞响应配对。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d6a20527d954115f7d8f7da9cb4cef83.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p025.b01",
+          "zh": "移动热源模型把速度 v 加入空间温度分布。同一个材料点接近激光、被照及光斑离开时，温度随时间不同。比较时应确认 x 的符号是相对于移动方向定义的。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1eb274d9fccaae009821827b2589d047.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p026.b01",
+          "zh": "刻蚀半宽对应从中心线到刚好满足汽化条件的横向距离，全宽为 2R。课件的等效温升 T*=T_v−T₀+(L_f+L_v)/C_p。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L12.p026.b02",
+          "zh": "潜热用 J/kg，比热用 J/(kg·K)，相除得到 K。激光功率若需乘吸收系数，应使用相应的吸收功率与温升条件代入。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1f3f54ffeac340d20c3e2d41a889b5c7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p027.b01",
+          "zh": "穿透速度模型按面积上的能量输入除每体积所需的升温及相变能。功率密度用 W/m²，分母用 J/m³，相除得到 m/s。若以入射功率密度为起点，需按题意乘吸收率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/866c4db69bb341cbafa29cc2c5e57c14.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p028.b01",
+          "zh": "选择性激光烧结使粉床中指定区域的颗粒连接。铺一层粉、扫描本层区域、追加下一层，再形成三维件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/14ae4420664980d637d41e83718f92d6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p029.b01",
+          "zh": "读图先找铺粉、扫描和零件平台高度变化。未被加工的粉末周围支撑复杂几何，成形后再从周围粉料中取出零件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3c89a4dc2ca516f160ab85c3ca9f6ff5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p030.b01",
+          "zh": "熔融或焊接半宽仍找达到阈值的边界。此页 T*=T_M−T₀+L_f/C_p，只计升至熔点和熔化潜热；上一刻蚀模型另计汽化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/31ee258cbd138410c07171877a90af4e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p031.b01",
+          "zh": "人工膝、髋臼杯和颅骨替代件对形状、配合与承载的要求不同。每个加工方法都应按部件实际功能评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L12.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/313d08370166527f571fc29e72f4a1f8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L12.p032.b01",
+          "zh": "汇总表把不同支架制程与应用对照。先看所能实现的材料与孔结构，再看目标应用是否需要这些特性。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

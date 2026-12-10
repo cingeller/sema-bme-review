@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN09",
+  "originalResourceId": "BME6145.LN09.original",
+  "legacyPage": "6145/逐句读原课/LN09.html",
+  "topicIds": [
+    "BME6145.genetic"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN09.p001",
+      "physicalPage": 1,
+      "printedPage": "p.0",
+      "figurePaths": [
+        "images/b7e97e1259115478b9d8d713d8a343de.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p001.b01",
+          "zh": "这一讲把遗传算法用到排程、特征选择、决策支持和信号处理。主要计算是把候选编码成向量，逐项算目标和检查约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/7911477a2931a222e8e3c007f3f3af55.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p002.b01",
+          "zh": "计算智能的方法可按照适应的对象比较。在遗传算法里，改变的是每一代候选解的分布。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p003",
+      "physicalPage": 3,
+      "printedPage": "p.2",
+      "figurePaths": [
+        "images/74d8bee950665fb0edfad01035f24de4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p003.b01",
+          "zh": "第一章用各种应用说明编码、适应度和约束怎样对应同一个问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/56624753ead2e2509980959bea514f68.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p004.b01",
+          "zh": "遗传算法把每个候选称为一条染色体。用适应度选择，交叉重组两条候选，变异改变个别位置，最终按替换规则形成下一代。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/c46aacb77b53f9a9738b119c8bbae8e8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p005.b01",
+          "zh": "人员排班的编码须说明谁在哪班。检查资源覆盖与不可同时上两班等约束后，再比较公平性或成本。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/ff77d40779995a52c8b702f01d2ee37f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p006.b01",
+          "zh": "直接交叉可能产生不合法方案。可以采用保持约束的编码与操作，或在评分前修复和检查，且应报告处理方法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/f05916b78df9d763b0f22d5837ddcf28.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p007.b01",
+          "zh": "向量 (1,2,3,1,2) 表示五名患者分别去 1、2、3、1、2 号医生。三位医生分到 2、2、1 人，均不超三人。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN09.p007.b02",
+          "zh": "若要算等待时间还需知道各人的到达和所分配的时隙。相同分配向量可配成不同的时间顺序。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/15abf29ce653e619ffc8f4e50e715c9b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p008.b01",
+          "zh": "两段角度差分别为 30°、30°，平方和 1,800 deg²。变异后 (40,55,70) 的两段差分别为 15°，平方和 450 deg²。只最小化此项会偏向角度变化很小的轨迹，有规定终点时需把端点写进约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p009",
+      "physicalPage": 9,
+      "printedPage": "p.8",
+      "figurePaths": [
+        "images/9a21bf34d801316d80f48ca01c06141c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p009.b01",
+          "zh": "五位编码 (1,0,1,0,1) 选了 3 项。代 F=0.7(1−0.85)+0.3(3/5)=0.105+0.18=0.285。两项都是无量纲比例，降低误差或减少特征都可令 F 变小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p010",
+      "physicalPage": 10,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/d0fc6bfc71739e734603151898884209.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p010.b01",
+          "zh": "规则 1、3、4 触发，向量为 (1,0,1,1)。按权重逐位积的和等于 0.3+0+0.2+0.1=0.6，超过题设阈值 0.5。模型分类仍要与真实标签比较才能给适应度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p011",
+      "physicalPage": 11,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/8f370b30084d8cfcd3287ca0e8ad53b9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p011.b01",
+          "zh": "信噪比由 5 dB 到 15 dB，增益为 10 dB，题设 F=1/10=0.1。倒数适合对正增益比较，零或负增益需要另定处理方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p012",
+      "physicalPage": 12,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/d3e0f6485594e326a0e73ce09cdc2e24.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p012.b01",
+          "zh": "第二章重点是让遗传算法搜索分类器参数或特征。它提供候选选择，分类性能仍需使用标签验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p013",
+      "physicalPage": 13,
+      "printedPage": "p.12",
+      "figurePaths": [
+        "images/3be54707fb2cc97c4a4c59aac454072f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p013.b01",
+          "zh": "肿瘤分类图可按图像输入、特征选择、分类输出来读。优化所用的标注与测试所用的标注要分组。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p014",
+      "physicalPage": 14,
+      "printedPage": "p.13",
+      "figurePaths": [
+        "images/0e2bf0e166f1323baf3569e36f495031.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p014.b01",
+          "zh": "课件例从正电子发射断层图像选择类别区分特征。特征数量和分类成绩要在同一验证设定下比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p015",
+      "physicalPage": 15,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/d99aeee03439316bcb11ea37d7c96482.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p015.b01",
+          "zh": "患者分层例把若干属性列为输入。编码可代表阈值或特征，必须先给出课件所用的分类标签，再计算错误。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p016",
+      "physicalPage": 16,
+      "printedPage": "p.15",
+      "figurePaths": [
+        "images/b3a327553db9de0cada20b3caa52d876.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p016.b01",
+          "zh": "按该页明确规则，两项都严格低于 200 与 130 才判 0。患者 1 的 220 和 130 不满足，判 1；患者 3 的 170 和 120 都满足，判 0。原页另有 300、140 的泛写，不能和本题阈值混代。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p017",
+      "physicalPage": 17,
+      "printedPage": "p.16",
+      "figurePaths": [
+        "images/a8ef6cf2cdc60f3ac09cc1e52c584a46.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p017.b01",
+          "zh": "优化阈值必须使用已有的真实标签。若只知道模型给两个样本的预测类，不能因此称两个预测都正确，需再与标签比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p018",
+      "physicalPage": 18,
+      "printedPage": "p.17",
+      "figurePaths": [
+        "images/98a3d111afaca0ce493154b5bbb4b51e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p018.b01",
+          "zh": "选特征时可用二进制向量表示保留项。若特征选择和最终评分在同一测试组上重复进行，会把测试组信息带进模型。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p019",
+      "physicalPage": 19,
+      "printedPage": "p.18",
+      "figurePaths": [
+        "images/cdafb7158ee932820accbed53ed048b6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p019.b01",
+          "zh": "优化影像分类前先确定图像中哪些区域或统计量作为输入。遗传算法能搜索参数的组合，类别性能仍须在独立数据上检查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p020",
+      "physicalPage": 20,
+      "printedPage": "p.19",
+      "figurePaths": [
+        "images/25ac35570cc102b99873053cb11c8892.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p020.b01",
+          "zh": "这一章讲计算方法中的数据编码与特征筛选。后面的短字母串仅用来演示对齐计分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p021",
+      "physicalPage": 21,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/2d034bce3d9de3e0f2c6fcc52f63d565.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p021.b01",
+          "zh": "表格里每个样本对应一组特征。遗传算法候选可以表示要选哪些列，适应度要说明是否惩罚过多特征。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p022",
+      "physicalPage": 22,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/97c2383ba0426b9a6c9b7c8823f57c2f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p022.b01",
+          "zh": "数据进入算法前要统一表示。类别值编码、数值缩放和缺失值处理应依照同一规则，训练和验证分组要保留。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p023",
+      "physicalPage": 23,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/348a9981e4a60e2655a7f8db460b3ae5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p023.b01",
+          "zh": "特征选择把每个特征设为选或不选。每个候选都要先确定选中列，再用同一个评价方案给分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p024",
+      "physicalPage": 24,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/f9b4763eb3a32640a9114365cd65e60f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p024.b01",
+          "zh": "高维表达数据变量往往远多于样本。比较不同子集时，应看独立验证的误差与所用特征数量两项。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p025",
+      "physicalPage": 25,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/198441102a6b41ea9704b4fd4fa70918.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p025.b01",
+          "zh": "原题对齐给匹配 +2、错配 −1、缺口 −2。配对时逐列比较，某列含缺口只按该列缺口计分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p026",
+      "physicalPage": 26,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/f9bbd2adf1f5b17d75d5850f41f7616f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p026.b01",
+          "zh": "按图中 A=AGC-TGAC 和 B=AGCTAC-G，前三列匹配得 6，第 4、7 列是两个缺口得 −4，第 5、6、8 列是三个错配得 −3。该对齐的总分 6−4−3=−1。课件漏数了后三个错配。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p027",
+      "physicalPage": 27,
+      "printedPage": "p.26",
+      "figurePaths": [
+        "images/728b1ccd0fd844330a4bf34e8cd2954c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p027.b01",
+          "zh": "这一章优化决策支持系统的阈值、模型参数或规则。读应用页要区分算法给出的候选与决策流程怎样用它。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p028",
+      "physicalPage": 28,
+      "printedPage": "p.27",
+      "figurePaths": [
+        "images/7b7d1d6f2dfd64a6aa7bbe753924f705.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p028.b01",
+          "zh": "决策支持规则可以用权重组合。训练时使目标分数在已标注数据上得到改善，再看独立条件下能否保持表现。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p029",
+      "physicalPage": 29,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/6208dc2c3e6421d0fbcd1b9c8b2acd89.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p029.b01",
+          "zh": "将优化结果接入流程前，确定输入的格式、缺测处理、触发阈值和用户怎样查看来源。验证应包含整条流程。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p030",
+      "physicalPage": 30,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/3a5350f2cd84306de6d8029b79d75f62.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p030.b01",
+          "zh": "流程挑战涉及数据代表性、不同群体误差和行动责任。把这些因素放入评估，才能知道数据集成绩代表什么。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p031",
+      "physicalPage": 31,
+      "printedPage": "p.30",
+      "figurePaths": [
+        "images/ab4ee98d23b2a79f856b8dfe6e6f4faa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p031.b01",
+          "zh": "个性化方案可按个人信息改变候选可行域。比较时说明用了哪项条件、何种评价尺度以及如何衡量效果与代价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p032",
+      "physicalPage": 32,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/3629f505da6d0abc49825f6a2710ea37.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p032.b01",
+          "zh": "原式 f=−(0.6x₁+0.4x₂)+500x₁+300x₂。负号使相同成本时高效果有较低目标，预算约束另行判断。费用和效果分数的标度差会显著影响结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p033",
+      "physicalPage": 33,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/66fd486703afcf02a6c97113294c5d4e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p033.b01",
+          "zh": "预算 700 下 (1,1) 费用 800 不可行。其余 f(0,0)=0、f(1,0)=499.4、f(0,1)=299.6。按原式最小是 (0,0)；若题目要求至少选一项，最小是 (0,1)。说明为什么要把必要选择写进约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p034",
+      "physicalPage": 34,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/6480ea35a00c4592e1d02548e6642659.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p034.b01",
+          "zh": "本节将遗传算法用于滤波参数与成像处理。每条染色体是具体算法可用的一套设置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p035",
+      "physicalPage": 35,
+      "printedPage": "p.34",
+      "figurePaths": [
+        "images/3aa4d795819391f05a67423468277c2f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p035.b01",
+          "zh": "处理信号时，一个参数改变滤波强度或尺度。评分要包括目标特征的保持和噪声变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p036",
+      "physicalPage": 36,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/3b95f64ee848fbe29b8d00de9b94234b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p036.b01",
+          "zh": "参数候选编码后，必须用固定的信号、处理方法和评分标准比较。同一个目标函数值才有可比意义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p037",
+      "physicalPage": 37,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/0d8cb682729989e4306619c3804b0b7b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p037.b01",
+          "zh": "心电去噪以滤波通带和目标形态保留为核心。降低噪声同时可能滤掉信号，因此应将前后波形和信噪比一起对照。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p038",
+      "physicalPage": 38,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/8ca173a51e8d3d3c90e07db0178e8e75.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p038.b01",
+          "zh": "实际信号在不同设备、活动条件下会变。优化得出的参数要在未用于搜索的记录上验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p039",
+      "physicalPage": 39,
+      "printedPage": "p.38",
+      "figurePaths": [
+        "images/6bc3523ad8e1a822658995ab3def3425.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p039.b01",
+          "zh": "成像例中遗传算法可搜索分割或增强参数。要把视觉变清晰、噪声变低与分割区域吻合度分别评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p040",
+      "physicalPage": 40,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/d8849f15b06aa5cf228ff252c91e3508.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p040.b01",
+          "zh": "最后一章讨论混合方法、适应和部署。阅读时问它更改了求解算法的哪一步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p041",
+      "physicalPage": 41,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/117d37d9959d93482b47d8881ac1df60.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p041.b01",
+          "zh": "改进选择、更新与变异通常是为了保持早期搜索范围或改善后期细化程度。可在同一迭代预算下比较效果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p042",
+      "physicalPage": 42,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/43f329d5dd01218270e3647443422a6a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p042.b01",
+          "zh": "混合方法可由遗传算法找新区域，再用局部搜索改善某些候选。检查哪些个体保留、哪些改写，以及如何控制总计算量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p043",
+      "physicalPage": 43,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/d45aec3753f65f4319f01db47d39b73c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p043.b01",
+          "zh": "个性化案例若有不同的个体限制，需调整约束或目标，再解释候选变化。输入不同与权重不同造成的差异应区分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p044",
+      "physicalPage": 44,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/c9b1cadb007328689d2d4624f80060d4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p044.b01",
+          "zh": "大量样本使每次评分更昂贵。并行评价多条染色体可降低等待时间，但同一评分的定义应一致。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p045",
+      "physicalPage": 45,
+      "printedPage": "p.50",
+      "figurePaths": [
+        "images/d3bb3924b5178455768f0aa76dadb0d3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p045.b01",
+          "zh": "伦理与监管页强调可追踪的候选评分和数据使用。评估立场由预期用途及对应证据范围决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p046",
+      "physicalPage": 46,
+      "printedPage": "p.51",
+      "figurePaths": [
+        "images/b5ee615183ab50fd4cab9e267da7e860.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p046.b01",
+          "zh": "实时自适应需控制计算延迟并记录参数变化。持续改变设置时应验证变化仍落在允许范围内。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p047",
+      "physicalPage": 47,
+      "printedPage": "p.52",
+      "figurePaths": [
+        "images/3809440184646f3644f81c08954a3725.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p047.b01",
+          "zh": "提高采用率的障碍包括数据分布变化、验证成本与现有系统的接口。算法的优化结果应有对应的使用证据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p048",
+      "physicalPage": 48,
+      "printedPage": "p.53",
+      "figurePaths": [
+        "images/3a6c17aab27a77ecc9f049c0882cc677.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p048.b01",
+          "zh": "展望可沿输入、优化目标、约束和评价读。这样才能判断不同案例是否真正使用同一方法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p049",
+      "physicalPage": 49,
+      "printedPage": "p.54",
+      "figurePaths": [
+        "images/bf950e8052eb853537f6bd0f5f1009b0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p049.b01",
+          "zh": "药物发现页用遗传算法说明在候选众多时可依据事先定义的分数搜索。模型分数用于比较候选，实际效果还需要独立验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p050",
+      "physicalPage": 50,
+      "printedPage": "p.61",
+      "figurePaths": [
+        "images/4fc5003bd4c58def01534bc7233042b2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p050.b01",
+          "zh": "这页列讲者姓名、任教信息及课程联系邮箱。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN09.p051",
+      "physicalPage": 51,
+      "printedPage": "p.62",
+      "figurePaths": [
+        "images/e9a0104a3b99fe9ebfa35c9b09e83ae3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN09.p051.b01",
+          "zh": "结束页，本讲主要算例集中在编码、代价评估、信噪比和约束。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

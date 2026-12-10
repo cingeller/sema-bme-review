@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L09I",
+  "originalResourceId": "BME6101.L09I.original",
+  "legacyPage": "BME6101_桌面离线学习/L09I.html",
+  "topicIds": [
+    "BME6101.imaging"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L09I.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7fbd54dd6a4309781e8e15f315b15e3f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p001.b01",
+          "zh": "傅里叶级数用一组固定频率的正弦、余弦表示周期信号。接下来先看怎么把波拼起来，再逆过来用积分找出每个波的系数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/25ec62a4221e7b7e3e62bda807fe94cc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p002.b01",
+          "zh": "若 f(t+T)=f(t)，意思是往后移 T，信号值按原样重复。最小正周期决定基频 f₀=1/T。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09I.p002.b02",
+          "zh": "若每 0.02 s 重复一次，则基频 50 Hz，第二、三谐波分别为 100 和 150 Hz。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f6217bb1de4ecae6738a604785bca999.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p003.b01",
+          "zh": "傅里叶的思路是把形状复杂的周期函数看成很多简单振动的叠加。每项的振幅告诉你该成分占多少；求一个系数，相当于检查信号里有多少与这个正弦或余弦对得上的成分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0a56feecd3d6bd1a20a2c677f679539c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p004.b01",
+          "zh": "按图从左到右读：a₀ 是整条波的平均高度；第 k 组是 aₖcos(kω₀t)+bₖsin(kω₀t)。同组两项频率一样，系数共同决定这一组的幅度与相位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b3a3d0bc9a7104bb57f04195732f89c9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p005.b01",
+          "zh": "把求和符号展开就是 k=1、2、3 逐项代入。ω₀=2π/T 为弧度每秒，普通基频为 1/T Hz。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09I.p005.b02",
+          "zh": "若 T=0.5 s，ω₀=4π rad/s，第三项的角频率是 12π rad/s；它对应 6 Hz。三角函数的乘积 kω₀t 是角度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/af166c5a69f93520b6671df1d0ce0700.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p006.b01",
+          "zh": "课件的方波用 4sin(x)/π、4sin(3x)/(3π)、4sin(5x)/(5π) 等奇次项拼出。x 在这一例是相位。第三项所在频率对应 n=5，其振幅是首项的 1/5。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/80736c5822fda469fb33f1ef35b1fb83.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p007.b01",
+          "zh": "图问为什么加高次项后会变得更像方波。低频项控制大轮廓，高频项能在很小的时间范围改变斜率，使边缘更陡。每次加的是整个新曲线的逐点值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/af197a87e60981a9179e94f35cb009bc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p008.b01",
+          "zh": "看图时固定一个横坐标，算各条参与叠加的曲线在该处的值，再把它们相加。比较平坦段上的波动和跳变区的斜率，可以看出新谐波分别修正了什么。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b1413a66fca8892819dc3b494f01e083.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p009.b01",
+          "zh": "谐波增多后，跳变附近可能出现超过目标高度的波纹。这个过冲集中在越来越窄的范围，是方波傅里叶截断的典型现象；比较图上同一跳变位置会更明显。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a83c074a81702ecf6b26c9b96d956fcb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p010.b01",
+          "zh": "理想方波的垂直跳变需要无限多项。保留有限项只能给出平滑近似。对这类跳变点，傅里叶级数的极限取跳变两侧水平的平均，例如从 −1 到 +1 时中点值为 0。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ab41f356d84f99d05f555e1665d05fa2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p011.b01",
+          "zh": "要求 a₀，对整条级数在一个完整周期积分。常数的面积是 a₀T，其余项正负面积抵消。结果只留下平均高度，这是先不用算任何谐波系数就能得到的量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/df6896c105b7306ea210a4ae839b1ba0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p012.b01",
+          "zh": "整周期积分为零的前提是 n 是非零整数谐波次数。例如 ∫₀ᵀ sin(2πt/T)dt 的前半段正面积与后半段负面积抵消。若只积半周期，结果一般不能直接设为零。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/72fe919ed04adc06a25fc62451251015.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p013.b01",
+          "zh": "从 ∫₀ᵀ f(t)dt=a₀T 得 a₀=∫₀ᵀ f(t)dt/T，这就是「总带符号面积÷周期」。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09I.p013.b02",
+          "zh": "算例：某周期前 1 s 为 3，后 1 s 为 1，平均值是 (3×1+1×1)/2=2。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dcbf5fd0436d340a7a281bda03ce9324.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p014.b01",
+          "zh": "要求余弦的 aₘ，就把等式两边乘 cos(mω₀t) 再积一周期。这相当于把信号拿去和第 m 个余弦对照；其他频率以及同频正弦的内积为零。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7b60ed740cc21953b5bd21fc37587889.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p015.b01",
+          "zh": "正弦乘余弦可写为 2sin A cos B=sin(A+B)+sin(A−B)。两项在整周期积分都为零。即使 A、B 同频，差频项变成 sin(0)=0，交叉项仍然消失。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a93f762b27e41916db50eb1f90a28c2f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p016.b01",
+          "zh": "余弦乘余弦用 2cos A cos B=cos(A+B)+cos(A−B)。当频率不同，和、差两项都是非零整数次谐波，整周期面积为零。这是不同余弦互相正交的原因。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1470a599f86a38b63c05906dce77a05a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p017.b01",
+          "zh": "当 m=n，差频项成为 cos(0)=1。cos²(mω₀t)=[1+cos(2mω₀t)]/2，有一半是常数。因此整周期积分得到 T/2，不是零。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/973bef5296143db1abe43d2f670c6698.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p018.b01",
+          "zh": "将常数、不同频率项和正弦交叉项都划去，等式右边只剩 aₘ×T/2。左边保留的是实际信号与目标余弦相乘的面积。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/37387616b1549a5ad2a7ab66018ab6c2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p019.b01",
+          "zh": "最后除以 T/2，即乘 2/T，得到 aₘ=(2/T)∫₀ᵀ f(t)cos(mω₀t)dt。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09I.p019.b02",
+          "zh": "验算：若 f(t)=3cos(2ω₀t)，取 m=2 得 (2/T)×3T/2=3；取其他 m 得 0。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/35462c0c31670388c639d6729bdaf345.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p020.b01",
+          "zh": "要求正弦系数 bₘ，改成整式乘 sin(mω₀t)。推导结构与余弦相同，但最后留下的是同频正弦的平方项。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a5c7ee0cc8357a6d8e235fda2db21866.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p021.b01",
+          "zh": "两个正弦相乘满足 2sin A sin B=cos(A−B)−cos(A+B)。当频率不同时，左右两个余弦积分消失；同频时，差频变成常数 1。不要把减号用反。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e44b2197012392c2f912ca3fce732227.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p022.b01",
+          "zh": "sin²(mω₀t)=[1−cos(2mω₀t)]/2，所以整周期积分也是 T/2。除以这个平方积分正是 bₘ 前面出现 2/T 的原因。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d660964d2bcc04cfd4db8d5067b0b477.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p023.b01",
+          "zh": "把被乘后的原级数逐项读过去：常数乘正弦积分为零，余弦乘正弦积分为零，不同次数的正弦相乘也为零，最后只剩 bₘT/2。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/39ef0377ed5b06cabea204350c0d0712.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p024.b01",
+          "zh": "由此得 bₘ=(2/T)∫₀ᵀ f(t)sin(mω₀t)dt。若信号是 −2sin(3ω₀t)，第三个正弦匹配项积分是 −2T/2，乘 2/T 后回到 −2。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b3ad5dd82b70efbf50a6b1f552ac2c6e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p025.b01",
+          "zh": "本页把公式收在一起。用课件约定 f=a₀+∑(aₖcos+bₖsin)，a₀ 取 1/T 的平均，aₖ 和 bₖ 前面取 2/T。遇到另一本教材写 a₀/2 时，它的 a₀ 定义会相差一倍。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09I.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/97f39f7e645fe2a0560cfca560377d48.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09I.p026.b01",
+          "zh": "把积分限选成 −T/2 到 T/2，可以让正负横轴的面积互相配对。偶函数乘正弦是奇函数，因此 bₖ=0；奇函数乘余弦是奇函数，因此 a₀=aₖ=0。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09I.p026.b02",
+          "zh": "如果图采用另一时间原点，应先检查以该原点看，函数是否真有相应对称性。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

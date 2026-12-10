@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6123",
+  "lectureId": "BME6123.L07",
+  "originalResourceId": "BME6123.L07.original",
+  "legacyPage": "BME6123_在家逐页精读/L07.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6123.L07.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1ec8e592a2b1bad519a37ad998bddb37.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/262a5b79be9607830f42a1d514120fae.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8f41db25788d54a77966931b86b17726.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b71b088001bcb330c7f49e90a6ee98a3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0485c93a685dc0f75ac56b125bf6fdfc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b1c10f518802d149c4169959859f84de.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5dcf02eaea8341441f1d1cb8cf6c276d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b596771de379f4a10c15656fbc377128.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cc975d56adb7f9ec7901bec35213c9fd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e26ba3a69f3fdb37cb8eeb43bf34d4ba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ea972b0988a746e02cbbdef0e2ed41ed.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ee94660186a7744589b0d4d2e8fc3729.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/084592c3c1996a379e03e271739fd91b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7f8a6bd5931025140fd612e61de67612.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/857cc6a3640d5ee7beee94735ca98099.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1938791684551a796804c54065e025ad.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4c666960f5151b871fb5b695dbf0446d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e33a945a5fb6cef7ecfd1c9787cfcca6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/47fb925d6abecfee50fba66a8467b4a5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8e43201a25938ea9cc53fbe93b95b4a0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/943a5471704b6718723c0ebd7c35d225.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dd588751dfb657a9fef4e0b46fa52718.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2b5dc42d5fa8e0de621d6cd28dd20151.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b5538f76133167d21b100b6e00324be1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d40878fc88bcedd9fe35de8c6ea450e2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4f3f621f61cc67419e95b7e5ebfa1ca3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3f26be42517ac568de3900cb647ac1a2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8ed9037eb10e9eeea4cad35b399bbc7e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/70307505e5e7e522a445be12668884b6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/98e9a0bc15b8c78143e3c6f3e4f679cf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9a91cba53294f0a70f31bbe0eb2df6da.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8e07ebd09ec680e0b7c5cda3ea9975a4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/676be567febc7cc82a8c89ca3e2f9f02.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/77dcc8d813e85b97abe480d3994e1f38.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c598e63f4850c011a4120db1b0cdfc76.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/927b1bd12a82a5ca8908a749e0691210.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9c86f8b9fcdb812597da87ff3beaff9b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/776b31606e4ffade457a27943a92d2ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    },
+    {
+      "id": "BME6123.L07.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4e89a74101352e159b8452840ee2c269.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": []
+    }
+  ]
+}

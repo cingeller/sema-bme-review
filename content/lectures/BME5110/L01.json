@@ -1,0 +1,980 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L01",
+  "originalResourceId": "BME5110.L01.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L01.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L01.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8ef821c3d81e7b513ee414c9d14a1546.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p001.b01",
+          "zh": "这份导论用产品、组织工程和诊疗流程来说明生物医学工程的工作。读具体例子时可从三个问题入手，需求来自哪里、用什么原理实现、怎样用证据验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fbb7108c9a93d4f483f6d6fa2e6e7ddc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p002.b01",
+          "zh": "课程表从生物医学工程导论进入心血管、肾脏等系统和测量方法。专题常先讲身体变量的含义，再讲如何从仪器信号估计它。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9805fb01d85f7384abd7fddcc00f4aee.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p003.b01",
+          "zh": "地球气辉图用来引出科学与工程的侧重点。研究气辉为何出现在某一高度是理解现象，设计可探测该高度气辉的仪器需要将科学知识转成可测的方案。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8cecd1bed24dd40f2396ce747a72cbba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p004.b01",
+          "zh": "骨骼支撑并形成运动杠杆，骨骼肌施力，心脏推动血液循环。右侧各个比喻对应不同系统的功能，系统靠物质和信号交换共同维持人体活动。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/178833be4c811aced53ed0345235831b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p005.b01",
+          "zh": "感染、损伤和先天异常可能都使身体功能改变，原因却不同。写到工程需求时要说明需要识别致病原因、监测功能变化还是补偿失去的功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/32ac2b233080604ecf5e299340b5ccf9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p006.b01",
+          "zh": "生物医学工程把工程设计用于改善健康。落实到器械时，要明确对象、需要解决的问题、设计限制以及衡量效果的指标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5a4db92610a3682d70f3996048af7cd3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p007.b01",
+          "zh": "跨学科图把工程、生命科学与医学连接起来。以生理测量为例，医学定义有用的变量，工程提供传感与数据处理，生命科学解释信号和组织功能之间的关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c420b3db5c18432200244facd6a38dcc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p008.b01",
+          "zh": "生物信息学处理生物数据，生物力学研究受力和运动。比较各方向时，看其处理的对象、采用的方法以及输出解决的具体问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c74b2e89987b148ad6271ae64990cd89.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p009.b01",
+          "zh": "诊断回答当前是什么问题，预后预测之后可能怎样发展，治疗试图改变病程或缓解症状。同一种传感器可提供诊断线索，也可用于随访，但是两种使用情境关注的指标不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/52000106a19845b41b72620e7bf74f69.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p010.b01",
+          "zh": "埃及假趾例体现较早的功能替代。读图可问它能否承受载荷、是否便于附着、形状是否适合穿戴，这些问题与现代假体设计仍有关。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/de200f5212a0df6cb38aa7ef1f4f9e84.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p011.b01",
+          "zh": "生物力学偏重受力，生物材料和组织工程偏重与组织的相互作用，器械偏重功能实现，影像和信号处理偏重获取与解释生理信息。一件产品可以同时涉及几项。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e157d86a8c08849481f6081c629542ff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p012.b01",
+          "zh": "生物力学用力、力矩、变形和运动描述生物结构。以骨科设计为例，同样的力施在更长的力臂上会产生更大力矩，(M=F d) 中 (d) 取垂直力臂。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1956bb5f86ca8e36fe5e42ec29f1e0e0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p013.b01",
+          "zh": "人工器官替代某些功能，伤口材料帮助保护或修复组织，支架提供细胞附着或组织生长的结构。材料评价要对应各自任务，例如机械支撑能力与组织接触表现。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ee45ce2936b89368deab639432f73cb1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p014.b01",
+          "zh": "仪器、植入物、配套软件等都可构成医疗器械。图中类别比较主要依据预期用途，证据则要覆盖安全与功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/aa675355ed339ffc90cec9062fc98140.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p015.b01",
+          "zh": "采集把身体特征变为信号，处理提高可读性或重建图像，可视化把结果交给使用者。结构成像主要看形态，功能成像主要看组织活动或生理量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/725266568da40013ed46e788234fe105.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p016.b01",
+          "zh": "本页的尺度是分子到细胞。内分泌和细胞信号属于调控机制，细胞培养属于研究或评价功能的手段，二者分别回答“怎样调节”和“怎样观察”。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5b516cde873b317be97f746289c8ea28.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p017.b01",
+          "zh": "神经工程研究神经系统如何编码与传递信息，同时使用仪器记录、分析或刺激。理解案例时区分测量神经活动与主动改变神经活动。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/243c8fafc08d23195ac200745681054c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p018.b01",
+          "zh": "原页列举器械的多种形态。理解其监管语境要先明确预期目的和使用方式，再看哪些设计及证据与该目的有关。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/07eea33737563021ff70b7a9cd3b523c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p019.b01",
+          "zh": "工程流程先界定问题，再列资金、尺寸或安全等限制，然后生成与比较方案，最后用测试判断满足程度。定义问题过宽会使后续缺少可以核验的目标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4541683bafaa2cfaa4b4e23ed4a3473d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p020.b01",
+          "zh": "客户需求描述期望，设计约束限制实现方式，备选解法是可比较的设计。把三者分开，才能用统一的标准比较几套方案。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b4d3e0142b3d356e6e94bc18abbdfcfe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p021.b01",
+          "zh": "建筑、设计、工程和科学各提供不同角度。跨团队沟通时要先确定相同的使用情境与目标，然后确认各部分交付怎样连接。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/91d048d15a5b182bea59c46a5de70ac1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p022.b01",
+          "zh": "用户需求转成产品要求后，还要明确供应链能提供哪些组件和工艺。供应商的可用选择会影响方案，但设计仍应围绕已确定的需要。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/70e5696e68ccea9bca4e4b54769dee7e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p023.b01",
+          "zh": "器械开发图把设计、质量与法规工作放在同一流程。工程人员解释怎样实现功能，质量环节追踪风险与记录，监管资料汇集需要的证据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5eb88538a4fb1303b744ca7bc527da14.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p024.b01",
+          "zh": "研究用于验证概念，设计输入批准后进入正式设计控制。后续变动要沿着设计输入、输出、验证记录追踪，以知道哪项要求受到影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/da0889db109d62758dda76c6f363790e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p025.b01",
+          "zh": "表格从调查、开发、验证和确认走向上市后。每行的交付物要看对应阶段及责任人，完整记录有助于定位证据何时产生。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fd4eaff8a7a2d602c895b18b7db39af5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p026.b01",
+          "zh": "将“容易拿取”这样的需求写成可测指标时，可以指定握持条件、使用人群和能够完成任务的判定标准。产品规格是这一步产生的测试依据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bfe9e91ad9a6e7eff40a93fbd6ba2439.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p027.b01",
+          "zh": "设计输入应包含预期用途、使用者、环境、功能与约束。每条尽量写成在给定条件下可判定是否满足的陈述。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e0aa2338b08c1d7d9175546112911896.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p028.b01",
+          "zh": "优先矩阵把目标分为固定项、可接受变动项等。做取舍前先明确哪项必须守住，哪项可以在范围内调整。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fe85e2ac6ef25b991db86a59d298a649.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p029.b01",
+          "zh": "设计验证回答产品是否满足规定的设计要求，设计确认回答产品是否适合预期用户和实际用途。用台架证明测量误差达标属于验证，用目标用户的场景试验检查设备是否适用属于确认。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3019f604501af22dbde97765eb84582c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p030.b01",
+          "zh": "要求、测试条件、结果和判定需要一一对应。看到某项结果合格时，应能沿追踪记录找出它支持哪条设计输入。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/db8560b46f306fa84a4c0b4222a1b7c3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p031.b01",
+          "zh": "监护系统的性能例要逐列找测量参数、单位、量程和允许误差。误差既可能用绝对量表示，也可能以百分比表示，核对时要采用规格中的写法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7e8aefceb11bc7a9567764c5fa82ae0e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p032.b01",
+          "zh": "焦点尺寸写作 0.1/0.3 mm 是两档原题条件。验证要分别说明怎么测、在哪档测、如何判断符合规格。分辨率属于另外的性能，需要独立测量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f71f563e7779a86be6879dfcf2b54c3c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p033.b01",
+          "zh": "除颤器提供受控电刺激，监测设备获取并显示信号，注射泵按设定输送。看同一张图时分别指出各产品的输入、工作输出和主要失效风险。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a641331ef0e5515fd5e4b7f559357b2b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p034.b01",
+          "zh": "假肢例把人的动作意图变为机械活动。分析可从采集信号、控制器识别、驱动件输出和使用者反馈四步走。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3512f3457eda10dd80af2b3418258691.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p035.b01",
+          "zh": "手术机器人执行或辅助动作，医学成像生成关于人体的图像。两者结合时要建立图像坐标和器械动作坐标之间的关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5be423a264374c6fcf364443eec2850b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p036.b01",
+          "zh": "细胞尺度的工程例显示研究对象可细到遗传信息与蛋白表达，另一类例子研究热作用和生物组织响应。读图先分辨输入属于材料、能量还是信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6579a27558eb35c1b08044fe47bc6eec.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p037.b01",
+          "zh": "这页将免疫细胞与肿瘤治疗的概念联系起来。图分别强调利用细胞到达目标区域，以及让免疫细胞识别肿瘤相关标志。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/731408a7806fc6973e9243087c421f7e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p038.b01",
+          "zh": "虚拟现实可模拟操作场景，增强现实可把信息叠加在实际视野。若用于呈现位置，必须理解叠加信息和真实位置对齐的意义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3d336c7c5744a2848676778cc7aea395.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p039.b01",
+          "zh": "寿命图展示人群统计随年代改变。读纵轴的群体统计量和横轴年代，可以描述趋势，归因还需看同时期的卫生、医疗和社会变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b768a4a9fa8b4f471f11830e5c830310.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p040.b01",
+          "zh": "相同基因背景的双胞胎移植用来引出组织相容性。抗原越相似，受者免疫系统因供体差异引发某些排斥反应的机会通常越小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/10c0e5542a5d0cb1b1c0a125d023c9ec.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p041.b01",
+          "zh": "异种移植指来源不同物种的细胞、组织或器官移植。比较这类例子时要理解物种差异带来的免疫识别和生理功能配合问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/39c2adc322c06450b6fd50b11f007659.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p042.b01",
+          "zh": "器官打印图把细胞与三维结构联系起来。打印形状后仍要评价细胞功能、组织结构及能否满足供氧和物质运输需求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c171a1bbd9cd4c1253e12af0fa23cf1e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p043.b01",
+          "zh": "微型机器人案例要分辨能量来自何处、怎样运动及在目标处执行什么动作。装置越小，驱动与观察方式越需要和尺度匹配。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0c110386f970eb57ebc23535c90ede3e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p044.b01",
+          "zh": "诊断机器人与手术机器人面向不同任务。前者的输出可以是检查数据，后者的输出是受控机械动作，每类都要按所承担的任务评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1f38c9aa3479abfa3722ed823175a68d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p045.b01",
+          "zh": "个体化医疗根据人与人的差异选择模型或干预方案。理解图时要指出哪些个体信息进入决策，以及输出如何随这些信息变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8f2f540a9af6bc138a272dc32ca94f94.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p046.b01",
+          "zh": "脑机接口把脑信号变为可用指令。先采集脑活动，再用解码算法识别信号特征，最后控制外部设备或给出反馈。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/32f1e9c9f010df9bd3f85608fcb67f0d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p047.b01",
+          "zh": "临床人工智能例里，模型把一组输入映射为预测或辅助判断。是否有帮助要看实际用途、数据适用范围以及预测如何被验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/393404651943e2939049ea437c8dd22b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p048.b01",
+          "zh": "成簇规律间隔短回文重复序列是 CRISPR 名称的含义。阅读上应分清它在细菌中的自然背景和课件介绍的基因编辑概念。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a9d998b4835395d64e4dbc63b9d3f87d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p049.b01",
+          "zh": "该页从基因编辑示例走向植入式神经接口的讨论。前者面向生物分子信息，后者使用器械测量神经电活动与外部设备通信。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0b2ddb80a7e8faa2deb2c2f2d2a6cf32.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p050.b01",
+          "zh": "植入系统与手术机器人承担不同工作。植入物用于采集信号等任务，机器人与植入过程有关，图中的动物演示反映的是特定条件下的案例。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L01.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bde9f2d036cf61dacd16c06df0c98e5d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L01.p051.b01",
+          "zh": "开放问题要求评价脑机接口是否具有突破性。可把评价落到可比较的功能、长期可靠性与使用风险，再说明图中演示能支持哪些结论。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1145 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN08",
+  "originalResourceId": "BME6145.LN08.original",
+  "legacyPage": "6145/逐句读原课/LN08.html",
+  "topicIds": [
+    "BME6145.genetic"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN08.p001",
+      "physicalPage": 1,
+      "printedPage": "p.0",
+      "figurePaths": [
+        "images/14b59b650f23e42635c82f097d7d9cd9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p001.b01",
+          "zh": "这一讲用遗传算法从一批候选里逐代找更好的解。后面每个例子可以按「怎样表示方案、怎么算好坏、怎样生出新方案」三步读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/a92a8bd4e2c3949f460f4fced86ab1a9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p002.b01",
+          "zh": "遗传算法属于优化方法。它通过保留较好候选的部分特征并改变组合来搜索，和神经网络的层、权重训练是两种概念。也可以用它来选择模型参数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p003",
+      "physicalPage": 3,
+      "printedPage": "p.2",
+      "figurePaths": [
+        "images/b477838a18797fa36a42404b932c4306.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p003.b01",
+          "zh": "先认种群、染色体和基因三个尺度。种群是所有候选的集合，一个染色体是一个完整候选，基因是其中一个可改变的部分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/585d91559e370732964e018311958101.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p004.b01",
+          "zh": "演化计算借用选择与变异来构造算法。读图中的每一代时，区分种群从哪里来、谁有机会作为父代、子代怎样产生和替换。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/7bb213bd495c88bdab7d8e9332ec30f8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p005.b01",
+          "zh": "遗传算法先评估每个候选，再按选定规则产生父代。交叉混合父代信息，变异偶尔改变部分值。循环后返回找到的最好候选。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/0609efeee090746003564b332ec3cbde.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p006.b01",
+          "zh": "生物比喻用于帮助记住过程：适应度决定被选的机会，交叉让子代带有两个候选的片段，变异给种群加入变化。适应度在工程题中是人为定义的数值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/11bbaea782e28c95c2f50ea88632e590.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p007.b01",
+          "zh": "流程的入口是初始化，评价后沿选择、交叉、变异、替换走一圈。按题目给的代数或收敛条件重复。每轮都可另记一份全程最好解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/7259567d55498edc42facac39d548a61.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p008.b01",
+          "zh": "图上多步骤容易混。选择只决定哪些原方案有机会繁殖；交叉用两方案混合；变异改某个方案的某个位置。练习时分别写出每一步的输入输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p009",
+      "physicalPage": 9,
+      "printedPage": "p.8",
+      "figurePaths": [
+        "images/96bb659c31991c2136f009d2fe5d31c5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p009.b01",
+          "zh": "原例在 0–10 随机取 1.2、3.4、5.6、7.8，平方得 1.44、11.56、31.36、60.84，总适应度 105.20。各自除以总和得约 0.014、0.110、0.298、0.578。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN08.p009.b02",
+          "zh": "若抽到 0.30，累计分界约 0.014、0.124、0.422、1，所以选第三个 5.6。这里选择看概率，最高分候选抽到的机会大。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p010",
+      "physicalPage": 10,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/ae9e7ffbd370e83209fe8984b6031e27.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p010.b01",
+          "zh": "这一页的目标是区分交叉和变异。若按简单位串规则，把 5.6 与 7.8 在小数点切开并交换尾部，会得到 5.8、7.6。原页列出的 6.6、7.8 并不能仅靠这一次交换推出。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN08.p010.b02",
+          "zh": "一旦给定子代，再改变其中一个数字才叫变异。实际题应按题设明写的位串或实数重组规则计算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p011",
+      "physicalPage": 11,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/13c91daac7c3506d074644ec52de99a9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p011.b01",
+          "zh": "动态种群是指每一代个体组成会变。较好个体更可能保留后代，变异让某些新特征重新出现。若多代变得一模一样且成本仍不理想，通常需要检查种群多样性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p012",
+      "physicalPage": 12,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/74d506abb3fa27e4b53eb761b6018709.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p012.b01",
+          "zh": "染色体是候选解的数据表示。比如机器的速度与进给量可表示成二元组；一个基因对应其中一个变量。基因如何编码决定交叉与变异该怎样执行。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p013",
+      "physicalPage": 13,
+      "printedPage": "p.12",
+      "figurePaths": [
+        "images/c39039c4fcb86297525ae88f8412c91e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p013.b01",
+          "zh": "可用二进制、实数向量或排列编码。二进制适合开关选择，实数适合连续参数，排列适合任务或路线顺序。排列中每项通常必须出现一次，因此不能照搬任意位串交换。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p014",
+      "physicalPage": 14,
+      "printedPage": "p.13",
+      "figurePaths": [
+        "images/cf4f98e42ade7e518c3321dbb1e6db3b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p014.b01",
+          "zh": "本节开始分别讲种群初始化、适应度、选择、交叉、变异和停止。做计算题时先在草稿上写当前正在做的那一步，再检查其输入是什么。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p015",
+      "physicalPage": 15,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/adb17f46b204fa5ca6251fe43737c9c6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p015.b01",
+          "zh": "初始化可随机生成候选，也可混入已知可行解。生成后先用变量上下限或编码条件检查能否使用。一个可行初始点可作基线，多样候选则帮助探索多个区域。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p016",
+      "physicalPage": 16,
+      "printedPage": "p.15",
+      "figurePaths": [
+        "images/607e153afcbcbaa79aceb2d90eb6bdff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p016.b01",
+          "zh": "适应度函数给每个候选一个可排序的分数。常见选择步骤希望「数越大越有机会被选」，因此若原题是成本越小越好，可先按题设把成本变成非负权重。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p017",
+      "physicalPage": 17,
+      "printedPage": "p.16",
+      "figurePaths": [
+        "images/f76745f9240a7dec5b65e5bce8599e89.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p017.b01",
+          "zh": "设计生医适应度时先写要衡量的结果，再量化权衡。例如同时考虑评价误差与时间时，需要说清误差和时间各怎么算，怎样按尺度或权重合并。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p018",
+      "physicalPage": 18,
+      "printedPage": "p.17",
+      "figurePaths": [
+        "images/7e608599a673be2baf5c66634279be36.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p018.b01",
+          "zh": "初始种群过于相似，交叉能组合的新特征就少；种群覆盖范围宽，较容易发现不同区域。比较两种初始方案时保持后续操作和评估预算一致。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p019",
+      "physicalPage": 19,
+      "printedPage": "p.18",
+      "figurePaths": [
+        "images/a0369beb2fab4c4a556dfe257ba35196.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p019.b01",
+          "zh": "选择增加好方案的繁殖机会，同时通常允许部分较差方案参与。若每次只选择唯一最高分，可能过早丢掉有用的其他片段。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p020",
+      "physicalPage": 20,
+      "printedPage": "p.19",
+      "figurePaths": [
+        "images/543332aafe010d31632d0eddf61a509a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p020.b01",
+          "zh": "轮盘赌选择的每个区间长度与该个体的非负适应度成正比。先算总分，再用 pᵢ=fᵢ/∑f。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN08.p020.b02",
+          "zh": "补充算例：分数 2、3、5，概率 0.2、0.3、0.5，累计区间截至 0.2、0.5、1；抽到 0.42 就在第二段。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p021",
+      "physicalPage": 21,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/a810fa37997d2cf6be836a841c487cd2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p021.b01",
+          "zh": "锦标赛选择先抽一组候选，再挑这组里得分最好的。若抽到三个分数 4、7、5，且问题最大化，赢家为 7。它是抽样组内的比较，种群中其他没入选的人这轮不参与。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p022",
+      "physicalPage": 22,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/2ce65993d20d01c5d27c4e1ca7f5e696.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p022.b01",
+          "zh": "按适应度比例选择时可以把各 fᵢ 看成权重。权重不能直接用带负值的任意成本，最小化问题先按题意转换成「越好权重越大且非负」再归一化。总和须为正。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p023",
+      "physicalPage": 23,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/1c915224f7c9d6a69bbab99364993222.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p023.b01",
+          "zh": "交叉将来自父代的基因合到两个子代里。单点交叉先对齐两个表示，在同一位置断开，再交换两边的尾段。看题中的编码：位串、实数和排列的合法交换规则不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p024",
+      "physicalPage": 24,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/daee1aaed4e45867d1b60a78aa629e09.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p024.b01",
+          "zh": "变异是对一个子代或个体的部分值作小范围改变。例如把二进制某位翻转，或给实数加一个扰动。它帮助补回已有父代没有的组合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p025",
+      "physicalPage": 25,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/7a1a4350e31d2193b2a0b8f7a5115578.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p025.b01",
+          "zh": "变异要匹配编码：二进制翻位，排列交换位置，实数在给定范围内增减。每次更新后再查边界和约束；某个实数变成越界值时，按题中指定的处理规则。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p026",
+      "physicalPage": 26,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/06c5dccd6a9dae4786ad23c1c810f7d5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p026.b01",
+          "zh": "替换决定新旧候选怎样组成下一代。全部子代替换与保留最好的若干旧候选会有不同结果。精英保留可避免历史最佳在某一轮随机操作里消失。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p027",
+      "physicalPage": 27,
+      "printedPage": "p.26",
+      "figurePaths": [
+        "images/38678e556dcd94107e4bc7f37834b1e5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p027.b01",
+          "zh": "停止条件可用最大代数、达到目标适应度或多代不再改善。若给多项条件，先看是满足任何一项即停，还是必须条件同时成立。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p028",
+      "physicalPage": 28,
+      "printedPage": "p.27",
+      "figurePaths": [
+        "images/db1cc2f33444aa154cf4e66f08ec2ef7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p028.b01",
+          "zh": "下一节把前面的部件连成一轮。读时从原始个体列表开始，为每个个体算值，再跟踪交叉、变异后的新列表。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p029",
+      "physicalPage": 29,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/d9791146a26549b4fc9f487f85062f88.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p029.b01",
+          "zh": "算法核心是重复更新种群，而非一次就找到答案。可以在表中分别记当前种群最佳和历史最佳。若最新一代整体变差，历史栏仍保留之前发现的最好解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p030",
+      "physicalPage": 30,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/9578ded9ead6b899442d3f16ff8be4c4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p030.b01",
+          "zh": "初始种群的数量是同时保留的候选个数，染色体长度是每个候选需要多少个变量。两者分别类似一张表的行数和列数，做题不要混为同一个 N。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p031",
+      "physicalPage": 31,
+      "printedPage": "p.30",
+      "figurePaths": [
+        "images/5b5a806f7f20db664607228f5d869f43.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p031.b01",
+          "zh": "染色体表示完整解，基因是一个可定位的组成部分。例：在二进制特征选择 [1,0,1] 里，每一位表示一个特征是否启用，改变第二位会多选一个特征。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p032",
+      "physicalPage": 32,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/84d17a415d50a95498ab276c256e064b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p032.b01",
+          "zh": "适应度需要不同候选都用同一个评价标准和数据条件。若问题最小化，排序时越小越好；使用概率比例选择时则应按定义把优劣转换成合适权重。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p033",
+      "physicalPage": 33,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/92b3770a055312faeffb702a2b686895.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p033.b01",
+          "zh": "选父代时，轮盘赌用所有候选的概率，锦标赛用抽样小组内部比较。分别检查随机数落入哪个累计区间，或该组谁的分数最高。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p034",
+      "physicalPage": 34,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/07ac556d927869496606dc802759f6c1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p034.b01",
+          "zh": "单点交叉例：父代 10∣01 和 01∣10，切点在第二位后。保留各前缀、交换尾段，得 1010、0101。只要题没规定变异，这一步不额外翻位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p035",
+      "physicalPage": 35,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/67eac98a0d5dc55c9abafb66cb0cc15a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p035.b01",
+          "zh": "原页多点交叉可把 101010 和 111100 写为 10／10／10 与 11／11／00。标准交替片段若只交换中央两位，结果是 101110 和 111000；原页列的 101000 和 111110 对应交换末段。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN08.p035.b02",
+          "zh": "均匀交叉按每一位的选择标记取自哪位父代；算术交叉对实数用权重组合，例如 0.25×2+0.75×6=5。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p036",
+      "physicalPage": 36,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/d2c8e001d36e9b0b8de50c43dbda3e60.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p036.b01",
+          "zh": "排列交叉要保证每个任务只出现一次。先复制父代一段到子代，再从另一父代的指定位置开始按顺序填剩余空位，跳过已经复制的任务。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN08.p036.b02",
+          "zh": "验算子代时数标签的个数，并确认每个原标签刚好出现一次。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p037",
+      "physicalPage": 37,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/ee6536cde56e73806e44545f5d6a6088.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p037.b01",
+          "zh": "这页位串示意先把两个父代按切点对齐。从切点左边照搬该父代，从切点右边换用另一父代。最后将子代逐位与两个父代对照，便能看出变化来源。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p038",
+      "physicalPage": 38,
+      "printedPage": "p.38",
+      "figurePaths": [
+        "images/22f66c70e0e6c76bbf22445eec5d9c02.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p038.b01",
+          "zh": "课件虽然沿用交叉标题，正文示意的是变异。把某位从 0 翻成 1 就是一处变异，原串其他位置保持原值。它给种群提供新特征，降低因多样性不足而停滞的机会。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p039",
+      "physicalPage": 39,
+      "printedPage": "p.39",
+      "figurePaths": [
+        "images/500fa4f86658a1625bdcd7a150c90f31.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p039.b01",
+          "zh": "变异流程先决定是否执行或选择位置，再按编码改变其值。若变异非常频繁，先前选出来的好组合也容易被打散。题目给的是每个基因的概率时，要对每一位作自己的判断。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p040",
+      "physicalPage": 40,
+      "printedPage": "p.40",
+      "figurePaths": [
+        "images/648b75b289014d5b4e6f04fb71e76c0f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p040.b01",
+          "zh": "原例第 4 位从 1 变 0，得到 1,0,1,0,0,1,0,1。若题给逐位概率 pₘ，则对每位抽一个随机数，只有不超过 pₘ 的位置翻转。一次指定单点变异只会改题目给定的位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p041",
+      "physicalPage": 41,
+      "printedPage": "p.42",
+      "figurePaths": [
+        "images/5cae9dbf3c3e2d9645ec884b1d723fa2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p041.b01",
+          "zh": "原例交换变异把 (1,3,2,4) 中第二、三项互换得 (1,2,3,4)，排列依然合法；高斯变异给实数加一次抽到的扰动，如 2.3+0.4=2.7；边界变异把一个基因置于可行端点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p042",
+      "physicalPage": 42,
+      "printedPage": "p.43",
+      "figurePaths": [
+        "images/b4516d260f6fd6e05293605ac361d20e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p042.b01",
+          "zh": "替换环节要写明哪个旧个体移出，哪个新个体留下。比较替换前后的种群规模；若计划始终维持相同个体数，增加几个就应相应移除几个。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p043",
+      "physicalPage": 43,
+      "printedPage": "p.44",
+      "figurePaths": [
+        "images/782a673ccfd8b25d61cc99653438d632.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p043.b01",
+          "zh": "以最大代数停止方便控制计算量，以达到某适应度停止则代表达标。题设若给 100 代预算，即使还可能改善，也应在预算内返回已找到的最好解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p044",
+      "physicalPage": 44,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/c2db1a4b71e2b9e024c143cd8fcd4f5c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p044.b01",
+          "zh": "连续多代没有改善也可触发停止。要分清检查的是最优值、平均值还是变化比例。若题给连续五代不到某阈值，按指定口径逐代累计。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p045",
+      "physicalPage": 45,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/c1b510cf4216e7351094b16c34db8a38.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p045.b01",
+          "zh": "本章把公式与操作放入同一张工作流。原始适应度每代重新计算，除非某个个体原样保留且成本模型没有变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p046",
+      "physicalPage": 46,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/0d04c816b04065b5ecbcdf7d63a4724d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p046.b01",
+          "zh": "流程图的回箭头代表重新开始下一代。沿着箭头写出被更新的是种群；全程最优的适应度则独立保存，用来最终报告。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p047",
+      "physicalPage": 47,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/2474f7c5e9f695d8b40514bb33e96126.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p047.b01",
+          "zh": "课件列初始化、评估、选择、交叉、变异、替换和终止。每个名词用一个动作解释：初始化造候选，评估算分，选择定父代，交叉拼接，变异改值，替换更新种群，终止判断预算或目标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p048",
+      "physicalPage": 48,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/5e7ae41e90d57c0fff517af67ed3dce7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p048.b01",
+          "zh": "原题编码以 (x,y) 为一个染色体。按 f=−x²−y²+4x+6y 算，四个候选分别得 13、11.75、0、10.5，所以选前两名 (2,3)、(1.5,4)。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN08.p048.b02",
+          "zh": "可以用配方法独立核对：f=13−(x−2)²−(y−3)²，因此若范围含 (2,3)，它已是最大值 13。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p049",
+      "physicalPage": 49,
+      "printedPage": "p.50",
+      "figurePaths": [
+        "images/372603ed552c1f6283ce71836a299c2f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p049.b01",
+          "zh": "原题在第一个基因后交换片段，子代为 (2,4) 与 (1.5,3)。第一名子代第二个基因加 0.1，变为 (2,4.1)，得分 11.79；另一位得 12.75。二者都低于原最佳 13，所以若采用精英保留，旧最佳仍留在历史记录。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p050",
+      "physicalPage": 50,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/0afec3a284a16ca2c2c99c3a29771ab9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p050.b01",
+          "zh": "开始应用例。拿到题先在纸上写完整染色体的格式和评分方法，再按课件给定的父代和分割位置逐步列子代。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p051",
+      "physicalPage": 51,
+      "printedPage": "p.56",
+      "figurePaths": [
+        "images/25f21c116b5295e6b3af36941a240190.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p051.b01",
+          "zh": "对于给定应用，先检查编码后能否把子代重新译为一个有效方案。比如计划顺序用排列表示，那就要一一检查任务是否重复或遗漏，再算总成本。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p052",
+      "physicalPage": 52,
+      "printedPage": "p.57",
+      "figurePaths": [
+        "images/e351998987e431e51c7d3b596f3aa3a1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p052.b01",
+          "zh": "应用页列参数优化、模型超参数、排程、路线等。理解通用做法：为每项任务定义候选编码与适应度，然后选适合编码的重组方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p053",
+      "physicalPage": 53,
+      "printedPage": "p.61",
+      "figurePaths": [
+        "images/65aebe037adda791b6611dd0389e41ff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p053.b01",
+          "zh": "趋势部分回到算法的局限和应用选择。重点是知道这是一类需要检验表现和调参数的随机搜索方法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p054",
+      "physicalPage": 54,
+      "printedPage": "p.62",
+      "figurePaths": [
+        "images/035e827cfa06d4b50c5363cb7c3bb744.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p054.b01",
+          "zh": "发展方向可理解为把遗传算法与其他模型结合，或用并行计算同时评估多个个体。调参若对同一数据一直试探，需保留独立验证来判断是否真的泛化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p055",
+      "physicalPage": 55,
+      "printedPage": "p.63",
+      "figurePaths": [
+        "images/036069ae6a8bf98460698ac7358e1a73.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p055.b01",
+          "zh": "优点是能在同一轮比较多种候选、能处理多样编码，也可把复杂条件写进评分和可行性检查。解释时可用上一页真实优化案例说明哪一项优势用得上。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p056",
+      "physicalPage": 56,
+      "printedPage": "p.64",
+      "figurePaths": [
+        "images/4807d4dbde3a85659d20732b98412d7f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p056.b01",
+          "zh": "局限是评估开销，并受初始规模、交叉率、变异率等参数影响。多样性下降过快会让搜索过早集中；给定随机算法结果应说明预算和比较条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p057",
+      "physicalPage": 57,
+      "printedPage": "p.65",
+      "figurePaths": [
+        "images/eacf41a0680ce3b12e342175136efa22.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p057.b01",
+          "zh": "本页列课程联系信息。回看可手算内容时，PDF 9 是适应度概率，PDF 35–41 是交叉与变异，PDF 48–49 是完整一代例题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN08.p058",
+      "physicalPage": 58,
+      "printedPage": "p.66",
+      "figurePaths": [
+        "images/1d41af72b0ebbfb39733ec452587f3db.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN08.p058.b01",
+          "zh": "本页结束讲义。检验自己是否会做的方法是从给定的父代直接得到两个子代，并能按题设用适应度决定它们有没有资格留下。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

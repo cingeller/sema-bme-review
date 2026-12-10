@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6111",
+  "lectureId": "BME6111.N05",
+  "originalResourceId": "BME6111.N05.original",
+  "legacyPage": "BME6111_桌面离线学习/N05.html",
+  "topicIds": [
+    "BME6111.measurements"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6111.N05.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/99af94efc4ef50ce1723e4a92ef5d889.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p001.b01",
+          "zh": "本讲先看离子电流如何在电极界面转成仪器能读的电信号，再从头皮、皮层表面和脑内三个位置认识脑信号的记录。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c72c440c34685567fc4c3da219feed40.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p002.b01",
+          "zh": "电极连接体内以离子为载流子的电解质与外部由电子传导的电路。读图时把金属、电解质与皮肤分别画开，许多偏置和噪声来自它们的交界。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/401692dfd3f93a5423c7b6cda93042b6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p003.b01",
+          "zh": "金属接触电解质后，会在界面形成电荷分布与电位差，即半电池电位。单个电极从这个过程可带来一个较大的直流分量；两电极的界面不相同时，差值还会出现在输入上。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/397a36626c92b5e10c38453f4f097d72.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p004.b01",
+          "zh": "有电流经过界面时，电极电位可能偏离平衡值，称为极化。把偏离看作电流及界面性质的结果，测小生理信号时通常希望放大器输入抽取的电流很小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1beebd38ee5d52d8adde28d28636a69e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p005.b01",
+          "zh": "理想可极化界面像电容，电荷变化主要以界面储存为主；理想不可极化界面允许经过可逆反应转移电荷，电位变化较小。真实电极位于两种理想模型之间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2a288af503ddfff36b66296db48b4285.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p006.b01",
+          "zh": "银／氯化银电极通过可逆的银与氯化银反应维持相对稳定的电位，在生理记录中常用。看结构时记住靠电解质的氯化银层、其下的银，以及含氯离子的介质。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/318cefed576af7159a0ce8150053e077.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p007.b01",
+          "zh": "等效图把皮肤和电极界面的响应画成电压偏置、电阻、电容等元件。交流频率变时电容阻抗也变，所以看界面影响要带上频率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ccd3d00ba9a10979fee13ea9680036f9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p008.b01",
+          "zh": "运动会改变电极和电解质的相对位置、接触面积或界面电荷，导致记录基线移动。可从图上解释为何固定贴合可以减少伪差，而滤波只能处理部分已产生的变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0f8a8e3c9407579fb98a514ff3d3cbe1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p009.b01",
+          "zh": "脑电从头皮记录，皮层脑电从皮层表面记录，微电极可以采集局部场电位和尖峰。越靠近源，越可能观察到局部活动；不同方式也有不同接触和侵入条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bbec3697c331f7fface2274d8de0f736.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p010.b01",
+          "zh": "头皮脑电主要反映许多皮层神经元突触相关电流的同步叠加。一个单元的信号经过组织扩散后很小，许多相似方向、相近时间活动才容易在头皮读出来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7ad9d802172a5bdd04f402efa59f3830.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p011.b01",
+          "zh": "导电介质帮助改善电极与头皮的接触，银／氯化银用于稳定界面。通道始终测电位差，需要有测量电极与参考位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b86a242daa717907c23931e34875afb6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p012.b01",
+          "zh": "10–20 系统用头部基准点之间的相对距离布电极。头部大小变化后，按距离百分比仍能落到大体可比较的部位。10 与 20 指相邻标记之间的距离比例。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cee7c4735d510ce5995b5be1a66c0e8b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p013.b01",
+          "zh": "字母表示头部区域，奇数通常在左侧、偶数右侧、z 在中线。比如 F3 是左额区，F4 是右额区，Cz 在中央中线。按字母找区域，再按尾号找左右。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/835ae6080af8d97cd58c70bf7a59edca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p014.b01",
+          "zh": "按头部图先定位鼻根、枕部和耳侧基准，再找顶点与中线。缩写落在图上是放置位置，记录通道另需指定与谁作电位差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/daeb950205f5af163ce3d01c03bb7414.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p015.b01",
+          "zh": "10–10 和 10–5 系统在相同基准上把位置加得更密。它们提高空间采样密度，也意味着更多通道和接触点需要维持可靠阻抗。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fd04507423b204d72f4925e46e1738dd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p016.b01",
+          "zh": "双极记录让两片记录电极直接相减。例如 F3−C3 就按这个顺序作差。如果上一行引用了 C3，连续的双极通道还可用共同电极比较不同区域的波形方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c008dce3062704367bc9176662774514.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p017.b01",
+          "zh": "参考式记录将多个测量电极分别与同一参考作差。共享参考上的干扰可能在多个通道同步出现。做题先写出每个通道的两个输入，再判断看到的波来自哪一边。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5eeb0492d27e8fc2645eb98f2a417843.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p018.b01",
+          "zh": "原图用癫痫相关脑电举例。课堂阅读可比较事件前后，查看是否出现有时序的尖波、节律或波形变化，实际诊断需结合更完整的记录和专业判读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/243c5509f0f13cfa17ddfdd044810884.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p019.b01",
+          "zh": "脑电的空间与时间特性会随状态变化。比较状态时应固定参考方案，并把相同的时间长度或频带放在一起；盯一个瞬时峰不容易说明整段活动。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a566b4c018a96e536b98fb27405db4f7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p020.b01",
+          "zh": "睡眠阶段的脑电模式不同。课件区分非快速眼动睡眠与快速眼动睡眠，给出时长比例作说明；熟悉的读图做法是同时看节律频率、波幅和这一段位于全夜何处。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2627dfd23a74541d1c604685112ac003.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p021.b01",
+          "zh": "皮层脑电（ECoG）用放在皮层表面的阵列记录。它与头皮记录相比离源更近，组织隔离较少，能观察更局部的电活动，但电极在皮层附近意味着侵入性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fb44e0cd26390f4f788c282301d6e5f3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p022.b01",
+          "zh": "尖峰（spike）是短时、较高频的单元或多单元活动，局部场电位（LFP）较慢、反映范围较大。课件的多通道示意说明一套探针可以同步记录多个空间位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a62fa720b194a844e46a5b885db5672e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p023.b01",
+          "zh": "单电极在一处观察，微电极阵列在多处同步观察。对比时分清通道数、相邻电极间距和每个点记录到的局部空间范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N05.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/69137f4b7a0473655dba7ee5cf597165.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N05.p024.b01",
+          "zh": "高密度探针与柔性阵列的例子展示两种设计重点：一类通过很多位点提高采样密度，另一类通过材料和结构增加柔顺性。读文章图时把位点数量、构型与组织接触方式分别认清。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

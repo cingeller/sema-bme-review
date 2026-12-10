@@ -1,0 +1,1356 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L10",
+  "originalResourceId": "BME5110.L10.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L10.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L10.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/30e90dd609c72a0a56129a4c547b4c1d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p001.b01",
+          "zh": "本讲把医学图像的质量拆成可测的量。先学对比剂怎样改变物理信号，再用分辨率、对比和噪声评价图像，最后看硬件和软件分别在哪一步改善结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f886e5489b3fe282333947b05bd40761.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p002.b01",
+          "zh": "历史引语用来提醒技术应用可能超出最初想象。进入正文时，先区分仪器记录的原始数据与人最终看到的图像。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/646fb8512410e9904bcdcea596369033.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p003.b01",
+          "zh": "目录分四部分：改变组织之间信号差异的对比剂，描述图像的数学量，决定成像条件的系统硬件，以及处理和分析图像的软件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a50e86b45fc71f4e003101b1ff1c70b8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p004.b01",
+          "zh": "原图比较不同成像方式的发展。遇到缩写先问该技术测的是结构、分布还是功能，再检查原始信号由何种过程产生。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/21984c33228765b736d30ec856f48456.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p005.b01",
+          "zh": "技术先对接未满足的观察需求。解释案例时可写「原来不可区分的两个组织或过程是什么，这种成像又增加了哪一种可测对比」。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c6b723af91fa63e258949b04180b8a5d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p006.b01",
+          "zh": "开始对比剂。核心问题是同一仪器为何能在使用某种材料后，把原本近似的两个区域显示出差别。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/23958da201efbeaefc3c7a1410f256db.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p007.b01",
+          "zh": "对比剂改变某个区域的影像信号，帮助它和邻近结构区分。X 射线方式可通过改变衰减，MRI 可通过改变信号弛豫，超声微泡可增强回波。原理随成像方式而异。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7e691262011799e2764a3035a8ac724a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p008.b01",
+          "zh": "比较左、右两图前找箭头指同一个解剖位置，再确认哪张有对比剂。箭头周围与背景差异更明显就是本例希望得到的效果；明暗仍按该序列解释。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b5711906fdbf791e25cfe3ee0f0d1a90.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p009.b01",
+          "zh": "表里每一行先读材料适用的成像模式，再读它如何改变信号。含碘或钡的例子与 X 射线衰减相关，超声微泡主要靠回声，磁共振对比剂则改变弛豫。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c95070c355d64b71eac953f4add802a5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p010.b01",
+          "zh": "把 CT 例图的重点放在「加入材料后，哪部分衰减和邻区有较大差异」。绘制颜色或窗宽调整也会改变表观对比，因此比较使用相同的显示条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f60a2ee91c0471d9664e00dc5af0d800.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p011.b01",
+          "zh": "PET 例属于用示踪剂指示体内过程。探测器读到的是体内放射性示踪剂分布带来的信号。解读时要看具体示踪剂代表什么过程。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a72072c5f514fd47c58be1325aa54548.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p012.b01",
+          "zh": "本页讨论钆对比剂的安全背景。复习分开两个问题：它怎样改变成像信号，以及场景下为什么还要评价相容性与风险。原页所列风险是课程案例，不应用来单独判断个人能否用药。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/762e01596f42e37cf8c2dc59f3a7e514.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p013.b01",
+          "zh": "从用材料改善对比转到用数学描述图像质量。后面的点扩散函数看点拍得多宽，传递函数看条纹对比留下多少，信噪比与对比噪声比再把噪声考虑进去。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8d5b0430d5c365b0817c0bed7ed757ab.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p014.b01",
+          "zh": "质量保证包括定期用稳定的参考对象检查系统、记录偏差并发现性能漂移。题目若问怎么实现，可从测量指标、测试对象、测试条件和接受范围四部分描述。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bb65d169a2c444c5960d63a345f97f2b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p015.b01",
+          "zh": "原图提醒现实影像可能失焦、受噪声或出现伪影。将图像不理想具体描述成看不清细节、两区太接近、背景乱波动，或多出并非对象本身的结构。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1c131ae7674334b848534c0b9a503ff8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p016.b01",
+          "zh": "分辨率问能分多近的细节；对比问两个区域相差多少；噪声问同一均匀区的读数波动多大。可以有高对比但低分辨率的图，例如边界明显却很宽。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b9d3fa51ad779ef996fb41cc392c5714.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p017.b01",
+          "zh": "焦点有限大、探测器取样有限和运动都能让边缘变模糊。题目问原因时，先定位模糊发生在光源、物体运动、探测器还是重建过程中。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/20abc558944fb062bc9a9b938ed06769.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p018.b01",
+          "zh": "点扩散函数（PSF）描述系统把一个理想点拍成怎样的小斑。斑越宽，观察两个相邻点时越可能重叠在一起。先分清横轴是距离，纵轴是图像强度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a0796ef0be45954f8370475551c046fc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p019.b01",
+          "zh": "成像模型可写 I=O∗PSF，星号表示卷积。把原物体想成很多点，系统在每个点的位置都画一个按亮度缩放的小斑，再把所有斑的强度加起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4f1f955de2bde0c15859dc2a1f3b6b4a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p020.b01",
+          "zh": "光学系统在其他条件不变时，较短波长和较大数值孔径常让点斑变窄。解释时把波长、物镜收集能力与「两个点斑是否重叠」连起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4a50d12a54a4a5169299e805546d90f3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p021.b01",
+          "zh": "卷积把点斑叠起来，反卷积尝试由模糊图和已知点斑恢复细节。直接把频谱除以很小的系统响应会放大噪声，因此实际算法会作适当限制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/503b588c8795386aa7ab52762fce5a46.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p022.b01",
+          "zh": "阿贝极限按波长与数值孔径给衍射尺度；瑞利判据看两个点斑的峰和第一暗点；半高全宽（FWHM）量单个点斑。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L10.p022.b02",
+          "zh": "若峰值 100、基线已扣除，在强度 50 的左右交点分别为 −0.5 与 +0.7 mm，则半高全宽=1.2 mm。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f5889861c9f0f5c6b29b5404d93f8edc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p023.b01",
+          "zh": "线扩散函数（LSF）问一条理想细线经系统成像后，沿垂直于线的方向变成多宽的亮带。从图上沿亮带横向取剖面，就是本页的曲线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0ba4b18e667f44b3cb118c8594b1b59d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p024.b01",
+          "zh": "线扩散函数可以由二维点扩散函数沿线的方向积分得到，因为线上许多点的小斑会叠加。测线时真正比较的是横过亮带的强度分布。看公式要识别对哪个轴积分、留下哪个变量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5f6b8e7cdc7089c4a598aa60e005b9fc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p025.b01",
+          "zh": "细线比理想点容易制作或测量，因为可沿线的长方向平均增强信噪比。获得的横向剖面用来评价系统在指定方向的模糊宽度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0664eeb33bd8008b82ce4ff5ceffa7c8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p026.b01",
+          "zh": "做线响应测量时，取一条垂直亮线的强度剖面并标出半高处。用同一图的像素尺寸把剖面宽度转换成 mm，才可对比不同放大倍率的图片。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1162bdafcfdec84305a401539377d663.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p027.b01",
+          "zh": "光学传递函数（OTF）是点扩散函数的傅里叶变换，表示系统如何改变不同空间频率的幅度和相位。沿某一方向测的线扩散函数可给对应切片的传递响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4e7f2ae9aaf5546bc7a79b2045471a86.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p028.b01",
+          "zh": "把物体想成不同疏密的条纹。每一种疏密对应空间频率。系统会使某些条纹的亮暗差变弱，或让区域位置发生相位偏移，频域传递函数描述这两种影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/34f3ab1068dc967f3e441af5c283dd25.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p029.b01",
+          "zh": "条纹调制度 M=(I最大−I最小)/(I最大+I最小)，调制传递函数 MTF=M图像/M物体。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L10.p029.b02",
+          "zh": "若物体亮暗强度为 100、20，M物体=80/120=0.667；图片为 70、30，M图片=40/100=0.4，所以 MTF≈0.60。调制度和传递比都无单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/382de658651f22b22add3c7f412658d8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p030.b01",
+          "zh": "调制传递函数曲线的横轴是空间频率，线条越密，频率越高。纵轴接近 1 表示对比保留较多，接近 0 表示条纹对比几乎丢失。在同一频率上比较两台系统才有意义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6f7f43d12c50459277522f8238adeb95.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p031.b01",
+          "zh": "把光学传递函数写成幅值和相位：幅值说明条纹亮暗差留下多少，相位说明在空间上有没有偏移。即使幅值一样，相位失真也可能改变结构形状。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2b499ba2c085d7b4f33bafd2e967da4f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p032.b01",
+          "zh": "对比回答相邻两区有多大强度差。若要公平比较图像，先说明用原始差值还是用归一化比例，接着保持同一个位置和同一幅度标定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c1c12a1561ca30284428b7d95f23ca87.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p033.b01",
+          "zh": "按本页约定，信噪比 SNR=目标区域平均信号/背景噪声标准差。假设目标平均灰度为 60，背景标准差为 5，则 SNR=12。分子是信号幅度，标准差反映噪声波动。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d04078bf5e64a5bb58993ad3d223ea9a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p034.b01",
+          "zh": "对比噪声比 CNR=∣S_A−S_B∣/σ噪声。若目标平均 60、背景平均 50、噪声标准差 5，CNR=2。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L10.p034.b02",
+          "zh": "与上一页用同一示例，SNR 可为 12，但目标和背景只差 10，所以 CNR 只有 2。模糊使两区平均强度更相近时，CNR 还能下降。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2560c3e0b70d9cec49a112a9a7efb74d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p035.b01",
+          "zh": "伪影是图中由测量或重建过程产生的额外结构。课件举金属条纹。解释原因时先指出原始数据在哪一部分不完整或失真，再联系图中伪影的形状。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e747975f61f1a8c4eab163eae9d3559c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p036.b01",
+          "zh": "硬件各环节会改变原始信号的品质。沿源、物体、准直、探测器与重建走一遍，标哪一处能控制射束，哪一处能区分能量或转成电读数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e94108d51c7811782638784e68801dda.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p037.b01",
+          "zh": "X 射线管生成光子，滤片改变通过的能谱，准直器限定射束方向或范围，闪烁体把高能光转换为较易探测的可见光。四者可以依信号流向归位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e16f67851627246b103574a27352ca8d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p038.b01",
+          "zh": "准直用吸收材料阻止不希望方向的射线。原图有无准直的差别在可通过的区域大小；射束更有选择性时，探测器收到的内容也更接近目标范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/97ce71f633b30aa56ea0b8539addd10d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p039.b01",
+          "zh": "铅因为对相关射线衰减强，是课件给的准直材料。图中的铅箔或铸件构成吸收边界，开口则保留所需方向的光子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7a08a724829ed89628f0ebeda837a04b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p040.b01",
+          "zh": "从图中找光源、孔口和允许通过的射线。把被挡的线延长可见它们会撞到隔壁材料，而允许通道朝向规定的成像区域。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/41c0bfece9b963843743d04f1e9f1b51.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p041.b01",
+          "zh": "源侧准直器限定出射束，减少目标外区域受照与不需要的散射。读装置图先看准直器位于物体前还是探测器前。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bf801c9c7bb837fbfe98274831ea7e95.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p042.b01",
+          "zh": "探测侧准直保留允许方向的光子来编码信号的来源位置。若各方向信号都到同一探测面，图上不同位置的信号混合，投影会更难还原。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/29759115ab64d803bae6dce30fa98a11.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p043.b01",
+          "zh": "平行孔基本维持几何尺度，会聚孔可放大视野内区域，发散孔可映射较大的范围而图像缩小，针孔也可通过特定几何放大。判断方向先看孔轴相互平行还是指向一点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4ac863e9f656f1940583416c494289c3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p044.b01",
+          "zh": "准直孔之间的壁叫 septa。过斜的光子撞到隔壁被吸收，合适方向的光子通过。孔径、孔长与隔壁设计共同决定通过数量和选择性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/238dc43adcecc8933627b33b9dcd779b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p045.b01",
+          "zh": "按课件图，会聚孔可将对象在探测面放大，同时随距离可用视野变小；发散孔则缩小图像、可容纳更大的范围。比放大率时要明确是在相同探测面积下比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c8a854af9861b34b8b1b3e0f77f8c95e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p046.b01",
+          "zh": "闪烁体吸收 X 射线或伽马光子，产生短暂可见光闪。后端光敏器件再把光变成可测的电信号。图的主线是高能光子→可见光→电信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/44ba7d75b0218aae0374a3f58e4d226b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p047.b01",
+          "zh": "直接转换探测材料产生并收集电荷；间接转换先用闪烁体产生光，再由光电元件读出。若题问中间是否有可见光，按这两条路径判断。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5f442da2779b7bd36740efe69dbbf91e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p048.b01",
+          "zh": "伽马闪烁探测器用晶体接收高能光子。读图把可能发生的位置分开：晶体内生成光，窗口把光送到外部，光敏元件负责产生电信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5afdebfc0a796ac368c57b4a3967da39.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p049.b01",
+          "zh": "图中的反光层帮助将更多闪烁光送向出光窗口，使后端可检测。能量沉积多时可产生更多光，但读数大小还受光收集效率和转换效率影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7dfdf72bdce7505e52649b7fd1f6532a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p050.b01",
+          "zh": "光电倍增管先用光电阴极把光子变成电子，再经多级倍增极放大电子数。简单估算若每级平均产生 4 倍、共 5 级，增益为 4⁵=1024 倍。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/569bf6266e610d3e8fe5951b44a312be.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p051.b01",
+          "zh": "脑影像研究可在多被试数据中比较结构或功能联系。读共享数据案例时区分采集方法、分析后的连接指标，以及对研究问题的解释。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6ffcab50eeaab41c232abeab8d679802.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p052.b01",
+          "zh": "连接组学建立脑区域之间的连接描述。图中的边可以表示结构通路或功能统计关系，要先看定义再解释。计算得到的相关不自动给出直接因果联系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b9f489a668550b899d4f821dea1af721.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p053.b01",
+          "zh": "转向人工智能图像处理。先看模型接入成像的哪一步，再判断它输出清晰图像、结构掩膜还是分析指标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e5b7d76e787ba913e87032c85845755d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p054.b01",
+          "zh": "成像链可从原始信号采集走到重建、处理、显示和解释。数字图像后处理可以在不同位置加入，不同输入允许恢复的信息量也不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c775a62d86b50dafe9af53826495a6db.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p055.b01",
+          "zh": "本页继续同一成像流程案例。比较两种处理方案时，先标它们接的是原始测量数据还是重建图，且用相同图像质量或任务指标评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p056",
+      "physicalPage": 56,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c2c6dddeb6791d95b855f34bcaeb5105.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p056.b01",
+          "zh": "深度学习可以作用在采集、重建和后处理。采集阶段可能改变采样安排，重建阶段生成图像，后处理阶段改变或分析已生成图。按模型输入输出读箭头。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p057",
+      "physicalPage": 57,
+      "printedPage": null,
+      "figurePaths": [
+        "images/97b1f187c9e2e33de9fe56628de87f36.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p057.b01",
+          "zh": "重建案例可直接使用 k 空间等原始数据以及物理模型。评价时既要看细节、噪声和一致性，也要检查有没有生成原数据不支持的结构。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p058",
+      "physicalPage": 58,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5ff7a93155f083f0550b1940acaab10e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p058.b01",
+          "zh": "显微图像中去噪输出另一张图，分割输出像素标签。它们可以串联使用，但如果去噪移除了很小的真实结构，后面的分割也会受影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p059",
+      "physicalPage": 59,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1847a302dcf6de5490b4560d6a072a31.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p059.b01",
+          "zh": "先看噪声是哪些像素的不期望波动，并选择对照区域。去噪希望减少波动同时保留细节。比较处理前后时核对同一位置的小结构有没有被过度平滑。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p060",
+      "physicalPage": 60,
+      "printedPage": null,
+      "figurePaths": [
+        "images/312b87951698b0fe798fa83b34c3e3a5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p060.b01",
+          "zh": "这页是生物图像去噪的样本示例。目标结构和背景可分开读：背景变平滑应减少随机起伏，目标区域的边界与亮点是否还在也要检查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p061",
+      "physicalPage": 61,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0a11f60c9d9d194186f0aaf3f08b63ee.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p061.b01",
+          "zh": "原页链接对应图像去噪研究背景。理解图时若有低噪声参考，按同一放大比例与同一灰度范围比较输出；只凭看起来顺滑不足以评价保真度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p062",
+      "physicalPage": 62,
+      "printedPage": null,
+      "figurePaths": [
+        "images/837db929eec39234b1b56a594158d358.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p062.b01",
+          "zh": "分割将图像像素划为多个区域，可以用边界或标签掩膜表示。分割后才适合计数、测面积或体积；例如已知每像素边长 p，计到 N 个像素，面积是 Np²。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p063",
+      "physicalPage": 63,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1b4ad40cd4d65650845b86f1965efd30.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p063.b01",
+          "zh": "从定性图像走到量化数据，需要保留单位、比例尺与分割阈值定义。若不同组的放大倍数不同，先将像素数换算成实际面积，才有可比的结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p064",
+      "physicalPage": 64,
+      "printedPage": null,
+      "figurePaths": [
+        "images/188b5b0c1e87b20c357dc8e831d8023d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p064.b01",
+          "zh": "量化数据便于对多样本作统计，但首先需要选择能回答问题的指标。例如并排图只比较外观时难以判断一组细胞是否更大，分割后才能以同一单位统计面积及分布。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p065",
+      "physicalPage": 65,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7be7c647bd16006c004414dd60cb9287.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p065.b01",
+          "zh": "数字生物学图示把成像、分割和定量放在同一个数据流程。重点是不同阶段的输出要能追溯回原始测量，并检查图中的结论基于哪批样本。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p066",
+      "physicalPage": 66,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f75216cc787be2c9ef33e549441725fe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p066.b01",
+          "zh": "虚拟染色将无标记图像映射成类似染色的视觉结果。图上的原始样本与输出需要配对检查，同一个颜色的变化是否对应可验证的结构。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p067",
+      "physicalPage": 67,
+      "printedPage": null,
+      "figurePaths": [
+        "images/194fdf0d97abae2aa054fc4bdb75723f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p067.b01",
+          "zh": "传统染色需要样品制备、试剂与成像步骤。课件举例说明这些步骤会增加耗时，也可能限制同一样品的重复观测。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p068",
+      "physicalPage": 68,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3e48bfdd877012179ee4e1ae4c8a7012.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p068.b01",
+          "zh": "从无标记到染色风格，以及从一种染色风格转换成另一种，是不同输入任务。先看左图送给模型的是什么，再说明右图目标怎么定义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p069",
+      "physicalPage": 69,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1e39a0b126aedb855991383df4394a2b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p069.b01",
+          "zh": "比较虚拟染色例图时，对齐组织区域、尺度和标注。最该查小结构、边界与真实对照相不相符，颜色接近只验证了其中一部分视觉效果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L10.p070",
+      "physicalPage": 70,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8dcbb3fd10314ab948553e04d34fd584.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L10.p070.b01",
+          "zh": "传统染色靠样品与试剂作用，虚拟染色靠算法根据输入生成视觉映射。比较时读图中的制备、耗时和可重复性栏，同时保留与参考染色的验证要求。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,897 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6111",
+  "lectureId": "BME6111.N01",
+  "originalResourceId": "BME6111.N01.original",
+  "legacyPage": "BME6111_桌面离线学习/N01.html",
+  "topicIds": [
+    "BME6111.foundations"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6111.N01.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/71579cf167853ac3789c240923c6dedc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p001.b01",
+          "zh": "本讲从应用场景走到通用测量链，再学习如何用静态和动态指标评估仪器。最常用的做题动作是写清输入物理量、输出读数、单位以及误差来源。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6b12320fd1aa3088d6c2581f801bd3a4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p002.b01",
+          "zh": "生医仪器用来测人体或生物系统中的量。可侵入测量，也可从体表取得信号；是否侵入描述接触位置，直接或间接则描述数据到目标量经过几步推算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/be7e12ff49890d369cd98514da3cde74.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p003.b01",
+          "zh": "课件用市场规模说明应用需求。年份与货币单位给了比较的口径。图中的预测市场规模不等于仪器精度；在工程题里关注具体测什么与怎样验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9ebfb30849ae291c862c730a9af86149.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p004.b01",
+          "zh": "人口老龄化图在时间轴上比较年龄结构。先看纵轴是人数还是占比，再看年龄分组和地区，使不同数据点可以在同一个分母下比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9e45374fd5d341dc18f382ef30a01656.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p005.b01",
+          "zh": "原页用年龄人群的同比或未来预测说明医疗监测需求。将「人数变多」和「占总人群比例变高」分开，两个现象对应不同的研究问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8ba23dc7727e09c27876141358c62d88.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p006.b01",
+          "zh": "慢性病往往要观察一段时间内的变化。测量方案应说明是一次筛查、定期记录还是连续监测。为了看趋势，后续数据最好用同一种单位和相近测量条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/247527869d53b75c01fbe35d0b9dfd13.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p007.b01",
+          "zh": "疾病排行图展示特定来源下的患病情况。先识别横轴／图例中的病种，比较同一时间范围、同一人群的统计值。跨年份或地区比较还需确认定义一致。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b28ba7ab57e156000a444a034496c27a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p008.b01",
+          "zh": "读课件人群数字时，分清「至少一种」与「多种」是包含关系。两组直接相加可能重复统计。工程上可从这个例子理解同个对象为什么可能需要记录多项生理量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9efddc07af1e78dc0481ac93c1ad4909.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p009.b01",
+          "zh": "肥胖页用于举例可测对象。体重是质量，体脂率是体脂相对于体重的比例。选择仪器时要先确定需记录哪种量，不能把两个指标直接互换。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/93aab726e3746d7c32b5293fd32db7c2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p010.b01",
+          "zh": "糖尿病例可对应到血糖检测与长期趋势记录。工程表述应分成：传感器量何种浓度、信号如何转成读数、怎样对照参考值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/26ce189226f31597d53820ab76e1df22.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p011.b01",
+          "zh": "这页用血压说明风险与测量的关系。先认收缩压与舒张压分别是哪两个量，再想测量需重复多少次以及每次条件是否一致。课件的示意阈值按其给出的教学语境读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c4520b35ee68364c9dd5750d035725e3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p012.b01",
+          "zh": "睡眠监测不是只有一个测量量。目标若是观察呼吸、心率或体动，分别要选对应的传感方式。读课件样例时把生理活动与仪器采集通道对应起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4f0125893aede932498fa4c00e7195a7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p013.b01",
+          "zh": "这一页是心理健康相关场景。工程设计应先定义可观测指标，例如活动或睡眠记录，并说明它与研究问题的关联；单一传感数据无法涵盖病人的整体情况。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1340f0d3734f55f1d75b357b75221b3c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p014.b01",
+          "zh": "医疗模式演进图重点看测量从机构内走向家庭与长期随访。采集位置改变以后，接触、运动和环境变化等误差也变得更重要。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7d4a4651e54548d15880cef77b582472.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p015.b01",
+          "zh": "联网监测将数据从本人身边的仪器送到后续分析或反馈端。沿图辨认采集、传输、分析和行动四个功能，网络传输与传感本身要分别检验。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/62a42dd54c32ac6d303495bb3efc0588.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p016.b01",
+          "zh": "列技术创新时，先选一个器件写清它改进哪一步，例如采样更密、接触更稳或显示更及时。某一项变好后的价值要回到原本的测量目标来评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/75a43287de2668605def485442980c0f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p017.b01",
+          "zh": "方框图从被测量开始，经过传感器、信号调理、读出或记录。若有反馈，输出还会影响后续测量或控制。例：压力使膜片弯曲，电桥输出电压，放大和标定后显示压力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5545014dd52e7481e4176590c9a0802c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p018.b01",
+          "zh": "被测量（measurand）是仪器真正想回答的量，比如压力，单位可能是 Pa。电压是传感器的中间读数。没有传感器的转换关系时，不能把 1 V 当成 1 Pa。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0aeb9dafac8cc2746c770f4b19935e81.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p019.b01",
+          "zh": "同一张表列幅度范围与频率范围，两者要分开。幅度决定放大和量程，频率决定带宽和采样率。例：只测到 20 Hz 的目标信号也需要合适的电压量程。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1d56e42d3b86c73902498d2171fb863e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p020.b01",
+          "zh": "不同医疗数据可用波形、图像或离散结果表达。读波形先看采样间隔，读图像先看像素与比例尺，读一个标量先确认单位和获得条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/63c72d725c77d8dd8545827f16f3a902.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p021.b01",
+          "zh": "传感器把压力、温度或浓度等量映射成便于处理的信号。譬如压力改变电阻，仍需读出电路把阻值变化转换成电压，最后再由标定还原成原物理量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0e457bc26331a5bbd41a5714a8b057c5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p022.b01",
+          "zh": "放大改变幅度，滤波改变留下的频率内容。例：1 mV 经 100 倍放大得 100 mV；若输入含较大低频漂移，也应检查放大后是否超过允许范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a1e2077cdd4956cc45886db32f2a5c19.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p023.b01",
+          "zh": "显示、存储和反馈是三种使用数据的方式。反馈要把读数与目标相比较，再改变设备输出。例：监测到量偏低后装置提高输入，下一轮再次测量看误差有没有缩小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8591bf1e3f4cda29d3821650d98b7362.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p024.b01",
+          "zh": "红外温度计里，热电堆将吸收的辐射引起的温差转成电信号，系统再通过校准估计表面温度。画测量链时明确它先接收光能，再输出电压。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/19ed989f250b7bb77534274ae3d60cdc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p025.b01",
+          "zh": "光电容积描记（PPG）用光探测局部血容量的周期性变化。要由图读心率，先测相邻稳定峰的间隔。例：间隔 0.75 s，60/0.75=80 搏/min。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e0e4142441f3e675391b35b3b651158c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p026.b01",
+          "zh": "弱信号需要增益。若传感器输出 2 mV，而希望读到 0.5 V，理想增益为 0.5/0.002=250 倍。实际还要给最大读数、直流偏移和干扰留余量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7a9a8337cdd1d75f93cb7c582049c370.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p027.b01",
+          "zh": "有噪声的光电脉搏波会有额外尖峰或漂移，直接数峰可能高估心率。按原图先找整体节奏，再检查候选峰间隔是否符合图上的周期。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e43eca90f8c76e9432f0914d97b90f3d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p028.b01",
+          "zh": "直接测量主要由传感器测目标物理量本身；间接测量先取得另一种量，再经模型换算。判定要问「量到的到底是什么」，无创与侵入要另外由测量位置确定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c8d862b1ff9b583efc5d90394a4e509d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p029.b01",
+          "zh": "连续监测旨在跟住测量量随时间的变化，间歇测量适合变化慢或只需要偶尔更新的情况。数字仪器即使连续使用，电子信号内部也常由许多离散采样点组成。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a8f05f4b47934367115c264f478b42e7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p030.b01",
+          "zh": "决定采集参数要同时看最低可用幅度、最大幅度和最快变化。最大信号用于防止饱和，噪声与最小幅度用于选灵敏度，频率范围用于选滤波和采样。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8f788f51348a15a66fa5bdc8b13bdb4c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p031.b01",
+          "zh": "重复读数分散可能来自个体真实波动、仪器噪声或操作差异。做对照实验时固定测量条件，报告平均与离散程度。若三次同单位读数为 98、100、102，平均是 100，个别值的偏差仍需报告。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d072465fc9e2ad90a68b072cdd090d61.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p032.b01",
+          "zh": "把希望读到的量叫有用输入。干扰输入可直接叠加一个误差信号；影响输入还可能改变系统的转换斜率。例：环境光可增加光传感器偏置，供电漂移可能改变放大器增益。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/21928e29b9c06a4e52f5e2f050079842.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p033.b01",
+          "zh": "补偿可以通过屏蔽、参考通道或匹配传感器减轻另一输入的影响。例如两路具有相同温漂，一个测目标、一个只随温度变，把两路差值作为读数，就可能抵掉共同的温度项。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cc735ae5b7bda1c3827a200951d65ec6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p034.b01",
+          "zh": "静态特性看输入稳定时读得如何，动态特性看输入变快时还能不能跟上。稳态准确的仪器也可能因为响应慢，在尖峰出现后才报出读数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7986686cd2fb7556792bd95d8dd4616c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p035.b01",
+          "zh": "比较仪器先选与任务有关的评价量。缓慢温度监测关心稳定读数与漂移；快速心动波形还关心频带和响应速度。同一个静态规格无法覆盖所有用法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d3062c79658e0b544a9bcce53ffdcd5b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p036.b01",
+          "zh": "图示比较仪器时，保证给两台仪器同一个输入并按同一标准取读数。测试可从已知恒定量开始，再加随时间变化的输入检查动态响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f275f6d4760d985e2c9c2beece77599a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p037.b01",
+          "zh": "量程是可测范围，准确或正确度看结果离参考值多远，精密度看重复测量聚不聚。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N01.p037.b02",
+          "zh": "原例满量程 100 m/s、满量程误差 0.5%，绝对限值是 0.5 m/s。在读数 10 m/s 处，相对读数达 0.5/10=5%。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2e8b366016f5546e1c8de74d65890e73.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p038.b01",
+          "zh": "校准使用有证书的标准量输入仪器，再比输出。例如用标准质量 100 g 测得 102 g，说明这个点读高 2 g。再测几个点，才能区分是通用零偏，还是比例也有问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/61674ae07769237e8bf06055869813f9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p039.b01",
+          "zh": "做多点校准时，把已知输入放横轴、仪器输出放纵轴。直线的截距表示零偏，斜率表示灵敏度。补充例：0 单位输入得 0.2 V，10 单位得 1.2 V，斜率 0.1 V/单位，可按 x=(y−0.2)/0.1 换算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3f5fe0db551b0d33f733092861e27fcd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p040.b01",
+          "zh": "分辨率是最小能可靠察觉的输入步长，灵敏度是输出随输入变化的斜率。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N01.p040.b02",
+          "zh": "若输入增加 2 kPa 时输出增加 0.4 V，灵敏度为 0.2 V/kPa。若可辨输出变化为 0.02 V，对应输入分辨率约 0.1 kPa。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f405031ef9dfd95f9e2f85adb16372dc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p041.b01",
+          "zh": "偏置让整条输出曲线平移，斜率相同。例：y=2x+0.3 V，输入为零还读 0.3 V，这就是偏置。已确认只存在固定偏置时，校准可先从读数减去 0.3 V。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a90dd42c7be6e1eb6fe03ccb107a2f85.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p042.b01",
+          "zh": "饱和表示输入继续变化，输出已经到达上限或下限。图上输出从斜线变成平顶时，超出范围的真实输入信息丢掉；把原有数字后处理放大恢复不了这段。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fc49dbd0fbbec74cf04d0f385e72e175.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p043.b01",
+          "zh": "非线性描述实际输出曲线离参考直线多远。若最大偏差是 0.2 V、满量程输出跨度是 10 V，按满量程计非线性为 2%。题目若改为按读数归一，应换成对应读数作分母。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/246b6436368af26fe4a3a6e637357ad0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p044.b01",
+          "zh": "带宽与能跟踪多快的变化有关。简单一阶传感器可用时间常数 τ 描述：阶跃后过一个 τ，输出完成最终变化约 63%。允许带宽更宽的系统通常能跟得更及时。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3b9372d5428e141fd1cc16acb7a54cba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p045.b01",
+          "zh": "二阶系统可能有过冲和振铃。对着原图找输入开始改变、输出第一次过目标值、以及最后稳定的位置。判断稳态准不准与瞬态是否过冲，要分别读图。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N01.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f829e49198637b2bbfdf52e0f858475f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N01.p046.b01",
+          "zh": "迟滞表现为同一输入在加载和卸载时产生不同输出。若 5 个输入单位时，两条路径分别读 2.0 V 和 2.2 V，该点迟滞差为 0.2 V。再按题意除以满量程，才得到百分比。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

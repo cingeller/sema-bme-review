@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L09II",
+  "originalResourceId": "BME6101.L09II.original",
+  "legacyPage": "BME6101_桌面离线学习/L09II.html",
+  "topicIds": [
+    "BME6101.imaging"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L09II.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/75d53ccc2309ae8f3db7d197673978f0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p001.b01",
+          "zh": "本部分把周期信号的离散谐波扩展到连续频率。做题先确认信号是否周期重复，再选傅里叶级数或变换。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7d29f631b9b9364ecf7b51cec5a879d7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p002.b01",
+          "zh": "这页重述傅里叶级数的历史与思想。对于重复波形，频率只落在基频的整数倍；下一步要解释，如果两次重复之间的距离不断拉长，频率间隔会发生什么。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1c28607a83d533eb7027170c380062aa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p003.b01",
+          "zh": "从 f(t) 的展开式找 a₀ 和各个 aₖ、bₖ。例：f(t)=1+2cos(ω₀t)−sin(2ω₀t)，则直流 1，基频余弦系数 2，二次正弦系数 −1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6c8e6afad5a3058d7af2b7df7dd1fcf5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p004.b01",
+          "zh": "把 kω₀ 中的 k 比成频率格的编号。相邻两格差 ω₀=2π/T。若 T 增为原来的 4 倍，频率格间距变为 1/4。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/88688f4f150620a673f927ed8a3d885b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p005.b01",
+          "zh": "叠加图显示同一时域波形可以由多个频率项合成。在频域的任务反过来：每个频率位置记录它需要多少幅度以及怎样的相位，合成时才能回到原波形。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6b6e70cca4152a419bb1b4dd5d960a9a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p006.b01",
+          "zh": "本页复习系数计算。平均值由整段积分直接得到，其余由乘相应基函数再积分得到。后续把同频余弦和正弦合成一个带相位的余弦，信息仍来自这两个系数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/097ff8ca254c246717b91117261f163c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p007.b01",
+          "zh": "用 [0,T] 或 [−T/2,T/2] 算完整周期系数，条件是基函数和信号都按同一个时间原点定义。对称范围的好处是更容易看出奇函数两半抵消。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6dfafebca019f27d54bf227d2673d0dc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p008.b01",
+          "zh": "同频项 a cosθ+b sinθ 可以改写成 A cos(θ−φ)。展开后对应 a=Acosφ、b=Asinφ，所以 A=√(a²+b²)，相位用 atan2(b,a)。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09II.p008.b02",
+          "zh": "例：a=0、b=2，A=2，φ=π/2，因为 cos(θ−π/2)=sinθ。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dcbefd7bc483798552f7aadd0a6526f8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p009.b01",
+          "zh": "欧拉公式 e^(iθ)=cosθ+i sinθ。加入正负两个指数，虚部取消就得到余弦；取差并除以 2i 就得到正弦。这解释了复指数表示里为什么有正频率和负频率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2e202d243c4843a1706a4c9e28dfd60c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p010.b01",
+          "zh": "复级数里 C₀ 是平均值。对 k>0，Cₖ=(aₖ−ibₖ)/2，C₋ₖ=(aₖ+ibₖ)/2。配对后才回到实际的实值波形。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09II.p010.b02",
+          "zh": "例：2cos(ω₀t) 分为 e^(iω₀t) 与 e^(−iω₀t)，每一条复谱线的系数都是 1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c7aba428cd478bc5b0516f6a27b0aa99.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p011.b01",
+          "zh": "频率间隔 Δω=2π/T，所以 T 增大时频率网格变密。复系数式里有 1/T，可以写成 Δω/(2π)，让级数体现「各频率分量乘每个频率小格宽」的形式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ee1ad0462bb1569f5844535fc22e1acb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p012.b01",
+          "zh": "令 Δω→0 后，带 Δω 的离散求和变成频率积分。课件角频率约定中，正变换 F(ω)=∫f(t)e^(−iωt)dt，逆变换 f(t)=(1/2π)∫F(ω)e^(iωt)dω。指数的符号与 1/(2π) 的位置要成套使用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09II.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e16ed8142fb1131fb0c1160d1bc964e3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09II.p013.b01",
+          "zh": "这里的极限可想成一个脉冲每隔 T 重复一次。T 越大，相邻副本越远；T 趋于无限时，有限观察区间只剩下中间一个脉冲。用连续的 F(ω) 表示这一不重复波形的频率组成。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

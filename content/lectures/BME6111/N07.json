@@ -1,0 +1,1065 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6111",
+  "lectureId": "BME6111.N07",
+  "originalResourceId": "BME6111.N07.original",
+  "legacyPage": "BME6111_桌面离线学习/N07.html",
+  "topicIds": [
+    "BME6111.measurements"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6111.N07.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/df978841bbc6fe0f049ffc62f81f507d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p001.b01",
+          "zh": "这一讲先解释血压怎样测，再解释怎样把压力引起的微小形变变成电压。算例会依次用到压力的平均、分压公式、相对电阻变化和应变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e3b28853299739ca44463faed34f5bb9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p002.b01",
+          "zh": "图里的右心泵连肺循环，左心泵连全身循环。箭头在每个回路中表示血从哪里被推出、又从哪里回到泵。读仪器测点时先判断它属于哪个回路。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b2c2615239638ce4aec55b3a3a5b0e1e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p003.b01",
+          "zh": "压差使血沿血管流动。压力的绝对大小与两点的压差各有用途；比较流量时要写出测的是哪两点，以及两点之间的流阻。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3b35d5fa44f2a3a2189b16b1bba4c67b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p004.b01",
+          "zh": "收缩期心室泵出血，动脉压力上升形成一搏的峰值。舒张期心室放松，动脉压回落。在波形上辨认最高与最低点，再取以 mmHg 或 Pa 表示的数值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/700f3968efdec74e1947960fe7fc5733.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p005.b01",
+          "zh": "脉压=收缩压−舒张压。用课件近似，平均动脉压≈舒张压＋脉压/3。若为 120/80 mmHg，脉压为 40 mmHg，平均约 93.3 mmHg。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N07.p005.b02",
+          "zh": "严格定义是一个心动周期内压力对时间的平均。近似式反映舒张段占时较长；若波形或心率条件变了，面积平均更符合定义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ee69b54e660eb8c4256c8a77ef39fa36.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p006.b01",
+          "zh": "设测点 1 为上游，则 ΔP=P₁−P₂，按阻力模型 Q=ΔP/R。举例若 ΔP=15 mmHg、R=5 mmHg·min/L，Q=3 L/min。同样的压差经过更大的流阻，流量更小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/86d901372844b97bb7067f99fc465976.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p007.b01",
+          "zh": "沿血管图看压力如何变化。从大动脉到静脉压力总体下降，主要压降通常出现在阻力较明显的小血管处。局部出现脉动时，先查图画的是瞬时值还是按周期平均。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ec82659350d47cb4dac0a0e18878115e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p008.b01",
+          "zh": "原页用 120/80 mmHg 举例说明标注顺序是收缩压／舒张压。做课件计算时先把两个数分别写出再求脉压或近似平均，不应用单次示意数值做临床判断。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d8c227ae4310e3f3ed9105e0d37b2735.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p009.b01",
+          "zh": "绝对压从真空起算，表压以环境压力为零，差压需要指明两处位置。图若有表压与绝对压，关系为 P绝=P表+P大气。校准时先确认仪器输出哪一个。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/73f449de00dba78436e45b87c25cdfa9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p010.b01",
+          "zh": "早期方法用液柱体现压力：足够稳定时，液体的高度 h 对应 ρgh。这里的高度是垂直高差，压力液体的密度应和单位配套。导管法仍可借此理解为什么零点高度会影响测量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9e2a8fe1abe852d6fd8a470a9de7bc3b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p011.b01",
+          "zh": "直接法测血管内压力或经液体导管耦合到传感器；间接法从袖带压力、声响或振荡推估血压。两个类别的区别是从血压到仪器读数之间经过了什么物理过程。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/07451ace03d9cf55ed9ebdaf8837f3c9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p012.b01",
+          "zh": "体外压力传感器通过导管内的液体传递压力。观察血管→液体导管→膜片→电输出的信号链。长管、顺应性和气泡会使快速压力变化不再完整地传到膜片。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2204eeb9f641a2f70a53999f5f13ec70.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p013.b01",
+          "zh": "冲洗液把导管侧和体内压力耦合到测量膜片。读图时标出传感器位置与待测器官高度的关系；液柱的高差附加到读数，需要按系统定义调零。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e900db0105722f584352ecac5da74c14.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p014.b01",
+          "zh": "把传感器放到导管尖端，可减少通过长液体管的动态失真。图上要认出压力在何处直接作用到传感器，再沿引线看电信号怎样到外面。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7aa116bf5c82ff200adc67620f372c35.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p015.b01",
+          "zh": "液柱、管壁和膜片合起来有惯性、弹性与阻尼，像一个振动系统。自然频率若接近压力波形的重要频率，可能发生共振，让某些分量被夸大。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/09c81147bd77915366c4e6be1aa96713.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p016.b01",
+          "zh": "阻尼偏低时阶跃响应易过冲、振铃，可能高估收缩峰值；阻尼过大时响应偏慢，尖峰容易变低和变宽。观察原图不要只比最终稳态，还要比上升段的形状。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e007bbb9b3b80d31a4fce4670ba77cea.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p017.b01",
+          "zh": "间接袖带先用外压暂时压住动脉，再逐渐降压。袖带压力扫过两个关键区：由完全压闭变为每搏短时打开，再到能持续开放。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/62709e1378cf8dffd4d3e2e9fc4b190d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p018.b01",
+          "zh": "共通操作是加压、缓慢放气并同步看某种指标。听诊法看声音，触诊法找手感脉搏，示波法看袖带压力上的脉动振幅。三种方法的观测量可以分别说明。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f877228f40d7527c2560362e1b6909bd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p019.b01",
+          "zh": "触诊法在逐渐降袖带压时重新摸到远端脉搏，以此估计收缩压。这是因为袖带压刚低于搏动峰值时，血液开始在峰值附近短时通过并传出压力波。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/088d5b8d72157ba76a024ce5b84e1aef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p020.b01",
+          "zh": "触诊法可在嘈杂处使用，设备简单。手摸脉搏重新出现的阈值主要给收缩压；这条观测路径缺少可直接辨认舒张压的事件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/58cc5eadf5e5a75c842f8cc4e25554f8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p021.b01",
+          "zh": "听诊法在袖带放气时听柯氏音。第一次能听到规律声音时，读对应袖带压估收缩压。继续放气直到声响消失，通常用该处估舒张压。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5ef5f84077cd54d57f7a53c9d3fd5375.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p022.b01",
+          "zh": "图上的三种情况对应袖带压高于收缩压、介于收缩压和舒张压之间、低于舒张压。中间区每搏只有一部分时间血流能通过，听到对应的声音变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cc3e41fd963fc74ba0bb238550f6ab40.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p023.b01",
+          "zh": "柯氏音随袖带减压经历不同阶段。读课件图时，先标第一声再标消失处。考题会给一连串袖带压力，应将首次稳定出现与最后消失的事件分别对应到收缩、舒张。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a1e29095534dc945b395c359b499cb39.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p024.b01",
+          "zh": "示波法用压力传感器读袖带信号。这个信号包含缓慢下降的袖带压力和叠在上面的心搏小振荡。算法利用小振荡怎样随袖带压力变化形成包络。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bf168d0a2f73c8b349a8604832e7cd25.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p025.b01",
+          "zh": "带通提取心搏振荡，例如课件给 0.5–5 Hz。找包络的最大振幅所在时刻，再回原始压力曲线读出该时刻的袖带压力，作为平均动脉压的估计。最大「振幅」与该处的「袖带压力」是两个量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0263cfe3de25c9383b1bcd9e91af3a55.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p026.b01",
+          "zh": "固定比值法先求包络峰值 Aₘ，再按标定的比例寻找峰值两侧的点。放气时高压侧对应收缩，低压侧对应舒张。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N07.p026.b02",
+          "zh": "若题给收缩比 0.5、峰值 4，则阈值振幅是 2；在高压侧找振幅为 2 对应的袖带压力。比例随设备和条件变化，题没给比例就不能从这一页算出具体值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/915ba6f6b21e56abee6b6efc71ea2692.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p027.b01",
+          "zh": "导数算法看包络曲线在哪些区间升降得最快，借这些特征点估计两个压力。离散记录可用相邻振幅之差除以对应压力差近似斜率。读图要看横轴是时间还是袖带压力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6a18171beca7ae4cf47045bc56465731.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p028.b01",
+          "zh": "力量或压力可以先让结构变形，再用应变片把变形转成电阻变化。位移是长度，应变是长度变化除以原长。传感器还需校准这条从压力到应变的关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/028b26db636e5bbb5920140a50942881.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p029.b01",
+          "zh": "电阻式位移传感利用应变计的微小电阻变化。应变片随被粘附结构一起拉伸或压缩；若接触界面滑移，测到的形变可能小于结构实际变形。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b15ca5b730c4b08cd801bd35340a10f8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p030.b01",
+          "zh": "从 R=ρL/A 出发。小变化下，分子 L 增加使 R 上升，分母 A 增加使 R 下降，电阻率 ρ 自己也可变。取相对微分得 dR/R=dρ/ρ+dL/L−dA/A。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N07.p030.b02",
+          "zh": "对等向横向收缩，A 由两个横向尺寸相乘，两边的横向应变各为 −ν ε，故 dA/A≈−2νε。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/46bed5f40c6fe32d802456d6256429bf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p031.b01",
+          "zh": "应变灵敏系数 G=(ΔR/R)/ε。代入几何项得到 G≈1+2ν+(Δρ/ρ)/ε。前两项来自长度和面积变化，最后一项来自电阻率变化。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N07.p031.b02",
+          "zh": "例：R=100 Ω、G=2、ε=500 微应变=0.0005，则 ΔR=100×2×0.0005=0.1 Ω。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/199dbfda309259947ac3070899bf1e33.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p032.b01",
+          "zh": "在这个应变片模型里，拉伸 ε>0、压缩 ε<0。若 G 为正，电阻变化与应变同号。图中的初始电阻 R₀ 是标尺，读数可用 (R−R₀)/R₀ 来比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/564bf904efdff923b5ed289f15bf2c3e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p033.b01",
+          "zh": "惠斯通电桥会比较两路分压器的中点。四臂匹配时两中点都接近半供电电压，输出差接近零。应变片只需让一边电阻改变一点，两个中点之差就形成可放大的小信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8f2259bd80efaa3145daaa1f4cc1eca5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p034.b01",
+          "zh": "按图定义，Vₒ=[R_G/(R₄+R_G)−R₂/(R₁+R₂)]Vᵢₙ。分子都是各分压器靠下的电阻。若四臂初值都为 R，两边都是 1/2，电桥平衡。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N07.p034.b02",
+          "zh": "若 Vᵢₙ=5 V、R_G=101 Ω、其余均 100 Ω，Vₒ=5(101/201−1/2)≈12.44 mV。交换表笔后电压取反。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fa99c17f8284d4199cfab898880613ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p035.b01",
+          "zh": "将 R_G=R(1+Gε) 代入上一页，得 Vₒ/Vᵢₙ=(1+Gε)/(2+Gε)−1/2=Gε/[2(2+Gε)]。当 Gε 的绝对值远小于 1，分母可近似为 4，因此 Vₒ≈VᵢₙGε/4。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N07.p035.b02",
+          "zh": "若求精确斜率，按课件对上式求导得 dVₒ/dε=VᵢₙG/(2+Gε)²。零应变处斜率为 VᵢₙG/4。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/98a0c3e217586c237f4d18f3d19eddf0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p036.b01",
+          "zh": "原页给 G=100、Vᵢₙ=5 V，零点附近斜率为 125 V/单位应变。若 ε=100 微应变=0.0001，近似电压 12.5 mV。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N07.p036.b02",
+          "zh": "用原式检查：Gε=0.01，Vₒ=5×0.01/[2×2.01]≈12.44 mV。这说明图中小范围近似直线，离零较远时需看曲线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2d7703d6f01e7e9ee6622e35fe45d404.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p037.b01",
+          "zh": "应变片的标称阻值也随温度变，近似可写 R_G₀(1+αΔT)。如果只有它一臂随温度变化，温度改变本身就可能打破平衡，并改变电桥对应变的增益。课件把这种对额外变量敏感的情况称为选择性不足。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4dbe90a5f4ec6cc6b33d296248d15d5a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p038.b01",
+          "zh": "补偿的思路是再放一个有相同温度响应的应变片，让两者处在相同温度中，而它的安装方式让目标受力对它的应变很小。图中先找加载方向，再辨认真正受力的测量片。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/01e14b3d95f751ea1b8f183c18349cdd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p039.b01",
+          "zh": "将两片布置在电桥中让温度变化引起的两路作用互相抵消。温度补偿依赖片子匹配、所处温度近似相同，以及补偿片主要跟随温度变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d875811597c42985c24d4e033c608e90.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p040.b01",
+          "zh": "双片电桥也可让两片分别受拉与受压，并选能把这两个相反变化加起来的桥臂。画出来时先写每个电阻的变化符号，再写到中点电压产生的是加还是减。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/89260ee8b104bb270dec32eefae3b401.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p041.b01",
+          "zh": "课件小应变结果：单臂 1/4·GVᵢₙ，受拉和受压的双臂按图约 1/2·GVᵢₙ，四臂都按符号接好时约 GVᵢₙ。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N07.p041.b02",
+          "zh": "若 G=2、Vᵢₙ=5 V、ε=0.001，三种输出幅值约 2.5、5、10 mV。输出正负要按电桥接线判断。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/343fa2b570a2fff6667286055abb3d35.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p042.b01",
+          "zh": "图展示双应变片受弯时的布置。梁一面拉伸、另一面压缩，将两片接到正确桥臂，两个效应可在电输出中相加。若交换两片在桥中的位置，输出也可能变号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d03f7ccbc29131968d98993acbea854b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p043.b01",
+          "zh": "手套屈曲传感例让弯曲通过电阻变化进入读出电路。测试应先记录不弯时的基线，再用几个已知角度或已知位移标定，最后对比重复弯曲行程的读数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/937bc0539382c1eb0c179630987160ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p044.b01",
+          "zh": "超声法可检测袖带条件变化时血管壁的开放或闭合。图中放气后，运动的壁或血液给换能器提供可辨信号。需要区分「用于识别事件的超声信号」与「该时刻读取的袖带压力」。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e5290c5aace026fac22e3001f90cd889.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p045.b01",
+          "zh": "多普勒效应来自运动带来的回波频率改变。用图中的声束与血流方向区分朝向和远离，频移大小还乘上流速在声束方向的投影。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/891f77caa0813619032b6e7d83e94848.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p046.b01",
+          "zh": "课件列出在听诊不便场景使用超声的理由。判断方法适用性时可以从可测信号、探头对准、设备需求及操作条件四方面读图。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/620594b4477af23f2f1f7576f42c59ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p047.b01",
+          "zh": "比尔定律在简单模型下是 I=I₀e^(−μℓ)。光程或吸收系数增加，透过光变少。脉搏血氧仪利用不同波长下氧合与脱氧血红蛋白的吸光差异。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N07.p047.b02",
+          "zh": "若 I/I₀=0.5，则光学厚度 μℓ=−ln(0.5)≈0.693，是无量纲量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/668e8f64f0b414290b0822999029f9bf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p048.b01",
+          "zh": "光电容积描记（PPG）通常可分为较大的基线和随心搏变化的脉动成分。图中一个周期的起落来自脉搏造成局部血容量改变；它与心电峰的发生时间可有延迟。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bcd970cc8898d8a63963f707e5ee205f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p049.b01",
+          "zh": "脉搏传播时间是同一个脉搏波在人体两处被测到的时间差。若两点间距离 0.30 m，延迟 60 ms，传播速度约 0.30/0.060=5 m/s。它与血压有关，但从时间换血压通常需要校准。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a28ebe8d917d20790090de1f1a0a90f9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p050.b01",
+          "zh": "连续无创测量常从容积、流量或脉搏时间推估压力。这些代理量也会受血管状态、温度或接触影响，因此重复测量要说明校准条件如何维持。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/82dade0aad01e42098c00821867eddfc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p051.b01",
+          "zh": "动脉压平测量把传感器阵列压在浅表动脉上，下面有骨骼支撑。找到合适位置与压平程度时，可由皮肤上的传感器记录脉动压力波。过轻接触与过度压迫都会改变测量条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a34abeba1f49cec1893655aefcc762de.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p052.b01",
+          "zh": "图列压平法可连续获取波形，适用性依赖动脉位置、骨性支撑、保持对准和校准。优点应配合限制一起解读，避免把在一个测点的表现推广到任意血管。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N07.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f46403258c8d936db4cfe3f13a1f0fa8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N07.p053.b01",
+          "zh": "血管卸载法用光学信号跟踪指动脉血容量，以反馈控制袖带压力使血管容积近似恒定。维持该状态所需的压力变化可用于估计血压波形。读图按感测→比较→调节→再测的闭环走。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN11",
+  "originalResourceId": "BME6145.LN11.original",
+  "legacyPage": "6145/逐句读原课/LN11.html",
+  "topicIds": [
+    "BME6145.swarm"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN11.p001",
+      "physicalPage": 1,
+      "printedPage": "p.0",
+      "figurePaths": [
+        "images/b90b28d60f477cb11506fafa8af687b1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p001.b01",
+          "zh": "本讲把粒子群和蚁群等方法用于排程、成像和信号处理。手算包括向量移动、概率归一化和性能指标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/9f0fa7e0cfef9ec5a5c41c0ce96c6bb3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p002.b01",
+          "zh": "计算智能在此处用群体内部共享信息求解。个人最优、全局最优、信息素等名词对应不同算法的记忆机制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p003",
+      "physicalPage": 3,
+      "printedPage": "p.2",
+      "figurePaths": [
+        "images/75967efe99100ce2cbe438a9e3d195f2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p003.b01",
+          "zh": "治疗参数玩具例进入群体优化。向量代表一个方案，目标函数衡量方案在题设指标上的优劣。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/1d6379dd864d577833eef939e09c3d6a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p004.b01",
+          "zh": "明确什么量是可变参数，什么量是结果。群体方法更新前者，用后者评价，再从当前候选中保留下较好记录。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/47f6d0404615fe7692f82e262f32808a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p005.b01",
+          "zh": "粒子速度由惯性、指向自身历史最好点、指向群体最好点的三项相加。新位置等于旧位置加新速度，每个维度独立代入对应分量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/59519eaef69918c52fc834918e3ace22.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p006.b01",
+          "zh": "案例比较关注初始候选、每轮评估与最终指标。粒子移动方向由历史最好点确定，移动后仍须重新评分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/2e324a55c21e624ed6900996e9eea451.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p007.b01",
+          "zh": "题给第一维速度为 0+1.5×0.7×(35−30)+1.5×0.5×(33−30)=7.5，故新角度 37.5°。若用相同随机数于另外两维，第二维速度 6.75、第三维 −6.75，得到 66.75° 与 83.25°。这只是算法向量更新例。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/c9c62c4031dc97f8408d57c4409295a3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p008.b01",
+          "zh": "蚁群边的权重用 τ^αη^β，选择概率是该边权重除所有允许边权重之和。更新时旧量乘 (1−ρ)，等待时间 120 的路径新增加 Q/120。归一化只对允许出边进行。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p009",
+      "physicalPage": 9,
+      "printedPage": "p.8",
+      "figurePaths": [
+        "images/7ea455e65ddd8a1c69c9573ef1622382.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p009.b01",
+          "zh": "从参数搜索切换到医院运作。状态通常是一张排班或资源分配表，判断要看容量与占用时间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p010",
+      "physicalPage": 10,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/56604fd5bbdfe2e303561640d65ccae4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p010.b01",
+          "zh": "排程的目标可能是等待、整体完成时间或人手均衡。答题先明确指标，因为改变目标会改变最佳方案。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p011",
+      "physicalPage": 11,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/c1c5bae3627b1e3d4f04b491fc8c72e8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p011.b01",
+          "zh": "粒子可表示整份分配，蚂蚁可按路径逐步组出顺序。两种方法都应先判约束再比得分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p012",
+      "physicalPage": 12,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/67f8d03748cbccf3e84919c77b6b5487.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p012.b01",
+          "zh": "急诊排班例把不同时段的人手和需求相配。评价要说明班次覆盖、等待和允许资源的限制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p013",
+      "physicalPage": 13,
+      "printedPage": "p.12",
+      "figurePaths": [
+        "images/395a5dd459b68f70c4335f82888ae3fa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p013.b01",
+          "zh": "若输入需求随时间变动，静态最优排班可能很快失效。模型更新时也应明确哪些安排可以改、哪些不能改。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p014",
+      "physicalPage": 14,
+      "printedPage": "p.13",
+      "figurePaths": [
+        "images/32a79d0bcf2c8cdcad60eb8218cc822d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p014.b01",
+          "zh": "分割的目标写作 E=αC+βH。若 H 代表越高越好的同质性，则正系数会惩罚同质性；做原题时先按给定公式算，再说明 H 的方向应定义清楚。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p015",
+      "physicalPage": 15,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/ab911780fddfa93e3d6478d1b8b22879.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p015.b01",
+          "zh": "路径一 0.6×150+0.4×80=122，路径二 0.6×130+0.4×100=118。原题最小化，所以路径二小 4。结论仅代表这个加权目标下的选择。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p016",
+      "physicalPage": 16,
+      "printedPage": "p.19",
+      "figurePaths": [
+        "images/c290381b7d84f987b3166d8c045333fd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p016.b01",
+          "zh": "聚类是据数据距离把样本分组，群体算法可以搜索各簇的中心。这里的输出是分组与中心位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p017",
+      "physicalPage": 17,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/881b3b7b38ecfb1031094d88beeb9f76.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p017.b01",
+          "zh": "病人分层中各特征量纲可能不同。以距离比较时，大数值单位会主导平方和，因此先明确是否进行标准化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p018",
+      "physicalPage": 18,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/cd8c8a4d0b8df05f484bfb4af6996e7c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p018.b01",
+          "zh": "基于特征分出的群组还要检查其在未用于聚类的量上有无实际差异。仅凭颜色分区无法判定群组的生理意义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p019",
+      "physicalPage": 19,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/03c8d062cc3339570a26d569b32ae869.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p019.b01",
+          "zh": "两个中心 (2,2)、(8,8)，各点选距离平方较小的中心。六个最小平方距离依次为 1、1、13、13、1、1，和为 30。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN11.p019.b02",
+          "zh": "例如 (4,5) 到第一中心为 2²+3²=13，到第二中心为 4²+3²=25，所以分入第一个簇。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p020",
+      "physicalPage": 20,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/18ac5cd2cc3eccb30c8995735f31723d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p020.b01",
+          "zh": "医疗物联网场景中设备提供监测数据，资源分配影响时延。需要把传感性能与网络调度的评价分开看。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p021",
+      "physicalPage": 21,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/0ecc3e9ddead62921539763c313707a6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p021.b01",
+          "zh": "题给任务 10、20、15、25、30 秒，资源有三个。若同一资源依次做而各资源并行，方案结束时刻取三组工时的最大值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p022",
+      "physicalPage": 22,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/4bbe540dd9a208b5246ce48f85ff2cb7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p022.b01",
+          "zh": "原安排三组负荷为 30、15、55 秒，所以整体完成时间 55 秒。若资源等速且没有优先顺序约束，分成 30、25+10、20+15 三组可得 35 秒。总工时 100 秒给下界 100/3≈33.3 秒，且负荷是 5 秒倍数，因此 35 秒达到最优。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p023",
+      "physicalPage": 23,
+      "printedPage": "p.26",
+      "figurePaths": [
+        "images/517527cc354b5215cde78ce09b5d4da5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p023.b01",
+          "zh": "三个任务总用时是 15+22+30=67 秒，最长单任务是 30 秒。如果要计算利用率，还要说有多少资源以及观察时间多长。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p024",
+      "physicalPage": 24,
+      "printedPage": "p.27",
+      "figurePaths": [
+        "images/2fb814c915f1d2bec0ba53cdf2928eb0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p024.b01",
+          "zh": "原式 67/30≈2.23 表示总工作量约为最长单任务时长的 2.23 倍。若三台资源各做一项、观察窗 30 秒，每台容量共 3×30=90 秒，综合利用率才是 67/90≈74.4%。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p025",
+      "physicalPage": 25,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/f9459475f2736147dce6473616b96739.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p025.b01",
+          "zh": "设备调参要将能量、信号或性能指标写成数学目标，并规定各参数的可用范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p026",
+      "physicalPage": 26,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/cd9fe0b0cb073a8db844bcbd1bf7b8d4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p026.b01",
+          "zh": "参数变化既可能改善某一指标，也可能降低另一指标。用加权分数时先确定方向与单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p027",
+      "physicalPage": 27,
+      "printedPage": "p.30",
+      "figurePaths": [
+        "images/5cb94990fbb79b49659d83eb679275b6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p027.b01",
+          "zh": "比较两个设备候选，要规定相同测试条件和同类型的指标，必要时记录功耗、输出和约束达标程度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p028",
+      "physicalPage": 28,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/e82b7d9c3986b76cceecb5eb9a6efd5a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p028.b01",
+          "zh": "人工蜂群示例把三维参数看作食物源。原向量加扰动 (0.1,−0.5,5) 后得 (0.6,2.5,85)。仅从参数变化还不能给 F，必须知道新旧状态的能量和性能评分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p029",
+      "physicalPage": 29,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/f95cab41f6b4aaa8967fb65b1ed98085.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p029.b01",
+          "zh": "输出信噪比 18 dB，输入 10 dB，提升 8 dB，原题 F=1/8=0.125。若另一候选增益更大且为正，其倒数更小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p030",
+      "physicalPage": 30,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/4634ff0e21db541b4b04c260450d690e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p030.b01",
+          "zh": "医学图像可用群体方法搜索噪声去除或分割参数。评价图像噪声与评价区域边界要用各自的指标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p031",
+      "physicalPage": 31,
+      "printedPage": "p.34",
+      "figurePaths": [
+        "images/b112f2cc12b41eacbe55080a6801cfec.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p031.b01",
+          "zh": "正电子成像的蚁群例把虚拟蚂蚁在像素邻域之间的移动作为搜索。有效性用与标注区域的重叠等指标检查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p032",
+      "physicalPage": 32,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/52099a5713810e8f8ee664deafbee9e9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p032.b01",
+          "zh": "像素 1 选择目标像素 j 时，先算每条边的 τ^αη^β。把可达像素的这些权重相加作分母。α 放大信息素影响，β 放大启发权重差异。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p033",
+      "physicalPage": 33,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/932936f047b9632941792611ab2e030a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p033.b01",
+          "zh": "按课件把 5 个列值全计入，P₁₂≈0.083/(0.1+0.083+0.067+0.05+0.048)≈0.239。若不允许原地停留，分母应去掉像素 1 的 0.1，约为 0.248，概率约 0.335。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p034",
+      "physicalPage": 34,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/ddd2ea34df3334c3f66d9ff5e6be3567.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p034.b01",
+          "zh": "交集 20，区 A 面积 40、B 面积 30，并集为 50，Jaccard 指数为 20/50=0.4。含义是两区共同像素占并集 40%。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p035",
+      "physicalPage": 35,
+      "printedPage": "p.38",
+      "figurePaths": [
+        "images/227bc84305a71478264c729ed0a75753.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p035.b01",
+          "zh": "误差由 0.15 到 0.07，绝对下降 0.08，相对下降 (0.15−0.07)/0.15≈53.33%。这组数说明误差变化本身；若要比较收敛速度，应另看多少轮达到同一误差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p036",
+      "physicalPage": 36,
+      "printedPage": "p.39",
+      "figurePaths": [
+        "images/becc1d7736b1a83569d6f15b0887b709.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p036.b01",
+          "zh": "进入生理信号去噪。目标应既抑制干扰又保留真正的节律、幅值和形态。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p037",
+      "physicalPage": 37,
+      "printedPage": "p.40",
+      "figurePaths": [
+        "images/e4ec602019f7e1be13d8419ce9250b6d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p037.b01",
+          "zh": "噪声可以是基线慢变、运动或高频干扰。读图先看它与真实信号在时间和频率上是否重叠。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p038",
+      "physicalPage": 38,
+      "printedPage": "p.41",
+      "figurePaths": [
+        "images/84b16376ac6e25f9ef77408d682b41b1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p038.b01",
+          "zh": "群体算法把滤波的参数当候选，对每个处理结果用同一噪声与失真评价评分。对照原始和处理后曲线可检查有用成分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p039",
+      "physicalPage": 39,
+      "printedPage": "p.42",
+      "figurePaths": [
+        "images/fc76db47d3654b65b3fec0a436df9cc1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p039.b01",
+          "zh": "信号分析案例先把标签、采样率、滤波和比较基准说清。相同的去噪分数在不同记录环境下可能表现不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p040",
+      "physicalPage": 40,
+      "printedPage": "p.43",
+      "figurePaths": [
+        "images/bf12aa24ab8b99c8f1ffddfeba2a5aeb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p040.b01",
+          "zh": "在预测中，粒子群可选择参数，真正读入患者信息并给出预测的是后续模型。两部分的输入和输出要能追踪。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p041",
+      "physicalPage": 41,
+      "printedPage": "p.44",
+      "figurePaths": [
+        "images/a1ababab8d5434888e331d56255fb1e5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p041.b01",
+          "zh": "预测范例讨论随机森林的超参数。群体中的位置可编码树数量、深度与分裂所需样本数，涉及整数时要按规则映回合法值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p042",
+      "physicalPage": 42,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/a22daae8913190f6700faddb0d58df0f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p042.b01",
+          "zh": "0.90−0.85=0.05，即绝对提升 5 个百分点。若问题问相对提升，用 0.05/0.85≈5.88%。最后一轮 0.89 比历史最好值 0.90 低，不影响已记录的最优。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p043",
+      "physicalPage": 43,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/0c62c9011c684d789f7d2c70480f0d56.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p043.b01",
+          "zh": "准确率从 85% 到 92%，相对提升 7/85≈8.24%。查准率从 82% 到 90% 为 8/82≈9.76%，召回率从 80% 到 91% 为 11/80=13.75%。绝对变化分别是 7、8、11 个百分点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p044",
+      "physicalPage": 44,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/320db9798211bb84a36438f80136d707.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p044.b01",
+          "zh": "误差为 −5、−2、−3 mg/dL，平方和 25+4+9=38。先除 3 得均方误差约 12.67，再开根号得均方根误差约 3.56 mg/dL。开根号恢复原测量单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p045",
+      "physicalPage": 45,
+      "printedPage": "p.53",
+      "figurePaths": [
+        "images/d351a3e9e5145bf2624d7543eaf4be0a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p045.b01",
+          "zh": "最后一章讨论群体算法扩展及与其他方法搭配，先看每个改进动了哪一步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p046",
+      "physicalPage": 46,
+      "printedPage": "p.54",
+      "figurePaths": [
+        "images/16ae176a2443862c23a8c67e25e0512f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p046.b01",
+          "zh": "新趋势可以改变粒子更新、邻域通信或并行评价。对比要使用相同问题、停止条件和评估次数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p047",
+      "physicalPage": 47,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/e77276d8f0d6fe52e4a6142d2bfdabde.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p047.b01",
+          "zh": "与机器学习搭配时，群体算法负责参数搜索，预测模型负责映射输入。搜索应使用训练或验证数据，最终成绩另用独立测试。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p048",
+      "physicalPage": 48,
+      "printedPage": "p.56",
+      "figurePaths": [
+        "images/1e646f42d49aecd514ac4692f3c0738d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p048.b01",
+          "zh": "个性化输入可改变允许范围、目标权重或预测模型。解释结果时应指出具体改变哪一部分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p049",
+      "physicalPage": 49,
+      "printedPage": "p.57",
+      "figurePaths": [
+        "images/37a56ea9220cf8912c0cd9ac7d27c0b5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p049.b01",
+          "zh": "研究展望包括数据、工程与临床场景合作。结论的可复现性需要给出比较数据及候选评分方法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p050",
+      "physicalPage": 50,
+      "printedPage": "p.69",
+      "figurePaths": [
+        "images/0939af3abc1673cd2b0cd1dea9d55d06.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p050.b01",
+          "zh": "讲者姓名、资格和课程邮箱见本页。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN11.p051",
+      "physicalPage": 51,
+      "printedPage": "p.70",
+      "figurePaths": [
+        "images/546e2a568d308438a694b2a3c069a723.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN11.p051.b01",
+          "zh": "本讲结束，主要计算是粒子位置、出边概率、分割和预测评价。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

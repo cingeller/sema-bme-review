@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L04II",
+  "originalResourceId": "BME6101.L04II.original",
+  "legacyPage": "BME6101_桌面离线学习/L04II.html",
+  "topicIds": [
+    "BME6101.materials"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L04II.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/925d9ec95a2d081f9301769c6b5840a0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p001.b01",
+          "zh": "这讲讲 MATLAB 如何从简单变量做向量、矩阵、曲线和函数。所有计算例先从形状、下标和运算优先级三个基础检查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3bb7ebc4b1d1c46d5cdc9bf235fa42ff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p002.b01",
+          "zh": "MATLAB 的名字来自矩阵实验室。标量可看成 1×1 矩阵，数列是向量，有多行多列的是矩阵。能够正确描述形状才容易理解后面的乘法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/db8e2bb018c0028d976ae57e643cee85.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p003.b01",
+          "zh": "工具箱封装了信号、成像或其他领域常用函数。这部分主要练基础语言。读到工具箱名称时，记住是否能使用某函数还取决于安装环境。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/422fdd7e213b5f46bc3ca7217c9e7502.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p004.b01",
+          "zh": "命令窗口输入语句，工作区显示保存的变量，编辑器中可把代码存成脚本。看图时区分临时输的一行与保存在文件里能反复运行的语句。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9c75b21319a79682456421b7bd054bd5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p005.b01",
+          "zh": "单次算式没有赋值时，MATLAB 通常把结果放在 ans 中。想在下一行稳定复用，就用一个变量名保存结果；方向上等号右边先算，再把结果放左边。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/16e190671ffa7e6fcb603805b244fb6b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p006.b01",
+          "zh": "标量变量只有一个值。写 a=3 后，a 表示当前储存在这一名称下的数值。再次赋值 a=5 会把原值覆盖。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6a8f8f30821b0a4e778a76c808fd33aa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p007.b01",
+          "zh": "按示例逐行执行时，每次先读变量当前值，再算等号右侧。补充例 a=3 后执行 a=a+2，结果为 5，等号此处是赋值动作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ea467035368449920cbf7f09b4b40e8f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p008.b01",
+          "zh": "命令后若加分号，会保存结果但减少命令窗口输出。要查看变量，可在下一行输入它的名字。点号和逗号若是课件中的代码符号，要按原写法区分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/85b6fba5b76f1c9009206d8605275aa7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p009.b01",
+          "zh": "数组可以装多项数据。行向量的形状是 1×n，列向量是 n×1。用 size 可查看行数与列数；以后不能只按元素总数判断两个量是否能相乘。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e1ff9a7127583b22c7eb0b9d30321a26.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p010.b01",
+          "zh": "用方括号围住序列，空格或逗号分隔同一行各项。例如 [1 2 3] 是一行三列。方括号在这里用于构造数组。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f02b37bf8499226c616bae7e6f427567.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p011.b01",
+          "zh": "把行向量转成列向量可以取转置。对于实数，[1 2 3]' 与手写 [1;2;3] 有相同排列；复数时撇号还做共轭，普通转置用点撇号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b72a500916b8aff61ae43e7ea21fc32e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p012.b01",
+          "zh": "在方括号内，分号表示换行，因此 [1;2;3] 有三行一列。其第 2 行元素为 2；后面执行矩阵乘法时这三项按竖向排。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ffc84d0f4aa12d3295cbb5115a87806c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p013.b01",
+          "zh": "矩阵构造如 [1 2;3 4]，第一行是 1、2，第二行是 3、4。每一行的个数要一致，否则无法构造同一规则矩阵。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f177e0eff389b4d042dfc63730e053bf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p014.b01",
+          "zh": "多行输入也可用实际的换行分隔。检查每一行有几项，空格留在一行中，换行或分号表示新的行。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3d85aaef5d0618fb05e74b5a546ddcb3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p015.b01",
+          "zh": "索引用圆括号，先行后列，从 1 开始。若 A=[1 2;3 4]，A(2,1)=3。选择整行可写 A(2,:)。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0c604ac2be8b58f43ba431a36ec2aa9b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p016.b01",
+          "zh": "冒号表达式 a:s:b 从 a 按步长 s 取到不超过界限 b 的值。例 1:2:6 得 1、3、5。没有正好落到 6 时不会强行追加。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/85c568d8ea31df406d730b53afda2c79.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p017.b01",
+          "zh": "原例 t=1:0.5:3 得 1、1.5、2、2.5、3。这包含两端，共 5 项。用公式 (3−1)/0.5=4 得到的是间隔个数，样点还要加 1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/119e7efcae50cb45bf56435b18f846ec.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p018.b01",
+          "zh": "索引里的冒号可以表示整行、整列或一段。例 A(:,2) 取全部行的第二列，A(1:2,:) 取前两行的全部列。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/49781b2ee7aa727eb7c6bde7ebd03ae1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p019.b01",
+          "zh": "计算时有先算括号、再算幂、再乘除、再加减的基本顺序。要表达先加后乘可显式加括号，避免算式解释不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2e42f8bc43bdebdc78204752388fcc0a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p020.b01",
+          "zh": "对照课件逐条做基本算式。例 4×4=16；2+3×4=14，而 (2+3)×4=20。调公式时先用这类可心算的小输入检验优先级。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9859b6dd5df61eb498439335793b3199.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p021.b01",
+          "zh": "原例行向量 a 与列向量 b 相乘是点积，1×5 乘 5×1 得一个数。逐项乘加 1×2+2×4+3×6+4×8+5×10=110。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c13a479629190bbab8b6a5cfdd1cc53b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p022.b01",
+          "zh": "次序对调后 b 是 5×1，a 是 1×5，积变为 5×5。第 1 行是 2 乘 a，即 2、4、6、8、10；第 5 行是 10 乘 a。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7e11d636f9ef48f4b555e986df9af784.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p023.b01",
+          "zh": "原例 aA 得 1×3。第一项取 A 的第 1 列 (1,4,7)，与 a=(1,2,3) 点乘为 1+8+21=30；同法做第 2、3 列得 36、42。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/505fdf17ef3e6a33bcaa8d291650331e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p024.b01",
+          "zh": "原例 Ab 得 3×1。将 A 的每一行与 b=(4,5,6) 分别相乘求和，第一行为 4+10+18=32，后两行为 77、122。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/60f6247524067160f147b95b78a6b984.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p025.b01",
+          "zh": "矩阵平方 A^2 就是 A×A。左上角是 A 第一行乘 A 第一列，1×1+2×4+3×7=30。原课件列出整个结果矩阵供对照。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9db03795a0ac2c9ad3df0a6b7aa8eef6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p026.b01",
+          "zh": "逐项平方写 A.^2，每格单独平方，左上角 1 仍是 1，右下角 9 得 81。指数前的点让该式不走矩阵乘法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/563fc0373d9e7d24a0cd5b1e8af67edb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p027.b01",
+          "zh": "原例 t=0:2:20 从 0 到 20，共 11 点。循环逐个求 v(i)=t(i)²，因此 t=6 对应 v=36；也可用 v=t.^2 一次得到同结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/99558b22d6ee9d1bec6f3b9b20162c70.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p028.b01",
+          "zh": "plot(t,v) 将 t 配给横轴、v 配给纵轴。两组样点应一一对应。画完看是否经过 (0,0)、(20,400) 这两个端点，可核对原例的变量顺序。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d327d95cb3e5aefb9bc1c04af94d5c35.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p029.b01",
+          "zh": "图题里的 title 设置标题，xlabel 与 ylabel 负责轴名与单位。标题写 v 对 t 时，让 t 作为横坐标、v 作为纵坐标，方便和原式对应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8d44d19513663b934b741ddb6fbc7ae7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p030.b01",
+          "zh": "原例红色 v=t²，蓝色 vt=t^(3/2)。在 t=4 处，红线值 16、蓝线值 4×√4=8。用同一个 t 作为两条曲线的横轴才能逐点比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/35c68f731ea089c1a35d78cc09177bf3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p031.b01",
+          "zh": "格式化输出把 t、v、vt 叠成三行矩阵，fprintf 沿列依次取一组数字。%5d 是最小宽度为 5 的整数，%12.5f 为最小宽度 12 且保留五位小数；换行符让每组显示成一行。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a61e20a32b89beaefad98a0c237f4209.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p032.b01",
+          "zh": "M 文件可以存多条指令。脚本使用当前工作区，适合固定重复的计算。运行前检查它需要哪些变量，或者在脚本里写清初始化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/680996e980a5dd31cb8f741dbf78ec94.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p033.b01",
+          "zh": "课件脚本 findv 将两条曲线的值和时刻整理成表。运行后先核对第一行与最后一行，原例在 t=10 时两列应为 100 和约 31.62278。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ed84ba1133761be18c147996fa40d591.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p034.b01",
+          "zh": "函数文件明确列输入参数和返回值。读函数头时先圈调用者传来的变量，再确认哪一个值在函数末尾被赋给返回变量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1de8df3b253563a8ee840d67dcec4dde.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p035.b01",
+          "zh": "原例 mysquare(t) 将每一项平方，传 0:2:10 得 0、4、16、36、64、100。主函数与文件名匹配，返回值要用调用处分别接收或检查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L04II.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9312c29c8f4c1d53044fce9f088f2138.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L04II.p036.b01",
+          "zh": "学习结果可用一行算例核对：建立时间向量、逐项计算、画图并标上单位。遇到矩阵题，先查形状，再确定使用矩阵乘方还是逐项乘方。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "files": 3396,
+  "bytes": 203932783,
+  "root_counts": {
+    ".nojekyll": 1,
+    "6145": 29,
+    "academic.html": 1,
+    "BME5110_课件与练习": 20,
+    "BME6101_桌面离线学习": 23,
+    "BME6111_桌面离线学习": 18,
+    "BME6123_在家逐页精读": 22,
+    "images": 3263,
+    "index.html": 1,
+    "sema-atlas": 9,
+    "sema-atlas.css": 1,
+    "sema-atlas.js": 1,
+    "sema-ink.css": 1,
+    "sema-ink.js": 1,
+    "sema-mobile.css": 1,
+    "sema-mobile.js": 1,
+    "sema-study.css": 1,
+    "sema-study.js": 1,
+    "sema_course_deco.css": 1
+  },
+  "kinds": {
+    "asset": 3270,
+    "pdf": 12,
+    "page": 98,
+    "stylesheet": 9,
+    "script": 7
+  },
+  "anchors": 18085,
+  "literal_link_issues": 0,
+  "storage_key_sites": 45,
+  "byte_identical_files": []
+}

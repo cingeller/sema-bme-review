@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L09III",
+  "originalResourceId": "BME6101.L09III.original",
+  "legacyPage": "BME6101_桌面离线学习/L09III.html",
+  "topicIds": [
+    "BME6101.imaging"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L09III.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e4654eb79069a001ca0173c2fc0719c7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p001.b01",
+          "zh": "本部分把离散傅里叶计算用于计算机断层成像（CT）。依次看采样数据如何变到频域、X 射线投影记录什么、怎样把投影还原成空间图。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c6654ab275fcb3e48353cafb9b4d682d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p002.b01",
+          "zh": "离散傅里叶变换（DFT）从 N 个离散样点算 N 个频率格点；快速傅里叶变换（FFT）是计算同一组结果的高效算法。两个名称分别指运算和算法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7e39c6a710c087059bb858dd09e54d15.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p003.b01",
+          "zh": "连续变换用积分累加所有位置的贡献。课件以 x 为变量时，横轴是空间而非时间，频率表示单位距离振荡多少。采用角频率变量时留意逆变换前面的 1/(2π)。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/52ec7fff39f46b380ff9a5c6d8c88301.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p004.b01",
+          "zh": "计算机只能处理有限数量的采样。间距 Δx 决定可表述的最高无混叠空间频率，记录跨度 X=NΔx 决定频率网格间距 1/X。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09III.p004.b02",
+          "zh": "如空间间距 1 mm、N=100，则跨度 100 mm，间隔 0.01 次/mm，奈奎斯特空间频率为 0.5 次/mm。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0ded0bda244b7c3da1df57b23e737bf1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p005.b01",
+          "zh": "图用已知谐波合成连续形状，再只在网格交点取样。两条连续曲线如果在采样点数值一样，电脑手里的记录会一样。所以要在采样前控制可进入的频率范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/265aa777373e472b71bcf668cef86d1c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p006.b01",
+          "zh": "课件用奇数 N 把位置从负格点排到正格点，中间有 x=0。若 N=5、X=10 mm，则 Δx=2 mm，位置为 −4、−2、0、2、4 mm。对应频率索引 k=−2、−1、0、1、2。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/850b6fb4f761e9a3a95ac98de4e636dc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p007.b01",
+          "zh": "按第 12、13 式读，正变换按 k 把 N 个 x[m] 与负指数相乘求和，逆变换用正指数并除 N。比如 x=[1,1,1,1]，零频 F[0]=4，其余频率的相位相互抵消；逆变换每一点还原成 4/4=1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a59955b71f3d3bf2a497ed4d141bd385.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p008.b01",
+          "zh": "CT 的输入是不同角度的投影，每个探测器读数代表一条射线路径的总衰减。要恢复的图像则要求每一个位置的局部衰减系数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c8beedb42b552166dd8b8adb942d08e2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p009.b01",
+          "zh": "一段均匀材料满足 I=I₀exp(−μs)。多段串联时，透过率相乘；取负自然对数后，衰减贡献相加，得到 p=ln(I₀/I)=∫μds。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09III.p009.b02",
+          "zh": "若 I₀=100、I=25，则 p=ln4≈1.386，无单位。一个投影值只代表整条线的总和，同一条线上各处的 μ 要靠多角度重建。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cacafcc110bda9e82fa85bc829458e00.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p010.b01",
+          "zh": "把目标图写成 f(x,y)，即每一位置的衰减系数。课件示例 θ=90° 时，射线在 x=w 固定的方向上扫过 y，因此 p(w,90°)=∫f(w,y)dy。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09III.p010.b02",
+          "zh": "一串不同 w 的积分组成这一方向的整条投影；w 是探测器位置，θ 是投影角。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0b2de69dcfbc0d629307145afcda000f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p011.b01",
+          "zh": "δ 函数在这里用来挑出满足射线方程的位置。把它理解成「积分时只沿指定射线累加」。把二维图写成投影表达式，为下一页说明投影频谱怎样取出图像频谱的一条线做准备。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9b0c3ddd82383d3175b1ff09f831e87f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p012.b01",
+          "zh": "看课件给的 v=0 例子。二维变换沿 y 的相位因子变成 1，可以先把 f(x,y) 沿 y 积掉，得到投影，再沿 x 做一维变换。这个结果等于二维频谱上一条通过零频的直线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e3f18e9932a92f50a4bd07836b40d125.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p013.b01",
+          "zh": "任意投影角都类似。若一维频率坐标为 w，按图的约定可映射到频域平面 (u,v)=(wcosθ,wsinθ)。例如 θ=0° 对应 v=0，θ=90° 对应 u=0。单个角度只给一条切片，补角度才能覆盖更多方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bec3e760109f5769d97ede4b2545867f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p014.b01",
+          "zh": "探测器位置与扫描角都是一格一格取的，所以得到的是采样点。角度太稀时，频域某些方向缺信息；探测器间距太大会限制可恢复的细节。判断伪影来源时分清是哪一种采样不够密。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/13db28e1d3c442addc7aabb869fabe6a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p015.b01",
+          "zh": "每个角度的一维变换结果落在极坐标的放射线上，二维逆离散变换通常需要规则的直角网格。先用 (r,θ) 把每个样点定位在 (u,v) 上，再给目标矩形网格找附近已知点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ce1b8523c3a555c0be7a51abeba6e668.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p016.b01",
+          "zh": "双线性插值可以做成两次普通直线插值。先用径向位置在两组边界点上各算一个估计，再按角度在两个估计之间插。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09III.p016.b02",
+          "zh": "若某方向走了从左端到右端的 25%，对应权重就是左 0.75、右 0.25。对另外一个方向重复，四个角点权重加起来应为 1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L09III.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/23561a16316c276dd60f8122f4cf81d0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L09III.p017.b01",
+          "zh": "得到矩形网格上的 F(u,v) 后，做二维逆离散傅里叶变换恢复 f(x,y)。可按一维逆变换先沿一轴、再沿另一轴理解。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L09III.p017.b02",
+          "zh": "若两个方向各有 N 个样点，常见离散约定的总归一因子为 1/N²；课件还有从连续坐标到格点的尺度因子，做题应保持正逆变换及长度单位一致。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

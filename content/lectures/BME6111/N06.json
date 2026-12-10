@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6111",
+  "lectureId": "BME6111.N06",
+  "originalResourceId": "BME6111.N06.original",
+  "legacyPage": "BME6111_桌面离线学习/N06.html",
+  "topicIds": [
+    "BME6111.measurements"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6111.N06.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8a4ad5fa253474e074b25f87fb8b8d25.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p001.b01",
+          "zh": "这一讲把连续的生理信号变成电脑能处理的数字。沿着三件事读：在什么时刻取样、每个读数保留多细、数据最后要占多少空间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7504e94b9e1501871510d5aa6fa257c3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p002.b01",
+          "zh": "信号在时间上连续变化，计算机通常按固定间隔保存读数。每个读数还要映射到可存储的数字。前者叫采样，后者涉及量化与编码，两步各有自己的误差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2a1754f010881dfebc5603f27364820d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p003.b01",
+          "zh": "采样处理横轴：每隔 Tₛ 秒取一个点。量化处理纵轴：把每个点的高度归到一个电压台阶。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p003.b02",
+          "zh": "一个心电信号可以横轴采得很密但电压读数很粗；要提高横轴的时间分辨能力，调采样率，要提高纵轴的电压分辨能力，调位数或输入量程。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cde2c0a26b5255613aac7ce76dd51520.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p004.b01",
+          "zh": "「适当采样」的意思是原来连续信号的信息还留在样本里。对理想带限信号，取样足够密且采用正确重建时，才能由离散点还原原信号。图里的曲线表示原信号，取样标记只是选中的时刻。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d19c75bcffe11a207f7b8d9d8a75f4cb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p005.b01",
+          "zh": "样点落在什么相位取决于采样间隔和起始时刻。若采得稀，多个不同频率的波形可能经过同一组点。先把图上的样点按时间对齐，再比较哪几段周期没有被样到。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/74a27b4f86ec85699aa4b1b205ad83db.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p006.b01",
+          "zh": "连接离散点只能给出一种画法。要还原原信号，必须同时知道可接受的频率范围和采样条件；在条件不够时，即使画出的曲线平滑，也可能对应错误的频率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8373a7c382f9d2f7ca3c7b167e3ed2ef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p007.b01",
+          "zh": "图把同一个模拟波形用不同采样率记录。采样率越低，同一周期内留下的点越少，到一定程度会把一个快振动读成慢振动。周期内点数约为 fₛ/f；如 100 Hz 采 10 Hz 正弦，每周期约 10 点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0c9c8cac1a07e8641226b96f7959f3ed.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p008.b01",
+          "zh": "用 x[n]=x(nTₛ) 表示采样。n 是整数下标，Tₛ 的单位是秒，nTₛ 才是实际时刻。采样频率 fₛ=1/Tₛ。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p008.b02",
+          "zh": "如 Tₛ=2 ms=0.002 s，则 fₛ=500 Hz；从 n=0 开始，第 n=10 的样点在 0.020 s。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/60f6030aa9e24ba1159f39c933f6d7ef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p009.b01",
+          "zh": "图里的数据第一列是以秒计的时间，第二列是对应信号值。用两行时间之差确认采样间隔，再用时间作为横轴。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p009.b02",
+          "zh": "课件给 0.002 s，所以每秒采 1/0.002=500 点。若一段含有间断或初始时刻非零，保留给定时间列可以避免错读时间轴。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6eea9770607ba830cd2bcc65bb361b83.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p010.b01",
+          "zh": "用样点号画信号时，图上间隔 50 表示 50 个采样间隔。换成时间要乘 Tₛ；500 Hz 时是 50/500=0.10 s。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p010.b02",
+          "zh": "计算心率、间期或频率前，先检查横轴。把 50 点直接读成 50 秒，会把时间量级算错。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dc67a8599afb7207de88bf34564f411c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p011.b01",
+          "zh": "混叠的直观意思是：采样只看得到离散时刻，高频正弦有时会留下和较低频正弦相同的取样序列，信号就被错误归到低频。图里先比较样点，再看两条连续曲线在样点之间如何分开。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0543f3c22333d754c8dca9e30006e39c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p012.b01",
+          "zh": "课件原例：fₛ=48 Hz，奈奎斯特频率是 24 Hz。30 Hz 超过 24 Hz，按第一折叠区算 f混叠=∣48−30∣=18 Hz。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p012.b02",
+          "zh": "一般频率取与某个整数倍 fₛ 的差的绝对值，使结果落在 0 到 fₛ/2。比如同一采样率下 66 Hz 也折回 18 Hz，因为 66−48=18。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a5dd51b01c8e8d4cf7a981bfaf363ce3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p013.b01",
+          "zh": "带限表示信号高过 fₘ 的部分为零。理想采样条件写 fₛ>2fₘ，若课件用角频率 ω，则 ωₛ>2ωₘ。因为 ω=2πf，换单位不影响这个倍数关系。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p013.b02",
+          "zh": "fₘ 是信号上限，fₛ/2 是给定采样器的奈奎斯特频率。题问最低采样要求时从信号出发，题问最高可辨频率时从采样率出发。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/13fea272d6a6ad6a87b296eb8fd76324.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p014.b01",
+          "zh": "实际会留高于两倍的余量，因为真实滤波器要经过一段频率范围才能把干扰压下去。若最高目标频率为 50 Hz，理论要求 fₛ>100 Hz；选更高采样率能给抗混叠滤波器留过渡带。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/76c23f4da8a8cda6c74a94a70cc88264.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p015.b01",
+          "zh": "抗混叠低通放在模数转换的采样前。它先压低高于奈奎斯特频率的成分。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p015.b02",
+          "zh": "若 30 Hz 已经被采成 18 Hz，数字数据中它与真正 18 Hz 信号落在同一位置，事后给数字信号加低通一般无法把两者拆开。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/94d3ff798fbc1694251da7ce361ac487.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p016.b01",
+          "zh": "这一页用同一条心电记录比较不同采样率的时间波形。优先看尖而窄的 QRS 波：采样点变稀时，可能漏过峰顶或看错峰的宽度。比较前用同一时间范围和同一幅度单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/067b46c830cce2d13b4caaa3387f74f7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p017.b01",
+          "zh": "先看频谱确定需要保留的最高成分。课件示例估计 fₘ≈50 Hz，对这份记录取 fₛ>100 Hz 是理论起点。题目换了较宽的目标频带时，应重算；50 Hz 是本例估计值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/79a2946b8b302c16d07429436a8154fd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p018.b01",
+          "zh": "量化把连续电压映射到有限个等级。例如等间距等级间隔为 20 mV，匹配最近等级时，9 mV 会归到 0 mV，12 mV 归到 20 mV。原始数值到对应级别的差就是量化误差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/26f53b4eca13b752b4b235adb7dae63e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p019.b01",
+          "zh": "二进制每一位的权是 2 的幂，从右往左依次是 1、2、4、8。五位数 10101₂=16+4+1=21。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p019.b02",
+          "zh": "五位共有 2⁵=32 种编码，若从 0 数，最大编号是 31。问可表示几种值就答 32，问最大无符号编码值才答 31。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/139a5cdce07e82090676584dcf0d9408.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p020.b01",
+          "zh": "原例一：要容纳 1,000,000 种值，2¹⁹=524,288 不够，2²⁰=1,048,576 足够，所以最少 20 位。原例二：0–5 V、8 位的步长为 5/256 V≈19.5 mV。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p020.b02",
+          "zh": "码率=位数×每秒样点×通道数。原例音频 16×44,100×2=1,411,200 bit/s；74 分钟乘 74×60，再除 8 换算为约 783 MB（十进制，忽略文件开销）。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1b07490b2d79f16ba98c49b06cacffb0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p021.b01",
+          "zh": "三位闪速模数转换器有 8 个输出等级，典型电路用 7 个阈值比较器分界。输入电压逐个和参考阈值比，得到哪些阈值被越过，再把这个结果转成三位编码。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p021.b02",
+          "zh": "闪速电路的比较可以并行，速度快。位数每多一位，阈值数就接近翻倍，因此电路规模随位数增长很快。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6e011786abf855d222fafa02556871e6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p022.b01",
+          "zh": "理想模数转换器的输出阶梯表示同一档内许多不同输入会得到同一个码。若按最接近的等级重建，且未超量程，量化误差通常不超过半个最低有效位。超出量程后会削顶，按半个台阶估计将失效。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6d052942b074329c3c9835ed66531c9b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p023.b01",
+          "zh": "课件原例：全量程 10 V、12 位，共 4096 档，1 LSB=10/4096 V≈2.44 mV，理想舍入误差幅度不超过约 1.22 mV。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p023.b02",
+          "zh": "课件用约 6N dB 估计理想量化信噪比。N=12 时约 72 dB；这个估算面向理想量化条件，实际设备还受噪声等影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e42b44578fd9c99cce7cbf664126d14d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p024.b01",
+          "zh": "零点偏移会让整个台阶图左右平移；增益误差会让整体斜率偏离理想。微分非线性（DNL）看某一级的宽度离 1 LSB 有多远；积分非线性（INL）看整个转换曲线的各点离参考直线有多远。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p024.b02",
+          "zh": "把同一输入范围画成台阶：看到所有台阶偏同一距离先想偏移，看到某一档特别窄或特别宽先想微分非线性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N06.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2599d002d5713811caa7917b4c28d476.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N06.p025.b01",
+          "zh": "提高采样率扩大可记录的频率范围，提高量化位数缩小电压步长，提高输入增益或缩小量程能更好利用编码范围。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N06.p025.b02",
+          "zh": "例如微弱信号只占满量程的极小部分，可以先放大，但要让最大信号连同直流偏置和干扰都不超量程。最后才决定存储量能否承受更高采样率和位数。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

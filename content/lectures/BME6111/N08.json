@@ -1,0 +1,860 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6111",
+  "lectureId": "BME6111.N08",
+  "originalResourceId": "BME6111.N08.original",
+  "legacyPage": "BME6111_桌面离线学习/N08.html",
+  "topicIds": [
+    "BME6111.measurements"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6111.N08.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5a88a096998aaab3185451e67097b824.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p001.b01",
+          "zh": "这讲问「一条血管或心脏每分钟送出多少血」。全讲有两条主要路线：一是用物质或热量的守恒反推流量，二是用超声传播的时间或频率变化反推流速。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/36779875c9748a2f48a16094f2a0b10e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p002.b01",
+          "zh": "氧与养分能否运到组织要看浓度，也要看单位时间送了多少血。血流量衡量后一部分。血流速度的单位是距离/时间，流量是体积/时间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ac05e96f9eff92a5169f6ab4020eb63a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p003.b01",
+          "zh": "表比较不同血管的总截面积与平均速度。保持总流量时，总面积越大，平均速度越小。若把很多并联的毛细血管当作一组，应用它们全部截面积之和。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fd8949cfa6f156c5eeed0169fcae524f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p004.b01",
+          "zh": "心输出量 CO 等于每搏量 SV 乘心率 HR。算例：70 mL/搏×72 搏/min=5040 mL/min=5.04 L/min，搏数单位相消。题目若给「每秒」心率，要乘 60 换成每分钟后再比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/94d2b403f5da2a61d576a38061a820ef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p005.b01",
+          "zh": "连续指示剂法看的是稳态下每单位时间加了多少、混合后的浓度差有多大。快速注射法看一次注入后下游浓度曲线的面积。超声法则先得到速度，知道合适的截面积才能估流量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b4207b73fd3b6144856544d07c418a70.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p006.b01",
+          "zh": "浓度 C=m/V，表示单位体积含多少指示物。把式子反过来，m=C·V。若已知同样一滴染料的质量，混匀后的浓度越低，说明它被分在越大的体积里。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b4b4d5032b945bc051fc445962ae0bf7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p007.b01",
+          "zh": "菲克法把耗氧量看成动脉带给组织的氧减去静脉带走的氧。每升血交给组织 Cₐ−Cᵥ 升氧，所以心输出量 F=耗氧率/(Cₐ−Cᵥ)。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N08.p007.b02",
+          "zh": "例如耗氧率 0.25 L氧/min，浓度差 0.05 L氧/L血，则 F=5 L血/min。分母用动脉减静脉，确保结果方向合理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c19c2ff7e1ae6fc1ab7f76f22572bcba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p008.b01",
+          "zh": "图把 Cₐ 和 Cᵥ 放在组织交换单元的两侧。先找哪股血进入组织，再找经组织耗氧后离开的一股。将两个浓度之差乘血流量，得到每分钟从血中取走的氧量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7c45c08439469b034fa3f3ca7de68f16.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p009.b01",
+          "zh": "氧作为天然指示量，不需要用染料的浓度定义这一步。要把测得的耗氧率与动静脉氧含量差配对，并使用一致的时段和氧量单位。氧饱和度是百分数，题给氧含量时应使用实际含量作差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e696393ecc2a3033ed9e5b666926a5aa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p010.b01",
+          "zh": "染料稀释法一次在上游送入已知量的染料，在下游记录 C(t)。同样剂量放进更大的流量，首过时的浓度通常更稀，因此浓度曲线面积更小。读图时特别看初次通过阶段。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/18b7628d3be9accacadfd0902e7a507b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p011.b01",
+          "zh": "每一小段时间 dt 经过的血量是 dV=F·dt，带过的染料质量 dm=C(t)F·dt。假设 F 近似恒定，把各段加起来得 m=F∫C(t)dt，所以 F=已知剂量÷首过曲线面积。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N08.p011.b02",
+          "zh": "若 m=5 mg，面积为 60 mg·s/L，F=5/60 L/s≈0.0833 L/s=5 L/min。再循环部分会把面积算大，图里因此用首过尾部外推。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c3a476503d29bad71938d154bdd76b9f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p012.b01",
+          "zh": "这页是染料稀释演示链接。观看时跟踪两处位置：注射在上游、测浓度在下游。暂停在浓度图时标出注入时刻、首过峰和后面的再循环。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2c77703625435fec3c5ee23e5170cdc6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p013.b01",
+          "zh": "课件举的指示剂是吲哚菁绿（ICG）。指示剂要能在血液里被测、在采集时间内有已知行为，并且浓度可用于定量。复习重点是已知剂量与浓度曲线之间的守恒。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a2616792e63fd15923b0abc06e8e0a2e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p014.b01",
+          "zh": "比色测量先记录光穿过样本后变弱了多少，再借助校准把光信号换成浓度。要用浓度—时间曲线面积计算流量，不能直接把未校准的电压时间面积当成浓度面积。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d53f9ae6d81d29b85612469565b9dc33.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p015.b01",
+          "zh": "热稀释把冷液造成的温降当成示踪。指示液吸走的热量大小由质量、比热与温差决定；下游记录温降随时间变化。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N08.p015.b02",
+          "zh": "给定相同注入条件，温降曲线面积小，估计流量较大。带入公式时用常见定义 ΔTᵦ=基线温度−测得温度，使冷却面积为正，并统一时间与体积单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/53cb059e3c9877ea1b6fa011ae321a18.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p016.b01",
+          "zh": "图里的导管在一处注入冷指示液，在下游用温度传感器记录变化。两处位置需要有足够混合路径。复习把腔室和流向对好，再指出哪一个符号表示温度读数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4207e996ff7164f8ae3a50e73cccc64c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p017.b01",
+          "zh": "这页是热稀释演示入口。答题要能借视频图讲一句逻辑：给定热示踪量，测到较小的温降时间面积意味着同样热量摊在更大的流量里。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/69ac5d962fcbc7eb506c1bef03c0fdbb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p018.b01",
+          "zh": "超声是经介质传播的压力波。波速 c 是声音在介质里走多快，血流速度 u 是血液本身走多快。图中若同时出现 c 与 u，先写它们各指什么；两者量级差很大。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f7fd474b4147b82a662374d4e4531d2a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p019.b01",
+          "zh": "压电换能器发射时用电压令元件振动，属于逆压电效应；接收时回波让元件产生电输出，属于正压电效应。因此同类压电元件可用于发送和接收两个方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cd4c23d6e0005068ac060e7424db6ccd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p020.b01",
+          "zh": "表比较 PVDF、石英、PZT 等材料。d₃₃ 一类参数描述电荷和力的耦合，选型还要看发射还是接收、机械柔性等要求。读数量级时连同列头公因子，例如 10⁻¹² C/N 一起比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d40ef09fd229f44e9301c65290189005.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p021.b01",
+          "zh": "时差法比较超声沿流与逆流的传播时间；多普勒法比较反射回波与发射波的频率。两者都先得到流速信息，最终若问 Q，还需血管的有效横截面积与合适的平均速度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bf8debf58305df5909bd868391be2235.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p022.b01",
+          "zh": "顺流传播时，血流沿声束的投影会加到声速上，传播时间变短。逆流时投影作用相反，时间变长。若声束与血管夹角 θ，沿声束起作用的是 u cosθ。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/48c2df3a38346a77133e48628add82a3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p023.b01",
+          "zh": "路径长为 D 时，逆流时间 D/(c−u cosθ)，顺流 D/(c+u cosθ)。用通分相减得 Δt=2Du cosθ/(c²−u²cos²θ)。当 c≫u，可用 c² 近似分母。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N08.p023.b02",
+          "zh": "反推 u≈Δt·c²/(2D cosθ)。页上的 1.33 或 1.07 是示意条件下路径速度到截面均速的换算；若问流量，先按对应流型换算再乘面积。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f8fec82fcf824c4c88292517d5d4efa3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p024.b01",
+          "zh": "顺逆传播各自的时间都比二者之差大得多，直接量小差值容易受噪声影响。用固定频率的比较可把微小时间差换成相位差，Δφ=2πfΔt；代入时相位使用弧度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/01ccc60d390a30a5155f2ab45e757826.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p025.b01",
+          "zh": "多普勒效应是相对运动造成接收频率变化。测血流时，移动的血细胞使回波频率偏离发射频率；先算频差，再结合声速和方向还原速度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/74b1383aad4e2c0eb6135012215a8f1d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p026.b01",
+          "zh": "声波从探头到运动散射体、再从散射体返回探头，传播经历两个方向的相对运动影响。低流速近似下因此出现系数 2。图上沿发射和回波箭头各走一次即可对应这个因子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7d6aef1a0ef71663965b2ba2be274658.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p027.b01",
+          "zh": "课件给 Δf/f₀=2u cosθ/c。求速度先移项 u=cΔf/(2f₀cosθ)，发射频率和频移都用 Hz、声速用 m/s，结果是 m/s。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N08.p027.b02",
+          "zh": "补充算例：c=1500 m/s、f₀=5 MHz、Δf=2000 Hz、θ=60°，u=0.60 m/s。角度接近 90° 时 cosθ 接近零，频移小，速度也更难可靠反推。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/44cfd5498df194dbe5c2a6895f4a1573.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p028.b01",
+          "zh": "这页的多普勒示意要看声束与流向的夹角。正或负频移关系到血流朝向探头还是远离探头，具体符号按仪器或题设的约定读。比较速度大小时常先看频移的绝对值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3c96303a14846b1909b4bef3d1236224.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p029.b01",
+          "zh": "连续波设备持续发送并接收，能测到沿声束范围内的回波变化。脉冲波设备在发射后等待，通过回波到达的时刻选择深度。题问能否分辨是哪一层回波，主要看这个差别。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/23cb3ed1442fc50cdf33cfd28c143b1f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p030.b01",
+          "zh": "连续波多普勒同时发射和接收。以同一个源频率和带频移的回波比较，可以抽出小得多的差频。电路图沿参考信号与接收信号找到相乘的位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/017f1a569d589fac15fd4c2e784875ec.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p031.b01",
+          "zh": "原页把两个波表示为 cosΩₜt 和含频移的余弦。数学上 cosA·cosB=[cos(A−B)+cos(A+B)]/2，所以一乘会产生低差频和高和频两项。Ω 是角频率，和普通频率关系为 Ω=2πf。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3243cb36383208f71269bfe5a2491810.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p032.b01",
+          "zh": "低通保留刚才乘积里比较低的多普勒差频项，滤去约两倍载波的高频项。连续发射的不同深度回波同时到达，因此单靠这个差频不能判断散射来自哪个深度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/920e083e2c9dad3cc3f4e6a4e6c93309.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p033.b01",
+          "zh": "脉冲多普勒先发出一束短音波，再停下来接收。离得近的回波先回来，离得远的后回来。通过延迟指定采样位置，多个脉冲则提供随时间变化的频移信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4df9625fa5e30085809c9611dd82d352.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p034.b01",
+          "zh": "若回波延迟 t，声束方向上的深度 d≈ct/2。除以 2 是因为声波要去一趟再回来。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N08.p034.b02",
+          "zh": "算例：c=1500 m/s，40 μs=0.000040 s，d≈1500×0.000040/2=0.030 m=3 cm。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e3830019e88378909f45a36704fcc185.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p035.b01",
+          "zh": "采样门（gate）相当于只听一小段回波到达时间，对应选定深度附近的体积。门移得更晚，就是测更深的位置；门拉宽则会把更大范围内的回波混合进来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/95eec584073f1b3b36b861f41e37abbc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p036.b01",
+          "zh": "同一个采样体积内可能有多个速度，因此收到多个多普勒频率。频谱的宽窄反映测量条件下频移的分布，和单个峰值描述的是不同信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/48f16e509351294f080bb4b084f805dd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p037.b01",
+          "zh": "充分发展的圆管层流中速度剖面近似抛物线：靠壁接近零，中心较快。超声若只测到中心附近，速度可能高于截面均速。计算体积流量需用截面均速乘面积。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/61fd7bf39fd694d07efb2080acc2ff68.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p038.b01",
+          "zh": "多普勒谱的横轴是时间，纵轴通常给频移或换算后的速度，深浅表示对应速度成分的信号强弱。先找纵轴单位和零线，再看每一搏的峰值与持续时间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/883e3d913118f396d42ae18b31a4c79b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p039.b01",
+          "zh": "在同一张谱上比较先后两次搏动，保持同一角度、速度刻度和取样位置。频谱包络描述各时刻显示的最快成分附近，不等同于截面所有血液的平均速度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0523a92b0fb3f468a0bbb16d10bc88a5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p040.b01",
+          "zh": "灰阶超声用来定位血管结构，谱多普勒用来记录所选位置的速度变化。读组合图先找到画在灰阶图里的取样门，再回谱图读该位置的变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/63c9b908a942a73c4e95ff93d66907e3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p041.b01",
+          "zh": "位置显示与流速显示合在一个画面以后，才能说明「在哪个位置测到了怎样的流动」。比较两处资料时，应同时核对取样门深度、声束角度和显示尺度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7e62a8fdc261a14950aaa5f885d85830.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p042.b01",
+          "zh": "连续波的优点是持续采集，频移较大时也不靠脉冲重复频率来限定；它难以定位深度。脉冲法能用回波时间选位置，但速度显示受采样方式和混叠约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N08.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b6e9e81ca8eb589633b017bc301beb39.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N08.p043.b01",
+          "zh": "彩色多普勒将流动信息叠在空间图上；组织多普勒侧重运动的组织；胎心监护与激光多普勒是其他测量实例。先明确题目需要的位置、速度、流量或节律，再辨认使用哪类读出。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

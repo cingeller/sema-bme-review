@@ -1,0 +1,66 @@
+[
+  {
+    "id": "BME6101.mechanics",
+    "title": "力学与流体",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6101.L01",
+      "BME6101.L02",
+      "BME6101.L03"
+    ],
+    "resources": []
+  },
+  {
+    "id": "BME6101.materials",
+    "title": "材料与计算基础",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6101.L04I",
+      "BME6101.L04II"
+    ],
+    "resources": []
+  },
+  {
+    "id": "BME6101.manufacturing",
+    "title": "材料加工、可制造性与切削",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6101.L05",
+      "BME6101.L06",
+      "BME6101.L07",
+      "BME6101.L08"
+    ],
+    "resources": []
+  },
+  {
+    "id": "BME6101.imaging",
+    "title": "傅里叶与断层重建",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6101.L09I",
+      "BME6101.L09II",
+      "BME6101.L09III",
+      "BME6101.L09IV"
+    ],
+    "resources": []
+  },
+  {
+    "id": "BME6101.optimization",
+    "title": "工艺优化",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6101.L10"
+    ],
+    "resources": []
+  },
+  {
+    "id": "BME6101.scaffold",
+    "title": "逆向工程与支架",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6101.L11",
+      "BME6101.L12"
+    ],
+    "resources": []
+  }
+]

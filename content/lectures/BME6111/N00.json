@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6111",
+  "lectureId": "BME6111.N00",
+  "originalResourceId": "BME6111.N00.original",
+  "legacyPage": "BME6111_桌面离线学习/N00.html",
+  "topicIds": [
+    "BME6111.foundations"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6111.N00.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/abba66f3cfffa10eb2548dcc72dfe540.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p001.b01",
+          "zh": "这是课程导航。后续测量题都可套进一条主线：人体物理量先由传感器转成电信号，随后放大、滤波、采样，最后显示或计算所测指标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N00.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bf541d7fea2c75e15bb2c821ad48696e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p002.b01",
+          "zh": "课程目标有两层。第一层会说器械测的是什么，第二层会说明传感元件、信号链和误差怎样决定测出来的结果。心电、血压和超声血流是后续用来练这个思路的例子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N00.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3fb279b629672b82fc78addbf19fd343.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p003.b01",
+          "zh": "这页是该版本讲义列出的时间地点。真正进课程内容可从下一张评分说明往后翻到第 5 页的话题表。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N00.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/444573b89dd3e5f90dc9efadddb92622.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p004.b01",
+          "zh": "原课件列小组项目 30%、期中 20%、期末 50%。读这种表时百分比是各部分权重，乘对应得分再加总。若三部分都拿 80/100，合成还是 80/100。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N00.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2a00397be8438281f9d0ca7ea93b3db6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p005.b01",
+          "zh": "按课题前后次序可把内容连起来：先学仪器与信号从哪里来，再学放大、滤波和电极，之后采样并测血压和血流。课表的周数与下面的 Note 编号采用不同标法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N00.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d743be0ba328f5dfb7e2fd85ffad99bd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p006.b01",
+          "zh": "电路至少会算分压、增益和电阻单位；数学先理解频率、倒数及对数。后面每到对应算式再用本课的数字解释。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N00.p006.b02",
+          "zh": "单位例：0.5 mV=0.0005 V，20 kΩ=20,000 Ω。把单位统一后再算比值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N00.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7730b96d9c4c38d6bcd927735035f954.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p007.b01",
+          "zh": "用 MATLAB 画时域波形时横轴应为时间，频谱横轴通常为 Hz。若从样本号 n 换时间，应乘采样间隔 Tₛ；比如 100 Hz 采样每隔 0.01 s 取一个点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N00.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b41fd8e5d76ee98c48bae38e8a9d0c09.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p008.b01",
+          "zh": "波特图显示滤波器在各频率下的放大量和相移。增益振幅比 0.5 表示信号只剩一半，换算 20log₁₀(0.5)≈−6 dB。读图时把 Hz 和 rad/s 的横轴区分开。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N00.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c479a49af8411f2b01e2e670825f5c51.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p009.b01",
+          "zh": "Simulink 是让同一输入通过模型，观察输出怎样变。为了判断某个滤波器参数的作用，两次模拟用同一输入，只改待比较的参数，再看波形和频谱变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N00.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6fea84baa8338d5713ac1831da685d31.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N00.p010.b01",
+          "zh": "面包板模拟用于检验拓扑和走线。试搭时按原理图标供电、地、输入和输出。分压器中点应先用电阻比估算电压，再跟模拟表比较。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+body { font: 1rem/1.6 system-ui, sans-serif; color: #17253c; margin: 0; background: #f5f7fa; }
+main { width: min(92%, 88rem); margin: 1rem auto; }
+article { background: white; border: 1px solid #d4dce8; padding: 1rem; margin: 1rem 0; }
+.pair { display: grid; gap: 1rem; grid-template-columns: 3fr 2fr; align-items: start; }
+.pair img { width: 100%; }
+@media (max-width: 850px) { .pair { grid-template-columns: 1fr; } }

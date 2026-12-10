@@ -1,0 +1,1737 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L08",
+  "originalResourceId": "BME5110.L08.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L08.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L08.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7b5a73f185f96671665ee546b7ed2824.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p001.b01",
+          "zh": "本讲从小尺度显微成像扩展到人体影像。读每种技术都按同一条线：发出什么、物体怎样改变它、探测器收到什么、画面上明暗代表什么。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/48938043b19bdd273caa26154eb3bf9a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p002.b01",
+          "zh": "这页用诗句引出由观察位置变化带来的视野变化。联系成像时可分别理解视野和分辨率：能看到多大范围，与能认出多小细节，是两个量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4d29618fa9429d9611da1947d97b0aa7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p003.b01",
+          "zh": "尺度图从器官缩小到组织、细胞、大分子和小分子。想看哪个尺度，先估需要分开的距离，再看后面哪一种仪器有足够分辨率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/50af950dbd48a9361a715b48ec1e0ac8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p004.b01",
+          "zh": "原页分显微成像及临床常用影像。前者常研究尺度更小的结构，后者要在人体内区分组织与功能。每种方法的采样机制和适用深度需单独说明。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/321172c61f8e09747259c164a3e00bfe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p005.b01",
+          "zh": "进入显微镜。题目常问图像怎样有对比，以及放大是否真的让相近两点可分。物镜、照明、样品制备会分别影响这两方面。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4e9da6cf93da27e8896fd94f2b9d7014.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p006.b01",
+          "zh": "光学显微镜用光，电子显微镜用电子束，扫描探针显微镜用尖探针扫过表面并读相互作用。三类仪器首先在信号来源不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/932814cea78c728d1927c444fdeab2e2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p007.b01",
+          "zh": "胡克历史图展示早期光学显微镜。理解关键是透镜将微小物体的像放大供观察；放大后还能不能看清细节，要看光学系统的分辨能力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cf3d4c04c47eef87851c926eb460e1d9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p008.b01",
+          "zh": "列文虎克的装置说明简单透镜也可观察微尺度结构。读器材图先找样品、透镜与眼睛三者的相对布局，说明像如何被观察。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/57e3b822c47a254c8a94572c3416d357.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p009.b01",
+          "zh": "这份文献图引出超分辨率。标准衍射成像下两个点会形成重叠光斑，超分辨率技术靠不同的激发、采样或重建策略多获得可用信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e3b8312d38c889adf16a44bf2688ff90.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p010.b01",
+          "zh": "光学显微镜用镜头把样品不同位置形成图像。透过型观察把通过样品的光送到物镜；看图时找光源、样品、物镜和接收端的顺序。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/69ff5972cfbbbd670708184508799c5e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p011.b01",
+          "zh": "图例用来比较显微图像能看到的样品细节。读比例尺后再比较长度；图幅或像素数量变大只说明显示放大，是否分开更多实际细节仍要看图像。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c5f91eeb92c651b33ebf10f1df2dc307.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p012.b01",
+          "zh": "相差显微镜把透明样品引起的光相位变化转成亮度差。若光通过不同厚度或折射率的区域，就会有不同的光程，系统利用干涉将这种差别变得可见。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/135feaf33840e8faae8eaf574bbd6542.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p013.b01",
+          "zh": "图中将同类细胞的明场与相差成像并排。明场里未染色样品的强度差小，细胞边缘不明显；相差能把相位差变成可见对比。比较前看两图的相同形态区域。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d62a08c1b32b07784a1e83cfb046bc8f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p014.b01",
+          "zh": "光程=折射率×几何厚度。若两处透光强度差不多但光程不同，相位差为 2π·光程差/波长。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L08.p014.b02",
+          "zh": "例如光程差为 λ/4，对应 π/2 相位差。相差装置让不同光路的光干涉，把相位差读成明暗。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0a42ddf2fbc53de5e8ae7c399312ee48.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p015.b01",
+          "zh": "相差图按两类光路看：一部分光直接通过，另一部分被样品改变；后面的光学元件调它们的相对相位，使重新叠加时产生强度差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/540ba48ac98d6fe5bc5f1710a2c2a8b0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p016.b01",
+          "zh": "阿贝衍射极限 d=λ/(2NA)，d 是两个细节能被区分的最小间距，越小表示分辨越细。NA=n sinθ，包含介质折射率和物镜收集光的半角。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L08.p016.b02",
+          "zh": "例如 λ=500 nm、NA=1.25，d=500/(2×1.25)=200 nm。波长缩短或数值孔径增大可让 d 变小。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/92df6e8f2f1be7daed59239b4c3f0192.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p017.b01",
+          "zh": "克服衍射限要想办法取得常规成像缺少的高空间频率信息，或利用光学发光的非线性与稀疏性等机制。单纯把屏幕图放大，像素变大但可分细节没有因此增加。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ac2281981c15f7ae34368b66cff193de.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p018.b01",
+          "zh": "这一页为相关显微方法的示意。看每种方案先找它在改变照明、收集、探针还是重建，说明改的是光路还是数据获取。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/450837c3892de6115bbb2ded3c424180.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p019.b01",
+          "zh": "微机电系统（MEMS）把微机械结构与电子读出等功能结合在很小尺寸内。比如测微小位移时可由悬臂产生形变，再用集成的读出测量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0f8612fe39717a01cef5fb52f430b2b1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p020.b01",
+          "zh": "精密机加工可直接制造三维几何；光刻和微加工常从平面图案与逐层材料处理出发。加工路线选取取决于结构大小、厚度方向形状和需要集成的功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7bad3ac9cf2a77866e60cb02fba7b972.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p021.b01",
+          "zh": "车削、铣削等去除材料形成结构。课件的分辨率表示工艺能实现的最小尺度，比较时要同时看加工材料、工具半径和误差条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/98c82e64ad31f0037a3fba4b827e88e0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p022.b01",
+          "zh": "望远镜镜面例说明微小几何偏差也会改变成像质量。原图数值用来说明误差如何经光路放大为像差，重点是用图像或检测对镜面轮廓做验收。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a7cbbaeae468eea93d88ed2b0665dff2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p023.b01",
+          "zh": "紫外光刻通过掩模把光图案传给光刻胶，再用显影获得图形。看图把掩模、胶与基底分开；后续沉积或刻蚀才把图案进一步转到功能层。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/aa488a2d54de968fb0171b7ffe7d2a50.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p024.b01",
+          "zh": "直写可以在材料上按路径写入图案。不同直写方法的作用深度和横向分辨率取决于能量与材料相互作用；读图先查比较的是深度还是线宽。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c6c04f1ff6eafa0b7cb6b7290c6abbaf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p025.b01",
+          "zh": "微机电技术能把机械结构和传感元件集成到芯片上，减少离散部件。应用上先认哪部分感知力或位移，再找将机械变化读成电信号的部分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8c9e2575f26320e4ce1a27c01a053385.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p026.b01",
+          "zh": "扫描隧道显微镜（STM）在导电探针与样品之间留极小间隙，测随间隙迅速变化的隧穿电流。保持电流近似不变并调整高度时，记录的高度变化用于显示表面。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3d33b0ea50418423fa9c2ca44365ca78.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p027.b01",
+          "zh": "量子隧穿表示很薄的势垒两边仍可能有电子通过。探针轻微远离样品，隧穿概率和电流就会迅速下降，所以电流对间距变化极敏感。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b641d5a58bffe3cbf88b29039973ea62.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p028.b01",
+          "zh": "图里的表面扫描问题是怎样从相互作用的局部读数拼成整张图。沿扫描路径依次测量并保存调节量，最后按横纵位置排列成表面图。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6ba3aa84346ad5baa565f97208fa39a8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p029.b01",
+          "zh": "原子力显微镜（AFM）让探针感知表面作用力。作用力推动悬臂偏转，调节高度或读偏转得到形貌。对比前面的 STM，它的直接读出量是力相关响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/700a376d1a8f743bd77719794c1820b7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p030.b01",
+          "zh": "原子力显微镜用悬臂弯曲测力。小变形下 F=kδ，k 是悬臂刚度，δ 是偏转。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L08.p030.b02",
+          "zh": "例：k=0.1 N/m、δ=10 nm=10⁻⁸ m，则 F=10⁻⁹ N=1 nN。反馈可改变探针高度，让偏转保持在给定值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bfb450ab1d0ada2258f16bcde329fd9a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p031.b01",
+          "zh": "读 AFM 装置图时，找尖端靠近样品的位置、悬臂固定端和用来读偏转的光路。探针位置变化很小，可用反射光斑位移将悬臂角度变化转为电信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2d77c423eee163098a6eea2b8f9a6512.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p032.b01",
+          "zh": "力—距离图横轴是探针和样品的接近程度，纵轴是力或对应的偏转。远处作用小，接近可出现吸引，再更近时排斥变强。提笔先认横轴正方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1713ea0cce0714a8deeacb28e75d2633.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p033.b01",
+          "zh": "接近与退出的曲线可能不同，撤离时探针受黏附而在一定力度后才分开。看图比较两条路径在哪个位置开始变离零线、何时发生跳离。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fd792f40c5c8925ecd36de744ad57fd9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p034.b01",
+          "zh": "原图连续操作可从接近、触碰、加载到退出顺序读。不同阶段斜率对应不同相互作用，若题问黏附，重点看撤离时需要多大反向力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2c0076618c0955c8f80a9b6d1d581b58.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p035.b01",
+          "zh": "表面形貌图一处像素对应一个扫描位置，纵向数据是高度或力相关响应。明暗或伪彩色要按图例读，不能按颜色直观猜代表什么尺寸。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c83fadeca798c5f9c314bc6db4a3c379.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p036.b01",
+          "zh": "比较 STM 与 AFM 时，STM 测隧穿电流，AFM 测探针受力。课件例图中的 3 Å=0.3 nm，用来理解原子尺度；不同模式的可实现分辨率需结合样品和条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/94bb50efcdca6f93d030d13f0a9dd834.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p037.b01",
+          "zh": "扫描电子显微镜（SEM）常收集电子束扫表面产生的信号；透射电子显微镜（TEM）记录穿过薄样品的电子。看仪器示意注意探测在反射／发射侧还是透射侧。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c60cc2b34ea7e4e7abbe035bb4207fb5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p038.b01",
+          "zh": "原图比较表面图像与内部超微结构。不同图片下的 10 μm、1 μm 要按标尺读；放大后的图上宽度不能直接当物体真实宽度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d6a32f73696ab7127c6342e1ccedee55.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p039.b01",
+          "zh": "临床影像部分从 X 射线、CT、超声和核医学分别展开。先记输入是外部辐射或声波，还是体内存在示踪物；这决定探测器的读数含义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/38979b82a5edaee674fdabc519b11bba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p040.b01",
+          "zh": "开始 X 射线成像。用「形成射束 → 穿过物体 → 记录透射强度」串起本节。组织的明暗来自透射变化与显示映射。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6fbad6115c2a272bab857416cd7ce8fc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p041.b01",
+          "zh": "早期照片中，手部的骨相对软组织对 X 射线衰减更强，形成明显对比。读图先分清谁吸收更多、探测器哪一处收到的光子更少。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e9c38dfd9620db38b847825e4cb4ae79.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p042.b01",
+          "zh": "频率 f 与波长 λ 用 c=fλ 联系。单个光子能量 E=hf=hc/λ，所以频率越高、波长越短、单光子能量越高。做题先判断题给的是波长还是频率，再换到相同单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/204491fd501fb3a6a6fb3186433fd1a5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p043.b01",
+          "zh": "X 射线管先在阴极提供电子，再由电压加速到阳极靶。电子在靶中减速或激发内层电子过程，产生 X 射线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b6320350a06908c207095e0d7f61bd88.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p044.b01",
+          "zh": "阴极是电子来源，阳极相对为正，把电子吸向靶面。改变加速电压会改变电子可能到达的动能，改变管电流会影响到达靶的电子数量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/be23cacd3fb6f7893c828bf4ead57ecb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p045.b01",
+          "zh": "制动辐射由电子减速产生，能量可在连续范围内分布。特征 X 射线来自靶原子能级跃迁，其能量由靶材料的能级差决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4ba26d3c692dd0515298db623126f318.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p046.b01",
+          "zh": "电子经过原子核附近时受库仑力改变速度和方向，损失的一部分动能可以光子形式发出。损失量各次不同，所以制动辐射组成连续谱。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ddc7d06ecb981a8f5f41393331ce94ce.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p047.b01",
+          "zh": "电子撞掉靶原子内层电子留下空位，外层电子落下填补后释放能量。若以 X 射线光子释放，能量等于两能级之差，形成特征谱线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4c44ab1f052083489ea58b9cb94e6e9d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p048.b01",
+          "zh": "应用图展示 X 射线的可穿透性。比较不同场景时，问目标材料和背景衰减差是否足够，以及这种差异怎样映到图上。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f6253d2aff4c224e28fc7fba3a582877.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p049.b01",
+          "zh": "衰减来自穿过物体时的吸收和散射等效应。简单均匀材料中 I=I₀e^(−μx)，μ 单位是长度⁻¹，x 是路径长度。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L08.p049.b02",
+          "zh": "若 μ=0.5 cm⁻¹、x=2 cm，指数为 −1，I/I₀≈0.368。指数要无单位；较低透射通常对应照片上不同灰度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7c8d4846c368f365c729d2bc65e0239a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p050.b01",
+          "zh": "物体距离探测器越远，几何放大越明显。简单点源模型的放大率是源—探测器距离除以源—物体距离。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L08.p050.b02",
+          "zh": "例：源到探测器 100 cm、源到目标 80 cm，放大率 1.25，物体实际 4 cm 在图上约 5 cm。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/db57c37fccec162021715f10ffa3a263.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p051.b01",
+          "zh": "胸片原图从空气、脂肪、软组织、骨到高衰减材料比较。通常透过更多的部位较暗，衰减高的部位较亮。具体仍按原图的显示标尺理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b21953a6040c82fcdd1bb8931a4b3c36.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p052.b01",
+          "zh": "这些图是不同病变的课程示例。读图可以先找异常对比与结构边界，再对照原图的箭头或标签；单张示意图不能替代完整的临床判读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1c0e7be0e974f6f5035d77edf839ceb5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p053.b01",
+          "zh": "乳房 X 射线成像利用软组织和微小高衰减结构之间的差别。看例图要保持相同显示条件，在相关投照方向上检查目标区域。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ab5bbc3d80d5ae6c36814c37ae850035.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p054.b01",
+          "zh": "原页列乳房成像应用及视频。工程重点是如何用适合的 X 射线能谱、探测器与几何配置显示较低对比的组织。统计数据看图上对应人群与来源。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8b726c74e3582d972f7e4453a5dba012.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p055.b01",
+          "zh": "滤片改变通过的光子能量谱。匹配靶材和滤片可以选出比较合适的照射能量范围，减少某些过低能量光子。对比表格时按对应阳极和过滤材料配对。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p056",
+      "physicalPage": 56,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b0fdf281e2dcc067e5a8fce8eff41c0d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p056.b01",
+          "zh": "头尾位（CC）与内外侧斜位（MLO）从不同方向观察同一区域。二维投影中可能重叠的结构，换方向后相对位置可改变，因此应结合两个方向定位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p057",
+      "physicalPage": 57,
+      "printedPage": null,
+      "figurePaths": [
+        "images/afbed375212aac99cc081ecac020f5bf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p057.b01",
+          "zh": "本页列肿块、钙化与结构扭曲等读图术语。肿块是占空间的表现，钙化常呈局部高衰减点，结构扭曲着眼整体纹理排列变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p058",
+      "physicalPage": 58,
+      "printedPage": null,
+      "figurePaths": [
+        "images/78f90caec72aa5ccdc67a3ac9d256b7c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p058.b01",
+          "zh": "CT 从许多角度测 X 射线通过人体的结果，再通过重建计算切片中各位置的衰减系数。一个方向的投影只给沿射线的累积量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p059",
+      "physicalPage": 59,
+      "printedPage": null,
+      "figurePaths": [
+        "images/76cd84d4c4371327b231fe4a76ed4081.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p059.b01",
+          "zh": "普通 X 射线是投影，多种深度结构可能叠在同一张图；CT 利用多个角度估计切面中每个位置的衰减。根据课件图比较时找原始投影和重建切面的区别。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p060",
+      "physicalPage": 60,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6ae8f80c9494283a59689ab8504e50cf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p060.b01",
+          "zh": "滑环让旋转部分与固定设备之间能持续供电或交换信号，便于旋转扫描。多排探测器可同时记录多个方向位置的投影样点；图中的射束形状要与探测器排布对应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p061",
+      "physicalPage": 61,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bc6c3be80e90f81151d63763602b24fc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p061.b01",
+          "zh": "先区分两式：透过强度 I=I₀e^(−μx) 是测量关系；HU=1000(μ材料−μ水)/μ水 是把重建衰减系数换成以水作基准的数值。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L08.p061.b02",
+          "zh": "水代进去是 0，空气 μ 近似 0 得约 −1000。若一种材料 μ=1.2μ水，HU=1000(1.2−1)=200。这个数对应衰减比例，与几何厚度 x 的写法不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p062",
+      "physicalPage": 62,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fc2b541f4c3eaa01c6dbb4add76de29d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p062.b01",
+          "zh": "固有对比来自对象本身衰减的差异，外加对比剂则在特定区域额外改变衰减。看图先问原来哪两个结构灰度相近，再问加了材料以后改变的是哪一处。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p063",
+      "physicalPage": 63,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bd49c8f2e5d892542377354e669c537e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p063.b01",
+          "zh": "正性 X 射线对比剂提高局部衰减，负性对比常用低衰减物质使区域变暗，对照图可从亮度方向看差别。先确认是否用了相同窗宽与显示方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p064",
+      "physicalPage": 64,
+      "printedPage": null,
+      "figurePaths": [
+        "images/772ec2dd3064f89695b5705be403d361.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p064.b01",
+          "zh": "原页按负性、中性、正性举空气、水和造影材料的例子。三者可分别通过衰减大小理解；用在哪个位置由具体检查需求及题设条件决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p065",
+      "physicalPage": 65,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d11d46c17441e9fb79a4eb1b2378b4a9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p065.b01",
+          "zh": "这页把涉及电离辐射的剂量和所用对比剂的风险并列。两者来自不同机制，比较成像选项时分别说明其测量条件与可能限制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p066",
+      "physicalPage": 66,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e687d9f062cba18f0376ae87994d7d2e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p066.b01",
+          "zh": "开始超声。它用声波而不是电磁波进入组织，接收端根据回波返回时间确定深度，根据信号幅度等信息形成影像。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p067",
+      "physicalPage": 67,
+      "printedPage": null,
+      "figurePaths": [
+        "images/beedb46baed56f9c0c15397b0b65f03b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p067.b01",
+          "zh": "超声是机械压力波。频率是每秒振动次数，波长由 λ=c/f 给出。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L08.p067.b02",
+          "zh": "若软组织声速按 1540 m/s、探头 5 MHz，则 λ=1540/(5×10⁶)≈0.308 mm。回波时间测深还要用 d=ct/2，因为声波来回各走一遍。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p068",
+      "physicalPage": 68,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2ea6ad4490d7e74db2204bbb129f0e3e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p068.b01",
+          "zh": "探头中的压电阵列通电发声，回波到达时压电元件又从机械振动产生电信号。与原图对应：发射是逆压电，接收是正压电。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p069",
+      "physicalPage": 69,
+      "printedPage": null,
+      "figurePaths": [
+        "images/489df21ebab9141713b2c2d120250874.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p069.b01",
+          "zh": "A 模式用一条曲线画回波幅度随深度的变化；B 模式把幅度映成像素亮度；M 模式跟踪一条声束上的位置怎样随时间移动。读题先看图上装的是深度、强度还是时间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p070",
+      "physicalPage": 70,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7c2b8dac954b6370baf11edfa2550177.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p070.b01",
+          "zh": "提高频率可缩短波长，通常让小结构更容易被区分，但组织中的衰减也往往更大，能看得更浅。要看深部组织，选频率时要平衡穿透和清晰度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p071",
+      "physicalPage": 71,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2e4e0a09ded112865d4e45e07db7c928.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p071.b01",
+          "zh": "无回声表示内部几乎不给回波，低回声比参照区域暗，高回声比参照亮，等回声和参照相近。这些词都需要结合图上比较对象。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p072",
+      "physicalPage": 72,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2bb4ed03b9e5891bf8252c9667d2c312.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p072.b01",
+          "zh": "囊性结构的内容物可表现为较少内部回波，实性组织可见更多纹理。强反射体后方可能产生声影。图题抓「回波来自边界和内部」，再比较明暗。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p073",
+      "physicalPage": 73,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ec392d6858f4142cf1357e99ca05417f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p073.b01",
+          "zh": "微泡内气体使其在声波下容易振动，与周围组织的声学响应有差别，可以加强影像对比。图中增强主要反映微泡所在处的信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p074",
+      "physicalPage": 74,
+      "printedPage": null,
+      "figurePaths": [
+        "images/be0eba2a487680b13b8c4145c7af220e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p074.b01",
+          "zh": "诊疗结合（theranostics）是同一方案同时支持诊断和治疗。课件用微泡作为载体或成像对比的例子，先说检测路径，再说治疗路径在图中对应哪一步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p075",
+      "physicalPage": 75,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7b46ed3445cd32ac0842017cafa46753.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p075.b01",
+          "zh": "从超声过渡到核医学。核医学在体内引入可被探测的示踪，成像结果用来推测它的空间分布及所在过程中发生了什么。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p076",
+      "physicalPage": 76,
+      "printedPage": null,
+      "figurePaths": [
+        "images/13eeada0af2bf7bc4d9071042d371351.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p076.b01",
+          "zh": "放射性示踪剂参与或追踪某种生理过程，探测器在体外记录衰变相关的信号。读图时先明确选用的示踪剂体现哪种过程。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p077",
+      "physicalPage": 77,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1a38e48752c0e8c5f025649f8370bbab.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p077.b01",
+          "zh": "常规 X 射线影像的射线来自体外，探测剩下的透射强度。PET 和 SPECT 的信号来自体内示踪剂，探测器围绕身体接收相关光子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p078",
+      "physicalPage": 78,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5a6c0cb84376aa3f2583497631e19e07.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p078.b01",
+          "zh": "对比总图可按来源配对：X 射线靠外部射束，超声靠声探头，磁共振读取射频响应，核医学靠示踪剂发出的信号。原始信号差异决定图像解释不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p079",
+      "physicalPage": 79,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c903f5780dfc6cdd5dee01f3db8a0bfe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p079.b01",
+          "zh": "同位素是质子数相同、中子数不同的同一元素的核种。质量数=质子数+中子数；例如碳 12 和碳 13 都有 6 个质子，中子数分别是 6 和 7。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p080",
+      "physicalPage": 80,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5f4983729b970c18a8de3993709c94fe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p080.b01",
+          "zh": "正电子与电子质量相同、电荷符号相反。PET 示踪核种衰变释放正电子，正电子在介质中走过一小段后遇到电子，后续探测与湮灭过程有关。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p081",
+      "physicalPage": 81,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6776a563e44b12edaaf356cd0d9963ec.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p081.b01",
+          "zh": "PET 放射性核种与其标记分子应分开理解：前者提供可探测的衰变，后者决定药剂在身体哪里参与过程。课件的氟 18 标记葡萄糖类似物就用于观察葡萄糖相关摄取。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p082",
+      "physicalPage": 82,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2031cfe217fcdb079be9ee5b5ff1a7b2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p082.b01",
+          "zh": "正电子与电子相遇后可发生湮灭，理想情况下产生两束各约 511 keV、方向近似相反的光子。两个对面的探测器在同一时间窗看到它们，用来确定一次事件的大致响应线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p083",
+      "physicalPage": 83,
+      "printedPage": null,
+      "figurePaths": [
+        "images/acd19bedb6cba844813840fbda479093.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p083.b01",
+          "zh": "PET 的电子学在短时间内寻找成对的探测事件，把它们视为同一次湮灭的可能结果。用多条响应线重建分布；一对事件通常提供一条线，而非直接给出唯一像素。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p084",
+      "physicalPage": 84,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8e16a183fcf44a6782ac55110d84fe73.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p084.b01",
+          "zh": "课件用氟代脱氧葡萄糖（FDG）示意摄取与显像。某区域信号强表示与示踪分布有关，不同组织的正常摄取也可能高，须结合图示部位和研究目的理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p085",
+      "physicalPage": 85,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b7776a5c8cb6d291ee2944e928da426e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p085.b01",
+          "zh": "SPECT 记录单个伽马光子的事件，通过准直器限制方向、旋转采集多个投影。PET 借两个光子的符合探测确定响应线。比较时先讲它们如何获得方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p086",
+      "physicalPage": 86,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a32c5579069804ed1df022baf473fbcc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p086.b01",
+          "zh": "SPECT 示意图中的探测器与准直器相邻。准直器过滤斜入射光子，机器从多个角度收集单光子投影，再重建体内示踪剂的分布。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p087",
+      "physicalPage": 87,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8520957034e94551288582e5d77ab3bd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p087.b01",
+          "zh": "PET 常画为环形探测器，以便接收相对方向的两个光子。SPECT 可用绕人体旋转的探测器头。看画法时要联系其事件定位方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p088",
+      "physicalPage": 88,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dac4ca06b7cbfce22e9c6135db12bf6f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p088.b01",
+          "zh": "在 PET 与 SPECT 的并列图中，按三项辨认：体内核种怎样衰变、探测的是成对光子还是单光子、系统怎样取得方向信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L08.p089",
+      "physicalPage": 89,
+      "printedPage": null,
+      "figurePaths": [
+        "images/96c6d3f1d8d3c895f203ef991dafee27.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L08.p089.b01",
+          "zh": "总表比较设备、分辨率与灵敏度等。原理题优先写 PET 用符合探测、SPECT 用物理准直，再按表的设备条件读相对特性。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

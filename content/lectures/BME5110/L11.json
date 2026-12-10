@@ -1,0 +1,1099 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L11",
+  "originalResourceId": "BME5110.L11.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L11.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L11.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c0e9af141606cfce7fb016bbf9802fd2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p001.b01",
+          "zh": "收尾讲义把案例落实到产品设计、质量管理、验证确认和上市后的持续工作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/979ae7472ea783cd4ece5ade846235f7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p002.b01",
+          "zh": "“知而不行，只是未知”用于引出理论落实。器械设计要把概念写成明确规格并在物理样机或数据上验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/62488de1c64877156b091b6ad40a09a2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p003.b01",
+          "zh": "孔与轴都标称 1 英寸时，还需指定上下偏差。若要求任何合格轴都能装入，最小孔径要和最大轴径做差，得到最小间隙。1 英寸等于 25.4 mm。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/061172017f2002d4368b9e2d59e14ac5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p004.b01",
+          "zh": "实现时间长常由尺寸、工具、装夹和反复测试造成。课件的 5 分钟与 5 小时用于说明想法到实现需要补齐实际约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0965ec83f898abf2387ddd6f6c8b0765.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p005.b01",
+          "zh": "远程光电容积描记的商业案例问从镜头估计生理量是否可靠。一个设备能对某个量给估计值，仍须在预期条件下评价准确性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/129b7bf24aa904c3e5daf96e3252fd8e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p006.b01",
+          "zh": "每次心跳改变脸部微血管的血量，摄像头记录相应的微弱光强或颜色变化。算法先从时间序列找与脉搏相关的信号，再按适用模型估计指标。光照、运动和姿态都会改写原始信号。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L11.p006.b02",
+          "zh": "商业例子的比较应先核对指标、时长、环境和使用范围。心率和血压来自不同推断目标，需要各自与参考仪器验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/caf8eb5549c09f10d034b5350f517c25.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p007.b01",
+          "zh": "架构、设计、工程和科学共同参与，阅读时要把部件实现和最初的问题定义联系起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/45966b9af8a9ad1770d9b3b33c6a3478.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p008.b01",
+          "zh": "器械开发图将工程、质量和法规放在一处。工程证明实现方式，质量维护控制和记录，法规资料汇总用途与安全性能证据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/948cc329ea8b8f9403842b29cb7ce69b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p009.b01",
+          "zh": "用户需求先转化为产品要求，再结合供应商和设备能力选实现路径。每个方案应回到同一组要求评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c202e357353b172fc128f7165802bc2b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p010.b01",
+          "zh": "临床用户的使用环境影响尺寸、流程和显示方式。沟通后应把关键需要转成可观察或可测量的任务。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/31adb99e4b1517fb9a2be2c7ac67fee6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p011.b01",
+          "zh": "流程规则同时涉及企业运作与工程开发。要看每个活动由谁负责、使用什么版本和产出何种记录。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a8fb13bfb073cd6e1b8050ba14df5b74.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p012.b01",
+          "zh": "提交资料的课程目标是形成可复核的性能与安全证据。文档内容要从用途、风险和验证逐项对应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8eef92ef8622889c3caaf9dcbe3b6ea3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p013.b01",
+          "zh": "分类页的链接是课上参考。用图学习时，先明确产品用途与风险，再在题目指定地区的分类框架里解释。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/be267c7fed61c4a62d8633002b160401.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p014.b01",
+          "zh": "格式规范帮助审阅者定位每项要求与证据。实验结果良好时也要让其报告名称、版本、条件和判定易于追踪。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b12af28e260a6d81f7299d21fdd3876e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p015.b01",
+          "zh": "本页以电磁兼容标签为例。设备通过某项试验与说明书需写什么是两个证据点，后者要覆盖设备在相应环境的使用条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ba8688ea6572d16e964aa851ac0cc3b3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p016.b01",
+          "zh": "表比较不同地区的医疗器械制度。课程图中的共通比例是原稿示意，具体文档、法域和适用范围仍需分别辨认。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2fc6d9c9ebff1c91f9792ccce10dd28d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p017.b01",
+          "zh": "质量体系给组织、流程与记录提供结构。设计控制用于追踪规格、输出、风险和变更，所以与最终性能证据直接相关。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d6bbaa11d10144f603227707fefaa71e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p018.b01",
+          "zh": "进料、研发、生产和仓库各有质量活动。用一批部件为例，采购批号、来料检验、装配记录与出货批次要能彼此对应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e2eb1c626484f6604b84766d7495a267.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p019.b01",
+          "zh": "按标准章节划分，质量体系和文档描述如何工作，管理职责描述谁对资源和责任负责。读表时关注要求对应的活动和记录。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bcc7abab1f3faf46425b399b9fcd5fe2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p020.b01",
+          "zh": "课件并列两套质量标准名称。公司政策、程序、工作指导书和具体工程图纸位于不同层级，越接近实际操作，细节越具体。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8f58ed840b5c50856dda054618b04935.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p021.b01",
+          "zh": "追溯要回答材料、版本和记录的来源。财务、库存及生产都可用批号或记录编号连接，以找出变更或异常影响哪些产品。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/287b0f99232cde8a9395751ee0f238fd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p022.b01",
+          "zh": "结合相邻两页，图强调通过受控程序和版本记录把跨部门活动连起来。评价是否可查，需要看有无身份、日期、版本和结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a424fccecdd8485aaf9a055c9e4a3e58.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p023.b01",
+          "zh": "质量关注单件能否满足要求，也关注各批次能否重复达到同样要求。一次样机成功后还需过程和数据证明可重复。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b36ca0bd37cd1460e82ab28945f7feda.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p024.b01",
+          "zh": "工程、质量和资料牵连的例子是变更部件可能需要改图、更新风险、重做验证并更新所提交信息。做题时顺着变更传导关系写。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b56c685a06cc20dec57807f4fb79d54a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p025.b01",
+          "zh": "参考同类器械可以帮助理解部件与功能，再通过团队草图比较方案。选中的方案仍应由自己的需求和测试来支撑。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a95fc78ccd447c9f8385244822b409a4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p026.b01",
+          "zh": "不同工程人员分别掌握动力、电子、结构、软件等部分。协作时先统一接口的数据类型、精度、时序和失效响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9d4d13607cfb33b3653e01f431986af1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p027.b01",
+          "zh": "将“容易使用”转成可测规格，需要定义任务、目标人群、条件和成功标准。验证可以直接对照这份规格。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/629fa973963fccbd2028cade3466f4a8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p028.b01",
+          "zh": "设计输入包括预期用途、使用人、使用地点、性能和风险限制。对每条输入明确客观判定方法，便于之后验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b60326eeb0362931736665dfd5025bd8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p029.b01",
+          "zh": "优先级矩阵先确定不能妥协的约束，再讨论时间、成本等可调整目标。这样设计变化可以用相同规则评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/baa1b8735fb4ca7f9960a786f590f1a6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p030.b01",
+          "zh": "工程图用尺寸、公差、单位和基准减少误解。只标一个名义值不足以判断装配，应知道如何测量和允许多大偏差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d03447d11a42c70bd7610a36550a8100.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p031.b01",
+          "zh": "哈勃案例说明校验部件的小偏差会传递到成品性能。原页的 1.3 mm 是其所引的装置偏差量，理解时要沿测试光学系统到镜面形状再到成像看。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a7c227123d86dc92ef1ec6a1ec6a153e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p032.b01",
+          "zh": "费曼引语配合工程失效案例，说明应该报告实际测试与可能存在的边界条件。公开叙述必须能够被工程证据支持。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4441129de12400a9ed01943bca6d7a80.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p033.b01",
+          "zh": "系统架构图里微控制器传出控制指令，驱动器把指令转成电机可用的电信号，电机完成机械动作。需要闭环时再从传感返回实测状态。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/db66d311c3bd4ffdd9a84222d8a8e5ba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p034.b01",
+          "zh": "软件开发图应能对应软件需求、分解出的模块、实现与验证。发生故障时据此定位哪些模式受影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/121fb4d81039c8444a039762b40ca4a6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p035.b01",
+          "zh": "选用已有合适部件可以减少从零开发的工作。整机仍要核对部件的额定条件、接口与在本产品中的实际使用方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/17a1972828a8c3c8e19db47a07bc1a43.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p036.b01",
+          "zh": "来料检查要把采购规格与批次记录对齐。即使零件设计相同，不同批次仍可能有尺寸、材料或性能差异。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1b98ecd63590a2edbed35b35f0aac06a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p037.b01",
+          "zh": "组件测试证明单件功能，装配程序测试证明组合过程符合要求。两者都按照规定测试条件给出可核验证据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4b2ed244a7e37bb6874fa6a3b7deb6d3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p038.b01",
+          "zh": "原型试验将结构和软件放在整体中验证。应说明原型版本、测试与规格的对应关系，以及有哪些条件已被覆盖。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2a1b8d05db390dfd419422c599d7ede5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p039.b01",
+          "zh": "百分比算例中 4,632/5,500≈84.22%，表内四舍五入到 84%。同一行不同栏表示不同统计量，比较前先核对分母所计对象。测试通过比例与代码覆盖比例也要分别理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/255dcf9bed9a3588470c6aa699483ee9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p040.b01",
+          "zh": "从研究探索进入正式设计开发后，已确定的设计输入需要审批与管理版本。后续测试据此确认每项输出如何响应要求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fe719bec1515503afc93fea9774e9985.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p041.b01",
+          "zh": "分阶段表从调查走到上市后。按列看何时交付，按行看交付内容和责任人，才能判断设计活动的前后依赖。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/937fde94909e0147a3a71daee6ff5c72.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p042.b01",
+          "zh": "试产使用小批量检查生产过程可重复性。要关注每批尺寸、检验和装配差异，而不只记录做出了多少台。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5f307a378b4f50a75f5e841a0ed4e642.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p043.b01",
+          "zh": "第三方测试将设备按既定条件交给独立机构评价。报告需要有产品版本与配置，便于判断结果可否支持最终设计。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5f49b7d2f87034422bd34bc62890406b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p044.b01",
+          "zh": "动物试验页列举产品评价的一类证据。理解重点是预先定义目的、观察指标与条件，再明确所得数据支持哪项性能或安全主张。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/21408d80552d0789a675ece15619da89.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p045.b01",
+          "zh": "实操页用临床场景说明设计确认，检查受过相应培训的实际用户能否按照预期流程使用。台架达到规格通常属于设计验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/44e657d31a6adf42e9e4f320fd1fa233.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p046.b01",
+          "zh": "分析风险先找危险来源，再经过失效和暴露情境推到可能伤害。每一层写清楚，有助于选到能切断路径的缓解方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f76f36c48e075493c7f43618b5e96252.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p047.b01",
+          "zh": "矩阵一轴是后果严重性，另一轴是发生概率等级。先给出两轴的依据，再按格子读取风险级别；序数等级与概率百分比含义不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5728c775ac8416c47b602fd1fc04b58a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p048.b01",
+          "zh": "风险缓解不能只写“多测试”。应指出哪项结构或控制减少了哪种失效，随后用何种测试判断措施是否起效。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6551358f394e910c67edd5acd7ab543a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p049.b01",
+          "zh": "设计、试产、验证等记录要能组成一份可查资料包。提交前核对应证据的版本、对象和要求编号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4a90380d5bbc6c37dde7851dd99e995b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p050.b01",
+          "zh": "取得所述许可后，销售活动仍需依照获准用途与支持材料。反馈流程将上市后的问题传回质量团队。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/52e6e833e25d4d52e4d5291e0d305062.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p051.b01",
+          "zh": "展会页演示产品展示发生在上市阶段。向使用者说明产品时应让用途、培训与预期工作条件一致。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3a9b37bc19d864c1ccde19bc32ca84a1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p052.b01",
+          "zh": "故事结束页是转折，接下来的投诉、检查和体系维护是在上市后继续进行的工作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7a66bc66b467e4f57d4471c90e97520c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p053.b01",
+          "zh": "用户投诉是对使用问题的反馈，不良事件涉及实际或潜在伤害。初步处理需要关联设备、批次、使用场景和故障现象。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bcfc2b0b7a98985919b2c644f8ff593e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p054.b01",
+          "zh": "工厂检查示例包含规程、实际记录和随机抽样。检查人员比对“写出的做法”与“记录中真实发生的过程”。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c231f09c9233d9e4ddf36d03dc4de175.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p055.b01",
+          "zh": "质量体系定期审核要看程序持续运行、发现的问题如何纠正、再检查纠正后的表现。证书续期属于图中的一项工作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p056",
+      "physicalPage": 56,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6f21b8efdac70b7756a2131643120f01.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p056.b01",
+          "zh": "结语用产品帮助社会说明实际开发的意义。工程结果需要能够交给用户并在预期环境中发挥功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L11.p057",
+      "physicalPage": 57,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6bac038815cf9998463318c1a3d2fcd0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L11.p057.b01",
+          "zh": "原页引语是课程结束语，承接前页的工程责任与实践。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

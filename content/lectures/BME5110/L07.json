@@ -1,0 +1,1061 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L07",
+  "originalResourceId": "BME5110.L07.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L07.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L07.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4023bb9aca86eb3699cecdab6c3a2837.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p001.b01",
+          "zh": "本讲走两条线：先看癌症用什么样本和手段取得证据，再看仪器怎样把生物事件转成读得出来的信号。做题可以先写「取什么样本、量什么、输出能回答什么」。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6ed58fbe0a088239e20fc8b49e7d73ae.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p002.b01",
+          "zh": "这是引入页。后面的第一张技术案例将天文成像与乳房影像放在一起，说明同一种提高图像读出的能力可以跨场景应用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/712cad01580e761e3d5875c52408c15c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p003.b01",
+          "zh": "哈勃和乳房影像的例子共同需要探测器把微弱光学或成像信号读成数字。课件举电荷耦合器件（CCD），关注的是它如何提高细节的获取与定位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1048019bf4b51e901c760be29cc9de62.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p004.b01",
+          "zh": "目录从癌症诊断到微阵列与成像，最后讨论生物仪器和传感器。组织活检回答组织是什么，成像常帮助看在哪儿与多大，传感器则要写明所测量的物理或化学量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2b5b878ffb52a4861950fd17f1e9f589.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p005.b01",
+          "zh": "进入癌症诊断。原页后面会区分肿瘤分级和分期，先记一条提示：看细胞样子的和看扩散范围的，是两套问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ab1c8eb2b81a9eb260be8ea48e55e023.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p006.b01",
+          "zh": "肿瘤内部、患者之间都可能存在差异，因此一个部位的样本或一种指标可能只覆盖一部分信息。看图将临床检查、实验室检测和组织检查配到各自能提供的证据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3db261e3562c70941b674b50f56f45db.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p007.b01",
+          "zh": "分级（grade）主要看显微镜下细胞及组织结构偏离正常的程度。分期（stage）看肿瘤在身体中发展到多大范围。题给外观或分化程度就想分级，题给大小、淋巴结或远处转移就想分期。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/403170a4983f920e65d1560271fc503c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p008.b01",
+          "zh": "格里森分级的图按组织腺体形状比较。看原图先认越接近正常布局的区域和结构越紊乱的区域，再按题设的分级规则确定哪个形态类别占优势。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c2683d190a43c3877f49f4ff443c89dd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p009.b01",
+          "zh": "分期需把患者历史、体格检查和影像或组织检测的信息合起来。回答时说明每项证据告诉的是原发肿瘤的位置、邻近侵犯还是远处扩散。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/758e32a12118646e7353c95c75dc8e27.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p010.b01",
+          "zh": "TNM 中 T 描述原发肿瘤，N 描述区域淋巴结，M 描述远处转移。图中沿相邻组织的扩展属局部范围，经过淋巴结或在远处出现则对应别的分期维度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/660c6284f82bad77545751de8e7b9b51.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p011.b01",
+          "zh": "课件分期表用 0 期到较晚阶段说明扩散程度。0 期示例为原位异常细胞，尚未进入周围组织；其他阶段需按具体癌种的判据。先读各行定义再和病例条件对应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/28e8b00972f8e9913425fbc6f44b09ff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p012.b01",
+          "zh": "血液生化、肿瘤相关指标及其他检查提供不同信息。可把诊断证据理解为判断当前是否存在某问题，预后则是估计未来的进程或结局。检测结果用来支持这两种不同判断。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/14fc8438eb81fe95956e6873a4400878.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p013.b01",
+          "zh": "这页转到检测手段。读下一组方法时为每项记「目标分子或细胞、识别机制、信号读出」，就能解释为什么不同方法输出的含义不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7b5d9e35de463b29f7d6a440e396b64c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p014.b01",
+          "zh": "凋亡通常是按一定程序进行的细胞死亡，坏死常和损伤及细胞膜破裂相关。比较图时看细胞和细胞核是否收缩、是否出现碎片、膜是否破裂等课件标志。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/099a29b7066286a9ed2afd87ba75b01c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p015.b01",
+          "zh": "酶联免疫吸附测定（ELISA）依靠抗原与抗体识别，再用结合的酶作用于底物产生可测信号。若题给校准曲线，先把测到的吸光度扣掉空白或按曲线处理，再找对应浓度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7bf05d8a2600cda709b483d56b5f698b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p016.b01",
+          "zh": "聚合酶链式反应（PCR）图示先高温分开模板链，再降温使引物与模板结合，最后由酶从引物处延伸。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L07.p016.b02",
+          "zh": "理想情况下每轮目标片段数翻倍，N≈N₀2ⁿ。若从 10 份开始循环 3 轮，理想数为 80；实际效率低于理想时要用题给效率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4c91b235cca26567c7b1ee509292ca01.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p017.b01",
+          "zh": "课件里的 RT-PCR 指反转录聚合酶链式反应。RNA 先经反转录得到互补 DNA，再进行扩增。题目若写 qPCR，强调实时定量读出；二者可组合，字母代表的步骤不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5b5f2f57bf931084aa26355fc8679e90.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p018.b01",
+          "zh": "课件比较测序方式。桑格法从终止片段读顺序，新一代方法通常并行读取很多片段。指标如每次处理的片段数与每一条读长应分别比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/aa2f8ba0b9e14b93669437cfdcd908a5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p019.b01",
+          "zh": "纳米孔测序监测分子经过孔时引起的电流变化，由信号推断序列。原页 400 bases/s 是速率量级，若题给 100 秒且问一个通道的理想读长，用 400×100=40,000 个碱基作为估算。多孔实际利用率要由题设决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d7314642cccb85c174d65146acbb3a7d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p020.b01",
+          "zh": "荧光激活细胞分选（FACS）可测单个细胞的荧光，再按规则将符合条件的细胞分到不同去向。读图分清检测和实际分选这两步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/462fa7807ba801cbc3102f1bab81025c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p021.b01",
+          "zh": "肿瘤诊断图将影像、组织活检和液体活检并列。影像帮定位与估范围，组织样本能观察结构或分子，体液能收集循环中的相关成分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4588c2501ded2c7845cbe75c61aa1f75.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p022.b01",
+          "zh": "体液与组织在采样对象上不同。组织活检从局部病灶取实体材料；液体活检在血液等样本中检测肿瘤相关的成分。比较时同时说位置差异与信息差异。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b1a0f0f5f8282ef6827efd9e84076ae9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p023.b01",
+          "zh": "组织可做组织学、细胞学或转录相关的分析。组织学保留空间关系，分子分析可给表达或成分信息。选择方法时看问题要求的是形态还是分子证据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0a7b55ef944c06c5932835f405d3d60a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p024.b01",
+          "zh": "细针穿刺往往得到细胞或少量流体，粗针取芯可保留一条小组织芯并看部分组织结构。图中的成像引导帮助定位样本来源。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b5595f3b00287539db57fb4a602fd3d4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p025.b01",
+          "zh": "H&E 主要帮助认细胞核和组织结构；免疫染色用特异性识别定位蛋白等标记。图上的坏死、分裂与白细胞用不同形态或标记作为证据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/762759e7e7ea8dd351c6522ff55b5e79.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p026.b01",
+          "zh": "液体活检可用血、尿或其他体液作为样本，具体选择取决于可检测的目标和病灶场景。读图先标「测什么成分」，再看样本怎样代表目标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3912c1aa7e55802bdde50abbcf7a22a5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p027.b01",
+          "zh": "液体活检可用于重复取得体液证据，观察治疗期间某些指标如何变化。肿瘤成分进入体液的量、背景与分析灵敏度会影响结果，因此同一个目标可由不同方法提供互补信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/08b2e06dd3720c17aa005a427fdcba12.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p028.b01",
+          "zh": "过渡图接在活检案例之后。可以回想组织样本和液体样本分别提供哪种证据，下一段开始看如何用微阵列加快同时检测多个目标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a39400818f2399c698bb4e0d9ec53d57.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p029.b01",
+          "zh": "微阵列把不同识别位点排成规则图样，读取每一点的信号再对应到目标。成像则提供病变在人体中的空间信息。二者都能输出多点信息，但一个常按探针、一个按位置编排。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/79545fa8df7bc6cd628576401753e9d0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p030.b01",
+          "zh": "微阵列的名称通常与阵列上放了什么或用何种样本有关。做图表题时沿「阵列表面→被测对象→信号意义」对比蛋白、抗体、组织、细胞与 DNA 阵列。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d8d26ba1bafc932c36fcd0be18961b7b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p031.b01",
+          "zh": "蛋白微阵列把不同蛋白排在芯片位置上，看样本或候选分子和哪些位置发生相互作用。亮点的位置认目标，亮点强度还要结合背景和阴阳性对照。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6b0446f1b0e449237c0fa8f4c71966cf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p032.b01",
+          "zh": "抗体阵列的识别依赖抗体与目标的结合。某布局可以把抗体固定后找抗原，也可布蛋白片段来寻找样本中的抗体，具体从图中谁固定、谁加入来区分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c3fd0121f70b9aa0faa0c4ec4fcfd45f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p033.b01",
+          "zh": "组织微阵列把很多份组织的小芯柱排到同一个切片或阵列，便于同一批次做染色。信号位置要映射到对应样本编号，并考虑一小块组织是否代表整处病灶。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d80b4ec337cbd7cfe9b29d07a43e9f7e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p034.b01",
+          "zh": "细胞微阵列把细胞或识别分子放在格点，使多个细胞特征能并行观察。问怎样认某类细胞时，先找阵列上用什么刺激或标记，再看维度如何读出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bd9558e5c496c699de76dc177d3f3ab5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p035.b01",
+          "zh": "DNA 微阵列依赖互补序列结合。哪一位点发光，提示样本中有能与该探针结合的序列。是否能区分单个碱基差异还取决于探针与杂交条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0ba13b16333f902f8961d91ef4aa4ac9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p036.b01",
+          "zh": "影像用于在空间上找肿瘤和范围。CT 看衰减分布，超声看声学回波，MRI 看磁共振相关信号。观察病灶位置时结合原页列出的成像方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7dd446c6335a4d1c55cb1e2fa3235bb6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p037.b01",
+          "zh": "乳房 X 射线图给出的异常区域长度可由图上标尺测。题设说约 60 mm，就是 6 cm，应先换成统一单位，再与其他图的尺寸比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/51730abef960efbc159cc5e2fe4daecb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p038.b01",
+          "zh": "超声案例中有钙化等局部结构。读图可先找相对明亮的反射位置，再看其后方回波是否改变；右侧图示标签用于课件对照。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1d044936f9adaf6ff5aae91a255f5909.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p039.b01",
+          "zh": "肿瘤代谢例说明部分肿瘤的葡萄糖摄取和代谢方式有变化。PET 使用选择性的代谢示踪来观察分布；不同正常组织和炎症等也可摄取，需结合图例语境。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/597a42447fc886629a71f0e1417d7e41.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p040.b01",
+          "zh": "FDG-PET 治疗前后图应对齐同一个体、同一解剖区域和可比显示范围。若某处信号变弱，能说示踪剂摄取在图示条件下减少；解释疗效时整合其他证据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ef498ee89b6691b48d56fbbc868c7762.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p041.b01",
+          "zh": "治疗计划要将肿瘤局部范围、淋巴结与远处情况合起来。说明影像、病理和其他检测分别提供哪一项信息，为什么它们能影响决策。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/09d249071e902518b33a2eac47b44b8e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p042.b01",
+          "zh": "多学科合作把不同证据放在同一个病例结论中。病理关注形态与组织来源，实验室检测关注分子信息，影像关注范围和位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/64db495de6156d7efe3100d9cdd2aef2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p043.b01",
+          "zh": "下面切到生物仪器。读传感器图先圈掉包装外观，找识别敏感元件及负责把它的反应信号转出来的部分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/528091befbc74d79caa0555a6f51dccb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p044.b01",
+          "zh": "生物仪器开发测量或操控生物量的器件与系统。举例写清输入、输出如何校准，以及读数在生物问题中代表什么。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/85b48225af2a56776f06dc4bf0cd2382.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p045.b01",
+          "zh": "生物传感器常分识别部分、换能部分与电路。比如抗体识别特定分子，换能层把结合转换成可测变化，读出放大器把微弱变化变得可记录。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/608a70081c14d9ee1e0fd755529afcbd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p046.b01",
+          "zh": "天然或合成材料组合使用时分别承担识别、固定、机械支撑和导电等职责。回答器件为何能工作，最好从各层功能和信号经过的次序来写。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2eac07f6e80d8618641593dced2ef822.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p047.b01",
+          "zh": "微制造可把小通道、传感器和读出结构放在同一芯片。聚二甲基硅氧烷（PDMS）常被用来复制微流道。读图找样品入口、流道、反应区与输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8b69377231653742048abef1978ba671.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p048.b01",
+          "zh": "被测物（analyte）首先遇到生物识别元件，产生相对有选择性的反应。换能器将反应转成电、光、热等可读信号。仪器最后借校准转回浓度或类别。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9f56c7523d80e40f6d9ebd943f70673e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p049.b01",
+          "zh": "电化学传感把反应中电子转移等变化转成可测的电流、电压或阻抗。葡萄糖示例里应分清「酶识别并促成反应」与「电极读出反应带来的电信号」。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fc77642693042a4d105d28c5ccd2cab0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p050.b01",
+          "zh": "热传感可测温度变化。热电偶由两种不同导体组成，结点与参考端有温差时产生电压。若线性近似系数 40 μV/K、温差 5 K，输出量级为 200 μV。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c7e6b717d510990e0fa900fc354f5f17.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p051.b01",
+          "zh": "光学血氧读出用不同波长下氧合与脱氧血红蛋白的吸光差。图中的脉搏成分帮助区分动脉搏动引起的变化，随后由设备校准映成血氧估计值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9b5f4c9dfa3ab9d498332d5d941214bb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p052.b01",
+          "zh": "压电生物传感器可以利用晶体振荡频率变化来读表面结合。简单模型中附加质量让振荡趋慢。题问识别和换能，分别说明谁结合目标、频率如何变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/560279ed3e909c076636a0ac4c880501.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p053.b01",
+          "zh": "免疫生物传感靠抗原抗体选择性识别，再把结合换成电或光信号。原页强调整个链路，解释时把选择性来源与电化学读出的来源分开。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/87b21030cbc97b2ba94f47e8b5a37d4d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p054.b01",
+          "zh": "全细胞传感器以细胞对目标物的响应为识别或信号来源。课件学习重点是把「目标使细胞状态改变」接到仪器观察到的输出，并考虑其他物质是否也能触发。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L07.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/86e0ad4e57cf7da37477f952065492f1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L07.p055.b01",
+          "zh": "伸展电子与微流控例子表明传感器可以更贴近人体或在很小体积中处理样本。读应用时回到本讲主线，明确识别、换能、校准与使用场景这四个环节。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

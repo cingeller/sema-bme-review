@@ -1,0 +1,978 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L03",
+  "originalResourceId": "BME6101.L03.original",
+  "legacyPage": "BME6101_桌面离线学习/L03.html",
+  "topicIds": [
+    "BME6101.mechanics"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L03.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8d3459e77b1215c10647854ab65ade4f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p001.b01",
+          "zh": "这讲先续算板间和圆管流量，再从原子键、材料分类讲到医用金属、聚合物与陶瓷。前段的 μ 是流体黏度；后段试样刚度用弹性模量 E，别混单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/054311c4e3ff377527fb96f5871c8602.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p002.b01",
+          "zh": "复习流体力学时先看驱动条件。移动板带动流体用库埃特流思路，两端压差推动静壁内流动则用泊肃叶流思路。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8850320c35a45bff851fa2e006ff4282.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p003.b01",
+          "zh": "库埃特流设下板静止、上板以 U 平移，并且没有沿程压差。稳态下速度沿 y 线性从 0 升到 U，所以 u(y)=Uy/H。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L03.p003.b02",
+          "zh": "若 H=1 mm、U=0.10 m/s，梯度 U/H=100 s⁻¹；μ=0.002 Pa·s 时剪应力为 0.20 Pa。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8563b8db937ad79c02bb72fe91b38cf6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p004.b01",
+          "zh": "方程 μd²u/dy²=dp/dx 来自黏性与压强梯度平衡。令 G=−dp/dx>0，积分一次得 du/dy=−Gy/μ+C₁，积分两次得 u=−Gy²/(2μ)+C₁y+C₂。中线对称令 C₁=0，再用壁面速度求 C₂。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bb813431c9a4c776d009be4db215653a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p005.b01",
+          "zh": "狭缝总高 H，中心在 y=0，壁面在 y=±H/2。用无滑移后 u(y)=G(H²/4−y²)/(2μ)。把薄片面积 Wdy 乘速度积分，Q=GWH³/(12μ)。检查中心最大、两墙为 0 是快速验算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/05279b9ddbd436c986924d16e2121ec8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p006.b01",
+          "zh": "圆管采用半径坐标 r，方程中的黏性项随 r 写为 (1/r)d(rdu/dr)/dr。它和直角坐标二阶导数不同，因为每一圈的周长随 r 改变。中心要求速度有限，管壁要求零速度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3d2d8b914e0bf69a0a9f7b840d62c954.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p007.b01",
+          "zh": "公式 u(r)=G(R²−r²)/(4μ) 在 r=R 验得零。将 u(r) 乘圆环面积 2πrdr 后累加得 Q=πGR⁴/(8μ)。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L03.p007.b02",
+          "zh": "例如两管长度、压差和黏度一样，半径之比为 3:2，流量比为 (3/2)⁴=81/16≈5.06。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/be2dda6de8f85834d84eac957b24e035.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p008.b01",
+          "zh": "从流体过渡到生物材料。先看原子与分子的相互作用怎样决定宏观刚度，再把材料性能放到人体使用场景。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e392272e8362922b5f81db36663c2c1d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p009.b01",
+          "zh": "镍的面心立方晶胞有 8 个角和 6 个面心上的原子位置。每角 1/8 归本胞，每面心 1/2 归本胞，因此等效数 8/8+6/2=4。图上球体画得完整，实际要按共享比例计数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/55900d0d790dc8c9cd3be769f17c3daa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p010.b01",
+          "zh": "金属键中的自由电子有助于导电和导热。判断材料性质不要只看元素名，键合方式和原子的排列也会影响刚度、塑性与输运。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4affe5a5d77f5905b55164c31ca40a8b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p011.b01",
+          "zh": "原子间吸引与排斥在平衡间距 r₀ 抵消。如果把两原子拉远或挤近，就出现恢复作用；力曲线在 r₀ 附近的斜率与材料对微小变形的抵抗有关。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/626817002b852e4a3e4c80f42ee8195c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p012.b01",
+          "zh": "课件列不同键合的典型强弱趋势。聚合物主链的共价键可以很强，但链之间可能由较弱次级作用控制，因此块体能发生滑移或蠕变。宏观性质还取决于结构与加载方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b0f6d48d32cb4a3ec477810ce79c0049.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p013.b01",
+          "zh": "生物材料用于起到替代、辅助或测量等作用，工作时与生物系统相接触。读定义时记住使用场景与功能要求，例如承载关节和短时传感电极各需不同特性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9fac6a07a3529ec2846291c58e12f3ed.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p014.b01",
+          "zh": "选人工器官材料需考虑发生何种接触、载荷和长期环境。把「安全」具体化为材料释放什么、应力能否长期承受和器械在使用环境中会怎样变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/eb428c7f7dd8dfe16072f70cd57f1afb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p015.b01",
+          "zh": "生物相容性指在某种应用中产生适当的宿主反应。用途改变时，适当反应也可改变。骨结合场景希望组织能固定材料，短期器械则有另一种接触要求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ac9d06f7ac2027029df278060d9f8538.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p016.b01",
+          "zh": "材料进入组织后可能产生细胞、蛋白或免疫相关反应。评价的重点是这些反应能否满足用途，而非只检验有无任何反应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6f0363a836bac49e5b65cda3fdf6dad1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p017.b01",
+          "zh": "金属部分重点是承载、疲劳、腐蚀和表面性能。从骨板或置换关节想载荷如何传递，再问表面处在什么介质里。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/476268d4489b89f21c1cd1e391555f9a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p018.b01",
+          "zh": "金属常用于长期受力的支撑和固定，通常有较高强度和韧性。关节或固定件有重复载荷，因此除一次拉伸强度外，也要考虑疲劳。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2f0e2ce313499e72d8e679ff14d74b82.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p019.b01",
+          "zh": "骨板、螺钉和髓内钉的形状服务于不同载荷路径。合金通过成分与微结构改变强度、腐蚀或加工性能，材料选型要回到具体器械的用途。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b20fdc88e4cc81e9c11d9e6f3f51b079.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p020.b01",
+          "zh": "拉伸强度与疲劳强度要分开。前者关注单次逐渐加荷的承载上限；后者关注多次加载后是否失效。反复走路的关节载荷使两者都要验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d13ba98d4203386fd016083e2b90de34.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p021.b01",
+          "zh": "这是金属力学性能的图示页。读图时找出比较的材料与轴上的属性；同一材料可能模量较高、疲劳表现则需按另一组数据判断。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/55e6276a228aa81475e44a27af2526b5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p022.b01",
+          "zh": "课件常用医用金属分 316L 不锈钢、钴铬钼与钛及其合金。比较时分别看刚度、腐蚀耐性、耐磨和加工途径，用具体应用说明为什么某项重要。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c2c6f6e632e045b437b139d1e1205050.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p023.b01",
+          "zh": "人体需要某些元素并不表示材料释放该元素的任意剂量都可接受。课程比较时看化学形态、暴露量和路径；医用材料的风险仍需按器械条件验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4b646509841ca4cdec5f6c4512d2a6e7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p024.b01",
+          "zh": "阳极氧化等处理可改变金属表面的氧化层。保护机制主要是使体液较难与下方金属继续反应，也可能改变表面几何与组织接触。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/505bf06777bbb1d9810fcd27c5485593.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p025.b01",
+          "zh": "火焰喷涂等方法在零件表面附加保护层。回答表面工艺时可按「外层解决什么环境问题、内部承担什么力学功能、界面能否长期保持」展开。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/19fa8e0a6df483008bed34cef0736732.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p026.b01",
+          "zh": "转到聚合物与黏接。聚合物结构的可调性让它在柔性、接触与加工方面有用，接下来会看链结构怎样决定材料表现。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0162ef74f15b33d14655e8d05db4dab6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p027.b01",
+          "zh": "单体是小分子原料，重复单元是连接后沿链重复的结构，聚合物分子由它们构成长链。链较长与链之间交联是两种不同的结构变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/aa5efb8cab5af9d87603dcc529bc2927.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p028.b01",
+          "zh": "视频页用于看分子如何连接。观察时认出哪些部分是原来的单体，哪些原子组成链骨架，以及链是线形、支化还是连成交联网。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3eb433a12cd2a32839f4f19e059d729c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p029.b01",
+          "zh": "组成、分子量、支化与未反应残留都能影响性质。同一种化学重复单元可能因链长和交联不同而有不同刚度或流动性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a44648e1f23d8018f91a382ac97b918b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p030.b01",
+          "zh": "课件比较加成和缩合。加成例把带反应位点的单体加到生长的链上；缩合例形成新键时可能同时除去小分子。以原页反应结构判断有哪些键改变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ea4d8c4abd0ff390da0d79dfa3f1798a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p031.b01",
+          "zh": "结构示意要沿着持续延伸的主链看。标起重复的一段，再看是否有侧基或连接到另一条链的交联点，便能推测链间运动受不受限制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/81554971bedcb69666aad5ee57b593b4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p032.b01",
+          "zh": "缩合反应例中醇和酸可形成酯键。看反应式把分子两端的官能团圈出，若两端都可继续参与反应，就能逐步接成长链。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4a1e1f04b83896e4eadfe0addfd364ea.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p033.b01",
+          "zh": "原页图对照若干缩合聚合物。判断产物类别时从产生的新键入手，如聚酯有酯键、聚酰胺有酰胺键；副产物不属于最终重复单元。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cd254b195751c3f320f5a9a4dc833b08.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p034.b01",
+          "zh": "共聚物由两种或更多重复单元组成。若各种单元分长段排布，是嵌段结构；若沿链随机、交替等方式分布，又有另一种结构。根据原图顺链看颜色排序。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/babcd259eee3a67784683720f7332c1b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p035.b01",
+          "zh": "数均分子量 Mn=∑nᵢMᵢ/∑nᵢ，每条链权重一样。重均 Mw=∑nᵢMᵢ²/∑nᵢMᵢ，重链权重更大。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L03.p035.b02",
+          "zh": "例：两条 10,000 和一条 40,000 g/mol，Mn=20,000 g/mol，Mw=(2×10,000²+40,000²)/60,000=30,000 g/mol。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c0d1b3294e0567ff6d90ac8379f24f6b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p036.b01",
+          "zh": "转变描述材料随温度等条件进入不同状态。松弛描述在一定时间里链段重新排列，造成应力下降等变化。读实验需同时看温度和观测时长。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f65b2c4e285901d505d31a0be9260b20.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p037.b01",
+          "zh": "玻璃态时链段移动受限，材料通常较硬。随温度进入玻璃化转变区域，链段开始更容易运动，模量会明显下降。图上读温度轴和模量轴时注意是否用对数刻度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/530a1c00981fa5be234ab1c3269724d3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p038.b01",
+          "zh": "玻璃化转变温度 T_g 表征无定形区域链段运动开始变得明显的温度范围。在表述时把它理解为从硬的玻璃态过渡到更柔软状态，与晶区熔化的 T_m 区分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ed99b88645a9d14f4b0e39cfc0a226dc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p039.b01",
+          "zh": "橡胶平台区的模量相对平缓，链缠结或交联限制了链整体流动但允许链段移动。交联材料可在一定温度范围内保持橡胶弹性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d0f05182415a0538bfa2ce510829845f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p040.b01",
+          "zh": "橡胶流动区里材料既可短时像橡胶回复，也可在更长时间内表现出流动。比较两次测量需保持加载时间和温度一致。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/290b2bcb3bd43d389fac2c65d741ce79.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p041.b01",
+          "zh": "在液态流动区，链容易相对滑动，长时间承载时形状改变更明显。用这一点理解热塑成形为什么要在适合流动的温度范围操作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c21a6b1bedc5474bb92df8f9d4f8e6c3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p042.b01",
+          "zh": "晶体熔融温度 T_m 指聚合物晶区有序结构失去的温度。部分结晶材料可以同时显示无定形区的 T_g 与晶区的 T_m，两者对应不同结构事件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d60e75367241c83322126b620770855d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p043.b01",
+          "zh": "原图把不同分子量或结构放到温度轴上比较。先找到使用温度，再判断处于玻璃态、橡胶态还是熔融流动态；这样可以解释为何同一聚合物加工和使用时的性质不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/03b368e7653f94e28118e668c22c689c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p044.b01",
+          "zh": "生医聚合物的适用性取决于机械柔软性、化学稳定性、可加工性与身体接触场景。看例图时把材料做的功能层写清，再说明某项材料属性为什么需要。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7affd5f2fc8d1b2c92dbfb7dd4e1b007.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p045.b01",
+          "zh": "导管需要一定柔顺性以跟随路径，也需抵抗刮擦和磨耗。Abrasion 指表面在摩擦中被刮伤或逐步磨掉，长期使用时还需要关注磨屑。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1b44d744717d9f31dc8176cffa9b6388.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p046.b01",
+          "zh": "本页继续聚合物器件例。按「承力或变形条件、接触介质、使用时长」读每种器件，然后连到所选聚合物的性质。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/da7f4e5774b2d69fd958b929fcfb0cb9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p047.b01",
+          "zh": "添加剂、残留单体或材料降解产生的产物可能从塑料释放。用于植入场景时，评价不仅看材料当初叫什么，也看它在加工和使用后释放什么。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8aad5466e3f8f8440ab8cbac218f87a1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p048.b01",
+          "zh": "开始陶瓷。主要特点是高硬度、耐磨或化学稳定，以及相对脆性。选它作零件时要把功能优势与可能裂纹增长的载荷场景一起考虑。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b190ff981ff9c2eb372a477473d28eeb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p049.b01",
+          "zh": "陶瓷中的离子／共价键使其常有高硬度和刚度。很多陶瓷在拉伸时裂纹不易通过塑性变形钝化，所以设计应控制表面损伤与应力集中。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L03.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/db07db031018bd04efc44cb5bcd0aadf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L03.p050.b01",
+          "zh": "末页图可按金属、聚合物与陶瓷三类回看。金属常为承载，聚合物可提供柔顺与易成形，陶瓷常用于耐磨或生物界面，实际用途取决于课件给出的具体条件。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

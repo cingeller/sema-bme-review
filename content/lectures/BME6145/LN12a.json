@@ -1,0 +1,1355 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN12a",
+  "originalResourceId": "BME6145.LN12a.original",
+  "legacyPage": "6145/逐句读原课/LN12a.html",
+  "topicIds": [
+    "BME6145.integration"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN12a.p001",
+      "physicalPage": 1,
+      "printedPage": "p.0",
+      "figurePaths": [
+        "images/c7846587977cf49b617cea77a30701e8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p001.b01",
+          "zh": "总复习讲义把神经网络、模糊逻辑、遗传算法、模拟退火和群体智能放到同一个系统。读混合方法时应指出每一个模块独立负责的工作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/1ffd90b8edc47cb3038875ef6f5d300c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p002.b01",
+          "zh": "计算智能是处理复杂或不确定任务的一组方法。模型可调整权重，模糊系统可表达程度，搜索算法在可行候选中比较目标值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p003",
+      "physicalPage": 3,
+      "printedPage": "p.2",
+      "figurePaths": [
+        "images/e9b76f09503dba90c9c41d0680db63d0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p003.b01",
+          "zh": "第一章介绍怎样将不同算法接在同一诊疗辅助任务里。先确定输入种类、预测输出、验证指标，再选模型。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/8a8edc581d853869463ed7b9c732d407.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p004.b01",
+          "zh": "算法图中的方法承担分类、连续值估计、规则推理或参数调优。一个问题可由多个模块处理，但要明确每项工作交给谁。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/532903199212656f10fd2428f201065a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p005.b01",
+          "zh": "输入可能来自影像、病历或连续传感。核对各数据的单位、标签、采样时点和缺失值，有助于把同一对象的数据配对。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/b696a1990c4fef732240fb1196d48bad.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p006.b01",
+          "zh": "原题先算 z=0.1×1+(−0.2)×2=−0.3，sigmoid 输出 1/(1+e^0.3)≈0.4256，二元交叉熵 −ln(0.4256)≈0.854。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p006.b02",
+          "zh": "二元交叉熵与 sigmoid 合并后，对 z 的导数为预测减标签。权重梯度为 (0.4256−1)(1,2)≈(−0.5744,−1.1488)。学习率 0.1，减去梯度乘学习率，新权重为 (0.15744,−0.08512)。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/8176cacf7b09cbb57ed7fc3c532f6d90.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p007.b01",
+          "zh": "整合病例把不同来源的信号变成一份输出。要说明每个模块使用什么输入及冲突结果如何进入最终判断。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/4e26c16c04f85d95081d967718a1de7d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p008.b01",
+          "zh": "真阳性 850、真阴性 8,700、假阳性 200、假阴性 250，总计 10,000。准确率 9,550/10,000=95.5%，敏感度 850/1,100≈77.27%，特异度 8,700/8,900≈97.75%，查准率 850/1,050≈80.95%。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p008.b02",
+          "zh": "F1=2×850/(2×850+200+250)≈79.07%。单一阈值上的四个计数给不出曲线下面积，需要跨多个阈值或完整预测分数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p009",
+      "physicalPage": 9,
+      "printedPage": "p.8",
+      "figurePaths": [
+        "images/b8e7e419f1300e62534e0a5808255426.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p009.b01",
+          "zh": "伦理与监管页对应资料使用、群体代表性及预期用途。实际影响取决于谁读取模型、如何使用结果、结果如何被审查。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p010",
+      "physicalPage": 10,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/a4d5229532e3d7df09778775fd0742c5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p010.b01",
+          "zh": "集成时常遇到格式、时点和评分口径不一致。解决问题应在模块接口说明输入、输出与失败状态，验证才能定位错误。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p011",
+      "physicalPage": 11,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/82fc2750b3147b1b780e53193cc25f2e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p011.b01",
+          "zh": "展望中可能使用更多数据和模型。比较何种进步时，应明确是提高了准确性、可用性还是速度，并按同等测试条件比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p012",
+      "physicalPage": 12,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/7fff4f154540d2b6b189ee0e01f8a57c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p012.b01",
+          "zh": "第二章连接神经网络式参数学习与模糊规则。数学上先把数值输入转成隶属度，再按规则强度算输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p013",
+      "physicalPage": 13,
+      "printedPage": "p.12",
+      "figurePaths": [
+        "images/de9c0e8293ca2bfe3a3200123c99716e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p013.b01",
+          "zh": "神经网络的加权和给线性变换，激活给非线性，损失对最终误差评分。参数更新可用梯度，也可由后续搜索算法寻找。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p014",
+      "physicalPage": 14,
+      "printedPage": "p.13",
+      "figurePaths": [
+        "images/cc146575da89a1ed3e5eff24a8343343.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p014.b01",
+          "zh": "模糊隶属度表示与语言标签相符的程度。一个读数可能同时属于低和高，每条规则再按指定算子决定激活强度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p015",
+      "physicalPage": 15,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/9d0c0658baa409f0dd2a57395d8bf2de.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p015.b01",
+          "zh": "血压 130 到低、高中心各差 10，宽度 10，所以两隶属度均 e^(−0.5)≈0.6065。胆固醇 220 到两中心各差 20，宽度 15，两隶属度均 e^(−400/450)≈0.4111。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p015.b02",
+          "zh": "四条规则按积均约 0.2493，归一化各为 0.25。四条线性后件按题面依次算为 97、77、113、168，所以加权结果为 455/4=113.75，单位是题设评分标度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p016",
+      "physicalPage": 16,
+      "printedPage": "p.15",
+      "figurePaths": [
+        "images/9ee98e06640e68390853da1f023aae21.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p016.b01",
+          "zh": "神经模糊模型可用训练误差调整曲线中心、宽度或规则后件。调整后仍能从隶属度、规则强度和后件追踪结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p017",
+      "physicalPage": 17,
+      "printedPage": "p.16",
+      "figurePaths": [
+        "images/cf021a347686e9b15c4f13b74a4dba48.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p017.b01",
+          "zh": "评价时先区分拟合误差和分类表现，后者与所用阈值有关。与基准方案的比较要用相同的评价数据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p018",
+      "physicalPage": 18,
+      "printedPage": "p.17",
+      "figurePaths": [
+        "images/c5accf167425cac96d5c3b2828a0146d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p018.b01",
+          "zh": "诊断与监测例可能共享数据与规则，但时间结构不同。诊断可针对一次记录，监测要辨认何时触发变化和告警。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p019",
+      "physicalPage": 19,
+      "printedPage": "p.18",
+      "figurePaths": [
+        "images/db7397c79c3af0e8b89dfaf7f10a910a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p019.b01",
+          "zh": "规则数随输入增多而膨胀。例如每项有两种标签，n 个输入的完整组合有 2ⁿ 条。设计时要考虑数据是否足以支持这些组合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p020",
+      "physicalPage": 20,
+      "printedPage": "p.19",
+      "figurePaths": [
+        "images/b06fff7ff4876aefde7f15f733819ac4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p020.b01",
+          "zh": "第三章混合遗传算法与模拟退火。遗传算法负责多候选重组与探索，退火负责对指定候选做细化搜索。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p021",
+      "physicalPage": 21,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/50fee075254b4e8c97a24dd432c20bc3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p021.b01",
+          "zh": "遗传算法需要编码、适应度和选择规则。交叉和变异后要再次检查，确保候选仍满足边界或结构约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p022",
+      "physicalPage": 22,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/6d779073deff15cf815a78dd2ccca2e6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p022.b01",
+          "zh": "模拟退火最小化时先算新值减旧值，变好直接接受，变坏按概率 e^(−Δ/T) 接受。记录当前解也要单独保留历史最优。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p023",
+      "physicalPage": 23,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/66a5ad1bba425db29c6c99f4f7624ad4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p023.b01",
+          "zh": "一种混合顺序先遗传生成子代，再让退火细化各子代，最后按规定替换。两个方法要使用一致的问题表示和目标方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p024",
+      "physicalPage": 24,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/4e1561224c4fb709300423887be61feb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p024.b01",
+          "zh": "题中两亲代在第 2 位后交叉，子代为 (40,20,30,10) 与 (60,80,80,50)。若每位独立以 0.05 变异，四位至少一位变异的概率为 1−0.95⁴≈18.55%。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p024.b02",
+          "zh": "局部退火从 T=100 开始，100 步后若每步乘 0.9，T≈0.00266。给定候选还须算实际目标差才能决定是否接受，参数数值仅为课程模型。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p025",
+      "physicalPage": 25,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/a1191c72228ab412dca0b746ea4b7f48.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p025.b01",
+          "zh": "治疗计划应用用一个向量表示每项决策，先明确可行条件，再把效果和代价放到同一数值评价下。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p026",
+      "physicalPage": 26,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/be890552f22e4ed0b634af94e86d3b8d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p026.b01",
+          "zh": "收敛检查既看达标值也看计算预算。若混合算法每一代内部额外执行许多轮搜索，应按总目标评估次数公平比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p027",
+      "physicalPage": 27,
+      "printedPage": "p.26",
+      "figurePaths": [
+        "images/aa2f8c4f0c1c605ccaa74be0728714de.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p027.b01",
+          "zh": "医疗应用例用相同优化流程，在不同场景下重新定义输入、约束与评分。搜索有效性需要与已选基准模型或方案对照。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p028",
+      "physicalPage": 28,
+      "printedPage": "p.27",
+      "figurePaths": [
+        "images/613ad186d3f89f101dbfdafc770cfb83.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p028.b01",
+          "zh": "比较混合与单一方法，应统一运行条件并报告结果的波动。最好分数表示找到一个好的候选，多个独立重复更能显示稳定性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p029",
+      "physicalPage": 29,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/779ecc2f667b92f69580572398d6fcef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p029.b01",
+          "zh": "第四章介绍群体算法与其他模型的分工。可把模型参数展平为向量，交给群体方法进行搜索。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p030",
+      "physicalPage": 30,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/6a6dbe276db809fd2ca5efa005dfa068.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p030.b01",
+          "zh": "粒子群交流历史最优，蚁群累积信息素，蜂群通过不同角色探索。选择算法时要看候选是连续向量、路径还是需局部扰动的方案。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p031",
+      "physicalPage": 31,
+      "printedPage": "p.30",
+      "figurePaths": [
+        "images/e65370dc316784754d4c742fc292e30e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p031.b01",
+          "zh": "群体算法和预测器接在一起时，评分用预测器的误差。更新群体后，应重新解码并运行预测器才能比较新方案。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p032",
+      "physicalPage": 32,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/a4d426111da1eafa2b8fef24e0d3c10a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p032.b01",
+          "zh": "题给第一维速度 0.07+0.0675+0.06=0.1975，更新位置到 0.6975。若其他维度用同组随机值，第二维速度为 0.035+0.027+0.03=0.092，位置 −0.208；第三维速度 −0.014+0.027+0.03=0.043，位置 0.143。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p033",
+      "physicalPage": 33,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/a0ac930b87de6eda973f8eca297ebc50.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p033.b01",
+          "zh": "每个粒子携带网络权重，预测后用均方误差评分。原题由 0.25 到 0.12，误差相对降低 (0.25−0.12)/0.25=52%。课件另报准确率变化，准确率需由预测分类结果另外计算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p034",
+      "physicalPage": 34,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/b5ff8f954dc61602c4f777ed8dc6aaf3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p034.b01",
+          "zh": "医学影像任务先区分整图分类、目标定位和逐像素分割，随后选合适的分数。同一种参数搜索方法可以换不同评价对象。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p035",
+      "physicalPage": 35,
+      "printedPage": "p.34",
+      "figurePaths": [
+        "images/ed4eab6d804452ebb324d2a855cc1b9b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p035.b01",
+          "zh": "优化策略通过所选训练或验证指标找参数。最终评价必须在同一数据与阈值条件下计算各指标，便于与基准比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p036",
+      "physicalPage": 36,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/0fb60b66eb399f6c7d4ddd1ac373cd6a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p036.b01",
+          "zh": "真实数据页要核对样本单位与划分。多次来自同一人的记录应考虑一起分组，否则结果可能因训练与测试高度相似而偏高。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p037",
+      "physicalPage": 37,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/16abb82827c63cb6450fddba39dcdb67.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p037.b01",
+          "zh": "方法限制包括参数数量、评分计算代价、约束和适用范围。改进方法要用明确测试证明哪项限制得到改善。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p038",
+      "physicalPage": 38,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/6400282f021ffe821330ecda597244fd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p038.b01",
+          "zh": "第五章将单一指标扩展到多个目标，同时考虑误差、预测时间等彼此冲突的量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p039",
+      "physicalPage": 39,
+      "printedPage": "p.38",
+      "figurePaths": [
+        "images/90f0a1ea1612b503ef17d3bd32f62a47.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p039.b01",
+          "zh": "两个候选若误差更小而耗时更长，就出现目标权衡。若有候选在所有指标上都不差且至少一项严格较好，才称它支配另一个。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p040",
+      "physicalPage": 40,
+      "printedPage": "p.39",
+      "figurePaths": [
+        "images/ed14e15ca6fa82cce9ba270637a571ef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p040.b01",
+          "zh": "先把必须满足的条件列为硬约束，再把可权衡的性能列为目标。这样能区分“方案不可用”与“方案可用但表现一般”。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p041",
+      "physicalPage": 41,
+      "printedPage": "p.40",
+      "figurePaths": [
+        "images/cab45adc48d8186f3e0692cef36bcffe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p041.b01",
+          "zh": "加权法写 F=Σwᵢfᵢ。如果 f₁ 和 f₂ 单位或量级不同，先按规定比例缩放，使权重解释为实际取舍。帕累托前沿则保留互不支配的候选。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p042",
+      "physicalPage": 42,
+      "printedPage": "p.41",
+      "figurePaths": [
+        "images/4a9d9333e9d9b81abe2a66ec857b6978.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p042.b01",
+          "zh": "原表按 F=0.6×误差百分点+0.4×(毫秒/10) 计算，从模型 1 到 5 得 9.2、6.4、5.0、4.4、4.8，模型 4 在该加权下最低。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p042.b02",
+          "zh": "五个模型的误差随复杂度下降而耗时增加，所以五个都互不支配。原页说模型 4 在准确性单项更好，这不构成两目标的帕累托支配。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p043",
+      "physicalPage": 43,
+      "printedPage": "p.42",
+      "figurePaths": [
+        "images/3055e88226082cc658d6aedb48f9cbf4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p043.b01",
+          "zh": "帕累托排序可逐对比较，将未被支配的解保留在最前层。进化计算用于较大搜索空间，最终找的是前沿的近似集合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p044",
+      "physicalPage": 44,
+      "printedPage": "p.43",
+      "figurePaths": [
+        "images/c282a21ef4dacfe9231664edcad7f004.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p044.b01",
+          "zh": "治疗与资源场景会同时考虑成本、结果、负担和约束。不同权重可选出不同折中，核验时要追溯到目标定义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p045",
+      "physicalPage": 45,
+      "printedPage": "p.44",
+      "figurePaths": [
+        "images/193e0a937ebf839c027927b71801bfea.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p045.b01",
+          "zh": "用真实数据比较两目标时需给单位和范围。画前沿图时让横纵轴指向清楚，不同条件下的数据点应分别标识。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p046",
+      "physicalPage": 46,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/da013996b5e7dc2cb0cec6ca1b4f346b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p046.b01",
+          "zh": "实施困难包括指标量级差、样本差异和计算时间。归一化、独立验证和计算预算分别对应这几个问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p047",
+      "physicalPage": 47,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/26b8fb0f3ffb0ebc2f47d45867e81a24.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p047.b01",
+          "zh": "第六章转到系统设计，从数据采集、处理、输出到维护，对接前面各种算法的实际位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p048",
+      "physicalPage": 48,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/43f16e9b1f450737267f1ded35feb059.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p048.b01",
+          "zh": "系统架构从原始数据进入、预处理、模型推断、结果显示，到必要的人工复核。每个模块都应有清楚的接口。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p049",
+      "physicalPage": 49,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/dc3f50a93097ae8bf3d7ed2b3ec0f6e6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p049.b01",
+          "zh": "采集与预处理涉及单位、时间戳、格式和缺测。用训练组得到的变换在验证组复用，才能真实检验新数据表现。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p050",
+      "physicalPage": 50,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/1b7b91453864bcc7cc75d4cd99541578.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p050.b01",
+          "zh": "原图的四个模块各有职责。模糊逻辑用隶属度和规则量化不确定输入，神经网络把输入做非线性变换，多目标部分比较效果与代价，遗传算法和模拟退火可用来搜索设置。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p050.b02",
+          "zh": "按照图的下方标注，从临床数据量化流向系统预测与控制。计算时先写各模块传给下一层的量，再说明端到端用什么指标验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p051",
+      "physicalPage": 51,
+      "printedPage": "p.50",
+      "figurePaths": [
+        "images/1c672404b63d6a19edcadaae31ddccf4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p051.b01",
+          "zh": "原题模型概率 0.78 已通过 >0.7 条件，中度和重度隶属度分别为 0.7、0.1，OR 取 max 得 0.7，再按原题约定与 0.78 取 min 得综合评分 0.7。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p051.b02",
+          "zh": "该分数是模型规则输出。曲线下面积从 0.85 到 0.92 是另一个独立性能比较，绝对增加 0.07。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p052",
+      "physicalPage": 52,
+      "printedPage": "p.51",
+      "figurePaths": [
+        "images/d4ec98306212ff9ba93a8e7d79efa91a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p052.b01",
+          "zh": "安全与隐私涉及数据在输入、传输、存储及显示各环节的可访问范围。理解原图先定位每个模块所需的数据和权限。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p053",
+      "physicalPage": 53,
+      "printedPage": "p.52",
+      "figurePaths": [
+        "images/19e261f58cfedeff20bfb41c0ac56424.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p053.b01",
+          "zh": "扩展规模的考点包括峰值负荷、排队、数据量和故障恢复。平均推理时间相同的系统仍可能有不同的高负荷表现。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p054",
+      "physicalPage": 54,
+      "printedPage": "p.53",
+      "figurePaths": [
+        "images/72c9c34295bc693b9b6553763c4fa114.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p054.b01",
+          "zh": "测试把单独模块、模块之间的接口、整个系统和使用任务分别评价。测试条件与预期用途一致时结论才适用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p055",
+      "physicalPage": 55,
+      "printedPage": "p.54",
+      "figurePaths": [
+        "images/4d7cf3a89cb6cb1644e8a335bd4a05f6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p055.b01",
+          "zh": "部署和维护需记录模型版本、指标和运行环境。当数据分布或性能改变时，已有验证结论要按适用范围复核。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p056",
+      "physicalPage": 56,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/4938384a51209c304caabb3382d2e7cc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p056.b01",
+          "zh": "最后讨论远程医疗。远端信号进入系统后，需要同时考虑采集质量、网络延迟和报告给谁。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p057",
+      "physicalPage": 57,
+      "printedPage": "p.56",
+      "figurePaths": [
+        "images/297041c7920a36f43c5a46b916e09151.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p057.b01",
+          "zh": "远程场景可使用自然语言处理分析文字，也可用时间序列分析传感记录。两类输入各自需要不同的预处理和评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p058",
+      "physicalPage": 58,
+      "printedPage": "p.57",
+      "figurePaths": [
+        "images/516f4e8b057f53c49c384a3e4cc04cb8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p058.b01",
+          "zh": "虚拟助手和实时记录可辅助持续跟踪。若任务需要把异常转给专业人员，应在流程图上标明何时触发、由谁处理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p059",
+      "physicalPage": 59,
+      "printedPage": "p.58",
+      "figurePaths": [
+        "images/18896c9f1bf4061d088bcd9c754a6823.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p059.b01",
+          "zh": "影像分析中算法可用于发现异常和标出可疑区域。速度提升的证据与正确发现病灶的证据属于不同测量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p060",
+      "physicalPage": 60,
+      "printedPage": "p.59",
+      "figurePaths": [
+        "images/b049fdbd80e6bab7e951fd6ba4349aca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p060.b01",
+          "zh": "将病史或分诊信息与模型放在一起时，先确认报告的目标是预测、优先级排序还是提供辅助信息。任务改变后评价也应改变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p061",
+      "physicalPage": 61,
+      "printedPage": "p.60",
+      "figurePaths": [
+        "images/63fbefc453cf4583ab4bcd1de7f110c5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p061.b01",
+          "zh": "预防性监测强调检测随时间的变化。课件若给比例或组织调查数字，要和原图的调查对象、年份及定义一起解读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p062",
+      "physicalPage": 62,
+      "printedPage": "p.61",
+      "figurePaths": [
+        "images/ff6db889b8dcfe5a0f70308d452d1f0e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p062.b01",
+          "zh": "第五代移动网络可传输视频和远端监测数据。网络带宽和延迟影响数据能否及时到达，模型误差还取决于输入质量和验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p063",
+      "physicalPage": 63,
+      "printedPage": "p.62",
+      "figurePaths": [
+        "images/7ac953d4e61d66c1ea6353c488625cff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p063.b01",
+          "zh": "这页列讲者姓名、任教信息和联系方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p064",
+      "physicalPage": 64,
+      "printedPage": "p.63",
+      "figurePaths": [
+        "images/90b6d79d71d1826c5011e4890e0997d8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p064.b01",
+          "zh": "本页复习退火最小化与最大化。最小化时成本增加 Δ>0 用 e^(−Δ/T)，最大化时分数下降 Δ<0 用 e^(Δ/T)。改善直接接受。不论是否接受候选，课件所画的循环均推进迭代。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p064.b02",
+          "zh": "若用乘数 α 表示每轮 T新=αT旧，则 α 接近 1 降温慢、运行较长，α 更小降温更快、可能较早停在局部。若“降温率”指每轮减去的比例，增减方向相反。混合降温可按阶段更换规则，即使图中显示七轮，也要以题设停止条件判断何时结束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p065",
+      "physicalPage": 65,
+      "printedPage": "p.64",
+      "figurePaths": [
+        "images/2b290135ba035b1d4379d20af52848d3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p065.b01",
+          "zh": "遗传算法的复习图把父代选择、交叉、变异和替换分开。选择决定谁繁殖，替换决定哪些个体留在下一代。最大化选择高适应度，最小化优先低代价，若用轮盘法还需转成较优解对应较大非负权重。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p066",
+      "physicalPage": 66,
+      "printedPage": "p.65",
+      "figurePaths": [
+        "images/fdb69b1df9aa0f9ed032287f0184a784.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p066.b01",
+          "zh": "用常见的顺序交叉约定，保留各自亲代第 3–5 位，从另一亲代第 6 位开始环读，并跳过已保留成员。子代一保留 4,1,3，余项依次 8,7,6,2,5，从第 6 位环填，得到 (2,5,4,1,3,8,7,6)。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p066.b02",
+          "zh": "子代二保留 6,2,5，余项依次 7,8,4,1,3，环填得到 (1,3,6,2,5,7,8,4)。课件展示的子代一有两个版本，其中一个重复 6 且缺 8。用其他填充起点时需说明约定，但排列里的每个成员仍必须只出现一次。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p067",
+      "physicalPage": 67,
+      "printedPage": "p.66",
+      "figurePaths": [
+        "images/9bcf1c2f4878b9437a16881fe12b9e03.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p067.b01",
+          "zh": "人工蜂群里雇佣蜂局部扰动，观察蜂依适应度概率选择食物源，侦察蜂在某个源长期无改进时寻找新源。若目标是最小化，邻居代价更小就用它替换当前源，较差则保留当前源并累积未改进次数。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN12a.p067.b02",
+          "zh": "原页将“改进”和“替换”文字的方向写反。观察蜂的概率是该源的非负选择权重除所有源权重之和，侦察更新是达到放弃阈值后的另一种替换。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN12a.p068",
+      "physicalPage": 68,
+      "printedPage": "p.67",
+      "figurePaths": [
+        "images/4c5b03a81cf3b51a2ecef581a973fe96.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN12a.p068.b01",
+          "zh": "结束页，最后四张复习图集中在模拟退火、遗传算法、顺序交叉和人工蜂群。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

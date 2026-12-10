@@ -1,0 +1,1425 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN10",
+  "originalResourceId": "BME6145.LN10.original",
+  "legacyPage": "6145/逐句读原课/LN10.html",
+  "topicIds": [
+    "BME6145.swarm"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN10.p001",
+      "physicalPage": 1,
+      "printedPage": "p.0",
+      "figurePaths": [
+        "images/c6e3324c9ca190b6da2575a827cdadb1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p001.b01",
+          "zh": "本讲用群体的协作行为解释四种搜索方法。先问每个个体代表什么，再问群体如何传递好解的信息，最后看一次更新需要算哪些量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/8f7fb160aebf228d9761388b00fe1276.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p002.b01",
+          "zh": "群体智能（swarm intelligence）在这里归入计算智能。算法用的是多个候选与局部信息交换，目的是让整个种群找到较好的解，不要求每个个体都独立解出问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p003",
+      "physicalPage": 3,
+      "printedPage": "p.2",
+      "figurePaths": [
+        "images/c18ba6dd78f6f00481f619b00cae5bee.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p003.b01",
+          "zh": "本章先看共同结构，再分蚁群、粒子群、人工蜂群和萤火虫。四种方法都保留若干候选，具体差别在于候选如何移动和共享信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/9f56a622acd5b6c26a32087265580313.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p004.b01",
+          "zh": "群体行为来自个体遵循简单规则。例如某个个体依据邻居改变方向，许多个体一起可以形成看起来协调的运动。算法借的是这种从局部规则到整体结果的组织方式。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/9210727dfbced0e677abe73e7bd11cfa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p005.b01",
+          "zh": "读群体概念图时分开「谁有信息」和「消息传给谁」。个体可能只知道自己的过去或附近其他个体，但不断迭代后，信息能影响群体的搜索方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/4b4e689fc24dfc393a0bf32e433dc43b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p006.b01",
+          "zh": "评估群体方法时要观察整体维护了多少候选、候选是否逐渐挤到同一片区域。较分散有助于探索，向好位置聚集有助于细化当前找到的解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/8c928098a98d16e909b9e44052645b8b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p007.b01",
+          "zh": "自然例子可帮助记住算法变量。鸟群中的位置和速度对应粒子群候选的当前位置和移动量，蚂蚁路径留下的信息素对应下一次选择的权重。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/cd96ee5be8e21de0c58730978d680d93.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p008.b01",
+          "zh": "局部协作不需要每个个体知道所有候选的完整历史。把图里的相互作用和更新规则分别辨认；某些版本会在每轮对群体最佳做集中更新。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p009",
+      "physicalPage": 9,
+      "printedPage": "p.8",
+      "figurePaths": [
+        "images/e1ab68dd964118ac9fa0942002280cae.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p009.b01",
+          "zh": "个体之间的协作能把一个发现迅速传播给群体。代价是过快跟随同一个位置时可能减少探索。随机扰动、邻域限制或保留多个候选各有不同作用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p010",
+      "physicalPage": 10,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/c6f58f146261a61d4f734d4e718fed97.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p010.b01",
+          "zh": "看群体图时注意「探索」是去不同区域，「利用」是在好解附近继续改进。随着参数更新，两种行为的比例可改变，优化并非每一步都需让所有个体改善。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p011",
+      "physicalPage": 11,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/6848e82a7851e09d21628b4f5ac36084.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p011.b01",
+          "zh": "生医用途常把图像处理参数、监测算法设置或排程作为候选解。举例时要加一句它具体优化哪一个可量化结果，并说明可行性规则。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p012",
+      "physicalPage": 12,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/c7cc46a36563a604ce018b269816434d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p012.b01",
+          "zh": "历史发展页串起从观察自然行为到建立优化算法。按方法名字对应状态更新：路径概率与信息素是蚁群，位置和速度是粒子群。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p013",
+      "physicalPage": 13,
+      "printedPage": "p.12",
+      "figurePaths": [
+        "images/83dc7f3e6e2f77dc32ec53333ac15636.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p013.b01",
+          "zh": "区分算法类型可看候选编码。连续数值位置适合直接做速度加法；离散路线可按一步步有概率选下一节点的方法构造。实际应用仍可改写编码。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p014",
+      "physicalPage": 14,
+      "printedPage": "p.13",
+      "figurePaths": [
+        "images/8b69ea0c8dac43e688b86e48fde55084.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p014.b01",
+          "zh": "仿生方法的核心是定义可执行的更新式。解释一个案例时把自然比喻翻成「输入信息是什么、对哪个候选动手、输出怎样保留」。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p015",
+      "physicalPage": 15,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/c147c6af5276c10feb660d3c3ed06e3e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p015.b01",
+          "zh": "医疗应用页例如调信号处理参数和排资源。参数相关案例看误差或滤波性能；排程案例看等待时间、占用和约束。不同目标需要不同评分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p016",
+      "physicalPage": 16,
+      "printedPage": "p.15",
+      "figurePaths": [
+        "images/69914d0b6e7c1ce33017543b5ee09d43.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p016.b01",
+          "zh": "大型任务的一轮可能要评估许多候选，计算量来自种群大小乘评估代价。调参和验证也会增加时间。比较时要固定预算和验证标准。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p017",
+      "physicalPage": 17,
+      "printedPage": "p.16",
+      "figurePaths": [
+        "images/2be7dd5864c5fb139b58423edb6b1307.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p017.b01",
+          "zh": "这一章讲共同原则。后面会出现局部通信、自组织和协作，读图时找每种原则在已见算法里的对应环节。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p018",
+      "physicalPage": 18,
+      "printedPage": "p.17",
+      "figurePaths": [
+        "images/d479be9bd0ca7e8875d86376efe745c1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p018.b01",
+          "zh": "共同原则是多个简单个体同时活动，通过有限共享信息形成整体搜索。算法最终按目标函数挑最好候选，局部互动本身只负责生成和传递搜索方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p019",
+      "physicalPage": 19,
+      "printedPage": "p.18",
+      "figurePaths": [
+        "images/b5722c668a9dc44a002c3c1c4afefb3f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p019.b01",
+          "zh": "分布式控制意味着许多个体可根据已有状态各算自己的下一步。若在一轮内共享同一个旧的群体最佳，每个个体可用同一份记录并行更新。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p020",
+      "physicalPage": 20,
+      "printedPage": "p.19",
+      "figurePaths": [
+        "images/951760048c3fc2095a84cfde189e426d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p020.b01",
+          "zh": "自组织强调多个局部动作反复执行后形成群体规律。读示意时先写单个个体的规则，例如跟随较佳位置，再解释群体看起来向某处聚集。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p021",
+      "physicalPage": 21,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/7da91698469540b4f50348eaebc8ac28.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p021.b01",
+          "zh": "通信可以是直接共享好位置，也可以在环境中留下信息素一类记录。看算法中被共享的是位置、评分还是边的权重，它们会以不同方式影响下一步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p022",
+      "physicalPage": 22,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/d24a05a5d42bf1296c11feaa7c49aab2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p022.b01",
+          "zh": "应用读图按「设计变量→评价值→更新动作」展开。若用于影像处理，变量可以是分割参数，评价函数则应量化分割与参考的符合程度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p023",
+      "physicalPage": 23,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/36eb64de7f1efe03eb4f957cf664a020.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p023.b01",
+          "zh": "群体智能的核心是把许多候选同时放在搜索空间。某个个体只提供一条经验，综合迭代可使好经验被重复利用并与探索结合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p024",
+      "physicalPage": 24,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/0ac2e2b9ec557f9cb5142ae77c9ea8f6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p024.b01",
+          "zh": "不同算法的自然比喻对应不同搜索动作。粒子群用运动向量，蚁群逐段选路，蜂群在好食物源附近改参数，萤火虫向更亮者移动。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p025",
+      "physicalPage": 25,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/950e0f0c37296c33aca58b0d5d917e3c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p025.b01",
+          "zh": "群体特征包括分散探索、相互影响、随机性和反馈。判断某条规则的功能时，问它是在扩大探索还是把候选引向已经发现的好解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p026",
+      "physicalPage": 26,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/bf23b2b5695c514fe754a59546b8942f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p026.b01",
+          "zh": "按流程读可写为初始化位置、评价、记录好位置、更新速度与位置、检查结束条件。评价在位置更新前后各有用处，首先要有一批可比较的分数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p027",
+      "physicalPage": 27,
+      "printedPage": "p.26",
+      "figurePaths": [
+        "images/d7c5a98a1c6357f90cbb7159bb3c7e66.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p027.b01",
+          "zh": "初始化粒子的位置决定起点，速度给第一轮移动方向。位置分量越界时要用题设规则处理；随机数示例通常在给定范围内产生。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p028",
+      "physicalPage": 28,
+      "printedPage": "p.27",
+      "figurePaths": [
+        "images/2092fd0f9e4c1ca72addb397c20a2428.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p028.b01",
+          "zh": "适应度用于比较各位置。个人最佳是这个粒子曾到过的最佳位置，群体最佳是全群迄今最佳。最小化问题更新条件是新成本更低。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p029",
+      "physicalPage": 29,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/bd314698dff1dffc038dc84181b50258.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p029.b01",
+          "zh": "粒子群更新速度由三项组成：旧速度×惯性权重、朝个人历史最佳位置的修正、朝群体历史最佳位置的修正。各坐标分别做同一套运算。若当前位置就是个人最佳，对应吸引项为零。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p030",
+      "physicalPage": 30,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/24e5adcbdb5e8b3f5ac87893564def9c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p030.b01",
+          "zh": "新位置等于旧位置加新速度。举例旧位置 2、更新速度 −0.3，新位置为 1.7。移动后才能算新成本，并决定是否更新该粒子的历史最佳和群体最佳。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p031",
+      "physicalPage": 31,
+      "printedPage": "p.30",
+      "figurePaths": [
+        "images/0918f7d1251e9a968bec29db729c3ff6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p031.b01",
+          "zh": "转到蚁群优化。与一个粒子一步移动不同，这里的一只蚂蚁逐段挑下一条边，最后形成一条完整路径再比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p032",
+      "physicalPage": 32,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/a8d0071b861d8b856d61a0bb6dc86ccc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p032.b01",
+          "zh": "每条边的信息素可理解为过去走好路线留下的权重。启发值提供眼前信息，如边长的倒数。蚂蚁同时考虑这两项，但仍以概率选择。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p033",
+      "physicalPage": 33,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/d8a5eb5e7d2761381dc1c1f4737dabbd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p033.b01",
+          "zh": "边权重通常写 τᵅηᵝ，其中 τ 是信息素，η 是启发值。α 越大越强调已有经验，β 越大越强调短距离等即时偏好。概率的分母只加允许选择的边。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p034",
+      "physicalPage": 34,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/03291cac4c671b4a6b642a783c957076.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p034.b01",
+          "zh": "蒸发和沉积同时存在，旧信息素乘 (1−ρ)，本轮用到的边再加沉积值。若刚完成的路径较短，它常得到更多沉积，从而影响后续选路。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p035",
+      "physicalPage": 35,
+      "printedPage": "p.34",
+      "figurePaths": [
+        "images/4befbc889e3cbc78bc1e3ef453b5202a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p035.b01",
+          "zh": "生医优化案例要先将任务拆成图上的节点和边。例如某种顺序优化可以将一步转换当成边，再定义整条路径总成本。图结构必须与约束吻合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p036",
+      "physicalPage": 36,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/356569e89d90c683a7250f355ea44192.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p036.b01",
+          "zh": "蚂蚁在还没访问的节点中选下一步，访问记录用于阻止它再次走到不允许的节点。完整路径评估之后，才把路线质量反馈到信息素。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p037",
+      "physicalPage": 37,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/9b0219e32b55bb30971daecd57fb6f60.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p037.b01",
+          "zh": "图中路径变得更受欢迎来自正反馈：被选择较多的优质路线沉积变多，下一轮其边更容易被选。蒸发则让长期没有帮助的旧信息衰减。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p038",
+      "physicalPage": 38,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/92be3bd2359322ffdb0c26aa58855e21.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p038.b01",
+          "zh": "蚁群结构图分三部分：原始图及允许边、由每只蚂蚁构造的方案、存跨轮经验的信息素矩阵。不同蚂蚁可以选不同路线，即使用了相同距离表。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p039",
+      "physicalPage": 39,
+      "printedPage": "p.38",
+      "figurePaths": [
+        "images/6fbb405c7bf8ace84e76c8d16960e440.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p039.b01",
+          "zh": "按一轮写：初始化或读取信息素 → 各蚂蚁完成路线 → 求途经边的距离和 → 更新信息素 → 保存最好值。若题给每只蚂蚁的沉积规则，所有用同一边的沉积可按式相加。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p040",
+      "physicalPage": 40,
+      "printedPage": "p.44",
+      "figurePaths": [
+        "images/a99ee792a44ca037915c799475c10d8d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p040.b01",
+          "zh": "原例从城市 1 出发，可选 2、3、4。信息素均为 1，距离为 2、9、10，启发项按距离倒数的平方计算。权重依次为 0.25、0.01235、0.01000，归一化后概率约 0.918、0.045、0.037。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN10.p040.b02",
+          "zh": "到城市 2 后，允许城市只剩 3、4。用距离 6、4 得权重 1/36 和 1/16，归一化得约 0.308、0.692。概率较大表示更可能被选。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p041",
+      "physicalPage": 41,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/54e012c1132d30392d27b924bc891605.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p041.b01",
+          "zh": "原例路线 1→2→4→3→1，距离和 2+4+8+9=23。设沉积常数 Q=100，则每条所走边得到 100/23≈4.35。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN10.p041.b02",
+          "zh": "如旧信息素为 1、蒸发率 0.5，新 τ₁₂=(1−0.5)×1+4.35=4.85。没有经过且无其他蚂蚁沉积的边只剩旧量的一半。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p042",
+      "physicalPage": 42,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/b3a1736fc9cae2971cddd0eb48c9dbd8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p042.b01",
+          "zh": "粒子群的候选是坐标向量，可以直接计算一个位置到另一个位置的差。每个粒子保留自己的最佳记录，群体也共享一个最佳记录。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p043",
+      "physicalPage": 43,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/97c5e5c6ba799451d42fe165883b9937.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p043.b01",
+          "zh": "粒子的位置是解，速度是下一步移动量。评估分数告诉这个位置好坏，速度更新决定之后去哪。最小化例应比较历史上找到过的最小分数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p044",
+      "physicalPage": 44,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/4bb295c773ede2f25f324f757afae8df.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p044.b01",
+          "zh": "读粒子群流程先确定初始 pbest 与 gbest，再按同一轮旧数据算速度。粒子移动后重新评价，才更新这两类记录，顺序反过来会把两轮数据混起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p045",
+      "physicalPage": 45,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/74a725037f644bae37411dce2682a7bb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p045.b01",
+          "zh": "先用旧位置、旧速度、个人最佳和群体最佳计算 v新，再算 x新=x旧+v新。惯性大的粒子更延续原来的方向，认知与社会权重分别拉向自身和群体经验。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p046",
+      "physicalPage": 46,
+      "printedPage": "p.50",
+      "figurePaths": [
+        "images/838da0755de3d155117cb71fb3edab1a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p046.b01",
+          "zh": "排程应用中位置必须能映射成可行排程。如果用实数向量，可按题设将实数优先级排序得到任务顺序，再核对资源约束。最小的等待或完工时间才作为目标评分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p047",
+      "physicalPage": 47,
+      "printedPage": "p.51",
+      "figurePaths": [
+        "images/bf4490e35839bb73ff75a57e2543b272.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p047.b01",
+          "zh": "用于生物信号处理时，可以把一组滤波参数当作粒子位置，评价值结合参考信号误差与目标频带保留程度。粒子更新的数值要限制在可用参数范围内。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p048",
+      "physicalPage": 48,
+      "printedPage": "p.52",
+      "figurePaths": [
+        "images/a48721d398f123ed5f0c942809c6f154.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p048.b01",
+          "zh": "开始看粒子群的具体变量。每个坐标的速度计算用相应的旧速度和相应维度的位置差。向量运算可拆成多列手算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p049",
+      "physicalPage": 49,
+      "printedPage": "p.53",
+      "figurePaths": [
+        "images/f51c6829975ae73bd5d73c7ffc521e71.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p049.b01",
+          "zh": "在「个人最好」项里用个人最佳位置减当前，而「社会」项则用群体最佳减当前。两处都是目标减当前位置；写反方向后，粒子会被推离好位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p050",
+      "physicalPage": 50,
+      "printedPage": "p.54",
+      "figurePaths": [
+        "images/8342cab1d2c0bbe95e42520272f8afb0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p050.b01",
+          "zh": "位置与速度可逐维记入表格。原有候选不一定沿直线一直走，因为速度由惯性、两类吸引和随机因子共同改变。题目给出随机数时，应直接带入而不另随机。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p051",
+      "physicalPage": 51,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/20c5328cb720f30045e819997325778a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p051.b01",
+          "zh": "流程结构要看循环何时读取群体最佳、何时写回。以同步更新为例，所有新速度从同一份上一轮记录算出，再统一更新位置与评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p052",
+      "physicalPage": 52,
+      "printedPage": "p.56",
+      "figurePaths": [
+        "images/35970c30db1a9ab94fc9007eaad0f6b3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p052.b01",
+          "zh": "原题取 f=(x−1)²+(y−2)²，越小越好。三个初始位置的分数分别为 2、5、17。因为刚开始每个粒子只有一次经验，它们各自的初始位置就是各自历史最佳，群体最佳为 (2,3)。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p053",
+      "physicalPage": 53,
+      "printedPage": "p.57",
+      "figurePaths": [
+        "images/29e715f0087d9ba774748114d8e2713c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p053.b01",
+          "zh": "原题第 2 粒子的位置为 (−1,1)。个人项两维都为零；惯性项为 (0.1,0.2)；群体项取 1.5×0.2×[(2,3)−(−1,1)]=(0.9,0.6)。加起来 v新=(1.0,0.8)。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN10.p053.b02",
+          "zh": "按同样三项可得粒子 1 的 (0.25,−0.15) 和粒子 3 的 (0.25,0.8)。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p054",
+      "physicalPage": 54,
+      "printedPage": "p.58",
+      "figurePaths": [
+        "images/cb17202b81cc57198c0d992628e7a24b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p054.b01",
+          "zh": "原题用旧位置加新速度，依次得 (2.25,2.85)、(0,1.8)、(0.25,−1.2)，代回目标分别约 2.285、1.04、10.8025。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN10.p054.b02",
+          "zh": "第 1 粒子变差，pbest 保持 (2,3)；第 2 和第 3 粒子刷新个人最佳。全群历史最佳成本此时是 1.04，对应 (0,1.8)。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p055",
+      "physicalPage": 55,
+      "printedPage": "p.59",
+      "figurePaths": [
+        "images/3c8608858304e3d7c185642953432a4b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p055.b01",
+          "zh": "人工蜂群将不同候选想象成食物源，让一些蜂负责在已知源附近细找，其他蜂按质量分配或到新区域探索。先认食物源就是候选解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p056",
+      "physicalPage": 56,
+      "printedPage": "p.60",
+      "figurePaths": [
+        "images/ee9057aa17f90862f547f5c832fcf335.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p056.b01",
+          "zh": "雇佣蜂常和某个食物源绑定，观察蜂根据来源质量择优尝试，侦察蜂替换长期无改进的来源。三类角色分别对应细化、按质量分配和重新探索。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p057",
+      "physicalPage": 57,
+      "printedPage": "p.61",
+      "figurePaths": [
+        "images/0c16577d16fdeb309e7eeb5ffb4eefc5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p057.b01",
+          "zh": "人工蜂群的一轮通常先局部修正，再按概率选择来源进一步搜索，最后处理反复失败的源。能不能替换原源要重新计算新位置的适应度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p058",
+      "physicalPage": 58,
+      "printedPage": "p.62",
+      "figurePaths": [
+        "images/eeaf49245d837981d147303f65029246.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p058.b01",
+          "zh": "食物源位置表示变量取值，食物量表示适应度。一个来源有价值时会被多次探索，值不足或停滞时会释放搜索机会给其他位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p059",
+      "physicalPage": 59,
+      "printedPage": "p.63",
+      "figurePaths": [
+        "images/76842e0d6d8035cec79c844a5db4acc9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p059.b01",
+          "zh": "人工蜂群用适应度给食物源加权，观察蜂据此选择，再在其附近搜索。若三个源的有效权重是 1、2、2，选择概率依次为 1/5、2/5、2/5。尝试多次没有改善时，侦察蜂可换一个位置探索。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p060",
+      "physicalPage": 60,
+      "printedPage": "p.64",
+      "figurePaths": [
+        "images/83e526f734ea01c453a43a0f789d6611.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p060.b01",
+          "zh": "药物相关应用示意仍按优化问题读：候选对应题设的参数组合，适应度对应已声明的评价指标。关注如何生成和比较候选，以及评价是否独立。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p061",
+      "physicalPage": 61,
+      "printedPage": "p.65",
+      "figurePaths": [
+        "images/45353d7851bf6decb66c857ebefb3de7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p061.b01",
+          "zh": "继续认识三类蜂的分工。原有来源附近的尝试可用另一已知解提供差值方向，再加随机比例；来源均无改善后可重新初始化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p062",
+      "physicalPage": 62,
+      "printedPage": "p.66",
+      "figurePaths": [
+        "images/6819b08ce208a4ef299b6936f2f01c63.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p062.b01",
+          "zh": "雇佣蜂面对固定的已有源，观察蜂从多个源中选择，侦察蜂去重新搜索。若题问哪个步骤增加远处探索，说明是长期不改善时替换来源的那一步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p063",
+      "physicalPage": 63,
+      "printedPage": "p.67",
+      "figurePaths": [
+        "images/cdbc39651d21278e11272d7ddd35bdf7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p063.b01",
+          "zh": "读流程图时标出来源质量怎样影响观察蜂选择，以及试验失败计数在哪里清零。找到更好候选可以替换旧值并重置计数，达到次数上限的旧源可以被放弃。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p064",
+      "physicalPage": 64,
+      "printedPage": "p.68",
+      "figurePaths": [
+        "images/98314652c86b3834daa0e190e6036a29.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p064.b01",
+          "zh": "课件给观察蜂概率 pᵢ=fitᵢ/∑fit；它接受或拒绝局部新解还需要重新评价。侦察蜂随机取 x=x最小+u(x最大−x最小)。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN10.p064.b02",
+          "zh": "若变量范围 2 到 10，抽到 u=0.25，重新取值 2+0.25×8=4。这个新起点可跳出原源附近。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p065",
+      "physicalPage": 65,
+      "printedPage": "p.69",
+      "figurePaths": [
+        "images/fceb6f5ae423dcb5dce8266d7c993d1c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p065.b01",
+          "zh": "萤火虫法把目标值转换成可比较的亮度。当前位置有更好的邻居时，个体把移动方向朝向那个邻居，同时加入探索扰动。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p066",
+      "physicalPage": 66,
+      "printedPage": "p.70",
+      "figurePaths": [
+        "images/993f383442cf8ff9e16fb74c732a30ea.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p066.b01",
+          "zh": "亮度代表解的优劣，吸引力还受距离影响。一个解即使很亮，隔得很远也可能吸引较弱。做题要分别算评分和距离。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p067",
+      "physicalPage": 67,
+      "printedPage": "p.71",
+      "figurePaths": [
+        "images/fb13a027dbd0e9d7344585e2b1a6ab5a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p067.b01",
+          "zh": "萤火虫算法里，距离增大会减弱吸引。常见式 β(r)=β₀exp(−γr²)。例 β₀=1、γ=0.5、距离 r=2，β=e^(−2)≈0.135。将吸引强度和朝对方的位置差相乘，才有确定方向的位移贡献。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p068",
+      "physicalPage": 68,
+      "printedPage": "p.72",
+      "figurePaths": [
+        "images/2adccfab9b6b2afc56216343732ecafa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p068.b01",
+          "zh": "应用页需要把候选的坐标与真实参数对应。比较用于分割、参数选择或排程的结果，应按各自评价目标和约束检验，而不是只比较图上亮度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p069",
+      "physicalPage": 69,
+      "printedPage": "p.73",
+      "figurePaths": [
+        "images/effaba00c166ddc4255209f94d8ca79a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p069.b01",
+          "zh": "萤火虫例从一批随机位置起步，每个位置按现有目标函数打分。若要最小化成本，先定义成本越低怎样对应更高亮度，然后用统一的优劣方向比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p070",
+      "physicalPage": 70,
+      "printedPage": "p.74",
+      "figurePaths": [
+        "images/3a43abc78d54fb1bef7fc0687b6596fb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p070.b01",
+          "zh": "更新常分三块：当前位置、朝较佳个体的有向移动、随机扰动。吸引项使用「较好位置减当前位置」乘吸引系数；两位置一样时这项为零。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p071",
+      "physicalPage": 71,
+      "printedPage": "p.75",
+      "figurePaths": [
+        "images/60940753e77f5c4e41700366969d71a9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p071.b01",
+          "zh": "按原页流程先给全体位置打分，再按亮度和距离确定谁影响谁，最后计算新位置并复查边界。多轮以后报告历史最好的解。排序及位置更新是两个相互依赖的步骤。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p072",
+      "physicalPage": 72,
+      "printedPage": "p.76",
+      "figurePaths": [
+        "images/0b9681ad1897febbdf21ba7ad45f4e88.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p072.b01",
+          "zh": "本页列授课教师联系方式。回看本讲算例可直接到 PDF 40–41 的蚁群、PDF 52–54 的粒子群和 PDF 64 的人工蜂群。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN10.p073",
+      "physicalPage": 73,
+      "printedPage": "p.77",
+      "figurePaths": [
+        "images/e40b9bcb2457e1f164f027e116d7f1b4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN10.p073.b01",
+          "zh": "讲义结尾。复习时分别写出四种群体算法怎样传好解的信息：蚁群更新边的权重，粒子群共享好位置，蜂群分配附近搜索，萤火虫按亮度和距离决定移动。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

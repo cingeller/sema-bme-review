@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6111",
+  "lectureId": "BME6111.N04",
+  "originalResourceId": "BME6111.N04.original",
+  "legacyPage": "BME6111_桌面离线学习/N04.html",
+  "topicIds": [
+    "BME6111.biopotential"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6111.N04.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/31346b986ea96dbe32491f933f6aba50.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p001.b01",
+          "zh": "本讲讲如何看频谱和选择滤波器。核心顺序是先从时域看波形是否正常，再从频域找干扰，最后决定要压哪一段频率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/93173c06126c864625e9764e0119f5a7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p002.b01",
+          "zh": "可视化部分要会在时间图和频谱之间来回检查。前者回答某个事件什么时候出现，后者回答整个片段里有多少某种频率的成分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/671731f614b4a475d3eb79352d5ebced.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p003.b01",
+          "zh": "时间图横轴是秒，能看出瞬时漂移、运动或缺失；频率图横轴是 Hz，能看出重复的工频扰动或特定频段的能量。两张图应来自同一段记录，才能对应同一现象。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6f719ce39860015149827cb6d17d42b4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p004.b01",
+          "zh": "课件用分量图类比频谱。就像把一个样本按组分拆开画，频谱把波形按振动频率拆成若干成分。看柱或峰时要先读横轴类别，再读纵轴数值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/077377eedc869629c8299b39c1ad0f50.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p005.b01",
+          "zh": "傅里叶分析用不同频率、幅度和相位的正弦成分表述信号。频率描述振多少次，幅度描述振多大，相位描述从一周期的什么位置开始。重建时间波形需要同时考虑幅度与相位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9eba504d96213246c91db705acf3ed6d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p006.b01",
+          "zh": "方波的主要成分是奇次谐波。幅度 1 的课件例首项为 (4/π)sin(ω₀t)，三次项为 (4/3π)sin(3ω₀t)，五次项为 (4/5π)sin(5ω₀t)。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N04.p006.b02",
+          "zh": "若基频 5 Hz，各项在 5、15、25 Hz；分母中的 3 与 5 来自奇数阶次。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c9e22db4b088bb7fb60f1aafbd7410e0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p007.b01",
+          "zh": "在同一个时间点，把三条正弦的高度带符号相加，得到合成波在该点的高度。增加较高频次项可以修正陡峭边沿，所以过低的低通截止频率会把尖锐波形变圆。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cb0587112f94b5e39c7399664f66cf2e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p008.b01",
+          "zh": "比较有限谐波图与原方波：平坦段逐渐接近理想高度，过渡区变陡，跳变附近可见局部波纹。实际信号经过带宽有限的系统时，也只能保留一部分变化细节。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/44b0ea6cfb405efc3c5169dc255a0554.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p009.b01",
+          "zh": "原页心电示例把 QRS 的主要能量放在约 10–25 Hz。在同一记录中，较慢的基线变化在低频，窄峰可提示固定频率干扰。10–25 Hz 是图中主要能量区，滤波仍应根据任务决定是否保留其它成分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2c12a6ef6e66a2454b88a8588e6e8ed1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p010.b01",
+          "zh": "逐个看不同干扰的形态：基线漂移使波形整体缓慢移位；工频形成规律的快速摆动；肌电可在局部叠加不规则波动。不要只凭一个高峰认定所有记录都受同种干扰。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4f2d34c8054f8b65c21cfec2eb88de37.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p011.b01",
+          "zh": "脑电频谱可能出现总体随频率升高而下降的背景，也可能在某频率附近出现突出峰。课件里的 1/f 描述背景趋势。读图时可先看宽范围背景，再找超出邻近频率水平的峰。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1969d3d031532ccf837140d3be9ec86e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p012.b01",
+          "zh": "从频谱转到滤波。能说清想保留的频段和想削弱的频段，才有依据选低通、高通、带通或带阻。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ba5f1e9aeeedceb41f82507660227da9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p013.b01",
+          "zh": "「更干净」必须连到测量任务：去工频时要保留足够的有效信号，去基线漂移时要保住较慢但有意义的生理变化。比较处理前后时，注意形状、幅值和时间特征是否被改变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b565125de7e0ce584d04e3b5da804a7f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p014.b01",
+          "zh": "低通让低频通过，压高频；高通让高频通过，压低频；带通保留中间一段；带阻衰减中间一段。看到通、阻两个字先决定哪一段留下，再看截止频率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/996d2d551a3e61a1660f0767f563afe0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p015.b01",
+          "zh": "平滑图像的类比帮助理解低通：保留大轮廓会弱化边沿和小变化。高通强调变化快的边缘，也可能把高频噪声一起保留。图像是沿空间看变化快慢，生理波形是沿时间看。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5213b866f5b72c7d1871eb13a82fd28a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p016.b01",
+          "zh": "原页把局部场电位（LFP）和动作电位作为宽频记录的低频和高频部分示例。从同一原始记录出发，可用不同滤波带提取不同成分。具体截止要看实际采样频率和要保留的目标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f533f9eb2e6525a359be7ce26d5804bc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p017.b01",
+          "zh": "选截止频率前先看频谱，再核对目标波在时域的样子。若目标频段与干扰重叠，任何按频率切分的滤波都可能顺带改变目标信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4825753e04edfb90ef9effe692c03ce1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p018.b01",
+          "zh": "滤波相当于频域中 Y(f)=H(f)X(f)。幅度相乘，复数的相位相加。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N04.p018.b02",
+          "zh": "例：某成分幅度 1 mV，滤波器在该频率幅度增益 0.1 且相位 −45°，则输出幅度 0.1 mV、相位在原来基础上减 45°。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7c4f87541235aad1bc51bb8940d37542.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p019.b01",
+          "zh": "这页示范去低频漂移时用高通。提高截止频率会更明显地压漂移，也更可能削弱本身较慢的波形。图里尝试不同截止，应该比较基线和有效波是否同时改变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ca556cc0bfd848945b89be49e4fd2d2a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p020.b01",
+          "zh": "脑电图示依次去基线漂移、固定频率干扰和高频噪声。先认每步用的滤波类型，再检查相应目标成分有没有被压掉。若图中重视某一频段，应保留它原有的相对幅度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N04.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/49181132fab6f11ea759d60655a066ed.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N04.p021.b01",
+          "zh": "心电图的滤波链通常对应基线漂移、工频和较高频干扰。按三步写答题：指出干扰在频谱何处、选择对应滤波器、说明变化后如何核对原有 P 波、QRS 与 T 波的形状。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

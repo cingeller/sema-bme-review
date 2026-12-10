@@ -1,0 +1,1313 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L05",
+  "originalResourceId": "BME5110.L05.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L05.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L05.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9e3a2a990494a6450531142d7b893200.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p001.b01",
+          "zh": "本讲从细胞的形态和分裂读到糖、核酸和蛋白质，再借癌症与治疗类型说明这些概念如何应用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a28ff3c4cb4a287b94cc992e8947b7e0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p002.b01",
+          "zh": "约翰·格登的故事是开场，用其早期评价与后来的科研工作引入细胞生物学。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/00259d296e5f94693916683060d5b621.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p003.b01",
+          "zh": "目录依次是细胞、分子与基因、癌症和危险因素、治疗。先理解正常细胞如何生长分裂，后面才容易看懂各类干预作用在哪一步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/405516ed0a30898213c7cb53126fdd58.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p004.b01",
+          "zh": "“什么是细胞”引出生命活动的基本单位。随后要观察细胞边界、内部组织以及它完成什么任务。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6c8597b37c9ea9c1055ac9c793dc88fc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p005.b01",
+          "zh": "细胞共同构成组织，但每类细胞承担不同功能。结构差异通常能和功能联系起来，例如支持、运输或信号传递。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5e2bc12701247c07a8f1cae3f69eff77.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p006.b01",
+          "zh": "光镜图比较神经细胞和成纤维细胞。先找细胞体，再看突起的方向和延伸程度。光镜形态给出结构线索，识别仍须结合染色和样品来源。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/80211db9f7acda607d820d71b2774625.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p007.b01",
+          "zh": "红细胞的形态有利于变形与气体交换，微绒毛增加接触面积，纤毛可运动，成纤维细胞也有其细长形态。把突起的类型和各自作用对应起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/aaaf0589e4c89ba4b21edac73b8857ed.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p008.b01",
+          "zh": "原核细胞的遗传物质没有被膜包成细胞核，真核细胞有膜包围的细胞核及多类细胞器。首要区分点是细胞核的结构。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/080b69bd6b299440e921a9153d0ce8f0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p009.b01",
+          "zh": "细胞膜控制物质出入，细胞核保存遗传信息，核糖体参与蛋白质合成，内质网与高尔基体参与蛋白加工和运输，溶酶体参与分解。各标签要指回图中对应结构。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8cebcbbf02b849140cb49833d546f067.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p010.b01",
+          "zh": "细胞间期先增长并复制 DNA，随后将复制遗传物质分到两个细胞核并分开胞质。复制在分裂之前，二者不是同一步。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bf85cd43b78019aa728599fc87ee1cfb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p011.b01",
+          "zh": "沿细胞周期的箭头走，先经历 G₁、S、G₂，再进入分裂期。图用环形表示完成一轮之后新细胞可进入下一轮。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6243f1c2694157bb08d74490bf19103b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p012.b01",
+          "zh": "G₁ 准备生长并合成所需分子，S 期复制 DNA，G₂ 为分裂继续准备。间期是持续活动的阶段，其中 DNA 量主要在 S 期改变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7491dd2232d3c3d7b07fcb19ad0bddd0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p013.b01",
+          "zh": "复制前的一条染色体有一条染色单体。复制后有两条姐妹染色单体仍由着丝粒区域联在一起，通常按着丝粒计仍为一条染色体，DNA 含量已提高。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ddf5d55c0839fda5e36b702748f960a7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p014.b01",
+          "zh": "有丝分裂前期染色体凝缩，中期排在中央，后期姐妹染色单体分开，末期重新形成细胞核。胞质分裂再分开两个细胞的胞质。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/840d3a81ec809671442e77cf1b05d270.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p015.b01",
+          "zh": "这一页由细胞结构转到构成细胞的分子。基因属于遗传信息层次，蛋白质等分子执行许多细胞功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6c5edadc776d5512d36e7622d847523b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p016.b01",
+          "zh": "分子由原子以化学键相连。细胞的分子种类不同，按化学组成、结构与作用可以划分为多类。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d7c7564ad3b0154fc61af6689a5dddaa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p017.b01",
+          "zh": "糖可用于供能或构成结构，核酸储存和表达信息，蛋白质执行催化与结构功能，脂类用于储能和组成膜。一个分子可能有不止一种作用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b4c315a866814082d473b17dcc5480a4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p018.b01",
+          "zh": "葡萄糖、果糖和半乳糖是单糖。即使分子式相同，结构和官能团位置也可能不同，因此运动或反应方式可能不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/977459294790c82ff7d5816f39fd3b5b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p019.b01",
+          "zh": "α 与 β 葡萄糖差别在环状结构异头碳上羟基相对取向。细胞可代谢葡萄糖并生成三磷酸腺苷，后者帮助给需要能量的细胞过程供能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9c18d403af524756e5c63a24ce7abf35.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p020.b01",
+          "zh": "糖酵解把葡萄糖转成丙酮酸，柠檬酸循环继续提取电子，氧化磷酸化利用电子传递建立的梯度形成三磷酸腺苷。先分清各步是在分解底物还是将所获能量转到储能分子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/35e2545969b8e5977c596d357fa0cdb1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p021.b01",
+          "zh": "核酸是一系列核苷酸相连形成的大分子。DNA 保存遗传信息，RNA 在表达过程中可承担信息传递及其它功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2bfc68cdaf8ebc8c5962a1d464884112.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p022.b01",
+          "zh": "一个核苷酸由含氮碱基、五碳糖和磷酸构成。RNA 的核糖在 2′ 位有羟基，DNA 同位置为氢，这也是“脱氧”的由来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7af26312555a62596e17238f3b1c6c5f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p023.b01",
+          "zh": "氨基酸有共同的骨架和可变侧链 R。肽键将氨基酸相连，侧链的电荷和亲疏水特点影响蛋白质折叠与结合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cdab7e7a8032c01905f18e0610014554.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p024.b01",
+          "zh": "必需与非必需分类针对氨基酸。必需氨基酸在对应条件下主要依靠食物足量供给，非必需氨基酸可由机体合成。二者都可用于构建蛋白质。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8c169b732e7aa98d8ce96a954cc36910.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p025.b01",
+          "zh": "转录是以 DNA 为模板生成 RNA，翻译是核糖体读取信使 RNA 制造多肽。图中的位置箭头连接细胞核与胞质内的核糖体。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9f8ef58cefff010f610cadbff587e145.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p026.b01",
+          "zh": "一级是氨基酸序列，二级是局部结构如螺旋和折叠，三级是单条多肽的整体三维结构，四级是多个亚基的组合。肽键组成链骨架，氢键等相互作用帮助稳定折叠。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9fba5dfd5cdafa00c934e470396767dd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p027.b01",
+          "zh": "从正常细胞进入肿瘤部分，之后主要看生长控制如何失效，以及哪些因素能增加失效的可能性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c4ef5f4c08be4a78e9755c089c82ebd0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p028.b01",
+          "zh": "癌症涉及某些细胞逃避正常的增殖控制。恶性肿瘤还可能侵袭邻近组织或转移，细胞分裂快只是解释的一部分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/89ccc3afc88ec541affec024e50023c8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p029.b01",
+          "zh": "结合前后两页，正常组织中细胞增长通常受环境与内部信号限制，而癌变涉及这些控制被削弱。读图要看增加的是细胞数量、组织范围还是侵袭行为。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e46e778095549a321c422dc3805ea021.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p030.b01",
+          "zh": "分化指细胞发展出特定功能与形态。许多癌细胞与来源组织的成熟正常细胞相比，保有的专门功能较少，但不同肿瘤的分化程度也不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2bb700b184a7c457869d2cfe73fe5835.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p031.b01",
+          "zh": "肝细胞癌名称表示它的组织来源。读癌症分类时，先分辨原发组织和后续可能的转移部位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1081872c484fb5aa2bea2649af449356.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p032.b01",
+          "zh": "风险因素指增加发生概率的条件。癌变过程涉及遗传与环境等影响长期积累。某因素使风险上升时，还需要基线风险才能知道绝对变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4d70f167ff866e85594b633515ee0607.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p033.b01",
+          "zh": "遗传病例和肿瘤内后来发生的变化是两个层次。课件 5–10% 指所述遗传相关案例比例，RB1 是其列举的经典例子之一。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bdc4011917eb286923a1a902faced123.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p034.b01",
+          "zh": "电离辐射能导致 DNA 损伤。是否造成长期后果还与剂量、修复与细胞后续变化有关。阅读时应分清辐射能量和接受的剂量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f03c065bfc8f21a6344ca5350918b732.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p035.b01",
+          "zh": "石棉、黄曲霉毒素和砷等是课件列举的致癌因素。用于理解“暴露与风险”的链条，要同时注意物质种类、暴露和健康结果这三个概念。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/61159acd27e71b792a93fc0ec4b6cc87.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p036.b01",
+          "zh": "图把生活方式列为影响风险的一组因素。依据人群关联描述某因素时，应同时考虑暴露程度、观察样本和其他因素的影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a79b4a214265caf214857890e8103824.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p037.b01",
+          "zh": "某些激素信号能促进对应组织细胞生长。免疫抑制则可能改变机体发现和清除异常细胞的能力。两者使用不同机制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/734873bf3382797588f29f9af3ab3a26.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p038.b01",
+          "zh": "课件列举某些感染与癌症风险的联系，幽门螺杆菌与胃癌是图中的例子。关注持续感染、慢性组织改变和风险关联之间的关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/67ebe2a9f24351a81e273ea3f6643932.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p039.b01",
+          "zh": "治疗部分比较局部物理作用和面向生物机制的药物作用。看每页应指出方式、作用对象及主要限制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8d422bf666df811e53d4aa693ce714d4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p040.b01",
+          "zh": "冷冻治疗将局部组织暴露在低温，组织损伤和死亡与冻结及复温有关。示意图的重点是作用范围如何与目标组织匹配。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/66766247f15351fb1f42edd5d92a94fd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p041.b01",
+          "zh": "放疗用电离辐射损伤细胞，课件列 X 射线、电子束及质子等例。图中尺寸是课堂陈述，实际方案需结合病灶位置、类型和剂量分布。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6444d99187514c350bad655da7b1eddf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p042.b01",
+          "zh": "小分子药物可用于部分细胞内靶点，抗体常用来识别可接近的细胞外靶点。靶向选择依赖目标分子在该癌症中的作用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/22071b7129ee991631ce6be4627e5571.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p043.b01",
+          "zh": "激素疗法用于与激素信号有关的肿瘤，基本思路是减少相关激素产生或阻断其信号作用。两条路径分别针对信号来源和响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c43e0683010b705b254d783b6de8cb82.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p044.b01",
+          "zh": "化疗可按治疗阶段理解，例如课件将术前缩小肿瘤和缓解症状列为不同目的。药物类别的区别在它们干扰增殖的哪一个环节。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9eea116cb0cddd91dd4a57dbf1aba732.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p045.b01",
+          "zh": "表按机制列有 DNA 烷化、抗代谢、抗肿瘤抗生素和拓扑异构酶抑制。分类有时会有重叠，因为来源类别与作用靶点可以描述同一种药的不同方面。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/edb8013acdbcb00aed9e3ed4e93fd851.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p046.b01",
+          "zh": "烷化损伤可改变 DNA 碱基的化学性质，进而引起错配或链损伤。课件以鸟嘌呤为例，解释复制为何受影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6182d6faf436ed88e6c2db8fe03f7ee5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p047.b01",
+          "zh": "抗代谢药干扰细胞生成或使用核苷酸所依赖的途径。图中的脱氧尿苷酸与胸腺嘧啶核苷酸合成相关，受阻会影响合成 DNA 所需的原料。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/17b4e557be93215a34819419dba24ca5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p048.b01",
+          "zh": "多柔比星等抗肿瘤抗生素作用涉及 DNA 和拓扑异构酶。图用 DNA 超螺旋说明复制前要处理拓扑缠绕，才能让相关过程继续。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/75fc19927e6feb1d79d536aca3ee125c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p049.b01",
+          "zh": "拓扑异构酶 I 的作用涉及暂时切开一股，II 型可暂时切开双股，再重新连接。课件示例抑制剂使该过程无法正常完成，导致 DNA 损伤累积。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a85ed7c5c9bec244a8d8448aef440dbb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p050.b01",
+          "zh": "微管负责形成有丝分裂纺锤体。干扰微管动态会妨碍染色体正常分离，因此其主要影响与分裂期有关。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/81d245b68e7c24434ce60488b4ff0fcf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p051.b01",
+          "zh": "化疗也会影响不断更新的正常细胞。用分裂速度就能解释为何骨髓、毛囊和消化道上皮等常在副作用示意中出现。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/202c9ab243c3c3be35a3430526a145c8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p052.b01",
+          "zh": "骨髓前体细胞受影响时，可减少产生某些血细胞。读树形图要沿前体到成熟细胞找对应关系，才能理解不同血细胞计数变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bec568040b156f51ffcb6d84f76ee82c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p053.b01",
+          "zh": "组织碎化技术例用聚焦超声在目标区域产生空化等机械效应。其作用对象与范围取决于焦区及组织条件，单张案例资料主要用来辨认工程机制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2b25bed4d873c48a86705a7de66b205f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p054.b01",
+          "zh": "这一页开始讲小组项目。后面分别提供用户需求、技术可行性、风险、设计控制与答辩要求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d71232d374e48e822e8cb3df44584287.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p055.b01",
+          "zh": "评分表按用户需要 20%、工程可行性 35%、质量风险 15%、法规设计控制 15%、呈现与团队合作 15% 计入。总和 100%。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L05.p055.b02",
+          "zh": "若分项各按百分制评分，总成绩计算为各分项分数乘各自百分比，再相加。35% 权重的是工程可行性与技术设计。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p056",
+      "physicalPage": 56,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1f1a811ee974892dfd8fdacb0fee83ec.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p056.b01",
+          "zh": "需求规格将自然语言的用户需求转换成详细可测的描述。每条规格要写条件、尺度和判定标准。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p057",
+      "physicalPage": 57,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6b44e2a852ac58a88c90264a26d42a5e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p057.b01",
+          "zh": "先回答谁使用、谁受影响、设备必须完成什么以及使用环境。只有把使用情境说清，才能提出有意义的性能要求。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p058",
+      "physicalPage": 58,
+      "printedPage": null,
+      "figurePaths": [
+        "images/69266d8136563125150d39aaa25f6c69.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p058.b01",
+          "zh": "工程可行性说明物理、材料、电子或软件原理怎样实现需求。可把需求旁边接上输入、输出和性能基线，使示意图可以核验。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p059",
+      "physicalPage": 59,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8d4e63b94424ed5ce23aeca8d94509af.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p059.b01",
+          "zh": "图的接收功率 P 在指定波长范围内对黑体光谱做积分，先乘物体随波长的发射率 ε(λ)，再乘几何因子 A₁A₂/r²。A₁ 是透镜入光面积，A₂ 是测量区域面积，r 是测距。物体温度 T 在普朗克公式的指数 hc/(λkT) 内，所以要用开尔文。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L05.p059.b02",
+          "zh": "在只改变 r 且保持其他量不变的模型里，测距翻倍会把几何因子降到四分之一。实际设备距离变化也可能改变 A₂。图中三条曲线示意温度越高，光谱峰值越大且向较短波长移。横轴波长应和 h、c、k 使用相容的单位。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p060",
+      "physicalPage": 60,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b008ccdf6960a05f13aefa7f0af872d1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p060.b01",
+          "zh": "无袖带血流动力学测量例引入有物理约束的数据拟合。读原图时追踪传感输入、代入模型的生理或物理关系和输出与参考值的比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p061",
+      "physicalPage": 61,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c4c2d51013225a0bc25fa7a81beecba1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p061.b01",
+          "zh": "设计验证是依据规格做可复核的实验。先选择测试条件，记录响应和重现性，再把结果与允许范围比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p062",
+      "physicalPage": 62,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f8159477b25db929b7ffc2d5a9be6860.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p062.b01",
+          "zh": "原页介绍无法直接做试验时以书面论证支持的情况。论证要写明假设和证据如何覆盖要求，结论范围由已覆盖的条件决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p063",
+      "physicalPage": 63,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0e39324b6278ab544aa00edc1941da1e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p063.b01",
+          "zh": "图、系统方框、电路图或软件流程都能表现原型思路。画图要让读者看到输入从哪里来、经过哪个模块、最后怎样输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p064",
+      "physicalPage": 64,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4413ce2c9d9201bbf03329eab986f742.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p064.b01",
+          "zh": "危害是潜在的伤害来源，风险将该危害导致的后果与发生可能性一起考虑。可把每条风险沿触发条件、失效、伤害和缓解措施写清。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p065",
+      "physicalPage": 65,
+      "printedPage": null,
+      "figurePaths": [
+        "images/32eab0a77e8cd8dc660b8a52ea872282.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p065.b01",
+          "zh": "性能风险来自设备偏离预期功能。要说出失效怎样传导到使用者，即使可检测故障也要说清如何报警或限制后果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p066",
+      "physicalPage": 66,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1ecc3a587854bb4831dff278aed0fc8a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p066.b01",
+          "zh": "这一页是课程中的器械分类与途径举例。分类推理要写明预期用途、接触或侵入条件，以及所引用的地区制度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p067",
+      "physicalPage": 67,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0dcbf23c6f9de2f3976f732cd86f2c16.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p067.b01",
+          "zh": "可追溯性把用户需要、规格、设计输出和验证记录串起来。用矩阵时每项需求应有明确的测试和结果编号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L05.p068",
+      "physicalPage": 68,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fdb440c971800a8ba90a364e9be06505.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L05.p068.b01",
+          "zh": "答辩会追问原理、适用条件和证据。回答可先肯定具体功能，再写关键约束及现有测试如何支持功能主张。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

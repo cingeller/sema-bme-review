@@ -1,0 +1,965 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6111",
+  "lectureId": "BME6111.N03",
+  "originalResourceId": "BME6111.N03.original",
+  "legacyPage": "BME6111_桌面离线学习/N03.html",
+  "topicIds": [
+    "BME6111.biopotential"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6111.N03.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cc08048acabdd122baa72dafe2854798.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p001.b01",
+          "zh": "本讲从极小的心电或肌电电位出发，解决仪器怎样保留两个电极间的差值，同时压低两个电极共同拾取的干扰。接着会把问题分为放大器内部的共模抑制和电极、接线引入的外部干扰。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c3e3303928dbfbe63321fc99ac421b28.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p002.b01",
+          "zh": "图上的正负端是差分输入。两根线各自拾到的信号都可能含人体相对仪器的共同电位。如果没有合适的参考和偏置回路，放大器输入可以漂移到正常共模范围之外。读图时要同时找输入信号路径与参考路径。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/beb70c8b9730bad8ab35505b84dd515a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p003.b01",
+          "zh": "生物电信号既弱，又和其他生理信号及环境干扰混在一起。合理前端先确保小信号不会被输入阻抗拉低，再放大需要的差值；存在大幅偏置时还须给放大器留下足够的输出余量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c08f8a58607ce1542171b09ed3af225b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p004.b01",
+          "zh": "高增益把有用的小信号放到可读的量级；低本底噪声让仪器本身少制造误差；高共模抑制减弱两输入共有的扰动。高输入阻抗帮助减少从电极取走的电流。四项各解决不同问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b314ed54539301cf173900c69ca8c2c5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p005.b01",
+          "zh": "信噪比（SNR）描述信号相对于噪声有多大。功率比用 10log₁₀(P信号/P噪声)，条件一致的电压幅度比可用 20log₁₀(V信号/V噪声)。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N03.p005.b02",
+          "zh": "例如信号 1 mV、干扰 10 mV，同用峰峰值时幅度比 0.1，换算为 −20 dB。分贝为负表示信号较弱。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0853f33a10658eac000c360092b59083.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p006.b01",
+          "zh": "图把基线漂移和较快的干扰叠在心电上。慢慢移动的基线会改变波形参考水平，快干扰会叠在局部波上。定位时先问干扰相对目标在哪个频段，然后判断要从接触、布线、差分抑制还是滤波处理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/29005b6649f1d4e3b2176c830edf1e30.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p007.b01",
+          "zh": "两端几乎等量收到的干扰叫共模。举例两端分别是 s₁+n、s₂+n，相减得 s₁−s₂。共同项只有在两端幅度和相位都匹配时才会理想消去。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9ea45b24c4231fa430e6135c1dd4d4c8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p008.b01",
+          "zh": "运算放大器照片中的封装可以包含两路运放。做电路题时按标出的功能端子追踪各路：哪个是正输入、哪个是负输入、哪个是输出，供电端则确定工作范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9b5f06e5ebd5e90a260b674f2e8592ef.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p009.b01",
+          "zh": "肌电例中 m₁、m₂ 是两个位置记录的信号。给两边都加干扰 n 后，理想差分输出仍依赖 (m₁+n)−(m₂+n)=m₁−m₂。若两路各拾到 n₁、n₂，输出还会留下 n₁−n₂。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7bd570209982b1e553cdc4d2397530f0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p010.b01",
+          "zh": "两输入可分解为 v差=v₁−v₂ 与 v共=(v₁+v₂)/2。用 v₁=v共+v差/2、v₂=v共−v差/2 能反过来还原两输入。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N03.p010.b02",
+          "zh": "实测模型 v输出=A差v差+A共v共。比如 v₁=101 mV、v₂=99 mV，则差模 2 mV、共模 100 mV，说明共模可远大于有用差值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cc92ebec8bf27290fb8d3679debc279a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p011.b01",
+          "zh": "分两部分算输出：A差v差 是放大的有效信号，A共v共 是放大的共模误差。如果共模是主要干扰，输出信噪比的幅度比等于输入幅度比乘 A差/A共；分贝形式对应相加。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N03.p011.b02",
+          "zh": "CMRR 是共模抑制比，写成 20log₁₀(A差/A共) dB 时，增益先取幅度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bad9479aa25b2ed95210b7faec2e081b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p012.b01",
+          "zh": "原页数字若统一用峰峰值，1 mV÷100 mV=0.01，换成 20log₁₀(0.01)=−40 dB，和课件的 −46 dB 有出入。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N03.p012.b02",
+          "zh": "按这两个给定数字和本讲公式，CMRR=80 dB 时，由共模一项估算 SNR输出=−40+80=40 dB。若题目另给有效值换算条件，要先统一幅值口径再算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/de1f758cab1dd9ac5f8d10b3cc1d5446.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p013.b01",
+          "zh": "把 A差、A共分别代入输出的两项。A差=1、A共=0 时，输出只含差值；二者都为 1 时，共同部分也会留在输出。A差增到 10、A共仍为 1 时，差模相对共模提高 10 倍，也就是 20 dB。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5bd598fe9b3320be1ffa6d7101abda03.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p014.b01",
+          "zh": "从 (A差,A共)=(10,1) 改成 (100,10)，两项输出都乘 10，A差/A共仍是 10，所以信噪比不变。这个例子解释了为什么仅让示波器上的波振幅变大，不能证明测量质量变好。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1e25026a81b316ef417311f691bc4494.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p015.b01",
+          "zh": "单级差分放大器有两个有限输入阻抗，而且经常不相等。电极本身又有明显阻抗。如果前端从电极取走电流，输入幅度可能衰减，不匹配还会让共同干扰变成差值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8bef0b1f538766a810010b198c1e459d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p016.b01",
+          "zh": "理想抵消取决于匹配电阻比例。课件给 A共约为 A差的 0.36% 时，先把百分号写成 0.0036，再求 20log₁₀(1/0.0036)≈48.9 dB。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N03.p016.b02",
+          "zh": "1% 是元件容差，0.36% 是课件估计的增益泄漏，两者对应不同量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a5030759c31a2ba477acac9fc719b412.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p017.b01",
+          "zh": "把每个电极看作「理想电压源串联源阻抗」。若放大器端只有约千欧级输入阻抗，而电极远大于它，大部分电压会降在电极阻抗上。想办法让放大器输入阻抗明显大于源阻抗。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/213f956b4f8f983de38d4bbbb4b7ffc4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p018.b01",
+          "zh": "本页先把心脏电源和记录电路分开画。图上的理想电压源代表本来想测的信号；电极与组织等效阻抗位于它与放大器之间，所以接入测量会改变实际输入电压。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/86f0588f4a37ebbfc68de176519bdebc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p019.b01",
+          "zh": "等效分压式是 V读=V源·R输入/(R源+R输入)。若 R源=100 kΩ、R输入=1 kΩ，V读只有原来的 1/101≈0.99%。把 R输入提高为 10 MΩ 时，比例约为 99.0%。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3d705c29551df268a805fd759e5e1871.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p020.b01",
+          "zh": "电压跟随器的增益接近 1，输入阻抗很高、输出阻抗很低。它先从电极读取电压，再由自己的输出带动后一级，因此减弱后级对心电信号的分压影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e39ac22c5105e4e7434c9124efc9a89f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p021.b01",
+          "zh": "在差分级前加两个缓冲器，让两路电极都面对近似相同且很高的输入阻抗。读电路从 v₁、v₂ 分别经过各自缓冲开始，直到后一对电阻网络才完成相减。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1525498a2b774d8e051f9401294b06ce.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p022.b01",
+          "zh": "仪表放大器把高输入阻抗、可设置的差模增益和共模抑制组合到一个前端。常见三运放结构的第一级让两输入负担轻，同时放大差值；第二级再相减。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/442c74e09ee6ccda77480a046c58a8bd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p023.b01",
+          "zh": "原图第一级差模增益为 1+2R₁/R增益。若两只 R₁ 都是 10 kΩ、跨接电阻为 2 kΩ，增益=1+20/2=11。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N03.p023.b02",
+          "zh": "跨接电阻越小，差模增益越大。设计时还要让输出最大幅度处于后级可用范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fbba7cdeedcfe601b517af42a5b39650.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p024.b01",
+          "zh": "第二级按运放的理想负反馈关系推导。先用「输入端近似不吸电流」写节点电流和，再用「两输入近似等电位」关系代入。匹配的电阻比令两输入的系数大小相等、符号相反。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9566e1fd4e2beec611119a291ecbde09.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p025.b01",
+          "zh": "第一阶段给两输入相同电压时，跨增益电阻的差值接近零；给两输入差分电压时才有明显跨接电流。这解释了第一阶段为什么能将差值放大，而共模大致原样通过到下一阶段。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5038e824893f9ea13eb75b444c91b81e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p026.b01",
+          "zh": "高输入阻抗减轻电极负载，可设增益让微弱差模适配后级，共模抑制减少工频等共有成分。读电路别把标称放大器 CMRR 直接当作整机结果，电极阻抗失配也会影响它。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2b6764f34ee17275ed905a41bb09f172.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p027.b01",
+          "zh": "一条导联需要一对用于差分记录的测量位置。图中的额外参考或驱动电极服务于公共电位与反馈路径。沿布线区分哪些电极进入差分计算，哪一根用作参考。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/85d8b21be6b82cb1db57e24121052e30.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p028.b01",
+          "zh": "这幅例子说明一组实际电极可以组合成多个观测差值。导联数取决于导联定义，电极数是实际接触点数。判断某一路时，从标注的两个电位按规定正负次序相减。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b92028bad26f47366be3a168c32136fa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p029.b01",
+          "zh": "仪表放大器改善共模抑制，但环境干扰进入人体后会经过不完全相同的电极界面。任何已转为差模的噪声也会被一同放大，因此后面要分析耦合和阻抗失配。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a83b1974b594fea172c0a4e348abf724.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p030.b01",
+          "zh": "工频电流产生变化磁场。连线围成的回路若穿过随时间变化的磁通量，就会感应出干扰电压。图中关键是回路面积、方向和干扰源的位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8de77f562f53c935dc79a11e0f101ce1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p031.b01",
+          "zh": "电容耦合发生在相近导体之间。工频电压不断变化，即使没有金属接触，也可经寄生电容产生交变耦合电流。对正弦电压，容抗幅值 1/(2πfC)，C 越大或 f 越高越容易耦合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bdfd82c12d5636c8492869caca4eec06.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p032.b01",
+          "zh": "把从电源线到两条记录线的寄生路径看成很小的电容。从电流再看两边的阻抗：若两路耦合条件差不多，先形成共模；两路接线或电极差异会破坏抵消。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/932fa09d545a9df92c5a10737f617391.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p033.b01",
+          "zh": "位移电流分别经过皮肤—电极阻抗，形成电压降。用 V=IZ 理解：即使两边 I 近似相同，只要 Z₁≠Z₂，就有不同压降，差分输入看到 I(Z₁−Z₂) 这一项。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/51345c67b1dfb06f725a01fbea1f8c3f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p034.b01",
+          "zh": "另一条路径是工频通过寄生电容耦合到人体，人体成为共模电压的来源。共模到两路放大器输入时，电极阻抗与输入阻抗形成两个分压器，两边分压比例不同就留下差模误差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3a1708278b3870fdc434dc6b5a37d903.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p035.b01",
+          "zh": "原例一：100 MΩ÷(110−100) kΩ=100,000 kΩ÷10 kΩ=10,000，20log₁₀(10,000)=80 dB。原例二：1 MΩ÷100 kΩ=10，得 20 dB。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N03.p035.b02",
+          "zh": "分母用两个电极阻抗的差的幅值，而不是它们的和。实际有其他误差，因此由这条近似得到的值代表这一路失配影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/cf458fabba58b3ca6c5107701135f735.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p036.b01",
+          "zh": "驱动右腿（DRL）先估计两输入共同的电位，再把反相反馈通过参考电极送回，使人体相对仪器的共模电位减小。它在干扰变成差值之前降低干扰来源。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/175bc6d1661a38ff632f99bea2f135ed.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p037.b01",
+          "zh": "图中 v驱动/v共=−R反馈/(R取样/2)。负号说明反相，R取样/2 来自两个等值取样电阻的等效并联。令从干扰电流引起的压降为 iᴅR右腿，联立得 v共=iᴅR右腿/[1+R反馈/(R取样/2)]。",
+          "en": null
+        },
+        {
+          "id": "BME6111.N03.p037.b02",
+          "zh": "补充算例：若反馈比例为 9，分母是 10；同样的耦合电流下，共模估计为无反馈值的 1/10。实际稳定性和安全由专用电路设计保证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3bc946a870e2539cb61ab95a9585a551.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p038.b01",
+          "zh": "完整图中把两条通路用手指出来：测量电极去前端，形成差模输出；两个测量节点的平均量进入反相反馈，再通过驱动电极作用于人体。两路最后服务于同一个测量，功能分别是读信号和压共模。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/16ed6cfb3ef2b84656261dd83c49e198.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p039.b01",
+          "zh": "图有三种常见干扰。肌电使记录在某些时间段变得细碎；工频常表现为周期性振荡；基线漂移则是整条波形慢慢上下移动。答题先根据波形和频率描述识别依据。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/92dd50422a993e87009b8c29d7480787.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p040.b01",
+          "zh": "运动会使电极贴合、界面阻抗和基线发生变化，图上可出现低频漂移或瞬态。减小电极与皮肤的相对移动可以从来源上改善；滤波还要注意保留目标心电信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4422a13f5b4e92c24ad6908f70d1ccf3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p041.b01",
+          "zh": "表把多个生物电信号按振幅和频带比较。先统一 μV、mV、V 再比较大小。1 mV=1000 μV；看到两数量级差异时，放大器增益和量程的选择也可能不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bbe377013e43c575e31c71ac552698c2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p042.b01",
+          "zh": "读频谱时横轴是频率，纵轴表示不同频率上的信号强弱。心电的不同波共享一部分频段，滤去某段频率可能同时改变几个波的形状。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/aa5dbbd595154a76f7788d64a5088414.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p043.b01",
+          "zh": "图中先用仪表放大器接电极，再有高通、额外增益、低通等调理级。整条链路按照信号经过的先后走。高通可以降低基线漂移，低通限制较高频成分；截止频率需要配合测量用途。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a140b7deba8d98d3feb2e6250f786788.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p044.b01",
+          "zh": "总增益是各级线性增益相乘。原页量级若以 1 mV 信号和 1000 倍估算，输出约 1 V。要再估算噪声和直流偏置是否导致饱和，尤其是放在滤波之前的增益级。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5bec1df99d9f598c3a712900915cd22b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p045.b01",
+          "zh": "需要保留的心电频带因用途不同。只看节律和需要检查形态细节，用的频带可能不同。回答滤波题时先说哪部分信号必须保留，再决定截止频率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/525be1b3768faf7c491d3961195118ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p046.b01",
+          "zh": "工频噪声在时域可能呈规则振荡，在频域可能呈狭窄的峰。用相同记录的时域与频域互相核对：周期性干扰越稳定，峰越容易集中在对应频率附近。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d0d1e184edec19c69424f769f4b22aea.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p047.b01",
+          "zh": "陷波用于压窄频带，如课件列出的 50/60 Hz。因为有用信号可能在同一频段，陷波也会改变记录。看滤波结果时要对照 ECG 的形状和频谱。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6111.N03.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/628e783509516e277637ce19d7d062f4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6111.N03.p048.b01",
+          "zh": "多个仪器同时接到同一受测对象时，接地连接可能形成回路，让干扰电流走进测量链。课件示意用于理解回路从哪里来；病人接入应依赖合规仪器的隔离和接地设计。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

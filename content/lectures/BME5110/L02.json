@@ -1,0 +1,1407 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L02",
+  "originalResourceId": "BME5110.L02.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L02.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L02.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/32ac0de38abb9949678881180bbcf4e3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p001.b01",
+          "zh": "本讲沿两条线理解心血管：血液流动靠压力差和血管阻力，心脏按时泵血靠电活动的协调。后面心电图是电活动的记录，血压与血流量分别是机械量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f33f1c0e0da1fb42af11498b44c43b9c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p002.b01",
+          "zh": "开场问题引导思考 AI 时代需要的能力。放在这门课里，可以具体理解为：先会读仪器实际量到的信号，再判断算法输出的数字能回答哪个医学工程问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/98545016738c3437946ca77d48221ea8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p003.b01",
+          "zh": "图把学术研究路径分成选方向、读文献、进入研究团队等环节。读文献时把「前人发现了什么」和「还有什么问题没解决」各写一句，就能看懂研究方向怎样变成可做的问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e8c67ce2cd41f67f56a5d841aa312b96.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p004.b01",
+          "zh": "学术栏从知识空缺出发，产业栏从未满足的使用需求出发。两栏都需要证据：论文要支持科学结论，产品要证明能在预期场景满足要求。表格的每一行沿同一个维度比较两栏。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/78f91efd6f4d155db00b7c7001633d55.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p005.b01",
+          "zh": "开始心血管正文。先画心脏与全身、肺的通路，再把流动所需的压力、电活动时序和心电图波形放到这张通路上理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8fd86a84df6bc51eff16a75518485d14.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p006.b01",
+          "zh": "全球死因图提供研究动机。先辨认统计量是人数、比率还是排名，再看年份与人群。图上的群体统计量本身不能给某一个人做判断。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f4b6fb91568dfe70195135db005f2cd1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p007.b01",
+          "zh": "用课件数量级换算：每天约 100,000 次，除以一天的 1,440 分钟，约 69 次/分钟。每天约 7,000 L，除以 1,440，约 4.86 L/min。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p007.b02",
+          "zh": "再用 7,000 L÷100,000 次≈0.07 L/次=70 mL/次。这与后面「心输出量＝每搏量×心率」形成同一组近似量级。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/30597a27a8593990b99f755acf07dada.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p008.b01",
+          "zh": "本页列出三个层次：解剖与功能决定血液去哪，血流动力学解释怎样流，电生理解释泵的收缩怎样按节奏发生。读后面的标题时先判断它在哪个层次。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b107895b32d98e1d022d945efb4addbc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p009.b01",
+          "zh": "目录增加了心电图。电生理讲的是细胞和组织怎样产生电活动，心电图讲的是放在体表的电极怎样记录它形成的电位差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/02a3c3475bf5cb5378606c73176274c4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p010.b01",
+          "zh": "把心血管系统看成泵和管路。心脏建立压力差，血管分配和输送血液。若题目提问「流量为什么变」，分开检查压力差改变与流阻改变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b162b0585c4da89e084872d1180926da.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p011.b01",
+          "zh": "右心把血送去肺，左心把血送往全身。肺回来的血接着进左心，全身回流接着进右心，所以两台泵在循环路径中串联。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p011.b02",
+          "zh": "稳态下若长期一边泵得更多，就会有血液在某一侧累积，因此左右心每分钟平均输出量需要大体匹配。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e70ba3aafceb624306bb9f9ff63ac9e7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p012.b01",
+          "zh": "看解剖照片时，先用较厚心室壁辨认左心室，再按腔室、瓣膜、血管出口的次序连线。切面中的左右位置可能和人面对你时的左右位置不同，优先依图标方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a4ad0fcd8f3c79bc62d5154b8b0fd56d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p013.b01",
+          "zh": "四个主要瓣膜让血在压力差改变时按顺序前进。房室瓣位于心房与心室之间，半月瓣位于心室出口。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p013.b02",
+          "zh": "瓣膜开关跟着两侧的压力差。心室收缩初期，室压高于房压时房室瓣关闭；室压超过出口动脉压时出口瓣打开。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/22196a69a1e6653c5b3d309f60205ad1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p014.b01",
+          "zh": "「Lub」第一心音主要与房室瓣关闭相关，「Dub」第二心音主要与主动脉瓣和肺动脉瓣关闭相关。按时间轴把第一声定位到心室收缩开始附近，第二声定位到心室射血结束附近。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1d1351863e2d9d16250f831506c45160.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p015.b01",
+          "zh": "把图中的生物泵和机械泵对应起来：入口负责充盈，泵腔建立压力，出口让加压后的流体离开。单向阀维持流动方向。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0870ee8709768f36e93a20af7feb477c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p016.b01",
+          "zh": "心动周期按「充盈 → 收缩升压 → 射血 → 放松降压」循环。读图时跟踪同一个心室。若阶段两边瓣膜都关闭，心室压可以改变，容积暂时基本不变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b3293282e02ecc85ff5062670506299c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p017.b01",
+          "zh": "动脉把血送离心脏，静脉把血送回心脏，毛细血管承担物质交换。以肺循环检查这条命名规则：肺动脉仍是动脉，因为它从右心出去。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d3fb073852013a531c7df2074ee97c70.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p018.b01",
+          "zh": "微动脉管壁的平滑肌能调节管径，帮助分配进入毛细血管床的流量。图中的小分叉意味着下游有多条并联路径。某支路变窄，流经该支路的阻力增加。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a072484dcfe7b24017522636b4c2e2fa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p019.b01",
+          "zh": "顺图从主动脉、大中动脉、细动脉走到毛细血管，主要看流动从大管分到许多小管的过程。细动脉和部分毛细血管入口附近的调节结构能改变进入局部组织的血流。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bb84a8a21f66fa59ae48e5de23c741cf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p020.b01",
+          "zh": "图上的「毛细血管总横截面积最大」是把并排的许多毛细血管截面积加起来。稳态下同一串联层级的总流量近似相等，平均速度 Q/A总，因此总面积大的地方平均速度更低。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p020.b02",
+          "zh": "例如总面积扩大 20 倍而总流量相同，平均速度变成 1/20。图上小动脉区压降明显，说明这一段提供显著阻力。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9a950f19f0bce20c4a8b740f45758ee5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p021.b01",
+          "zh": "依次找心肌、心脏内表面和外部包裹结构。心肌是收缩层，心包是心脏外部的包裹与滑动空间。图上的层次用于判断结构位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7018f67898383dae9800ab6054e80051.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p022.b01",
+          "zh": "这页对比平滑肌、心肌与骨骼肌。心肌要重复、有节律且协调收缩；血管壁平滑肌可以调节管径；骨骼肌常承担随意运动。看图时把细胞外观和各自承担的任务对应起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4b3893ed106753799cf16886b0d5e22a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p023.b01",
+          "zh": "血液循环让氧、二氧化碳、营养和其他物质在器官之间移动。题目问功能时，可沿「物质从哪里来、运到哪里、组织用来做什么」描述一条路径。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/74ed5510dba598c0123936f227ce9c79.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p024.b01",
+          "zh": "供水类比把泵站对应到心脏，把管线对应到血管。两套系统都可用压力差和流量帮助理解。回到人体时还要考虑血管会调节管径、可弹性储存血量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/585c686cbecc369f74b9576e4855cba9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p025.b01",
+          "zh": "路线可写成：腔静脉 → 右心 → 肺动脉 → 肺 → 肺静脉 → 左心 → 主动脉 → 全身。先把流向背清，再标在肺部获得氧、在组织释放氧。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e67348b2b25604750de7ece19e32e4e2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p026.b01",
+          "zh": "图里的血管舒张允许更多血液经过皮肤，有助于向环境散热。按定压差的简单模型，半径增大使阻力减小，支路流量增大；人体实际流量还受全身调节及其他血管影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/73050e6e5e381053452bbe80353a020b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p027.b01",
+          "zh": "这里从「血流往哪走」转为「流得多快、压力差是多少」。下一部分的量分别是压力、体积流量、流阻和血管顺应性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0b950cc1d09a822ba6746e8fc47fcabb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p028.b01",
+          "zh": "血流动力学用流体力学理解循环。每道题先列求的是压差、流量还是流速。流量是每单位时间通过的体积，流速是单位时间前进距离，两者通过截面积连接。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c99c8a897ed18d5b4281ea58c711d0b5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p029.b01",
+          "zh": "120/80 mmHg 中，120 是一次动脉压力波的收缩期峰值，80 是舒张期的低值。脉压是二者相减，原例为 40 mmHg。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p029.b02",
+          "zh": "若题目问常用近似平均动脉压，在适用心率条件下课程常取舒张压＋脉压/3，本例约 93 mmHg。这里用的是压差与波形时间比例的近似。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/080f6e1fbf753517c097c7f360ba3bdf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p030.b01",
+          "zh": "压力感受器感知血管壁伸展，把信息传给自主神经系统，然后通过心率、收缩和血管张力调节压力。压力升高时，负反馈方向应是抵消升高。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a44e55dea8ed8f3f4b7b5d518f217b90.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p031.b01",
+          "zh": "圆管流阻满足 R=8ηL/(πr⁴)。η 是黏度，L 是管长，r 是半径。相同液体与管长下，r 减半，R 变成 1/(1/2)⁴=16 倍。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p031.b02",
+          "zh": "沿两个条件分别问：压差固定时流量变为原来的 1/16；流量固定时需要原来 16 倍的压差。这一关系使用理想层流圆管模型。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/47d80a6a90728b5b1261cdb2a036098d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p032.b01",
+          "zh": "串联时每一段过的是同一股流量，压降相加，因此 4+6+2=12；第三段半径减半时 R₃=2×16=32，总阻变为 42。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p032.b02",
+          "zh": "并联时各路承受同一压差，流量相加，原式应为 1/R总=1/4+1/6+1/2=11/12，所以 R总=12/11≈1.09。幻灯片给 1.5 与它列的数值不相符；结果应小于最小支路阻力 2。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7bccaf7764e5656b597ebc656a76dc7b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p033.b01",
+          "zh": "原题 P₁=80 mmHg、P₂=30 mmHg，压差 ΔP=50 mmHg。流量 Q=5 L/min，因此 R=ΔP/Q=50÷5=10 mmHg·min/L。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p033.b02",
+          "zh": "如果题目只给每搏量与心率，先算 Q=SV×HR。比如 70 mL/次×70 次/min=4,900 mL/min=4.9 L/min。单位中的「次」会约掉。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f38eac0a82b24f7b37637d3af3ffa1e1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p034.b01",
+          "zh": "课件把心室壁近似成薄壁球体，用 σ=Pr/(2w) 估计壁应力，w 是壁厚。想象沿中间切开：体内压推开球体，球壁环形截面的拉力把它拉住。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p034.b02",
+          "zh": "用同一长度单位代 r 与 w，长度比消去，应力单位同 P。半径增大或壁变薄会提高同样内压下的壁应力。球体的系数 2 来自几何，圆柱模型的环向应力表达式不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/07e765fc757f9d211325495f472c5026.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p035.b01",
+          "zh": "顺应性 C=ΔV/ΔP，描述升一定压力能多装多少体积；弹性系数在这里指 E=ΔP/ΔV，描述增加一定体积需要多大的压力。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p035.b02",
+          "zh": "若增加 10 mmHg 让容积多 20 mL，则 C=2 mL/mmHg，E=0.5 mmHg/mL。图若横轴是压力、纵轴是容积，斜率就是顺应性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0cb77602a35b9301aacbfb60ff98991d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p036.b01",
+          "zh": "按图比较两种血管的跨壁压（内压减外压）与容积关系。静脉在一些压力区间里增加少量压力就能存入较多血量，所以像容量储库。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p036.b02",
+          "zh": "动脉仍有顺应性，尤其大动脉可存放并释放部分每搏血量；调节外周阻力主要看小动脉和细动脉。课件里的百分比服务于图示条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/58ecf8561a727f43de2546907eaff3ad.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p037.b01",
+          "zh": "射血时有弹性的动脉壁会撑开，舒张期又回弹，把一部分储存的血量继续往下游推。对应到图，弹性好的管路会把间歇输入缓冲为较连续的流量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9474d341c233ca5d9a51930b9f9339ff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p038.b01",
+          "zh": "连续性式 Q=Av 针对稳态、不可压缩流。伯努利式 P+ρv²/2+ρgh 沿同一理想流线守恒，三项都以 Pa 计。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p038.b02",
+          "zh": "先用截面积算两处速度，再判断高差是否能略去。若同高、面积减半，则 v₂=2v₁，理想静压差 P₁−P₂=ρ(4v₁²−v₁²)/2。实际狭窄还可能产生额外能量损失。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/503a7b00455bc796b448e33435f989f6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p039.b01",
+          "zh": "图里的狭窄让同一流量穿过更小面积，故狭窄处速度上升。在同高度、忽略损失的模型里，同一流线上静压降低。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p039.b02",
+          "zh": "算例：半径变一半，面积是 1/4，定流量时速度是 4 倍。伯努利描述沿流线的力学量，原页把管腔中心的细胞分布直接归因于低压过于简化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/407eef419b9a9027f33f40a0e017fbf5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p040.b01",
+          "zh": "进入电生理。上一段讨论收缩造成的压力和流量，从这页开始追溯收缩的时序来自哪里，先看自发起搏，再看传导。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bb5c10016eb2d6a0fdc342e899d026b4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p041.b01",
+          "zh": "四个腔室需要协调，因为先让心房把血送入心室，随后心室才快速建立压力。电激动提前于对应的机械收缩，心电图记录的是电活动投影。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fef098c97dfd9534050edd049973e577.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p042.b01",
+          "zh": "起搏细胞的膜电位在每次放电后会再次逐渐上升，到阈值时触发下一次放电，所以可以周期性地产生节律。对照普通工作心肌，它通常由传播来的电活动触发。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/16ee449e088046fd1bb28acba4b4012c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p043.b01",
+          "zh": "窦房结（SA node）位于右心房，是通常的自然起搏点。房室结（AV node）让兴奋在传入心室前稍作延迟，给心室充盈留出时间。课件的 60–100 bpm 是这里讲窦房节律的参考范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5d7acee65b015b83071f1da14a64bcd0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p044.b01",
+          "zh": "沿传导图走一遍：窦房结 → 心房 → 房室结 → 希氏束及束支 → 浦肯野纤维 → 心室肌。若题问哪一步保证先房后室，说明房室结延迟的作用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/92ef555773da68ac38540a3f0a41155d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p045.b01",
+          "zh": "去极化指膜内电位相对膜外变得更正，复极化指向静息水平恢复。图中 Na⁺、Ca²⁺、K⁺ 的箭头表示离子流；先看通道何时开，再结合电荷符号和流向判断电位变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5064d9683353eb020ad2b2337e384ce3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p046.b01",
+          "zh": "图上 +67、−92、+123 mV 用来提示不同离子的平衡电位大不相同。开放某种离子通道时，膜电位往其平衡电位方向变化的趋势由电化学驱动力决定。数字是该图条件下的示意。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f086c41e2d8abff26c2527722e01ad60.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p047.b01",
+          "zh": "若当前膜电位 −70 mV 开放钾通道，钾平衡电位约 −92 mV，作用趋势是把膜电位往更负的方向拉。读图先同时辨认「现在的膜电位」和「离子的平衡电位」。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b9d83b7bdda87adba5aadb0ce3fd78fc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p048.b01",
+          "zh": "窦房结与普通心肌的动作电位形状不同。看窦房结时抓住自发爬升到阈值与钙相关去极化；看工作心肌时认出快速去极化、平台和复极，四周组织的协调由传播完成。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/721202909d90fd8549e2646646bbdb0d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p049.b01",
+          "zh": "把电活动放回泵血周期：心室去极化后张力上升，先可能处于等容收缩，随后出口瓣开启、心室射血。放松时出口瓣关闭，继而压力降到可充盈的水平。等容指该阶段心室容积大致不变。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a31f0f7948be1c5da27f947ca521b1d3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p050.b01",
+          "zh": "进入体表心电图。接下来会出现两套概念，一套是实际贴在皮肤上的电极，一套是由电极组合定义的导联方向。读任何波先找是哪条导联。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9f63447f3d9de50a51bb13badee54fbb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p051.b01",
+          "zh": "心电图（ECG）记录心脏电活动在体表产生的电位差。一次心搏上能看到不同组织先后激活和恢复所形成的波。结合图先把 P 波、QRS 波群、T 波按时间圈出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c1e2a48960daae578acf3fb47099a45f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p052.b01",
+          "zh": "在图的去极化示意中，电向量朝向导联正极，记录相应出现正向偏转。把它理解成「把电向量投影到导联的正方向」。同一次心脏活动从不同导联看，振幅和极性都可能不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8437bbe0fd6a3bcbd304d9e4176aeec8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p053.b01",
+          "zh": "导联是测量心脏电向量的观察方向，导线或电极是放在身上的硬件。标准十二导联心电图通常由 10 个电极获得 12 个导联；不同导联可能共享电极。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/08646f6a32924e0ae72ec599f4cc453c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p054.b01",
+          "zh": "图里每一行的导联名决定观察方向。比较同一次 QRS 时先对齐时间，再看各导联波形有没有朝相反方向偏转。对于同一时刻，导联间形状不同可以是观察方向造成的。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c1e1f95e8b4f4d247ce92e369c833125.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p055.b01",
+          "zh": "读整张图先核对走纸速度与灵敏度，再定位 P、QRS 和 T；最后才测持续时间与波峰间隔。这样能避免把显示放大倍率误当成电信号真的增大。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p056",
+      "physicalPage": 56,
+      "printedPage": null,
+      "figurePaths": [
+        "images/57ae3ac8269704485ebe102dc15c9705.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p056.b01",
+          "zh": "P 波对应心房去极化，QRS 对应心室去极化，T 波对应心室复极。PR 间期是从 P 波开始到 QRS 开始，包含心房去极化以及兴奋向心室传导所花的时间。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p056.b02",
+          "zh": "心电波形跟电事件对应，心音与压力波则属于机械现象，做题时把发生顺序写清。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p057",
+      "physicalPage": 57,
+      "printedPage": null,
+      "figurePaths": [
+        "images/883d4ef4f5838030df546c5dedf85895.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p057.b01",
+          "zh": "常见示例设 25 mm/s、10 mm/mV，此时横向一小格 1 mm=0.04 s，一大格 5 mm=0.20 s；纵向一小格=0.10 mV。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p057.b02",
+          "zh": "比如相邻 R 峰隔 4 大格，R–R=4×0.20=0.80 s，心率=60/0.80=75 次/min。换走纸速度时应重新计算每格时间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p058",
+      "physicalPage": 58,
+      "printedPage": null,
+      "figurePaths": [
+        "images/85c21a4a289532763b42c13ec6c75068.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p058.b01",
+          "zh": "规则节律的 R–R 间隔大致相等，可用一个代表间隔算心率。不规则时，用固定秒数窗口数 QRS 再换每分钟平均次数。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p058.b02",
+          "zh": "算例：10 秒数到 12 个 QRS，估计平均 12×60/10=72 次/min。只测一个 R–R 容易把暂时的快或慢误读成整体频率。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p059",
+      "physicalPage": 59,
+      "printedPage": null,
+      "figurePaths": [
+        "images/41c4d59f4690f77bbf7e31ac992c3d66.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p059.b01",
+          "zh": "PR 间期从 P 波起点量到 QRS 起点。原页给的典型范围 0.12–0.20 s，在 25 mm/s 时换成 3–5 个小格。",
+          "en": null
+        },
+        {
+          "id": "BME5110.L02.p059.b02",
+          "zh": "若图上有 6 小格，时长=6×0.04=0.24 s，高于课件范围。这里是在对课件例图做读数练习，真实判读还要结合导联、校准与其他波形。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p060",
+      "physicalPage": 60,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8a1bc0bf10fe881c00526d7b7bdf83c3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p060.b01",
+          "zh": "图例用肥厚相关波形说明心肌结构变化可能改变不同导联的电位表现。找清课件在比较哪两条导联、哪个波及哪个方向，再和正常示意图对读。不同导联要使用相同的幅度标定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p061",
+      "physicalPage": 61,
+      "printedPage": null,
+      "figurePaths": [
+        "images/27009779cc0731aa0fc763a7844f5ce9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p061.b01",
+          "zh": "柔性监测设备的价值取决于运动中能否维持有效皮肤接触、持续采集有用信号。读应用文章的图时，把器件形式、它实际测量的量，以及结果是否在运动条件下取得分开记录。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p062",
+      "physicalPage": 62,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6a71874946685074aabddf7c6a539c1a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p062.b01",
+          "zh": "本页的器械分类是课程例子。遇到分类题，先识别题设使用的地区监管体系和器械的预期用途，再按给出的风险与分类规则回答。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p063",
+      "physicalPage": 63,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6f2ed324dbe6ec3c943f86d21e1a9c7a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p063.b01",
+          "zh": "心室辅助装置帮助原有的心室推动血液。左心辅助装置的流向从左心侧进入装置，再送到体循环；右心辅助支持肺循环一侧。读图先找入口和出口，判断它在帮哪侧泵血。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p064",
+      "physicalPage": 64,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ca1c34fc97110f341b4ace3c0f754550.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p064.b01",
+          "zh": "全人工心脏示意的是替代心脏主要泵功能。对照上一页时，从图中追踪肺循环与体循环接口，看器械承担了哪条泵血路径。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p065",
+      "physicalPage": 65,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2ad9b58b916f5a7c1f21a042cd710c11.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p065.b01",
+          "zh": "血管支架从血管内撑开狭窄段，成形术通过扩张改善通道，搭桥给血液增加绕过堵塞部位的路径。图上圈出来的关键是血管腔原先在哪里变窄，以及之后血从哪儿通过。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p066",
+      "physicalPage": 66,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3fa8bbee192993700a85846d2ff3f3f1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p066.b01",
+          "zh": "起搏器在感知到心脏自身节律未满足设定要求时，可按设定送刺激脉冲。历史图说明器械从外置设备逐步走向可植入。按「感知→判断→刺激」三步读原理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p067",
+      "physicalPage": 67,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0ce2402aeb92c52bde6d3a1c9241f0c0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p067.b01",
+          "zh": "电极／导线既可以获取心脏电活动，也可以把起搏器给出的脉冲送回组织。回路里其一是给控制器的信息输入，另一是从控制器到心肌的动作输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p068",
+      "physicalPage": 68,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ee24658e3b61dcd35d07c90beb04bae9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p068.b01",
+          "zh": "体外膜氧合（ECMO）将血液引到体外，通过泵和膜式氧合器进行临时支持，再回输体内。图上沿管路分清泵、气体交换和回输三个环节。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L02.p069",
+      "physicalPage": 69,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f1f14187eee6c6c8d99b9134af087f7a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L02.p069.b01",
+          "zh": "本页给的是一例异种移植历史案例。报告中的个案生存时间属于该患者和当时的条件。若复习课件，关注它为什么能作为器官替代方式的研究例子，以及课件说明了哪一项观察。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

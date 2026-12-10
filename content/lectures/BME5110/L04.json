@@ -1,0 +1,1436 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME5110",
+  "lectureId": "BME5110.L04",
+  "originalResourceId": "BME5110.L04.original",
+  "legacyPage": "BME5110_课件与练习/5110逐页/L04.html",
+  "topicIds": [],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME5110.L04.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ee99c5f834733fc722645766f7da3373.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p001.b01",
+          "zh": "本讲先画出免疫防线，再解释先天与适应性应答的时间和分工。后半部分把这些原理用于免疫相关疾病、移植、疫苗和疗法的理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6f8741e292eb1b5fafb1d087725f471a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p002.b01",
+          "zh": "张忠谋的引述用来强调基础物理、数学和迁移能力。放在本讲中，可以理解为先掌握系统机制，再把机制用于不同设备或研究场景。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/897fd4c28bbe889625c5411c10799a33.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p003.b01",
+          "zh": "本页是免疫章节路线。先定义免疫要识别什么，再分先天和适应性两个应答层面，最后看应用场景。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2b222df0dab61579447aa930d71b7e33.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p004.b01",
+          "zh": "目录重复出现是章节导航。读一般概念时重点抓住屏障、早期识别和后续针对特定抗原的应答三层。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b95c845e6e39f4ff7e2a4afe90c0ceea.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p005.b01",
+          "zh": "免疫学研究免疫系统怎样应对病原体、毒性物质和外来分子。抗原是可被免疫系统特异识别的分子或分子部分，属于识别层面的概念。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/77b1c2ea3522c6428113ec65f38acb72.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p006.b01",
+          "zh": "图中的组织分别承担产生、聚集和协调免疫细胞的任务。读图时先认清细胞在哪里产生、在哪里成熟，以及在哪里与抗原相遇。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8e9e0736ab0ff16b75c841e354d374fb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p007.b01",
+          "zh": "表格的计数单位是百万。脾的 70,000 表示 (7×10^{10}) 个，淋巴结 190,000 表示 (1.9×10^{11}) 个。二者的表中数量比为 190,000/70,000≈2.7。比较的是表给的数量，细胞密度另需组织体积。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ba16af2ed82ea9b71ed8be6effe7a09d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p008.b01",
+          "zh": "身体的屏障先减少外界入侵，先天免疫在屏障被突破后提供早期反应，适应性免疫提供针对特定抗原的反应。三层在实际应答中可以重叠。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/48c91f701acef40bee963c2bb5aa4a1b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p009.b01",
+          "zh": "皮肤、黏膜等物理结构限制病原进入。生理或化学条件也能限制病原生存。广义上这些第一道防线属于先天防御的一部分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/579bab9bf2db664d8c0956214d90e86d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p010.b01",
+          "zh": "免疫系统先识别可能的危险，然后活化相应细胞与效应分子。先天识别常针对重复出现的分子特征，适应性识别更加依赖特定抗原。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/843d79c74d11cc2e94eeb3cdd76068d0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p011.b01",
+          "zh": "图里先天系统既能快速清除部分入侵物，也能向适应性系统传递信号。适应性细胞扩增和分化后，再参与清除和建立记忆。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/55f2c010467a9df9f90a2091559499be.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p012.b01",
+          "zh": "这一页进入先天免疫。后续图里可分别找出屏障、吞噬、炎症和自然杀伤细胞。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5acd1bb2a9de8b6947a71d3bf7e8686c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p013.b01",
+          "zh": "先天免疫反应迅速，课件所谓非特异是指不依赖针对某一抗原进行克隆扩增。上皮屏障限制进入，吞噬细胞处理入侵物，炎症信号帮助招募更多细胞。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/79ff6d50f95e4e98b755635864054dd3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p014.b01",
+          "zh": "屏障被突破后，多类先天免疫细胞可参与应答。比较各类细胞时，可先确定它负责识别、吞噬、杀伤还是向其他细胞传递信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1695b3a0e302f719321e66fee98d313e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p015.b01",
+          "zh": "单核细胞可在一定条件下分化成相关细胞类型，巨噬细胞负责吞噬等功能，树突状细胞特别擅长向 T 细胞呈递抗原。吞噬是摄取，呈递是把抗原片段显示给其他细胞。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/77c90a849573a8a4ae59ef55bca66ef1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p016.b01",
+          "zh": "这一页从先天转向适应性免疫。新重点是抗原特异性、选择性扩增与免疫记忆。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/188b8a6150032a239c66db5a68bec475.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p017.b01",
+          "zh": "相应淋巴细胞识别特定抗原，经活化成为效应细胞，部分留下成为记忆细胞。再次遇到相应抗原时，已有的记忆有助于更快反应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2f69afcf2d712744e796654e4f5e8f52.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p018.b01",
+          "zh": "把图按时间读为识别、活化与克隆扩增、效应清除、应答消退、留下记忆。曲线后段下降反映大部分效应细胞减少，保留的记忆细胞属于不同状态。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/07d966eba6fdcb530a57a0b763278db1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p019.b01",
+          "zh": "树突状细胞等可摄取抗原，并用主要组织相容性复合体向 T 细胞显示抗原片段。图中的扫描电子显微镜照片主要帮助辨认淋巴细胞外形。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/84d906c0ace9fd0e8822d143a4f5accb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p020.b01",
+          "zh": "自然杀伤细胞属于先天免疫淋巴细胞，能根据靶细胞上的激活和抑制信号做出反应。图里的肿瘤细胞是自然杀伤细胞作用的对象。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2c41853261203d5b22f169ec5778f9a4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p021.b01",
+          "zh": "先天免疫总结可沿三个动作记忆。屏障限制进入，吞噬细胞摄取入侵物，自然杀伤细胞作用于某些异常细胞。炎症信号还能够招募其他免疫细胞。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c6dec1de574858e0cd299bfe14ce91c9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p022.b01",
+          "zh": "适应性免疫的体液侧以 B 细胞分化和抗体为主，细胞侧以 T 细胞效应为主。比较时要写各自的作用对象及如何形成记忆。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9e9d10319e82c3c9983bd57eb6a2d3ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p023.b01",
+          "zh": "目录页进入疾病相关实例。后面应用题常要从异常的免疫对象、受影响的细胞及相应后果三方面说明。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/83b9d48222a9243a8692cee40809f45a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p024.b01",
+          "zh": "艾滋病是人类免疫缺陷病毒感染进展中的综合征。图文讨论感染损害免疫功能，理解时应把病毒、感染状态和综合征名称分清。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0a9c3a4e079670dcdec0298e8dc8fb4a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p025.b01",
+          "zh": "图列出的症状缺少特异性，其他情况也可能有相似表现。本页和下一页连读可理解检查为何需要针对特定生物标记。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b215a440179c27838046495ec68a1268.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p026.b01",
+          "zh": "课件把检测按寻找的标记分类，例如抗体、抗原与抗体、核酸。检测对象随感染早期的变化轨迹不同，所以存在不同的窗口期。图中天数属于课程资料所举条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/73bcc2363096e0c3b74415980ca86480.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p027.b01",
+          "zh": "图用分阶段框架表示感染随时间进展时的免疫状态变化。关注同一时间上病毒量、免疫细胞和症状的关系。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9fe5b2198c47aebd1b37422d267acc96.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p028.b01",
+          "zh": "联合抗逆转录病毒治疗这一课程概念强调用多种作用机制控制病毒复制。理解此页应区分病毒复制受控制与体内病毒被完全清除。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1e2cf0f4658c9f7d77d198679606bea5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p029.b01",
+          "zh": "图片比较长效衣壳靶向药与常见口服方案。读图时应同时核对比较目的、给药频率和适用人群，给药次数的数据依赖图中具体情境。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/41c446e64175bb91f3783b9ddf8a6215.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p030.b01",
+          "zh": "课件把糖尿病分成 1 型、2 型和妊娠期。后两页主要比较胰岛素分泌不足和对胰岛素反应减弱这两条机制。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3b9c279a015bdd98c20585256a474c8a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p031.b01",
+          "zh": "图的箭头表示 T 细胞攻击胰腺的 β 细胞，导致产生胰岛素的能力下降。这一机制说明为何 1 型糖尿病在此被列为自身免疫实例。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/953efccc3fd0e1dc3b24833cca4680f7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p032.b01",
+          "zh": "2 型例的重点是组织对胰岛素反应较弱。胰岛素同样存在时，效应可能较小，血糖调节还会受胰岛 β 细胞功能影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fde82114e0fe84c257775c058eb80d3e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p033.b01",
+          "zh": "沿图追踪高血糖到肾脏的箭头。葡萄糖进入尿液时会带走更多水，增加排尿，水分减少也可带来口渴。各症状是同一生理链条的不同结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5cf775bc8d581bc1f2ad645cbb33f8cf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p034.b01",
+          "zh": "课件按监测、生活行为及医学处理分类。葡萄糖仪承担的是获得读数的任务，治疗则是影响生理过程，职责在图内应区分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/61818d550bfbb95adc894f73739e2d19.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p035.b01",
+          "zh": "针筒、胰岛素笔、泵和吸入方式的比较在于给药途径、装置怎样控制剂量以及是否能持续输送。泵把输送控制和物理储药装置连接起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/18956ba5cca8647b2432e778f68720f7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p036.b01",
+          "zh": "胰岛微囊图的材料作用是把细胞与周围免疫环境隔开，同时允许小分子交换。实验中的持续时间是课程个案结果，理解它要看所测对象和评价条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4d1bc4aa0ea610b901c526c98f91db4e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p037.b01",
+          "zh": "移植免疫一节关心免疫反应的方向，即受者识别移植物，或移植物里供者免疫细胞识别受者。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e3ab847eacdd3b40c608e10a3d4c5f35.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p038.b01",
+          "zh": "当供受体组织携带的抗原不同时，受者可能识别并攻击移植物。器官能否维持功能还要联系相容性、血液供应及移植后评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8098f2c40043ce1727909e76eb4fa85e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p039.b01",
+          "zh": "移植物抗宿主病中攻击者是供者免疫细胞，被攻击者是受者组织。它常在含较多免疫细胞的移植情境下讨论，图中的箭头方向是判定点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1403959be69aed5412ebe44c4180375a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p040.b01",
+          "zh": "同种异体移植指同物种而遗传背景不同。课件的 MCH 应读作主要组织相容性复合体 MHC。相容性比较关注供受体标志差异及受者对这些标志的反应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9754773e9000e9a15bdc20fb568b4ef3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p041.b01",
+          "zh": "新闻图用猪器官举异种移植例。要评价图中案例的意义，应分别考察该器官是否发挥功能、免疫反应如何、观察持续了多久。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/951c8f8ce773797a8e2c324ce0dcddb5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p042.b01",
+          "zh": "目录将前面的免疫机制与免疫干预连接起来。疫苗建立保护性反应，免疫治疗围绕已有疾病改变应答。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/32bcaf5f1361372153705656e70e5964.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p043.b01",
+          "zh": "疫苗学与免疫治疗都利用免疫系统，读图时先区分对象是在暴露前建立保护，还是针对已有问题发挥治疗作用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/517ba42cd2c8711d8b3cb15603cb08d5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p044.b01",
+          "zh": "免疫治疗通过增强、解除抑制或重新引导免疫功能影响疾病。分析任一例子要写清楚受调控的免疫对象和想达到的结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d0171fca2962ba37fa46fb532d8755af.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p045.b01",
+          "zh": "詹纳历史页说明引起较安全的免疫接触可以为后来的暴露建立一定保护。课件借此引出主动免疫和记忆。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fe60fe39f6dcefaee85a777b368ee09d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p046.b01",
+          "zh": "图中抗原呈递、细胞活化和记忆生成相互衔接。疫苗教学里的“教会”指诱导免疫系统识别相应抗原并留下记忆。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/09852d8c848bdd3a529f4f274ee47942.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p047.b01",
+          "zh": "被动免疫提供已经形成的抗体，因此可迅速提供一段时间的保护。主动免疫依赖自身活化、产生抗体和记忆，需要时间。图中的约 14 天为原课堂示意。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f564bd112933261165853a8c61358b96.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p048.b01",
+          "zh": "主动免疫图可以沿抗原出现、应答建立、留下记忆和再次应答理解。比较两次应答时，时间和强度分别看曲线横轴与纵轴。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e50717fe56d8db7351fe3765108b0d82.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p049.b01",
+          "zh": "这一页列出核酸疫苗的概念和递送类别。其课程含义是机体细胞利用暂时收到的信息呈递相关抗原，后续免疫反应由机体产生。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0c2f975a37830f3cfd7fb13536af7450.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p050.b01",
+          "zh": "分类图可按干预所在位置读。外源抗体作用于对应靶标，调节性疗法改变免疫细胞活动，细胞疗法利用细胞识别和效应功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p051",
+      "physicalPage": 51,
+      "printedPage": null,
+      "figurePaths": [
+        "images/56162a68a1d0eb06a6887690c310df54.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p051.b01",
+          "zh": "癌症免疫治疗借助免疫识别肿瘤相关特征。肿瘤细胞可能降低被识别程度，正常组织也可能受到免疫相关副作用影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p052",
+      "physicalPage": 52,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c445363cac06f4b248bb59ee0704887e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p052.b01",
+          "zh": "课程示意的嵌合抗原受体让 T 细胞识别肿瘤表面某种标志。读图时抓住“细胞识别能力改变，识别目标后发挥效应”这条逻辑。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p053",
+      "physicalPage": 53,
+      "printedPage": null,
+      "figurePaths": [
+        "images/da4497568798f686556e1527c85e43b1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p053.b01",
+          "zh": "细胞因子释放综合征示意过强的免疫激活可造成全身反应。与上一页合读，要同时注意期望的肿瘤细胞识别和可能出现的全身炎症后果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/28d019ed79c68befd5438417f11549a0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p054.b01",
+          "zh": "本页把免疫课程切换到医疗器械的设计工作。后续从规划、证据和工程实现看器械能否稳定满足任务。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p055",
+      "physicalPage": 55,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d95f8a3b2bcc7fa4e1369c2db83aa2d4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p055.b01",
+          "zh": "自上而下先确立总需求与约束，再把功能拆成模块。自下而上先观察可行部件与原型，再把它们组织成系统。图里的路线不同，评价仍需回到同一用户问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p056",
+      "physicalPage": 56,
+      "printedPage": null,
+      "figurePaths": [
+        "images/44aeb1e754db171a90c7c0fa1ba39a21.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p056.b01",
+          "zh": "同一项目可以由总需求划定边界，同时让各模块通过实验找出可行实现。图中的方案探索要不断回到所定的目标检验。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p057",
+      "physicalPage": 57,
+      "printedPage": null,
+      "figurePaths": [
+        "images/946ecb1a2f432eb17fb1988a5d26e208.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p057.b01",
+          "zh": "引语用于说明计划、记录和质量流程的作用。设计开发中把要求与风险提前写清楚，便于每次修改后追溯受影响的部件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p058",
+      "physicalPage": 58,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a9f92196afbfda6f5dfd8ce2e6cca126.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p058.b01",
+          "zh": "准备课件所说的审查材料时，先确定预期用途，再将性能、风险与测试证据逐项对齐。最终证据应支持特定的使用目的。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p059",
+      "physicalPage": 59,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1cb2912f713ddca6ead75aa2c9f3ec8b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p059.b01",
+          "zh": "清单内一项要求应能对应到所需文件和记录位置。读表时分清要求本身、所交证据与完成状态。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p060",
+      "physicalPage": 60,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e90aad1a7a61994e430540992d7da1fd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p060.b01",
+          "zh": "延续上一页的清单实例。如果一行材料待补，需回到对应试验或设计记录找原因，让最后每项判定有来源。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p061",
+      "physicalPage": 61,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a231c4976f5e59d5c3930999b1c7f07b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p061.b01",
+          "zh": "监管文档写作的要求是可追溯、可以复核。技术要求要有条件和单位，结论应指明依据哪一次试验的什么结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p062",
+      "physicalPage": 62,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2a9950c90344298f88b7ab7b266aa01a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p062.b01",
+          "zh": "紧急使用授权一页讨论特殊情境下、针对特定用途的授权。课上要区分证据、授权条件与获准使用的范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p063",
+      "physicalPage": 63,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3b269713975edf6279abc96cc725e332.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p063.b01",
+          "zh": "课件以传统疫苗的 10 至 15 年示意开发跨度。将时间线拆开看，会经历研究、各阶段评价和审查，各阶段证据所回答的问题不同。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p064",
+      "physicalPage": 64,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3587ddf0fb8f9298de0f9790e4a40fba.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p064.b01",
+          "zh": "图书实例延续疫苗开发史。阅读应沿研究决策、试验结果和审查证据的先后关系理解时间线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p065",
+      "physicalPage": 65,
+      "printedPage": null,
+      "figurePaths": [
+        "images/be300e2e06c47e8eaaecabe27babd7f4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p065.b01",
+          "zh": "质量管理体系让设计、生产和质量保证有连续流程。体系靠文件、记录与改进运作，每次变更需要能找到相应责任人和影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p066",
+      "physicalPage": 66,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3d9f17e90717c0195cdf3abc16945036.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p066.b01",
+          "zh": "认证图比较准备、审核和取得证书几个步骤。审查一套体系时，会看有无相关流程以及日常记录能否证明流程确实运行。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p067",
+      "physicalPage": 67,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9efc6e43fb8e78e2d9cc4557769d4d86.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p067.b01",
+          "zh": "课件费用按取得、差距整改和维持三项相加为 HKD 259,000。若题目给各项费用，统一用港元相加。该数字代表所举项目的预算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p068",
+      "physicalPage": 68,
+      "printedPage": null,
+      "figurePaths": [
+        "images/21e704e9d341c31491ef8f5728902ca6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p068.b01",
+          "zh": "设计流程把用户需要、跨学科资源和实现路径串联起来。用原图追踪哪一步确定需求、哪一步选择方法、哪一步验证输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p069",
+      "physicalPage": 69,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0cc0aee371898893ac859a39bf8862cc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p069.b01",
+          "zh": "产品外壳的散热鳍片增加与空气接触的表面积。可用 (\\dot Q=hA\\Delta T) 理解，在传热系数、温差相近时面积越大，散热功率通常越高。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p070",
+      "physicalPage": 70,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0c354dbedfff395a116afca2c1d63a58.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p070.b01",
+          "zh": "航天案例引语强调设计判断要受实际测试约束。把这一点应用到器械，需要报告测试条件、结果和能够支持的结论。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p071",
+      "physicalPage": 71,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1d5ffa15b9f1cf3ce1911c598330a362.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p071.b01",
+          "zh": "硬件负责物理连接和供电，电子电路处理信号，嵌入式程序负责装置上的实时任务，软件承担数据处理、显示等功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p072",
+      "physicalPage": 72,
+      "printedPage": null,
+      "figurePaths": [
+        "images/af2309c94ff8cd6ea5bd4f00a00bb5f4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p072.b01",
+          "zh": "研究规划将问题变为可检验的假设，并指定测量、比较和评价方法。器械项目也可用同样逻辑检查某个性能主张。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p073",
+      "physicalPage": 73,
+      "printedPage": null,
+      "figurePaths": [
+        "images/34b25636cd4efed462816bf79dfda4dd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p073.b01",
+          "zh": "查看教师的论文可先读标题、摘要和图，确定其研究问题与方法，再看哪些实验能检验主张。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p074",
+      "physicalPage": 74,
+      "printedPage": null,
+      "figurePaths": [
+        "images/e528dc25703fb56b29a0aefe7d5eae5e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p074.b01",
+          "zh": "检索用关键词限定对象和方法，综述按问题比较已有研究。读同类论文时，可把样本、实验条件和评价指标放到同一张对照表。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME5110.L04.p075",
+      "physicalPage": 75,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fdfbfe8136f88650006ce809cc44ae4f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME5110.L04.p075.b01",
+          "zh": "原页的研究图可用输入、实验和结果三部分拆开。每个案例若声称某项性能提高，应追问其与什么条件比较、用什么数值衡量。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

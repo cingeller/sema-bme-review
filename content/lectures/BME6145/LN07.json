@@ -1,0 +1,1049 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN07",
+  "originalResourceId": "BME6145.LN07.original",
+  "legacyPage": "6145/逐句读原课/LN07.html",
+  "topicIds": [
+    "BME6145.annealing"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN07.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/45a38121976d8ad24283970437d8903a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p001.b01",
+          "zh": "本讲用模拟退火解决排程和参数选择。贯穿各页的四件事是候选方案、约束、代价和接受规则。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/6457b1f8072294cc8e7447ae3fa111c4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p002.b01",
+          "zh": "前页课程定位中的计算智能，在这里具体用随机搜索和逐步降温表示。搜索中的“温度”是数值参数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p003",
+      "physicalPage": 3,
+      "printedPage": "p.2",
+      "figurePaths": [
+        "images/e0bff8559ef765dc81373e46f5d0e44d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p003.b01",
+          "zh": "最小化时先算 Δ=C新−C旧。Δ≤0 直接接受，Δ>0 用 e^(−Δ/T) 和 0 到 1 之间随机数比较，当随机数较小时接受。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/980561eefe9b8363cbc67472c73f3f3d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p004.b01",
+          "zh": "应用图里同一算法可以更换表示和代价。日程用时间和资源表示，预测模型用参数表示，两者都需要明确何谓可行。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/aaa623169bd9a704a4d50faf420dc688.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p005.b01",
+          "zh": "排程章节从目标和约束入手。若只交换顺序，必须使用会随顺序改变的等待时间等指标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/9c8623a28405b928b4eb8a74c4db858d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p006.b01",
+          "zh": "排程模型要同时列出可安排对象、时段、资源容量、到达时间和目标。排程中的等待时间通常按开工减到达计算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/908280965499cfaafc9f5867800ff032.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p007.b01",
+          "zh": "资源分配需定义每项资源可同时服务几个任务。新状态生成后要检查容量，再判断目标值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/e289fc0f3da7604b7c7df5c954e083ae.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p008.b01",
+          "zh": "案例应能写出一种可重复的比较流程，从当前安排出发、交换或移动任务、重算目标、决定接受。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p009",
+      "physicalPage": 9,
+      "printedPage": "p.8",
+      "figurePaths": [
+        "images/5118a34f799b50959c291714c0dde983.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p009.b01",
+          "zh": "四人三床的矩阵中，行是人、列是床，格内是配对成本。题目若允许同一床号复用，必须明确不同时或按床类别计。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p010",
+      "physicalPage": 10,
+      "printedPage": "p.9",
+      "figurePaths": [
+        "images/7a366bb114d9bd8158ea33835f0f1b20.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p010.b01",
+          "zh": "按课件的可重复床号初始安排，总成本 3+1+2+3=9。若三张实际床同一时刻只能各容一人，四人全部同时分配不可行，要增加时段或定义未分配。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p011",
+      "physicalPage": 11,
+      "printedPage": "p.10",
+      "figurePaths": [
+        "images/5e870d7403ba20092f6cdc48d8cdb32f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p011.b01",
+          "zh": "交换第二、三人后总成本 3+3+3+3=12，增量 3。T=10 时接受概率 e^(−3/10)≈0.741，题给随机数 0.5 较小，因此接受。降温到 10×0.95=9.5。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p012",
+      "physicalPage": 12,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/271553217c323d798699da6ef5419be4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p012.b01",
+          "zh": "若初温 100、每轮乘 0.95，则 k 轮后 Tₖ=100(0.95)ᵏ。每次计算概率用那一轮温度，先后约定应一致。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p013",
+      "physicalPage": 13,
+      "printedPage": "p.12",
+      "figurePaths": [
+        "images/852235a23249c6e72bd53e87a599e2e3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p013.b01",
+          "zh": "求低于 1 的轮次，100(0.95)ᵏ<1，取对数后 k>ln(0.01)/ln(0.95)≈89.78。最少 90 轮。100 轮后约 0.592，这是温度。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN07.p013.b02",
+          "zh": "转移随机且课件给出成本 9 的初始解，若持续记录历史最优，最终最优记录必≤9。原页 15 不能作为这组数据的历史最优值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p014",
+      "physicalPage": 14,
+      "printedPage": "p.13",
+      "figurePaths": [
+        "images/24191027a9e935b21b890768080edc66.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p014.b01",
+          "zh": "遗传算法对比例用一群分配向量，适应度可取 1/C，成本越低分数越高。每位编码须能表示三个床号，并检查资源约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p015",
+      "physicalPage": 15,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/a64d60482713c374a2faa806f8739e80.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p015.b01",
+          "zh": "题给四个成本 20、17、20、22，适应度分别为 0.05、0.0588、0.05、0.0455。第二个当前分数最高。交叉率 0.8 与变异率 0.05 表示事件机会，未给抽样过程时没有唯一的下一代。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/43a9440433878b9c0097d69acc095914.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p016.b01",
+          "zh": "手术排程题同时含手术持续时间、起止时段和独占资源。先判可行，再优化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p017",
+      "physicalPage": 17,
+      "printedPage": "p.18",
+      "figurePaths": [
+        "images/92945c01374d80c46012f597e51fd8d4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p017.b01",
+          "zh": "操作室、人员和设备可能是共享资源。两手术是否冲突要看时间区间是否重叠以及是否竞争同一资源。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p018",
+      "physicalPage": 18,
+      "printedPage": "p.19",
+      "figurePaths": [
+        "images/4bd87fdc27a22a54c843e83156a1c408.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p018.b01",
+          "zh": "列可行方案先统一同室约束。若同一操作室同一时刻只能安排一场，区间要互不重叠。课件同时写“最多两个”和“同一时间一场”，应明确按哪个条件解释；完整可行方案数还依赖离散时段与约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p019",
+      "physicalPage": 19,
+      "printedPage": "p.20",
+      "figurePaths": [
+        "images/8528f58a82d9d895c29018bb9d973bb9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p019.b01",
+          "zh": "课件给四场、各 2、4、3、2.5 小时，共 11.5 个手术小时，跟墙上时钟经过多久不同。该表没列 D，且未枚举全部方案，适合读为部分安排示意。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p020",
+      "physicalPage": 20,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/8d887b1ebbee2eab75bc42d81d18695f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p020.b01",
+          "zh": "题表列到达与需要的服务时间。对单服务资源且只允许 8:00–12:00 的模型，开工不得早于到达，每个任务需于中午前完成。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p021",
+      "physicalPage": 21,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/96e2310b3f07c506ebc9578abad09099.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p021.b01",
+          "zh": "取患者 1 在 8:00–9:30、患者 5 在 9:30–11:00、患者 3 在 11:00–12:00，三人共 4 小时。最短四人的时间之和也超过 4 小时，所以单资源模型最多三人。课件所说患者 1 在 9 点到达与前页表格不一致。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p022",
+      "physicalPage": 22,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/6e888e0c4747c0cf82582ef6827b9a53.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p022.b01",
+          "zh": "十场手术模型的状态可写为每台手术的房间和开工时间。计算累计等待必须知道各场到达时间及人手约束，固定的总手术时长无法反映排序效果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p023",
+      "physicalPage": 23,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/e60b3f322f6239cbf901aab4dbe981af.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p023.b01",
+          "zh": "初始 12 小时，改后 9 小时，减少 3 小时。用初始值作分母得到 (12−9)/12=0.25=25%。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/0075a0369101d4e44a3b298aa32129f1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p024.b01",
+          "zh": "这一章将同一算法的状态换为计划参数。理解优化模型和其约束在课程中如何写。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p025",
+      "physicalPage": 25,
+      "printedPage": "p.28",
+      "figurePaths": [
+        "images/04a9afdd0e012ecc49e50373b938458f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p025.b01",
+          "zh": "计划中的目标与约束承担不同角色。目标区分可行方案优劣，约束确定哪些方案允许被比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p026",
+      "physicalPage": 26,
+      "printedPage": "p.29",
+      "figurePaths": [
+        "images/0a7c5e14b5203b2fb3bbefbc61103942.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p026.b01",
+          "zh": "模拟退火可根据计划参数及代价函数寻找候选。温度只决定差解接受概率，不直接改变剂量模型。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p027",
+      "physicalPage": 27,
+      "printedPage": "p.30",
+      "figurePaths": [
+        "images/af05553dd9a88131d8b07fc425d73867.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p027.b01",
+          "zh": "硬性约束可在产生候选后直接检查并拒绝不合格方案。软约束可以放入目标加惩罚，但权重决定违反约束的代价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p028",
+      "physicalPage": 28,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/b9debd1570c9798e2190c67be6b2d10b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p028.b01",
+          "zh": "原式 C=Σcᵢxᵢ+λE(x)，若 E 越大表示效果越好，且 λ 为正，最小化这条式子反而惩罚高效果。可把 E 定义成效果损失，或将奖励项改为 −λE。两种写法需分别说明。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p029",
+      "physicalPage": 29,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/fa643b75633054d6e90fe33482b6b39a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p029.b01",
+          "zh": "按原式，起点效果为 24，成本 10,000+9,000+3,000+0.8×24=22,019.20。邻居效果 24.1，成本 10,500+9,000+2,800+0.8×24.1=22,319.28。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN07.p029.b02",
+          "zh": "增量 +300.08，T=1,000 时接受概率约 e^(−0.30008)=0.741，是否接受须看随机数。降温为 950。课件把两次和值都算低了，导致增量方向相反。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p030",
+      "physicalPage": 30,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/0328758ed58e14bf85ebcd6d9de4a7da.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p030.b01",
+          "zh": "代价表应按第 29 页的参数逐行重新代入。图中第二行按原公式比第一行更贵。退火的当前代价允许升高，历史最优轨迹才只能下降或持平。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fec7cad5ccf9480d223cee9e464a2624.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p031.b01",
+          "zh": "预测应用中的搜索对象可以是模型参数。需要分清优化训练或验证指标与最终独立测试。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p032",
+      "physicalPage": 32,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/05caefaccd4129a99a974a541fde9f94.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p032.b01",
+          "zh": "模型可以用候选参数给出不同的预测误差，退火通过小改动比较误差。没有固定评估数据的分数不能直接比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p033",
+      "physicalPage": 33,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/ed55bb3bf82f0c0d484182c85533d59c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p033.b01",
+          "zh": "题中 f(x)=5−(x−3)² 求最大值。平方非负，故 x=3 有解析最大值 5。算法示意从 x=1 起，提出 x=1.5。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p034",
+      "physicalPage": 34,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/1d038f0a85a670d22547ddc7c56b50df.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p034.b01",
+          "zh": "f(1)=1，f(1.5)=2.75，增量 +1.75。在最大化问题中直接接受。原页 0.9825 对应“下降 1.75”的假设，不能用于本次改善。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p035",
+      "physicalPage": 35,
+      "printedPage": "p.38",
+      "figurePaths": [
+        "images/73825d72ff9ae6ea9f0b4516f67b2195.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p035.b01",
+          "zh": "平均等待是各患者等待分钟的和除人数。给定一个新排程后需重新按到达与开工算各等待时间，不能只把固定数字换顺序。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p036",
+      "physicalPage": 36,
+      "printedPage": "p.39",
+      "figurePaths": [
+        "images/a8e109c957bf89bae0f1160ff872e4aa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p036.b01",
+          "zh": "题给 20、40、30 分钟，平均 90/3=30 分钟。独立的算法温度更新为 100×0.95=95，两项分别是代价和算法状态。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c10b9dfdd0e09d083de5761b0e00e4c7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p037.b01",
+          "zh": "个性化这一节用不同输入构建不同可行域或目标。先说明哪项输入改变了评分或约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p038",
+      "physicalPage": 38,
+      "printedPage": "p.41",
+      "figurePaths": [
+        "images/cc97891ae4706583b1f4703464e4d34c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p038.b01",
+          "zh": "比较个体方案需先用同一标度处理不同指标，再说明各自重要程度，最后仅在允许区域内搜索。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p039",
+      "physicalPage": 39,
+      "printedPage": "p.42",
+      "figurePaths": [
+        "images/e515eea075edfc78d7ac1b96e3886574.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p039.b01",
+          "zh": "原题比较 200 与 250，最大化时提升 50，直接接纳。若效果变差，Δf<0 时用 e^(Δf/T)，或定义代价 U=−f 后用 e^(−ΔU/T)，可保证概率不超过 1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p040",
+      "physicalPage": 40,
+      "printedPage": "p.43",
+      "figurePaths": [
+        "images/c46abb4c075e3abee9f741bf76d098b7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p040.b01",
+          "zh": "示例函数呈 logistic 形状。x=M 时指数为 0，e⁰=1，分数 C/2。系数的符号决定 x 增加时函数上升还是下降。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p041",
+      "physicalPage": 41,
+      "printedPage": "p.44",
+      "figurePaths": [
+        "images/6896f792ba4f1dffe6afe19f1822486d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p041.b01",
+          "zh": "照课件写出的分母 1+e^(−0.1(x−50))，代 x=30、50、70 得约 0.119、0.500、0.881。原页把 x=30 也标约 0.88；若希望年龄增大时分数下降，可改用正系数，但三点要统一重算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p042",
+      "physicalPage": 42,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/1166e58cb1ef1d50c1eb6e829a244153.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p042.b01",
+          "zh": "课堂二次函数代入为 0.5×10²+0.3×15²+0.2×20²=50+67.5+80=197.5。没有交叉项，所以该算式本身只相加三项二次贡献。这些数是模型示例。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p043",
+      "physicalPage": 43,
+      "printedPage": "p.46",
+      "figurePaths": [
+        "images/8e24122a8a013362060eb6c3cfa9e92e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p043.b01",
+          "zh": "自适应退火可根据搜索结果改变降温或提议尺度。要得到可复算的轨迹，应写清规则、边界、初值和停止条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4f07f6d9f86d7d3f34bdd19b5784e3de.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p044.b01",
+          "zh": "最后一章谈扩展方向，比较各种方法如何改变候选生成、评分和计算规模。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p045",
+      "physicalPage": 45,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/86935cd4feaae7201801280ec78f6ee1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p045.b01",
+          "zh": "改进退火常涉及降温速度、候选步长、保留最优值或多起点。评价时保持同一目标和预算，才知道差异从何而来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p046",
+      "physicalPage": 46,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/2ec02f68fdc3b2085aba01dcd787be33.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p046.b01",
+          "zh": "机器学习模型可给退火中的候选解评分，退火也可搜索模型参数。要区分谁在预测、谁在优化、哪套数据负责评估。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p047",
+      "physicalPage": 47,
+      "printedPage": "p.50",
+      "figurePaths": [
+        "images/fa9b7f740d90726b948c646886d4342c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p047.b01",
+          "zh": "混合方法可用一种算法探索多个区域，再用另一种细化。比较时记录两部分各消耗多少评分次数及改进程度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p048",
+      "physicalPage": 48,
+      "printedPage": "p.51",
+      "figurePaths": [
+        "images/e641490c4092edf9c5304177f4bdcab4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p048.b01",
+          "zh": "个性化模型须明确个体信息如何改变约束或代价。算法收敛只说明所定义的数学目标变化，适用性由数据评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p049",
+      "physicalPage": 49,
+      "printedPage": "p.52",
+      "figurePaths": [
+        "images/032f0c2ff0704a2ee9ca4104d123398e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p049.b01",
+          "zh": "问题规模变大使每轮评估更贵，允许计算时间有限时可比较在同等预算下的结果与稳定性。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p050",
+      "physicalPage": 50,
+      "printedPage": "p.53",
+      "figurePaths": [
+        "images/834854a339d103f46ef92a7329667b86.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p050.b01",
+          "zh": "量子退火页介绍另一类寻找低能状态的路线。学习时关注成本函数如何改写成能量，以及候选解怎样表示。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p051",
+      "physicalPage": 51,
+      "printedPage": "p.54",
+      "figurePaths": [
+        "images/1dffe15bf256e04e9b1478932d12b395.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p051.b01",
+          "zh": "优化优先顺序涉及哪些成本算进目标，哪些限制不能违反。若漏掉某类人的等待负担，即使总和小也可能有偏差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p052",
+      "physicalPage": 52,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/e4dca7ecf7512419351ca36cd24c0bd7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p052.b01",
+          "zh": "研究方向页对应搜索效率、数据质量与实际评估。报告结果时，应给出初值、约束和和参照算法比较的条件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p053",
+      "physicalPage": 53,
+      "printedPage": "p.56",
+      "figurePaths": [
+        "images/30ce963999179fcae114e0d658ccbeaf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p053.b01",
+          "zh": "讲者姓名、任教与课程联系资料列在本页。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN07.p054",
+      "physicalPage": 54,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a3f3e16f20b6edb6528b2379b6fb1912.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN07.p054.b01",
+          "zh": "结束页，本文中手算的关键是目标方向、差值、指数概率及降温。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

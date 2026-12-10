@@ -1,0 +1,988 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6145",
+  "lectureId": "BME6145.LN05",
+  "originalResourceId": "BME6145.LN05.original",
+  "legacyPage": "6145/逐句读原课/LN05.html",
+  "topicIds": [
+    "BME6145.fuzzy"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6145.LN05.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a76c509a15b21ae9ca66635c63ce38ec.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p001.b01",
+          "zh": "本讲把模糊逻辑用于有多个输入和连续状态的课程模型。每个应用都按确定隶属度、执行规则、汇合输出的顺序阅读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p002",
+      "physicalPage": 2,
+      "printedPage": "p.1",
+      "figurePaths": [
+        "images/f1ed09918309b2fb3f4b0e2da7c62706.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p002.b01",
+          "zh": "模糊逻辑用 0 到 1 的数表示符合语言标签的程度。一个数可同时部分属于中等和偏高，具体程度由选定的隶属函数决定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c9570ce718c51761b3e4a0dcd978d4b0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p003.b01",
+          "zh": "治疗计划优化是本节模型背景。课件的输入和输出是为了演示规则计算，一般先固定规则再比较输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p004",
+      "physicalPage": 4,
+      "printedPage": "p.3",
+      "figurePaths": [
+        "images/a91a1a8e8d380201e706d19b35f8ffed.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p004.b01",
+          "zh": "放疗情境中可将目标覆盖和相邻组织的代价分别表示成模糊等级。比较方案前必须定义各等级，再说明用哪些规则处理目标之间的冲突。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p005",
+      "physicalPage": 5,
+      "printedPage": "p.4",
+      "figurePaths": [
+        "images/da28296ad10567fcae95e1fff2868627.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p005.b01",
+          "zh": "排程例首先区分可选的方案与必须满足的约束。用模糊标签表示程度时，各个等级仍须有明确的输入范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p006",
+      "physicalPage": 6,
+      "printedPage": "p.5",
+      "figurePaths": [
+        "images/a7c7172af5ea3e87ff74ccf984a4d77d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p006.b01",
+          "zh": "结局评价将多个输入缩放成隶属度，再用同一套规则比较。隶属度增加代表更符合目标标签，其大小取决于选定曲线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p007",
+      "physicalPage": 7,
+      "printedPage": "p.6",
+      "figurePaths": [
+        "images/4fdb9dcc5c482d2afb2923e8f1197a14.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p007.b01",
+          "zh": "图里用两条满意度曲线分别表示目标区域和周围区域。初始候选两个隶属度均为 0.5，AND 取小就是 0.5。下方示意另一个候选将两侧的最低满意度提高到约 0.75，说明改善最弱一项能提高整组目标得分。此处数字属于课堂优化示意。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p008",
+      "physicalPage": 8,
+      "printedPage": "p.7",
+      "figurePaths": [
+        "images/fe6c55eebff580e4b95f019b4b16d190.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p008.b01",
+          "zh": "年龄 60 按课件给出的年轻、中年、年老分别为 0、0.6、0.4，肾功能分数 40 对差、中等、好的隶属度为 0.4、0.6、0。按题中 AND 取小、OR 取大，得到高、中、低输出强度 0、0.6、0.4。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN05.p008.b02",
+          "zh": "若把课件的中档 50 和低档 20 视作单点代表值，则加权平均是 (50×0.6+20×0.4)/(0.6+0.4)=38。这是依照指定模型得到的题设数值，临床用药须另依实际处方标准。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dc57fc3fef1ef0461ae712ab743305e9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p009.b01",
+          "zh": "患者监测这一节把连续的原始数值转为报警程度，保留处在相邻等级交界处的情况。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p010",
+      "physicalPage": 10,
+      "printedPage": "p.11",
+      "figurePaths": [
+        "images/6dbdca164c474b7600d2726e4384fc79.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p010.b01",
+          "zh": "监测规则以可测信号为输入。每个读数先对应到有关的标签，例如用一条连续曲线表示“偏高程度”，再组合多个信号。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p011",
+      "physicalPage": 11,
+      "printedPage": "p.12",
+      "figurePaths": [
+        "images/88b2577bb0083ebf172b383cf2e8ca67.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p011.b01",
+          "zh": "报警流程是读数、隶属度、规则强度、报警决定。将规则分数设阈值可以输出是否报警，阈值的选择会改变漏报与误报。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p012",
+      "physicalPage": 12,
+      "printedPage": "p.13",
+      "figurePaths": [
+        "images/84151307b2ff52648be205a1845918c8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p012.b01",
+          "zh": "可穿戴数据来自随时间连续采集的信号。输入模糊模型前，首先对应传感器的量、单位与时间窗。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p013",
+      "physicalPage": 13,
+      "printedPage": "p.14",
+      "figurePaths": [
+        "images/54beb8f21e6fba8b70a957ca27fe466e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p013.b01",
+          "zh": "重症监护案例里，多个读数可能共同触发同一报警。写清各条件如何连接，才能从每个信号的隶属度推到同一报警结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p014",
+      "physicalPage": 14,
+      "printedPage": "p.15",
+      "figurePaths": [
+        "images/f10493e788ad7d1c4614a1106cc9190b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p014.b01",
+          "zh": "评估报警要先定义什么叫一次真实事件。敏感度是真报警事件数除以全部真实事件数，特异度是真阴性数除以全部实际为阴性的次数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p015",
+      "physicalPage": 15,
+      "printedPage": "p.16",
+      "figurePaths": [
+        "images/e1afdd26b24f21b9099529ff9a91bfb6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p015.b01",
+          "zh": "缺测、运动干扰和个体基线变化会影响隶属度。解释模型失误时先区分输入测量问题和规则或阈值问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p016",
+      "physicalPage": 16,
+      "printedPage": "p.17",
+      "figurePaths": [
+        "images/5ffe75761dc3a67345998779d90ea6fe.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p016.b01",
+          "zh": "按题中的线性段，心率 100 的高隶属度为 (100−90)/(110−90)=0.5。血氧 88 的低隶属度为 (90−88)/(90−85)=0.4。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN05.p016.b02",
+          "zh": "如果规则要求两个条件同时满足且 AND 用 min，强度就是 min(0.5,0.4)=0.4。具体报警输出还需要知道规则表、输出定义和判定方法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9458eeb1d5a44bd4d2f2a7c01e4111f5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p017.b01",
+          "zh": "这一节把单次规则推断转到长期管理。理解时要表明是给一次测量定等级，还是分析多次测量的变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p018",
+      "physicalPage": 18,
+      "printedPage": "p.21",
+      "figurePaths": [
+        "images/d7cae45c76d5be316097d48ca6a4e74a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p018.b01",
+          "zh": "同一个读数在不同的模糊集合上可以同时有非零隶属度。比较长期变化时，同一组曲线才能保证前后分数有一致含义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p019",
+      "physicalPage": 19,
+      "printedPage": "p.22",
+      "figurePaths": [
+        "images/ebe5d8eb7cea5370be114d5e001ec98a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p019.b01",
+          "zh": "在高血压管理模型中，输入读数映为语言等级后组合。若有多次记录，应说明使用本次读数、时间平均还是变化趋势。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p020",
+      "physicalPage": 20,
+      "printedPage": "p.23",
+      "figurePaths": [
+        "images/54b93b958ef55a751935df3a91b57e7d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p020.b01",
+          "zh": "长期评估需要选定基线、观察期与结局。应用模糊分数时，保持一致的标注和计算方法，才能把分数是否变化与模型定义联系起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p021",
+      "physicalPage": 21,
+      "printedPage": "p.24",
+      "figurePaths": [
+        "images/4c6d91ad5ccf2f3fae949f045efb1b02.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p021.b01",
+          "zh": "整合数据时要统一量纲与记录时点。若缺了一个输入，应说明处理规则，否则即使其余测量相同也难复算结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p022",
+      "physicalPage": 22,
+      "printedPage": "p.25",
+      "figurePaths": [
+        "images/f993d456c35232f2e02a960dc777e013.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p022.b01",
+          "zh": "题设按 50、70、90、110、130 排列，低集合隶属度给为 (0.2,0.4,0.6,0.8,0.9)。按题设高集合边界且假设中间线性，高隶属度为 (0,0,0,1/3,1)。取交集时逐项取小，得到 (0,0,0,1/3,0.9)。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN05.p022.b02",
+          "zh": "只给边界时还需说明中间用线性插值。低集合以原题给出的值代入，名称本身无法确定曲线形状。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p023",
+      "physicalPage": 23,
+      "printedPage": "p.27",
+      "figurePaths": [
+        "images/357d59e61bde83e1130b4db06f26d6da.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p023.b01",
+          "zh": "血糖 130 在题定高集合的斜坡上，隶属度是 (130−110)/(150−110)=0.5。遵从度 55 在低集合的下降段，隶属度是 (60−55)/(60−30)=1/6。还需要输出规则与相应的聚合方法才能推得最终值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ef3336c6aac6cb2559b7dbfb47003104.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p024.b01",
+          "zh": "这部分把症状映成模糊标签，再根据事先定义的规则生成诊断模型分数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p025",
+      "physicalPage": 25,
+      "printedPage": "p.31",
+      "figurePaths": [
+        "images/315e9c9229e4b8e9549ccd294e4f240c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p025.b01",
+          "zh": "症状可以有不同程度，各规则把程度组合起来。在算模型时，先确定量表、隶属函数和所用的 AND 或 OR 算子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p026",
+      "physicalPage": 26,
+      "printedPage": "p.32",
+      "figurePaths": [
+        "images/b6f757fc05b25b23e1a51432b1e1b8c5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p026.b01",
+          "zh": "原图用温度和症状强度的曲线求隶属度，规则框用 min，最后把聚合结果转成实值。图给出 0.6 作为示意输出。因为未给完整规则表与去模糊曲线，无法从图独立复算全部过程。该分数表示规则模型的输出，概率含义需要独立校准。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p027",
+      "physicalPage": 27,
+      "printedPage": "p.33",
+      "figurePaths": [
+        "images/6c11e7f4d97bb92d992938fb41740484.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p027.b01",
+          "zh": "假阳性是按规则报警但实况为阴性，假阴性是有真实事件但未报警。改变阈值会改变两种错误的数量，因此比较模型须写明阈值。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p028",
+      "physicalPage": 28,
+      "printedPage": "p.34",
+      "figurePaths": [
+        "images/e6efa9b822008a6aa466934e1c9f8ba5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p028.b01",
+          "zh": "此页列举主观或不确定信息的处理场景。模糊集合可以把“轻度”“较强”写成曲线，使不同输入如何合并能够复算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p029",
+      "physicalPage": 29,
+      "printedPage": "p.35",
+      "figurePaths": [
+        "images/25c669f2373d9325c0f04ccc96c3508a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p029.b01",
+          "zh": "心血管等应用案例沿用同一套数学步骤，实际差异在输入量、隶属区间、规则表和输出含义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p030",
+      "physicalPage": 30,
+      "printedPage": "p.36",
+      "figurePaths": [
+        "images/e24f9b31df1dd46d641e3444f838b5cd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p030.b01",
+          "zh": "体温为 39.0 °C 时，按原页下降段得到该集合的隶属度 0.4。这个 0.4 表示读数符合所定义标签的程度，要结合曲线标签来读。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p031",
+      "physicalPage": 31,
+      "printedPage": "p.37",
+      "figurePaths": [
+        "images/6998083c76ff7b9ed2c187a8bfaf7ee0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p031.b01",
+          "zh": "两项强度 0.4 与 0.7 若用积作为 AND，联合强度为 0.4×0.7=0.28。若按 min，结果为 0.4。题目应先明确算子，两者都是模糊运算的结果。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/caab10abe02742d832b964308e74460c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p032.b01",
+          "zh": "模糊治疗协议把输入标签、规则与模型输出组织成可重复的步骤。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p033",
+      "physicalPage": 33,
+      "printedPage": "p.41",
+      "figurePaths": [
+        "images/3876ae972fdc7f188506729ecb69e249.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p033.b01",
+          "zh": "原页以血糖等变量示意规则输入。先确定哪些数字进入模型，再计算其语言标签对应的程度，最后按同一规则表推出模型输出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p034",
+      "physicalPage": 34,
+      "printedPage": "p.42",
+      "figurePaths": [
+        "images/58517aeb4dc3d7abb7706773cd6d8b53.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p034.b01",
+          "zh": "压力 45 在 30 到 60 的下降段上，给出的隶属度为 (60−45)/(60−30)=0.5。疼痛 15 在 10 到 20 的下降段上，为 (20−15)/(20−10)=0.5。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN05.p034.b02",
+          "zh": "这两条下降函数代表读数升高时隶属度下降。若规则名写的是 High 和 Medium，还需要给出对应两种标签的函数才能照算。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p035",
+      "physicalPage": 35,
+      "printedPage": "p.43",
+      "figurePaths": [
+        "images/075484af639cefc98f0466be8a27198e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p035.b01",
+          "zh": "多条同后件的规则可按题设取最大值聚合。若题设改取平均，需要明确平均的是哪些强度。聚合输出仍是模糊结果，去模糊才将其变成一个数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p036",
+      "physicalPage": 36,
+      "printedPage": "p.44",
+      "figurePaths": [
+        "images/ffba90b180ecc81f4188fee7713f5edf.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p036.b01",
+          "zh": "方案打分是各评价分数乘各自权重后相加。比较成本、效果和副作用时，先规定分数越高统一表示越有利，才能把各项合成一个排序分数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p037",
+      "physicalPage": 37,
+      "printedPage": "p.45",
+      "figurePaths": [
+        "images/cc12e4357702eb8d30051c5799823b3d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p037.b01",
+          "zh": "按原页权重与分数，A 为 0.76，B 为 0.30+0.15+0.16=0.61，C 为 0.15+0.12+0.12=0.39，因此题设排序 A、B、C。改动权重会改变各评价项的影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/42bcc230868bf7ada43c54f9ba788135.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p038.b01",
+          "zh": "这一节讨论将模糊模型扩展到更多数据和使用场景。每个例子仍可以问同样三个问题，输入怎么转标签，规则怎么运算，输出怎么验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p039",
+      "physicalPage": 39,
+      "printedPage": "p.47",
+      "figurePaths": [
+        "images/d96d49e8b4bea6fff8b8157f137b03b2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p039.b01",
+          "zh": "发展方向包括让规则和隶属函数在新数据上保持可解释。调整曲线后，应重新检查各标签的边界和同一批输入的输出变化。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p040",
+      "physicalPage": 40,
+      "printedPage": "p.48",
+      "figurePaths": [
+        "images/5cb60aacb037399dad75034ac198b334.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p040.b01",
+          "zh": "个性化实例可以让不同基线通过不同的参数进入模型。答题要写出个体差异体现在输入、隶属曲线还是规则。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p041",
+      "physicalPage": 41,
+      "printedPage": "p.49",
+      "figurePaths": [
+        "images/e18690823ef02779af25ac73c69f9c20.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p041.b01",
+          "zh": "机器学习可以帮助拟合参数，模糊规则保留条件和后件。将两者结合时，说明哪部分来自数据、哪部分由规则预先定义。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p042",
+      "physicalPage": 42,
+      "printedPage": "p.50",
+      "figurePaths": [
+        "images/9bac0cab9b858e209e99f8f031d7d67d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p042.b01",
+          "zh": "应用目标决定输入精度和输出要求，包括是否需要实时报警或长期跟踪。评估时使用与目标相对应的指标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p043",
+      "physicalPage": 43,
+      "printedPage": "p.51",
+      "figurePaths": [
+        "images/6b459342b4fed642a1c0eb94fe525eca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p043.b01",
+          "zh": "案例阅读从传感器或记录的数据出发，沿输入处理、规则和输出逐步对应。验证要看这些步骤能否在独立数据上复现。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p044",
+      "physicalPage": 44,
+      "printedPage": "p.52",
+      "figurePaths": [
+        "images/5ba88d00d82f6a869c1001cd80e2d276.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p044.b01",
+          "zh": "个性化模型可结合多种因素。解释模型行为时，指出哪个输入触发了哪项规则，以及多个触发结果的合并方法。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p045",
+      "physicalPage": 45,
+      "printedPage": "p.53",
+      "figurePaths": [
+        "images/6f3e359f5cd5438008fbfe6b97481205.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p045.b01",
+          "zh": "治疗管理页强调将病人相关信息转为模糊输入。结果为按预先定义的规则比较方案，分数意义取决于模型目的和量表。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p046",
+      "physicalPage": 46,
+      "printedPage": "p.54",
+      "figurePaths": [
+        "images/494a332ad3f87912679756b6792724e1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p046.b01",
+          "zh": "输入 0.8、0.6、0.9 按题给高集合线性段代入，得到 0.3、0.1、0.4。每一项是单个症状符合“高”标签的程度，下一页才将它们组合。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p047",
+      "physicalPage": 47,
+      "printedPage": "p.55",
+      "figurePaths": [
+        "images/1053e9d59096f029b350072674ece4d6.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p047.b01",
+          "zh": "原页公式取三对症状各自的最小值，得 min(0.3,0.1)=0.1、min(0.1,0.4)=0.1、min(0.3,0.4)=0.3，三者取最大为 0.3。",
+          "en": null
+        },
+        {
+          "id": "BME6145.LN05.p047.b02",
+          "zh": "这对应“至少两项高”。如果照文字的“至少一项高”，则直接取 max(0.3,0.1,0.4)=0.4。规则条件不同会改变答案。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p048",
+      "physicalPage": 48,
+      "printedPage": "p.56",
+      "figurePaths": [
+        "images/b9a3b2334afa9cd5284e5cfa61123a8f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p048.b01",
+          "zh": "按题面表达式，输入风险分数 0.3 与修正量 0.7，先算 1−0.7=0.3，再算 0.3×0.3=0.09。输出是题设标度上的无量纲分数。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p049",
+      "physicalPage": 49,
+      "printedPage": "p.58",
+      "figurePaths": [
+        "images/f47d3fd866fe41d8a16b17f0af565341.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p049.b01",
+          "zh": "这一页列讲者姓名、资格信息和课程联系邮箱。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6145.LN05.p050",
+      "physicalPage": 50,
+      "printedPage": null,
+      "figurePaths": [
+        "images/26d711896e460cdcd2daf5cc2ea144c1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6145.LN05.p050.b01",
+          "zh": "结束页，本讲涉及的数值步骤是分段隶属函数、最小值或乘积、最大值和加权平均。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

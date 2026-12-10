@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L10",
+  "originalResourceId": "BME6101.L10.original",
+  "legacyPage": "BME6101_桌面离线学习/L10.html",
+  "topicIds": [
+    "BME6101.optimization"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L10.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/523bea1898f36ee29f5111dd4484f1e4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p001.b01",
+          "zh": "这讲前半看数字机加工怎样从设计图得到刀具运动，后半把尺寸、时间与费用写成可求最优的式子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ad69b1a2d53915f211ddc6a67fcc72b0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p002.b01",
+          "zh": "刀具每转一圈，外缘走圆周 πD。V 用 m/min、D 用 mm 时，N=1000V/(πD) rpm。例 V=60 m/min、D=20 mm，N≈955 rpm。两者若已经用相同的长度单位，换算系数为 1。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f0f95c472bbbb76edfca5afb026460d0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p003.b01",
+          "zh": "每齿进给 fₜ 乘齿数 n 和转速 N，得台面进给 fₘ。若 0.1 mm/齿、4 齿、500 rpm，fₘ=200 mm/min。路径含接近距离共 220 mm 时，耗时 1.1 min。完整切入时材料去除率约为切宽×切深×fₘ。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ebadda6d705fd68fc7f6fa317ef76733.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p004.b01",
+          "zh": "面铣计时要看接近行程和越过末端的距离。切宽 W 与刀径 D 的关系决定何时完全切入，精加工还需让刀具扫过整个表面。课件材料去除率的近似式不计部分切入和退出。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5e900ccda5fed3cabcc349c4bcf4c2c3.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p005.b01",
+          "zh": "功率 P=F_cV，力用 N、速度用 m/s。若 200 N、60 m/min=1 m/s，则 P=200 W。课件模型 F_c=σₛA_chip/(sinφ cosφ)，而 sinφ cosφ 最大为 1/2，因此模型的最小切削力为 2σₛA_chip。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/55f565213c7cbfb5ecfd5af380066989.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p006.b01",
+          "zh": "比能等于切削功率除以材料去除率。计算时统一时间单位。若功率 100 J/s，去除率 50 mm³/s，单位体积去除所需能量是 2 J/mm³。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/312be5b7489a507c947f69f1b818eff1.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p007.b01",
+          "zh": "代入理想几何粗糙度式时，进给 fₜ 与刀径 D 都用 mm，n 是齿数。进给的平方在分子，故进给增大通常加大理想起伏；实际还会受振动和刀刃状态影响。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3c6dde1a82922ae2b4ceb1ce0c1130b0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p008.b01",
+          "zh": "这页从铣削计算进入计算机数控（CNC）。机床执行的是轨迹与动作命令，从设计形状到指令之间还要生成匹配刀具的路径。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6664cd8c20b4608bd5e0576e5eea8708.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p009.b01",
+          "zh": "课件把数控应用于切削机床和三坐标测量仪。两者都沿坐标运动，前者用刀具去除材料，后者用探头测几何位置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/422070f1ef4a967f2a1865b304ee3065.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p010.b01",
+          "zh": "G 代码通常给运动或控制模式，M 代码通常控制辅助动作。遇到程序题，先识别命令类型，再读对应坐标、速度和进给。软件也可由设计形状自动生成刀路。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/00042b052ebed5068a8dda9a944d4973.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p011.b01",
+          "zh": "运动系统的电机把指令变为轴的移动。步进电机按脉冲迈步，伺服系统常用测量反馈修正位置。对图找控制器、执行器和反馈线。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3c720516773c5eca26a034b50ef48721.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p012.b01",
+          "zh": "原题的正方形边长 2 in，刀具直径 0.5 in，所以外缘刀具中心的跨度为 2+2×0.25=2.5 in。按图夹具坐标，中心依次经过 (6,6)、(6,8.5)、(8.5,8.5)、(8.5,6) 再闭合。G00 是快速定位，G01 是进给直线运动。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/222be14130b37b519e1132a5b6806392.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p013.b01",
+          "zh": "原图标出 (0,0) 和多组负坐标。负号表示在轴的负方向。同一坐标系中，向量位移是终点坐标减起点坐标；两轴同时变化就是斜向段。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4e4ba6f6c404f8b288f565fdc458e035.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p014.b01",
+          "zh": "凹形 L 区域分条切除，可以让路径绕开内凹部分外侧的禁区。条宽和横向步距要保证相邻路径覆盖材料，同时避开保留边界。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/36417a23d9ec82fdfab284dc304d84d2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p015.b01",
+          "zh": "计算机辅助制造（CAM）由零件几何出发生成刀路。原页模具流程可按设计、规划、生成程序、检查执行来读。程序参数和几何轨迹分别设置。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/526b718456a481523756a4c3c66cc1a0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p016.b01",
+          "zh": "原页是开工前的准备，先选能满足行程和精度的机床，再装夹毛坯和设基准，最后为粗、精加工选不同用途的刀具。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3cfe48f42ae0e8e1481624de5e470851.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p017.b01",
+          "zh": "原页粗加工按层切，每层先求轮廓与刀径偏移，再选行走图样、横向步距、下刀方式。预钻孔与斜坡进刀是在解决刀具如何进入材料的问题。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d821e0ef2881004577db16aabb781a4f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p018.b01",
+          "zh": "课件按待加工面积与毛坯面积之比举选择路径的经验规则，大范围可优先考虑往复式，小范围可考虑螺旋。内有多个岛或空腔时先分区，再分别计算安全偏移。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7e08a9fe9d9d14e7261d84f2900f16ca.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p019.b01",
+          "zh": "精加工处理粗加工留下的台阶和余量。对曲面算偏移时刀具中心轨迹要考虑刀具形状。原页列三轴球头铣与五轴两种可用思路。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bb8677d7937c140e5e5d8d4a536b2a80.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p020.b01",
+          "zh": "在真正加工前用仿真检查刀路是否碰撞和漏切，并对照进给速度和轨迹。控制器最终执行的是刀位点及相应命令，图形上的目标零件还要由加工验证。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/61471137722c28b2f60054f0e4f28428.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p021.b01",
+          "zh": "从加工操作进入过程优化。接下来先把「最好」写成数学量，再列必须满足的等式和范围，最后用机加工成本作例子。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bb5a78177e9c7b4adc94919a4b21fec0.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p022.b01",
+          "zh": "优化先写设计变量 x，再写目标函数 U(x)，最后写可行范围。选出的「最佳」在约束内比较。若要最大化收益 S，可以等价最小化 −S。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b728fa5c214d68e83dbff10267ce5a93.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p023.b01",
+          "zh": "等式约束是无论怎样选变量都必须满足的关系。固定容量 V 的长方体就是 l₁l₂l₃−V=0。把这个式子解出 l₃，还能用另外两个变量表达第三个，减少求解变量数量。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1f3b81a17f429a77ee578cf3a17857aa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p024.b01",
+          "zh": "把上限写为 x−x最大≤0，把下限写为 x最小−x≤0。代入一个你知道合格的值，检查两个式子是否都满足。课件强调首要技能是完整写出目标、变量与约束。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d8e1595de98f1f44ce9f5da3816a603b.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p025.b01",
+          "zh": "圆柱储罐有顶部、底部和侧壁。设计变量是直径 D 和高 h，固定容积 V。成本单位若为每平方米，材料费用就是单价乘表面积，先写几何再写优化目标。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b8d4069ecc5af75e7008651d259dc061.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p026.b01",
+          "zh": "圆盖面积各 π(D/2)²，两个共 πD²/2。侧面展开为周长 πD 乘高 h，因此总面积 A=πD²/2+πDh。固定容积给出 πD²h/4=V。直径和半径的区别在平方与体积里会带来 4 倍差异。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ebee876f15daa2213fe553f446afcaa5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p027.b01",
+          "zh": "把 C×面积放在目标里，把容积和允许尺寸放在约束里。若题给 V=8π m³，则 h=32/D²，目标可化成 U(D)=Cπ(D²/2+32/D)。还需判断这个 h 是否满足题给的上下限。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6ccb38a9241350d419251fecb1c7f1c4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p028.b01",
+          "zh": "Octave 的 sqp 使用初始向量、目标函数、等式约束、可选不等式约束与上下界。代码中的 x(1)、x(2) 分别代表直径与高度。求解完也要将结果代回约束核对。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fa0b6b589ea0f4c192dcd93deaabd034.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p029.b01",
+          "zh": "原代码 phi 是费用目标函数，C=10 表示每平方米的价格。先算括号内的平方米，再乘单价。课件中出现「volume of 1m²」时，单位 m² 对应的是面积。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/2501db8c207624d1b154d867bc8a8c9c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p030.b01",
+          "zh": "原代码 g(x) 返回容积误差。若 D=4 m、h=2 m，计算 π×4²×2/4=8π m³，r=0，恰是可行初始值。若 r 不为零，说明体积没达到设定。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4d8728436412e6906d602aef658f0238.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p031.b01",
+          "zh": "若忽略边界的限制且最优尺寸落在范围内，上一页化简的面积对 D 求导为 π(D−32/D²)，令等于 0 得 D³=32，D≈3.1748 m，h=32/D²≈3.1748 m。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L10.p031.b02",
+          "zh": "原页数值 D=3.1988、h=3.1274 与解析结果接近。用它们代回体积约为 8π m³；对固定体积闭圆柱，解析最优是 h=D。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/57dcc95d2cff2da5f7fe2c69f4652baa.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p032.b01",
+          "zh": "机时费用的单位检查最直接：时间以 min 计，费率以每 min 计，相乘得货币。粗加工追求较高去除率时也需检查刀具寿命和成品要求，否则省机时可能增加别项成本。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6f4c04fd1741e63556d50f90745f6d19.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p033.b01",
+          "zh": "单位零件成本由机加工、刀具与材料三部分组成。费率例：机器 2 元/min、机器间接费率 25%，人工 1 元/min、人工间接费率 50%，则费率=2×1.25+1×1.50=4 元/min。若零件耗时 3 分钟，机加工费为 12 元。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/360cedaa98216f2e0a450ab2ae3a01f2.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p034.b01",
+          "zh": "单件耗时包括实际切削与停机操作时间。刀具费用按占用寿命的比例摊销：例如刀具 100 元、寿命 50 分钟、单件切削 2 分钟，则每件刀具摊 100×2/50=4 元。加机加工费时则使用全部单件耗时。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/277b6f2c8966e58ee246a5719c0f3733.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p035.b01",
+          "zh": "目标函数把「每分钟综合费率×每件总耗时」「刀具寿命分摊」「材料费」加在一起。代入时先把各时间统一到同一单位，再核对切削时间只在刀具寿命分摊中出现，停机时间仍计入机时费。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L10.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/59c6b7f06a8dc2f3d6c018bd5e074dbd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L10.p036.b01",
+          "zh": "这一页指向教材例题。回到上一页可先列一个数据表：机时、闲时、工具寿命、材料费用。再把题给速度或刀具条件造成的变化代入相应行，而不是将所有成本都当成加工时间的一次函数。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "BME6111.foundations",
+    "title": "数学、电路与仪器基础",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6111.N00",
+      "BME6111.N01"
+    ],
+    "resources": []
+  },
+  {
+    "id": "BME6111.biopotential",
+    "title": "生物电位与电极",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6111.N02",
+      "BME6111.N03",
+      "BME6111.N04"
+    ],
+    "resources": []
+  },
+  {
+    "id": "BME6111.measurements",
+    "title": "生理量测量",
+    "status": "proposed-needs-review",
+    "lectureIds": [
+      "BME6111.N05",
+      "BME6111.N06",
+      "BME6111.N07",
+      "BME6111.N08"
+    ],
+    "resources": []
+  }
+]

@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "courseId": "BME6101",
+  "lectureId": "BME6101.L11",
+  "originalResourceId": "BME6101.L11.original",
+  "legacyPage": "BME6101_桌面离线学习/L11.html",
+  "topicIds": [
+    "BME6101.scaffold"
+  ],
+  "sourceCommit": "78343bbe27a1be6b2536fbc6c49abf9cfa66bf9d",
+  "slides": [
+    {
+      "id": "BME6101.L11.p001",
+      "physicalPage": 1,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8b1c6b28f39f722b58e85542a1a4f948.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p001.b01",
+          "zh": "本讲从实物反推数字模型，再讲快速成型和组织工程支架。支架段要同时理解外形、孔空间与承载性能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p002",
+      "physicalPage": 2,
+      "printedPage": null,
+      "figurePaths": [
+        "images/547839529dc5a372a00a05a9dbae2b69.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p002.b01",
+          "zh": "优化回顾先写目标函数和约束，再说明哪些量可调。后续制造应用同样要在形状、成本、精度等限制下取舍。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p003",
+      "physicalPage": 3,
+      "printedPage": null,
+      "figurePaths": [
+        "images/00218b8c51a1fd4184c4fe8f3976fb2a.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p003.b01",
+          "zh": "最小化 U 与最大化 −U 的最优点相同，因为符号翻转倒转了大小顺序。约束限定哪些变量组合可行，候选最优值还要和约束边界一起比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p004",
+      "physicalPage": 4,
+      "printedPage": null,
+      "figurePaths": [
+        "images/1098cab13ed880dd7c244c71e0fd306d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p004.b01",
+          "zh": "机加工成本的一项是单位工时费乘加工时间，还有材料和固定成本。时间必须和费率使用同一单位，例如 30 分钟配每小时费率时用 0.5 小时。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p005",
+      "physicalPage": 5,
+      "printedPage": null,
+      "figurePaths": [
+        "images/7c5d9428b0d9206d49f44a942ab7eda4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p005.b01",
+          "zh": "逆向工程的方向是由已经存在的物体或测量数据得到描述、几何模型和制造信息。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p006",
+      "physicalPage": 6,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3316ddd5cbafe6977ddf2bb9bcd297fc.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p006.b01",
+          "zh": "正向工程从需求与逻辑设计走向物理实现。产品可以从二维图纸或计算机模型转入加工，再检查实物满足要求的程度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p007",
+      "physicalPage": 7,
+      "printedPage": null,
+      "figurePaths": [
+        "images/a928d7e7c48dba575fdcc89e6fd663a4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p007.b01",
+          "zh": "逆向工程从实体采尺寸或图像，再重建为模型。得到点或像素后，还需要做对齐、分割或转换，才能生成可加工的形状。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p008",
+      "physicalPage": 8,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c4f5753045616611f986a7c8b75da5e5.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p008.b01",
+          "zh": "快速成型强调快速得到可检查的物理件。层叠式方法把数字模型切片，每层对应一个局部平面形状，再沿厚度累积成立体。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p009",
+      "physicalPage": 9,
+      "printedPage": null,
+      "figurePaths": [
+        "images/17297f923411a3694076766a05af3afd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p009.b01",
+          "zh": "减材式快速制作用预备好的机床切除材料，增材式逐步添加材料。两者的自由度不同，应根据外部可达和内部空腔来比较。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p010",
+      "physicalPage": 10,
+      "printedPage": null,
+      "figurePaths": [
+        "images/8cd4048389a5f58411d1dcb6b7a86619.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p010.b01",
+          "zh": "快速成型可按初始材料状态、能量来源或逐层定形方式分类。看分类图先固定这一列使用的分类标准。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p011",
+      "physicalPage": 11,
+      "printedPage": null,
+      "figurePaths": [
+        "images/de26275dd729fb3f2d13b3cee91bd92f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p011.b01",
+          "zh": "立体光刻让光敏树脂在选定区域固化。逐层形成需要的轮廓后再沿厚度累积，并根据几何决定支撑。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p012",
+      "physicalPage": 12,
+      "printedPage": null,
+      "figurePaths": [
+        "images/ba07df42cc28b499d42f3768fca8fe8d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p012.b01",
+          "zh": "立体光刻图中激光逐层选择平面中哪些区域固化，平台改变各层相对位置。图的竖向步进对应分层厚度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p013",
+      "physicalPage": 13,
+      "printedPage": null,
+      "figurePaths": [
+        "images/20c23af0caffb8506302d27accd92e21.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p013.b01",
+          "zh": "设备中加入的是液态原料，成品是按所需区域固化的部分。后续检查常涉及未固化树脂、支撑和所需的最终固化状态。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p014",
+      "physicalPage": 14,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f60d4611a7d7376017bc42e6970ee799.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p014.b01",
+          "zh": "整层曝光固化同样使用光敏聚合物，但一层内按掩模限定区域。和扫描光斑方法比较时，先分清一层是同时曝光还是逐位置扫描。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p015",
+      "physicalPage": 15,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4c30e34a812b07c35ebc03362968cb70.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p015.b01",
+          "zh": "熔融沉积成型的喷嘴铺出连续料道，平台和喷嘴的相对移动确定路径。每层料道结合并冷却，层厚和层间结合影响零件性能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p016",
+      "physicalPage": 16,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d808588aa582a3f00d5a166bbfeed4f4.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p016.b01",
+          "zh": "小批量塑料件采用快速成型时可减少专用模具的固定费用。若比较经济性，应纳入单件加工时间、材料和后处理。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p017",
+      "physicalPage": 17,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b0629f60862ca5af55712b20cf7ed790.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p017.b01",
+          "zh": "快速原型能提前查看实物外形、装配或手持感，也能反复迭代。物理模型能支持哪类验证取决于其材料和尺寸是否代表最终件。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p018",
+      "physicalPage": 18,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b4f019e6dcf18f9db9f4af7205165c97.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p018.b01",
+          "zh": "斜表面逐层堆叠会出现台阶。较薄层通常能减小台阶，但总层数会增加。冷却收缩或翘曲还可能造成额外尺寸偏差。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p019",
+      "physicalPage": 19,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b5aa31c99b36dd297086c1e379024b6f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p019.b01",
+          "zh": "脑血管模型从计算机断层血管图像中分割目标血管，建立三维模型，再用立体光刻制造。打印前后的比较需保留原成像的空间尺度。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p020",
+      "physicalPage": 20,
+      "printedPage": null,
+      "figurePaths": [
+        "images/09ae00e00f38d746b166175dfcbc6a27.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p020.b01",
+          "zh": "眼眶重建案例用数字形状确定支架几何。设计问题是恢复解剖支撑，以及让形状和周围组织匹配。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p021",
+      "physicalPage": 21,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c140f633e3f08896f776a7451c2550c7.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p021.b01",
+          "zh": "课件以可降解聚己内酯支架为例。材料逐渐降解时会改变承载能力，因此需要将其随时间的支撑和组织修复节奏联系起来。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p022",
+      "physicalPage": 22,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6057ad6e3bf59f97e3ab40a064a8913f.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p022.b01",
+          "zh": "组织工程介绍页，把细胞、生物信号和支撑结构作为功能重建的三个要素。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p023",
+      "physicalPage": 23,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d406b8f463eb51ea2abfbb0967d2653d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p023.b01",
+          "zh": "组织工程把工程与生命科学结合，关注结构如何支持组织功能。只看成品形状还不够，还要说明细胞和周围环境的相互作用。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p024",
+      "physicalPage": 24,
+      "printedPage": null,
+      "figurePaths": [
+        "images/17b3cc038e35d4d6e958391eb6bf5c3e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p024.b01",
+          "zh": "流程从确认细胞与组织目标开始，结合材料支架和环境条件，最后衡量组织是否达到想要的功能。课件图体现设计与评价顺序。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p025",
+      "physicalPage": 25,
+      "printedPage": null,
+      "figurePaths": [
+        "images/97fd740126bd6d3e36e65f9331e21427.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p025.b01",
+          "zh": "支架提供空间结构，细胞执行生物功能，生物分子给出环境信号。比较支架案例时先指出三项各承担什么工作。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p026",
+      "physicalPage": 26,
+      "printedPage": null,
+      "figurePaths": [
+        "images/89f932d600b45ac0bf2ecd73fa633bc8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p026.b01",
+          "zh": "细胞外基质提供物理支撑及细胞可识别的环境。二维表面主要改变接触界面，三维支架还影响细胞与营养在内部空间的分布。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p027",
+      "physicalPage": 27,
+      "printedPage": null,
+      "figurePaths": [
+        "images/90d5b0d126494f5ee806aa286a9712f9.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p027.b01",
+          "zh": "生长因子作为信号分子影响细胞行为。课件体外结果是在特定实验条件下得到，读图应明确所测的是哪种细胞响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p028",
+      "physicalPage": 28,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3db30ce259909af7506db6d5cdd480d8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p028.b01",
+          "zh": "注射型材料用于随所在环境成形。课件把较小的进入创伤、适应局部几何和潜在释放能力列为特点，需要按每个功能分别评价。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p029",
+      "physicalPage": 29,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5078684552f06278654a485f79dc7d49.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p029.b01",
+          "zh": "支架让细胞能够附着、迁移、增长并分化。孔隙为进入内部提供空间，表面性质和结构力学也会影响细胞的响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p030",
+      "physicalPage": 30,
+      "printedPage": null,
+      "figurePaths": [
+        "images/05c821899f5d51538599d6dafb96ba11.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p030.b01",
+          "zh": "这一页的支架示意需结合前后的材料与功能说明，先辨认支撑骨架和供细胞或液体通过的空间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p031",
+      "physicalPage": 31,
+      "printedPage": null,
+      "figurePaths": [
+        "images/dff0aef3183966d6347845e355bea20c.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p031.b01",
+          "zh": "临时支撑要维持外形，细胞微环境要给附着与物质运输留空间。高表面积体积比能提供更多潜在接触界面，同时还需保留足够的支撑结构。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p032",
+      "physicalPage": 32,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d640e325d50c20636e2f062e044e49eb.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p032.b01",
+          "zh": "成孔方法的区别是孔位置能否由几何设计决定。三维打印可通过路径设置间距，冻干成孔、纤维结合等工艺则由材料结构和制程决定孔形。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p033",
+      "physicalPage": 33,
+      "printedPage": null,
+      "figurePaths": [
+        "images/214a24bb3643d8690ad5e858e85f4827.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p033.b01",
+          "zh": "课件按所给范围区分不同孔尺度。解读图时先统一单位，1 mm=1,000 µm，1 µm=1,000 nm。孔径一项要连同组织类型与互连性理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p034",
+      "physicalPage": 34,
+      "printedPage": null,
+      "figurePaths": [
+        "images/011c1e9ea82f581239f63899f4a0dd62.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p034.b01",
+          "zh": "纤维间距统一的支架和各向异性支架提供不同空间方向。1 mm 等于 1,000 µm。比较细胞附着图时要分别看细胞在纤维上的位置及其覆盖范围。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p035",
+      "physicalPage": 35,
+      "printedPage": null,
+      "figurePaths": [
+        "images/088c96d3d7a46ef800680db2256f31f8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p035.b01",
+          "zh": "孔隙率是总体有多少空隙，孔互连性说这些空隙是否相通。互连孔能提供通道，被封闭的孔即使计入孔隙率，也无法提供贯通路径。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p036",
+      "physicalPage": 36,
+      "printedPage": null,
+      "figurePaths": [
+        "images/3abb71f2e15d5160f337631c3be2db02.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p036.b01",
+          "zh": "图中 90% 虚线是比较不同架构的共同阈值。先找各曲线与虚线交点，再读横轴的互连孔径。这个孔径描述连通通道，不必等于单个孔的最大直径。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p037",
+      "physicalPage": 37,
+      "printedPage": null,
+      "figurePaths": [
+        "images/fe25ec48674e88d0f8db0a3548247f94.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p037.b01",
+          "zh": "课件用 E/E₀=(1−P)ⁿ 和 S/S₀=(1−P)ⁿ 表示压缩模量和强度变化，P 输入为小数。若 P=60%，固体分数 0.4，n=2 时相对值 0.16，n=3 时为 0.064。",
+          "en": null
+        },
+        {
+          "id": "BME6101.L11.p037.b02",
+          "zh": "重复比较不同架构时要保持相同实体材料和孔隙率。这里的 n=2、3 是课件示意指数，裸数的单位来自 E₀ 或 S₀。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p038",
+      "physicalPage": 38,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d117cf84f9b7d8c64bb8279c30ad2052.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p038.b01",
+          "zh": "本页表格把制造技术同支架用途连接起来。每行应看可实现的结构及相应应用，下讲再分解若干工艺。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p039",
+      "physicalPage": 39,
+      "printedPage": null,
+      "figurePaths": [
+        "images/d317da2649e5f8c48333a5bae473efda.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p039.b01",
+          "zh": "继续用表格比较制程的控制对象，包括孔径、排列、材料和形状。选择要以目标组织需要的结构为出发点。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p040",
+      "physicalPage": 40,
+      "printedPage": null,
+      "figurePaths": [
+        "images/bd85da24398bd36c6f6b0fa452a836ff.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p040.b01",
+          "zh": "进入皮肤工程案例。皮肤替代物同时涉及尽快覆盖创面、组织再生以及后续屏障功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p041",
+      "physicalPage": 41,
+      "printedPage": null,
+      "figurePaths": [
+        "images/5300802e5e81be267217df2c42a76210.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p041.b01",
+          "zh": "双层产品一层帮助覆盖并控制外界暴露，一层承担真皮替代或再生模板的作用。看图要分清两层所在的位置以及作用时间。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p042",
+      "physicalPage": 42,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f568e7bfd2b4b53eeafa2a3370a592ed.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p042.b01",
+          "zh": "自体分层皮片来自同一患者。分层表示表皮及部分真皮，理解该页时要分开供皮区域和需要覆盖的受区。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p043",
+      "physicalPage": 43,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f120f0c87c23b5e4638b57610c38185e.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p043.b01",
+          "zh": "组织再生基质需要贴住局部表面，并在一定时段维持必要机械和屏障功能。课件的条目可按早期覆盖和再生环境两方面理解。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p044",
+      "physicalPage": 44,
+      "printedPage": null,
+      "figurePaths": [
+        "images/9563f728823c5af562d1d9c8e430e9bd.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p044.b01",
+          "zh": "Integra 例是双层人工皮肤材料。图中缺损和覆盖层有明确位置关系，读图关注隔离外环境的部分及提供再生空间的部分。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p045",
+      "physicalPage": 45,
+      "printedPage": null,
+      "figurePaths": [
+        "images/4dcaf73f05cf5ce27e8c5aded25dd7e8.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p045.b01",
+          "zh": "软骨与骨应用虽然都用支架，负载形式和细胞所需的环境不一样。后面分别看成骨、承压和关节表面。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p046",
+      "physicalPage": 46,
+      "printedPage": null,
+      "figurePaths": [
+        "images/c1259b85a89d4097606ea503cfe0534d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p046.b01",
+          "zh": "成骨细胞受周围基质的化学组成、表面和纳米结构影响。纳米结构的例子需要用成骨相关指标来检查是否发生预期响应。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p047",
+      "physicalPage": 47,
+      "printedPage": null,
+      "figurePaths": [
+        "images/6d37a7dde260e405902fc111d9aa9f77.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p047.b01",
+          "zh": "膝关节由软骨、骨和其他结构共同传载。软骨为接触表面提供承压和低摩擦配合，局部损伤会改变负荷分布。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p048",
+      "physicalPage": 48,
+      "printedPage": null,
+      "figurePaths": [
+        "images/f7fc7e90b605d4d1082aef4b575a9b5d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p048.b01",
+          "zh": "瑞典方法的课件案例讨论局部关节软骨缺损的修复途径。读图要确定损伤所在位置与最终希望恢复的表面功能。",
+          "en": null
+        }
+      ]
+    },
+    {
+      "id": "BME6101.L11.p049",
+      "physicalPage": 49,
+      "printedPage": null,
+      "figurePaths": [
+        "images/b5a8654dd0eb3d7e247bb360ea75da1d.webp"
+      ],
+      "status": {
+        "editorial": "draft",
+        "mapping": "source-mapped"
+      },
+      "paragraphs": [
+        {
+          "id": "BME6101.L11.p049.b01",
+          "zh": "关节镜器械图可辨认观察、进入路径和操作头。观察范围与工具可达性共同影响能否到达目标位置。",
+          "en": null
+        }
+      ]
+    }
+  ]
+}
