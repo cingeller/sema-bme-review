@@ -3,7 +3,6 @@ import argparse
 from html import escape
 import json
 from pathlib import Path
-import re
 import shutil
 from string import Template
 
@@ -28,11 +27,24 @@ def validate(entry):
             assert any(isinstance(p.get(lang), str) and p[lang].strip() for lang in ("zh", "en")), p
     return lesson
 
-def render(lesson, dest):
+def select_pages(slides, spec):
+    if not spec:
+        return slides
+    requested = set()
+    for part in spec.split(","):
+        start, sep, end = part.strip().partition("-")
+        first = int(start)
+        last = int(end) if sep else first
+        if not 1 <= first <= last <= len(slides):
+            raise ValueError(f"Invalid page interval {part!r}; valid pages are 1–{len(slides)}")
+        requested.update(range(first, last + 1))
+    return [slide for slide in slides if slide["physicalPage"] in requested]
+
+def render(lesson, dest, page_spec=None):
     resource = ROOT / "preview-template"
     template = Template((resource / "lesson.html").read_text(encoding="utf-8"))
     sections = []
-    for slide in lesson["slides"]:
+    for slide in select_pages(lesson["slides"], page_spec):
         figure = []
         for image in slide["figurePaths"]:
             original = ROOT / image
@@ -57,8 +69,11 @@ def render(lesson, dest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lecture", help="For example BME6145.LN02")
+    parser.add_argument("--pages", help="Physical pages, for example 36-37,41")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.pages and not (args.lecture and args.output):
+        parser.error("--pages requires --lecture and --output")
     entries = [x for x in read("content/index.json")["lectures"] if not args.lecture or x["id"] == args.lecture]
     if not entries:
         parser.error("Unknown lecture")
@@ -73,7 +88,10 @@ def main():
         seen.add(entry["id"])
         lesson = validate(entry)
         if args.output:
-            render(lesson, args.output)
+            try:
+                render(lesson, args.output, args.pages)
+            except ValueError as error:
+                parser.error(str(error))
     print("Validated", len(entries), "lectures and", sum(e["slides"] for e in entries), "slide records")
 
 if __name__ == "__main__":
