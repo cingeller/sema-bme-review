@@ -235,19 +235,19 @@
       "page": 41,
       "pairs": [
         [
-          "Output bias update: b_o,new=0.50−0.1×0.3408≈0.4659. The bias has input coefficient one, so its gradient is δ_o.",
-          "输出偏置更新为0.4659；偏置不乘隐藏激活，因为净输入中偏置的系数就是1。"
+          "Given from p40: η=0.1; inputs x₁=0.05 and x₂=0.10; δₒ≈0.3408, δ₁≈0.1187, and δ₂≈0.1042. Each δ is the loss gradient with respect to that node’s pre-activation under the textbook convention. For the output bias, the input coefficient is 1. Therefore bₒ,new=0.50−0.1×0.3408≈0.4659.",
+          "先抄已知量（承接 p40）：学习率 η=0.1；原输入 x₁=0.05、x₂=0.10；按教材约定算得输出层 δₒ≈0.3408，两个隐藏单元 δ₁≈0.1187、δ₂≈0.1042。这里 δ 表示损失对该单元「激活前加权和」的变化率。输出偏置的系数是 1，所以直接算 0.50−0.1×0.3408≈0.4659。"
         ],
         [
           "Input-to-hidden weights: w₁₁,new=0.15−0.1×0.1187×0.05≈0.1494; w₁₂,new=0.25−0.1×0.1187×0.10≈0.2488; w₂₁,new=0.20−0.1×0.1042×0.05≈0.1995; w₂₂,new=0.30−0.1×0.1042×0.10≈0.2990.",
-          "四个权重分别使用对应隐藏单元误差和原输入：第一行均用δ₁，第二行均用δ₂；第一列乘x₁=0.05，第二列乘x₂=0.10。得到0.1494、0.2488（教材四舍五入约0.249）、0.1995、0.2990。"
+          "先完整算一个权重。w₁₁ 把输入 x₁ 连到隐藏单元 1，所以用 δ₁×x₁ 求梯度：0.1187×0.05=0.005935。再乘学习率得到改变量 0.0005935。从旧权重 0.15 减去它，得 0.1494065≈0.1494。其余三个照做：先看线连到哪个隐藏单元来选 δ，再看线从哪个输入来选 x。w₁₂≈0.2488（教材约 0.249），w₂₁≈0.1995，w₂₂≈0.2990。"
         ],
         [
           "Hidden bias updates: b₁,new=0.35−0.1×0.1187=0.33813; b₂,new=0.60−0.1×0.1042=0.58958.",
           "隐藏偏置各减学习率乘所属误差，不乘任何输入：b₁=0.33813，b₂=0.58958。"
         ]
       ],
-      "note": "对应往届教材 p28 的「得到新权重」手写批注、课堂照片257。最终把更新后的权重和偏置代回网络，进入下一轮前向传播；不要把 δ 当作新权重，也不要把 b₁ 和 b₂ 加到错误行。教材本页末尾为参考文献。"
+      "note": "对应往届教材 p28 的「得到新权重」手写批注、课堂照片257。最终把更新后的权重和偏置代回网络，进入下一轮前向传播；不要把 δ 当作新权重，也不要把 b₁ 和 b₂ 加到错误行。教材本页末尾为参考文献。 自测：w₂₁ 应用 δ₁ 还是 δ₂？答案：δ₂，因为它连向隐藏单元 2。从输入 x₁ 出发，所以再乘 x₁=0.05。"
     },
     "BME6145.book.current.p010": {
       "page": 10,
@@ -480,13 +480,13 @@
     "BME6145.book.current.p042": {
       "page": 42,
       "section": {
-        "revision": "chapter3-4-v2",
+        "revision": "chapter3-4-v3",
         "heading": "CNN 的四个基本模块 · 中英精讲",
         "englishLabel": "English exam notes:",
-        "english": " Convolution extracts local features, activation introduces nonlinearity, pooling reduces spatial resolution, and a fully connected layer can perform classification.",
+        "english": "Read the figure from left to right. Convolution produces a map of local responses. ReLU replaces negative entries with zero. Max pooling keeps the largest response in each window. Flatten rearranges the values into a vector for classification.\n\nWorked example: slide a 2×2 filter over a 3×3 input, one position at a time with no padding. At the upper left, 1×1+2×0+0×0+3×(−1)=−2. There are two valid positions in each direction, so the output is 2×2. ReLU turns −2 into 0.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "卷积层不是直接判断疾病，而是用共享权重的核提取局部特征。设输入高宽H、W，核尺寸Kh、Kw，步长S，填充P，则输出高= floor((H+2P−Kh)/S)+1，宽同理。多输入通道时，每个滤波器跨全部输入通道求和；滤波器数决定输出通道数。ReLU保留正响应；Max pooling在窗口中取最大值，不是求平均，也不保证消除过拟合。Flatten仅改变排列形状，真正分类由后续权重层完成。考试流程：image→convolution→ReLU→pooling→flatten→classification。",
-        "source": "来源：本届教材物理页 42，LN03；按原文索引核对，原图仍需视觉复核。补充例题及假设已注明。"
+        "chinese": "先看原图中间的模型图：左边输入图片，中间用卷积和池化提取特征，右边才根据这些特征分类。先跟着算卷积的第一个格子。\n\n① 卷积：用同一个小模板扫描图片。补充手算中，3×3 输入的三行分别是 [1, 2, 0]、[0, 3, 1]、[2, 1, 4]。2×2 卷积核的两行是 [1, 0]、[0, −1]。把核盖在左上角，四格对应相乘再相加：1×1＋2×0＋0×0＋3×(−1)=−2。−2 就是输出左上格。右移一格算得 1；下方两格算得 −1、−1。这里每移动一格就是步长 S=1，四周没有补零，所以填充 P=0。\n\n② 数输出格数：2×2 的核在 3×3 输入里横向能放两处、纵向也能放两处，所以输出是 2×2。一般写成输出高度 ⌊(H+2P−Kₕ)/S⌋+1。H 是输入高度，Kₕ 是核的高度，⌊ ⌋ 表示向下取整。宽度把 H、Kₕ 换成 W、K𝓌。输入有多个通道时，每个滤波器汇总全部输入通道的贡献；几个滤波器就得到几个输出通道。\n\n③ 激活和池化：ReLU 把负数变成 0，所以输出两行变为 [0, 1]、[0, 0]。若接一个覆盖整张响应图的 2×2 最大池化，就留下最大值 1。池化减少空间尺寸，最大池化取最大值。\n\n④ 分类：Flatten 只把特征排成一列，全连接层再用权重做分类或回归。\n\n自测：同样用 2×2 核、步长 1、不补零，输入换成 4×4，输出多大？每个方向的起点有 3 处，答案是 3×3。",
+        "source": "来源：本届教材物理页 42、LN03。已对照原页中的网络流程图，矩阵算例为补充。"
       }
     },
     "BME6145.book.current.p043": {
