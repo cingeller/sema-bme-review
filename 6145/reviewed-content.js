@@ -31,10 +31,31 @@
     return el;
   }
 
+  function renderSection(record) {
+    const section = document.createElement("section");
+    section.dataset.review = record.revision;
+    const english = element("p", "", "en");
+    const chinese = document.createElement("p");
+    const source = document.createElement("p");
+    english.append(element("strong", record.englishLabel), record.english);
+    chinese.append(element("strong", record.chineseLabel), record.chinese);
+    source.append(element("small", record.source));
+    section.append(element("h3", record.heading), english, chinese, source);
+    return section;
+  }
+
   async function applyPage(article, page) {
     const { pages } = await load("textbook-current");
     const record = pages["BME6145.book.current.p" + String(page).padStart(3, "0")];
     if (!record || record.page !== page) return;
+    if (record.section) {
+      const legacy = article.querySelector("section[data-review]");
+      if (legacy) {
+        legacy.replaceWith(renderSection(record.section));
+        article.dataset.reviewedSource = "v1";
+      }
+      return;
+    }
     const existing = article.querySelector(".reviewed-textbook");
     if (!existing && !article.querySelector("img")) return;
     const section = document.createElement("section");

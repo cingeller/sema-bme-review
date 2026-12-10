@@ -18,7 +18,7 @@ UTF-8 JSON，顶层使用 `schemaVersion: 1` 和 `course: "BME6145"`。保持现
 
 | 文件 | 键与字段 |
 | --- | --- |
-| `textbook-current.json` | `edition` 和 `pages`。键为 `BME6145.book.current.p029` 这样的三位物理页码。值含 `page`、`pairs`（有序的 `[英文, 中文]`）和 `note`（完整解释、计算或关联说明）。当前接入 29–41 页。其他页继续使用既有详解。新增数据页时，已有旧版详解区仍保留。 |
+| `textbook-current.json` | `edition` 和 `pages`。全部 139 页正文（物理页 10–148）使用 `BME6145.book.current.p029` 形式作为键。第 29–41 页的记录采用 `page`、`pairs`（有序的 `[英文, 中文]`）和 `note`。其他正文页采用 `page` 与 `section`，栏目为 `revision`、`heading`、`englishLabel`、`english`、`chineseLabel`、`chinese`、`source`。编辑保留字段结构和编号。原页、其他补充解释、引用锚点和静态回退继续可用。 |
 | `topics.json` | `sets` 按原有章节锚点 `c1`–`c8` 映射教材物理页段、讲义与页段、照片号和作业锚点；`verified` 以现有照片号为键；`tutorialLessons` 以章节锚点为键，条目为 `[标题, 对应教材页, 英文, 中文]`。 |
 
 知识点引用示例为 `BME6145.book.current.p029`、`BME6145.LN02.p007`、`BME6145.photo.246`、`BME6145.T02.p001`。印刷页码和投影片编号可放进说明，资源主键使用 PDF 或 PPTX 物理页。现有教材、照片和讲义图片由原网页中同源相对 URL 解析。附加素材先核对授权，原始图的私有索引只在资料仓库使用。
