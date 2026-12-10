@@ -389,6 +389,32 @@
         "For stride S and padding P, the output size is floor((N+2P−K)/S)+1. The final classification layer produces logits.",
         "例：28×28输入、3×3卷积核、S=1、P=0，输出26×26；2×2池化、S=2得到13×13。若卷积使用P=1，则先保持28×28，再池化至14×14。课堂照片262及教材p43–44用于练习窗口逐元素乘加；Tutorial则训练可学习卷积核。CNN局部连接和权重共享通常更适合图像；MLP展平后不显式利用空间邻接关系，但不能据此断言任何CNN在所有数据集上都优于MLP。实际准确率需要运行实验确认。"
       ]
+    ],
+    "c4": [
+      [
+        "Tutorial 2 p1–3 · 模糊逻辑与 Notebook",
+        "教材 p52–77",
+        "A membership degree measures how well an input matches a fuzzy label. Multiple labels may apply to one input. Open Tutorial2.ipynb in Colab. The slide asks for T4; the hand calculations below do not depend on a GPU.",
+        "隶属度 μ(x) 介于 0 与 1，表示输入符合某个模糊标签的程度。同一加速度读数可以同时部分符合多个活动类别。课件要求在 Colab 打开 Tutorial2.ipynb 并选择 T4，以下手算与 GPU 无关。"
+      ],
+      [
+        "Tutorial 2 p4–11 · 8°C 的风扇控制",
+        "教材 p52–77",
+        "At 8°C the input memberships are ((20−8)/20, 0, 0) = (0.6, 0, 0). Only the low-speed rule fires. Its output set falls from (0,1) to (25,0). Clipping at 0.6 gives a rectangle over 0–10 and a triangle over 10–25. Max aggregation leaves this shape. Its centroid is (6×5 + 4.5×15)/(6+4.5) ≈ 9.29%.",
+        "输入 8°C。低温隶属度是 (20−8)/20=0.60，中温与高温均为 0。唯一激活的规则把低风速输出裁剪到 0.60。低速曲线为 1−y/25，在 y=10 处与裁剪线相交。最大值聚合后的矩形面积为 6、重心为 5，三角形面积为 4.5、重心为 15。整体重心 (6×5+4.5×15)/(6+4.5)≈9.29%。0.60 是纵轴上的规则强度，9.29% 才是横轴上的风速。"
+      ],
+      [
+        "Tutorial 2 p12–15 · 双输入小费与缺失规则",
+        "教材 p52–77",
+        "For food=5 and service=8, the worked slide gives average food=1, good food=0, good service=0.6, and average service=0. Poor-service OR poor-food uses max, average service stands alone, and good-service AND good-food uses min. All strengths are zero under these assumptions. Add good service AND average food → medium tip. The new strength is min(0.6,1)=0.6. Clip the medium triangle [0,13,25] at x=7.8 and 17.8. Areas are 2.34, 6 and 2.16, with centers 5.2, 12.8 and 20.2. The centroid is about 12.63%.",
+        "按课件算例，食物 5 分的「一般」隶属度为 1、「好」为 0，服务 8 分的「好」为 0.6、「一般」为 0。三条原规则分别为「服务差 OR 食物差→低」「服务一般→中」「服务好 AND 食物好→高」。OR 取 max，AND 取 min，原规则全部为 0，聚合面积为零，无法求重心。新增「服务好 AND 食物一般→中」，强度为 0.6。中档三角形 [0,13,25] 在 7.8 和 17.8 处被裁剪，三块面积为 2.34、6、2.16，重心为 5.2、12.8、20.2，加权后约 12.63%。复现时应先核对 Notebook 在服务 8 分处的「一般」隶属度。"
+      ],
+      [
+        "Tutorial 2 p16–17 · 极端输入与去模糊化",
+        "教材 p52–77",
+        "At (0,0), the low-tip rule fires with max(1,1)=1. The slide calculation uses a triangle with vertices (0,0), (0,1), (13,0), giving 13/3≈4.33%. At (10,10), if both good memberships are 1 and the other memberships vanish, only the high-tip rule fires. Its centroid depends on the high set and is below the right endpoint if the set has nonzero area to its left. Centroid balances first moments. Bisector halves the area. SOM, MOM and LOM select the smallest, mean and largest output at the maximum membership.",
+        "输入 (0,0) 时，OR 规则以 max(1,1)=1 激活低小费。按课件标注的底长 13 计算，三角形面积为 6.5，重心为 13/3≈4.33%。输入 (10,10) 时，若两个「好」均为 1 且其他隶属度均为 0，则只触发高小费规则；具体值取决于高档曲线。课件流程图标注 0–100%，小费算例横轴标注 0–25%，上述数值按算例的百分比刻度。对同一聚合图，centroid 求面积重心，bisector 把面积左右平分，SOM、MOM、LOM 分别取最高隶属度对应横坐标的最小值、平均值、最大值。"
+      ]
     ]
   }
 }
