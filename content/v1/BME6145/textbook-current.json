@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "course": "BME6145",
+  "edition": "2026 V1.1",
+  "pages": {
+    "BME6145.book.current.p029": {
+      "page": 29,
+      "pairs": [
+        [
+          "Artificial neural networks (ANNs) consist of connected artificial neurons arranged in layers. They process input signals and pass outputs to subsequent nodes; important biomedical tasks include pattern recognition, signal processing and decision support.",
+          "人工神经网络（ANN）由分层排列、相互连接的人工神经元组成。每个节点接收输入信号，进行计算，再把输出传给后面的节点。生物医学中的典型任务包括模式识别、生理信号处理和临床决策辅助。"
+        ],
+        [
+          "McCulloch and Pitts introduced a mathematical threshold neuron in 1943. Rosenblatt’s perceptron in 1958 applied a neuron-like model to binary classification.",
+          "1943 年 McCulloch 和 Pitts 提出了阈值神经元数学模型，说明简单的阈值逻辑单元也能完成计算；1958 年 Rosenblatt 的感知机将这种思想用于二分类，是早期模式识别的重要模型。"
+        ],
+        [
+          "Modern networks have an input layer, one or more hidden layers and an output layer. Connection patterns, weights and activation functions determine the input–output mapping.",
+          "现代网络由输入层、一个或多个隐藏层、输出层构成。连接方式决定哪些信息相互传递；权重决定每个输入的影响程度；激活函数决定加权后的数值怎样成为输出。三者共同决定网络能表达什么样的输入输出关系。"
+        ]
+      ],
+      "note": "先把网络理解成一个可训练的数学映射：输入可以是血压、心率或图像像素，隐藏层组合这些信息，输出是模型预测。训练时才通过损失函数调整参数；一次前向传播并不自动改变权重。对应 LN02 p7–10。"
+    },
+    "BME6145.book.current.p030": {
+      "page": 30,
+      "pairs": [
+        [
+          "Deep neural networks contain multiple hidden layers that learn hierarchical representations of complex nonlinear biomedical data. CNNs are useful for spatial imaging data, whereas RNNs and their variants can process sequential signals such as EEG.",
+          "深度神经网络包含多个隐藏层，能够逐层提取复杂非线性数据的表示。CNN 适合医学图像等具有空间结构的数据；RNN 及其变体适合 EEG 等具有时间顺序的信号。"
+        ],
+        [
+          "Weights and biases are adjusted iteratively during learning to reduce prediction errors. GPU acceleration and larger biomedical datasets support modern neural-network applications.",
+          "学习过程中迭代调整权重和偏置，使预测与目标之间的差距缩小。GPU 加速及更大规模的生物医学数据集促进了神经网络应用。"
+        ],
+        [
+          "An activation function transforms the aggregate input of a neuron into its output. Nonlinearity lets stacked layers express nonlinear relationships; without nonlinear activation, affine layers collapse into a single affine transformation.",
+          "激活函数把神经元的加权和转换成输出。非线性激活使多层网络可以表达非线性关系；如果每层都只有线性变换加偏置，那么再多层也可以合并成一个仿射变换。"
+        ]
+      ],
+      "note": "为什么隐藏层需要激活？令两层均无激活：a₁=W₁x+b₁，y=W₂a₁+b₂=(W₂W₁)x+W₂b₁+b₂。合并后仍为同一种线性加偏置形式。加入 ReLU、tanh 等才能使模型根据输入形成不同响应。"
+    },
+    "BME6145.book.current.p031": {
+      "page": 31,
+      "pairs": [
+        [
+          "Sigmoid maps a real input to (0,1): σ(z)=1/(1+exp(−z)). It is differentiable and commonly used for binary outputs, but saturation can cause small gradients.",
+          "Sigmoid 将实数压缩到 (0,1)，σ(z)=1/(1+e⁻ᶻ)。可微，常用于二分类输出层。z 很大或很小时曲线趋于平坦，梯度很小，深层训练可能出现梯度消失。"
+        ],
+        [
+          "Tanh maps to (−1,1), tanh(z)=(e^z−e^(−z))/(e^z+e^(−z)). It is zero-centered, but also saturates.",
+          "双曲正切 tanh 输出为 (−1,1)，公式如左。零中心输出是其特点；绝对值很大的输入仍会造成饱和。"
+        ],
+        [
+          "ReLU(z)=max(0,z); Leaky ReLU(z)=max(αz,z), e.g. α=0.01. ReLU passes positive inputs unchanged, while Leaky ReLU preserves a small negative-side slope.",
+          "ReLU 取 0 和 z 中较大者，正数原样通过，负数变成 0。Leaky ReLU 在负区保留斜率 α，例如 0.01，缓解神经元一直输出零、无法有效更新的问题。"
+        ],
+        [
+          "Softmax converts multiclass logits into a distribution: pᵢ=e^zᵢ/Σⱼe^zⱼ. Medical segmentation commonly uses ReLU in hidden layers and sigmoid or softmax at the output, depending on the task.",
+          "Softmax 把多类别的未归一化得分转换成总和为 1 的分布：pᵢ=e^zᵢ/Σⱼe^zⱼ。医学图像分割可在隐藏层用 ReLU，输出层按任务选择 sigmoid 或 softmax。"
+        ],
+        [
+          "A loss function quantifies discrepancy between predictions and targets and guides parameter optimization. Choose the loss to match the task.",
+          "损失函数量化预测和目标之间的差异，为参数优化提供方向。分类、回归等不同任务要选择相应的损失函数。"
+        ]
+      ],
+      "note": "手算例：z=−2 时 ReLU=0，Leaky ReLU=−0.02，sigmoid≈0.1192，tanh≈−0.9640。区分激活函数（每层输出怎么算）与损失函数（预测错了多少）。sigmoid 导数 σ(z)[1−σ(z)]，tanh 导数 1−tanh²(z)。对应 LN02 p17–24。"
+    },
+    "BME6145.book.current.p032": {
+      "page": 32,
+      "pairs": [
+        [
+          "Mean squared error (MSE) is the average squared difference: MSE=(1/n)Σ(yᵢ−ŷᵢ)². It penalizes large deviations and is used in regression, including continuous biosignal prediction.",
+          "均方误差 MSE 是预测误差平方的平均值。yᵢ 为第 i 个真实值，ŷᵢ 为对应预测值，n 为样本数。平方令误差正负不会抵消，并使较大的误差受到更大惩罚。常用于连续量回归，如生理信号幅值预测。"
+        ],
+        [
+          "Binary cross-entropy is L=−(1/n)Σ[yᵢ ln ŷᵢ+(1−yᵢ)ln(1−ŷᵢ)]. It favors probabilities close to actual class labels. Categorical cross-entropy generalizes this to multiple classes, often with softmax.",
+          "二元交叉熵如左，适用于二分类。当 y=1，单样本损失为 −ln ŷ；当 y=0，损失为 −ln(1−ŷ)。多类交叉熵把各类别真实标签与预测概率配对，常与 softmax 配合。"
+        ],
+        [
+          "Hinge loss is used for margin-based classifiers, such as SVMs; it encourages correct classification with a margin. Cross-entropy is preferred for many biomedical classification tasks, while MSE is standard for regression.",
+          "Hinge loss 用于 SVM 等基于间隔的分类方法，鼓励正确分类并保持一定间隔。很多生物医学分类任务使用交叉熵，而连续参数回归常用 MSE。"
+        ],
+        [
+          "Textbook example: tumor present (y=1). If ŷ=0.9, loss=−ln(0.9)≈0.105; if ŷ=0.2, loss≈1.609.",
+          "教材例题：图像存在肿瘤，真实标签 y=1。预测为 0.9 时 L=−ln0.9≈0.105；预测为 0.2 时 L=−ln0.2≈1.609。后者更不符合真实标签，所以惩罚更大。"
+        ]
+      ],
+      "note": "对数使用自然对数。若 y=0 且预测 ŷ=0.9，则 L=−ln(0.1)≈2.303。不要将分类正确率、F1 等评估指标与训练损失混为一谈。"
+    },
+    "BME6145.book.current.p033": {
+      "page": 33,
+      "pairs": [
+        [
+          "Feedforward propagation computes predictions by transmitting information from input to hidden to output layers. It uses the existing weights and biases, without updating them during this pass.",
+          "前向传播利用当前权重和偏置，从输入层经过隐藏层一直计算到输出层。在这次计算过程中参数保持不变；网络只是根据输入产生预测。"
+        ],
+        [
+          "The input layer receives raw data or features. Each subsequent neuron forms a weighted sum with a bias, then applies an activation function. Its activation becomes the input of the next layer.",
+          "输入层接收原始数据或特征；下一层各神经元把输入与对应权重相乘、求和、加偏置，再代入激活函数。得到的激活值就是再下一层的输入。"
+        ],
+        [
+          "For m input values, zⱼ=Σᵢwᵢⱼxᵢ+bⱼ and aⱼ=f(zⱼ). Here wᵢⱼ connects input i to neuron j, bⱼ belongs to neuron j, z is the preactivation, and a is the activation.",
+          "对 m 个输入，第 j 个神经元净输入为 zⱼ=Σᵢwᵢⱼxᵢ+bⱼ，输出 aⱼ=f(zⱼ)。课件有时用行 j、列 i 记为 wⱼᵢ；关键是根据矩阵位置配对。偏置属于该神经元，每行求和后只加一次。"
+        ]
+      ],
+      "note": "矩阵写法 z=Wx+b。若有 3 个输入和 2 个隐藏单元，W 是 2×3，x 是 3×1，b 是 2×1，z 是 2×1。这个形状能迅速检查乘错、转置错误。LN02 p36–37 为血压例，教材 p34 为含历史状态的不同例。"
+    },
+    "BME6145.book.current.p034": {
+      "page": 34,
+      "pairs": [
+        [
+          "Given W_hx=[[0.5,0.2],[0.1,0.4]], W_hh=[[0.3,0.1],[0.2,0.5]], b_h=[0.1,0.2]ᵀ, h₀=[0,0]ᵀ and x₁=[1,2]ᵀ, calculate h₁ using tanh. Then use W_ho=[0.4,0.6], b_o=0.1 to calculate o₁, and calculate MSE with target 1.0.",
+          "已知输入到隐藏层的权重 W_hx、历史状态到隐藏层的权重 W_hh、隐藏偏置 b_h、初始状态 h₀ 和输入 x₁（数值见左栏）。先求隐藏输出 h₁，再用输出权重 W_ho 和偏置 b_o 求 o₁，最后用目标 1.0 求 MSE。"
+        ],
+        [
+          "W_hx x₁=[0.5×1+0.2×2,0.1×1+0.4×2]ᵀ=[0.9,0.9]ᵀ. W_hh h₀=[0,0]ᵀ. Add b_h: z=[1.0,1.1]ᵀ. h₁=tanh(z)≈[0.7616,0.8005]ᵀ.",
+          "第一步，输入两项分别按两行权重计算，均为 0.9。第二步，历史状态 h₀ 为零，所以 W_hh h₀ 也为零。第三步，加两个偏置得到 1.0、1.1。第四步，对两项分别取 tanh，得到 0.7616、0.8005。"
+        ],
+        [
+          "Output preactivation: z_o=0.4×0.7616+0.6×0.8005+0.1≈0.8849. The textbook solution applies tanh, so o₁≈0.7089.",
+          "输出净输入 z_o≈0.8849。教材答案实际还对输出层应用 tanh，故最终 o₁≈0.7089。0.8849 是激活前，0.7089 是激活后。"
+        ]
+      ],
+      "note": "与照片247（题干）和246（答案）完全对应。该例含历史状态支路，与 LN02 p36 的血压例不同。题干 b 小题未明说输出激活，教材解答按 tanh；若考试明确规定 linear output，则应停在 0.8849。"
+    },
+    "BME6145.book.current.p035": {
+      "page": 35,
+      "pairs": [
+        [
+          "For the preceding example, MSE=(1.0−0.7089)²≈0.0847.",
+          "承接 p34，目标为1.0，模型输出0.7089。单样本 MSE=(1−0.7089)²≈0.0847。"
+        ],
+        [
+          "Gradient descent iteratively minimizes a loss by updating θ_new=θ_old−η∂J/∂θ. θ is a parameter, η the learning rate, and the partial derivative indicates how changing that parameter locally changes the loss.",
+          "梯度下降逐次减小损失：新参数=旧参数−学习率×该参数的损失偏导。偏导为正意味着增大参数会局部增加损失，所以向反方向减小；偏导为负则更新时增加参数。"
+        ],
+        [
+          "Training procedure: initialize parameters → forward pass and loss → compute gradients using backpropagation → update parameters → repeat until a stopping or convergence criterion.",
+          "训练顺序：初始化参数→前向传播计算预测和损失→利用反向传播求梯度→更新参数→继续迭代，直到满足停止条件。"
+        ],
+        [
+          "Batch GD uses the entire dataset for one gradient; SGD uses one training point per update; mini-batch GD uses subsets. Adam and RMSProp adapt update scales.",
+          "批量梯度下降每次使用全训练集求梯度，较稳定但单次计算较大；SGD 每次用一个样本更新，噪声较大；小批量方法折中；Adam、RMSProp 根据历史梯度信息调整更新尺度。"
+        ]
+      ],
+      "note": "梯度下降负责用梯度更新；反向传播负责计算梯度。学习率过大可能越过低损失区域，过小收敛慢。不能只背 'minus learning rate'，考试会要求判断更新正负。"
+    },
+    "BME6145.book.current.p036": {
+      "page": 36,
+      "pairs": [
+        [
+          "Given a linear neuron with x=2, target y=4, initial w=0.5, b=0, prediction ŷ=wx+b. The loss is the one-sample MSE L=(y−ŷ)².",
+          "题设为线性神经元，输入 x=2，目标 y=4，初始权重 w=0.5、偏置 b=0。预测 ŷ=wx+b，损失取单样本均方误差。"
+        ],
+        [
+          "Initial prediction: ŷ=0.5×2+0=1. Loss L=(4−1)²=9. Partial derivatives: ∂L/∂w=−2x(y−ŷ)=−12; ∂L/∂b=−2(y−ŷ)=−6.",
+          "先求旧预测1、旧损失9。对平方项求导时得到因子2；再由 ŷ=wx+b，∂ŷ/∂w=x、∂ŷ/∂b=1。因此权重梯度为−12，偏置梯度为−6。"
+        ],
+        [
+          "With η=0.1, w_new=0.5−0.1(−12)=1.7; b_new=0−0.1(−6)=0.6.",
+          "学习率0.1，减负数等于增加。新权重为1.7，新偏置为0.6。"
+        ]
+      ],
+      "note": "代回检验：ŷ_new=1.7×2+0.6=4，本次新损失0。这是教材给定的恰好一步到目标的数值例，不能由此推出一般梯度下降只需一步。此题使用未除2的平方损失，所以导数确实含2。对应 LN02 p40–44。"
+    },
+    "BME6145.book.current.p037": {
+      "page": 37,
+      "pairs": [
+        [
+          "Backpropagation uses the chain rule to calculate gradients efficiently, starting with the output error and moving backward through layers. It is followed by an optimizer such as gradient descent.",
+          "反向传播利用链式法则，从输出误差向隐藏层逆向计算各权重和偏置对损失的影响。梯度计算完成后再使用梯度下降等优化器更新参数。"
+        ],
+        [
+          "For a weight in layer l, ∂J/∂w=δ⁽ˡ⁾a⁽ˡ⁻¹⁾, where a is the previous-layer activation. In matrix form with column activations, ∇W⁽ˡ⁾J=δ⁽ˡ⁾(a⁽ˡ⁻¹⁾)ᵀ. Bias gradients are δ.",
+          "第 l 层某权重梯度=本层误差项 δ×上一层相应激活值。列向量约定下，整个权重矩阵梯度为 δ 与上一层激活的转置相乘。偏置梯度就是相应 δ。"
+        ],
+        [
+          "Hidden errors satisfy δ⁽ˡ⁾=(W⁽ˡ⁺¹⁾)ᵀδ⁽ˡ⁺¹⁾ ⊙ f′(z⁽ˡ⁾). The elementwise product ⊙ includes the local activation derivative.",
+          "隐藏层误差=下一层误差经下一层权重反向加权，再与本层激活导数逐元素相乘。⊙ 指逐元素相乘，不是普通矩阵乘法。"
+        ]
+      ],
+      "note": "为什么先算输出层？损失直接依赖输出，求其导数可逐步追溯每个隐藏参数的影响。权重更新要使用同一次前向传播的旧权重与激活，不能计算一项后马上使用新权重反传下一项。对应 LN02 p46–49。"
+    },
+    "BME6145.book.current.p038": {
+      "page": 38,
+      "pairs": [
+        [
+          "Example architecture: two input neurons, two hidden neurons, one output neuron. W=[[0.15,0.25],[0.20,0.30]], b=[0.35,0.60]ᵀ; output weights=[0.40,0.45], output bias=0.50. Inputs=[0.05,0.10]ᵀ, target=0.01.",
+          "例题网络有 2 个输入、2 个隐藏单元和 1 个输出。按教材 p38 题干的权重位置整理：隐藏层第一行 0.15、0.25，第二行 0.20、0.30；偏置 0.35、0.60；输出权重 0.40、0.45，偏置0.50。输入0.05、0.10，目标0.01。"
+        ],
+        [
+          "Tasks: calculate hidden outputs with tanh, compute network output, calculate MSE, then perform backpropagation to update weights and biases.",
+          "题目四问依次为：隐藏层 tanh 输出、网络输出、MSE、反向传播更新权重和偏置。必须依顺序完成，因为后一步使用前一步结果。"
+        ]
+      ],
+      "note": "与课堂照片254、往届教材p26–28同一组题目。本届 p38–41 是主要依据；照片257 的 w12/w21 标号有不一致，按原题矩阵和实际连接位置计算。"
+    },
+    "BME6145.book.current.p039": {
+      "page": 39,
+      "pairs": [
+        [
+          "Hidden neuron 1: z₁=0.15×0.05+0.25×0.10+0.35=0.3825; a₁=tanh(0.3825)≈0.3641. Hidden neuron 2: z₂=0.20×0.05+0.30×0.10+0.60=0.64; a₂≈0.5904.",
+          "第一隐藏单元：两项乘积0.0075、0.025，加0.35得到0.3825，教材近似 tanh 值0.3641。第二隐藏单元：0.01+0.03+0.60=0.64，tanh≈0.5904。"
+        ],
+        [
+          "Output net input z_o=0.40×0.3641+0.45×0.5904+0.50=0.91132; textbook approximation ŷ=tanh(z_o)≈0.722.",
+          "输出层使用隐藏激活，而不是原输入0.05和0.10：0.40×0.3641=0.14564，0.45×0.5904=0.26568，加0.50得0.91132。教材近似输出0.722。"
+        ],
+        [
+          "MSE=(0.01−0.722)²≈0.5077 using the textbook’s rounded values.",
+          "目标只有0.01，模型输出0.722，误差0.712，平方约0.5077。后续按教材近似值继续计算，避免中途改变舍入精度。"
+        ]
+      ],
+      "note": "对应课堂照片255、256。用计算器直接计算 tanh 的末位会略有差异，考试应保留足够有效数字并说明采用教材近似。"
+    },
+    "BME6145.book.current.p040": {
+      "page": 40,
+      "pairs": [
+        [
+          "tanh′(z)=1−tanh²(z). The textbook uses δ_o=(ŷ−target)(1−ŷ²)≈0.3408, with rounded ŷ=0.722 and target=0.01.",
+          "tanh 导数只需用已经算出的激活值：1−激活²。教材输出误差 δ_o=(0.722−0.01)(1−0.722²)≈0.3408。"
+        ],
+        [
+          "δ₁=δ_o×0.40×(1−0.3641²)≈0.1187; δ₂=δ_o×0.45×(1−0.5904²)≈0.1042.",
+          "隐藏1误差由输出误差乘它连接到输出的旧权重0.40，再乘自身激活导数；隐藏2同理，连接权重0.45。分别约0.1187与0.1042。"
+        ],
+        [
+          "With η=0.1, new output weights are 0.40−0.1×0.3408×0.3641≈0.3876 and 0.45−0.1×0.3408×0.5904≈0.4192.",
+          "学习率0.1，输出权重梯度分别为δ_o×a₁和δ_o×a₂，因此新输出权重约0.3876、0.4192。"
+        ]
+      ],
+      "note": "对应课堂照片256、261。重要约定：教材先报告 MSE，却用半平方误差的 δ 公式（少了因子2）。若考试要求严格对 L=(ŷ−y)² 求导，则 δ_o=2(ŷ−y)(1−ŷ²)。按题设或老师示范约定作答，不将两套梯度混用。"
+    },
+    "BME6145.book.current.p041": {
+      "page": 41,
+      "pairs": [
+        [
+          "Output bias update: b_o,new=0.50−0.1×0.3408≈0.4659. The bias has input coefficient one, so its gradient is δ_o.",
+          "输出偏置更新为0.4659；偏置不乘隐藏激活，因为净输入中偏置的系数就是1。"
+        ],
+        [
+          "Input-to-hidden weights: w₁₁,new=0.15−0.1×0.1187×0.05≈0.1494; w₁₂,new=0.25−0.1×0.1187×0.10≈0.2488; w₂₁,new=0.20−0.1×0.1042×0.05≈0.1995; w₂₂,new=0.30−0.1×0.1042×0.10≈0.2990.",
+          "四个权重分别使用对应隐藏单元误差和原输入：第一行均用δ₁，第二行均用δ₂；第一列乘x₁=0.05，第二列乘x₂=0.10。得到0.1494、0.2488（教材四舍五入约0.249）、0.1995、0.2990。"
+        ],
+        [
+          "Hidden bias updates: b₁,new=0.35−0.1×0.1187=0.33813; b₂,new=0.60−0.1×0.1042=0.58958.",
+          "隐藏偏置各减学习率乘所属误差，不乘任何输入：b₁=0.33813，b₂=0.58958。"
+        ]
+      ],
+      "note": "对应往届教材 p28 的「得到新权重」手写批注、课堂照片257。最终把更新后的权重和偏置代回网络，进入下一轮前向传播；不要把 δ 当作新权重，也不要把 b₁ 和 b₂ 加到错误行。教材本页末尾为参考文献。"
+    }
+  }
+}
