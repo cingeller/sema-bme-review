@@ -8,3 +8,10 @@
 - BME6145: align current textbook, lectures, photos, examples and homework by actual topic and original page. Retain original pages and source numbering; distinguish verified correspondences from provisional topic groupings. Preserve formulas, units, variable meanings and worked steps. Do not silently conflate differing examples or source editions.
 - BME5110, BME6111 and BME6101: reuse the current chapter pages, with associated exercises in the chapter; avoid duplicating standalone hubs and preserve original anchors. Distinguish slide content from supplementary explanations.
 - Before reporting a release: confirm the published files exist at their actual site-relative paths, the viewer uses those paths, and Pages deployment succeeds. If mobile browser testing or full visual review is incomplete, state that explicitly.
+
+## Mandatory user-facing release acceptance
+- Identify the actual page the user opens from the normal SEMA homepage, including sidebar, mobile navigation, existing bookmarks and alternate course landing pages. Do not update a parallel page while leaving the active entry stale.
+- Preserve existing anchors and learning content; synchronize alternate entry pages or give them a clear working route to the canonical updated content.
+- Before release, check relative links, visible headings and revision marker, actual updated teaching text, figures and PDF viewing/download controls. A source commit or a successful workflow alone is insufficient.
+- Verify the deployed public website at its ordinary URL, without requiring the user to add a cache-busting query or manually find another page. Follow the homepage course link and test representative deep links and visible content in a browser; check desktop and mobile when available. Version changed JS/CSS assets when needed.
+- Report separately: source commit, successful deployment containing that commit, and actual live browser verification. If any check cannot be performed, explicitly mark it unverified; do not claim delivery complete. Avoid successive releases that cancel a pending deployment without verifying the newest deployed revision contains all changes.
