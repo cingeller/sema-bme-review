@@ -37,3 +37,7 @@ UTF-8 JSON，顶层使用 `schemaVersion: 1` 和 `course: "BME6145"`。保持现
 ## 私有原页索引
 
 私有资料仓库 `main` 下的 `private-review-v1/BME6145/tutorials/index.json` 对应 Tutorial 2–5 的 PPTX 物理页。三个课程的 `private-review-v1/<课程>/slides/index.json` 对应待视觉审核的独立高清原页，逐讲索引记录源 PDF、SHA-256、物理页和图片尺寸。PPTX 的截图内字样和公式需查看提取的图像。BME5110 Lecture 6 未找到独立原始讲义。
+
+### BME6145 章节路由
+
+课程入口仍为 `6145/三份资料对照精讲.html`，八章分别使用 `6145/chapter-01.html` 至 `6145/chapter-08.html`。单章正文锚点（例如 `chapter-04.html#new-p74`）可供 UI 和学习记录引用。旧入口的片段链接由 `chapter-redirect.js` 转到对应章节。闭卷自测和原始档案使用 `practice.html` 与 `resources.html`。UI 可复用 `.textbook-spread`、`.textbook-source`、`.textbook-explanation`；宽屏左右对照，窄屏上下排列。
