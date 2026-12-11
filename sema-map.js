@@ -113,7 +113,7 @@
 
   modeMapBtn.addEventListener("click", () => setViewMode("map"));
   modeListBtn.addEventListener("click", () => setViewMode("list"));
-  document.getElementById("ins-toggle-list").addEventListener("click", () => setViewMode("list"));
+  document.getElementById("ins-toggle-list")?.addEventListener("click", () => setViewMode("list"));
 
   function buildCourseSilhouettes(cfg, landmarkX) {
     const endX = canvasWidth - 940;
@@ -206,7 +206,11 @@
 
     const spacing = 355;
     const startX = 240;
-    canvasWidth = Math.max(3360, startX + chs.length * spacing + 320);
+    const tailGap = 240;
+    const extraLinks = cfg.extraLinks || [];
+    const exX = startX + chs.length * spacing + 40;
+    const tailEndX = exX + extraLinks.length * tailGap;
+    canvasWidth = Math.max(3360, tailEndX + 360);
     canvas.style.setProperty("--canvas-w", canvasWidth + "px");
 
     nodePositions = {};
@@ -339,6 +343,23 @@
       altDir: "top",
     });
 
+    extraLinks.forEach((ext, tIdx) => {
+      const tx = exX + (tIdx + 1) * tailGap;
+      const item = gallery[(chs.length + 1 + tIdx) % gallery.length];
+      const upperNode = tIdx % 2 === 0;
+      const top = upperNode ? 316 : 28;
+      winPositions.push({
+        left: Math.max(210, tx - 94),
+        top,
+        w: 204,
+        h: 102,
+        img: item.img,
+        pos: item.pos,
+        tag: `${item.label} · ARC-0${tIdx + 1}`,
+        altDir: upperNode ? "bot" : "top",
+      });
+    });
+
     const l2Html = winPositions.map((w, idx) => `
       <div class="l2-window l2-dir-${w.altDir}" data-x="${w.left}" style="left:${w.left}px;top:${w.top}px;width:${w.w}px;height:${w.h}px;--l2-p:1;">
         <div class="l2-cel-fill is-tone-${idx % 4}" aria-hidden="true"></div>
@@ -350,20 +371,20 @@
     `).join("");
     l2.innerHTML = l2Html;
 
-    // 4. 构建各学科独有拓扑的 L3 SVG 轨线与 45° 引线
+    // 4. 构建各学科独有拓扑的 L3 SVG 轨线与 45° 引线（延长覆盖所有章节 + MT-EX + 后置资料节点）
     const railY = 240;
-    const exX = startX + chs.length * spacing + 40;
+    const railEndX = tailEndX + 110;
     l3.setAttribute("viewBox", `0 0 ${canvasWidth} 480`);
     l3.style.width = canvasWidth + "px";
 
     const accent = getComputedStyle(document.body).getPropertyValue("--mp-cobalt").trim() || "#2548A8";
-    let mainRailSvg = `<line x1="90" y1="${railY}" x2="${exX + 90}" y2="${railY}" stroke="#1E293B" stroke-width="1.8" opacity="0.48"/>`;
+    let mainRailSvg = `<line x1="90" y1="${railY}" x2="${railEndX}" y2="${railY}" stroke="#1E293B" stroke-width="1.8" opacity="0.48"/>`;
     if (cfg.railMode === "pulse") {
       const mid = Math.round(canvasWidth * 0.44);
-      mainRailSvg = `<polyline points="90,${railY} ${mid - 160},${railY} ${mid - 135},${railY - 14} ${mid - 110},${railY} ${mid - 86},${railY + 18} ${mid - 64},${railY - 128} ${mid - 42},${railY + 92} ${mid - 20},${railY} ${mid + 20},${railY - 22} ${mid + 56},${railY} ${exX + 90},${railY}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.62"/>`;
+      mainRailSvg = `<polyline points="90,${railY} ${mid - 160},${railY} ${mid - 135},${railY - 14} ${mid - 110},${railY} ${mid - 86},${railY + 18} ${mid - 64},${railY - 128} ${mid - 42},${railY + 92} ${mid - 20},${railY} ${mid + 20},${railY - 22} ${mid + 56},${railY} ${railEndX},${railY}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.62"/>`;
     } else if (cfg.railMode === "serpentine") {
       const segs = [];
-      for (let x = 90; x < exX + 40; x += 240) {
+      for (let x = 90; x < railEndX - 50; x += 240) {
         segs.push(`Q ${x + 60},${railY - 28} ${x + 120},${railY} T ${x + 240},${railY}`);
       }
       mainRailSvg = `<path d="M 90,${railY} ${segs.join(" ")}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.52"/>`;
@@ -374,7 +395,7 @@
 
     const svgParts = [
       mainRailSvg,
-      `<line x1="90" y1="${railY - 5}" x2="${exX + 90}" y2="${railY - 5}" stroke="${accent}" stroke-width="0.9" stroke-dasharray="5 8" opacity="0.3"/>`,
+      `<line x1="90" y1="${railY - 5}" x2="${railEndX}" y2="${railY - 5}" stroke="${accent}" stroke-width="0.9" stroke-dasharray="5 8" opacity="0.3"/>`,
       `<circle cx="90" cy="${railY}" r="4.5" fill="#1E293B"/>`,
     ];
 
@@ -388,6 +409,15 @@
 
     svgParts.push(`<polyline class="l3-branch-line" data-x="${exX}" points="${exX - 55},${railY} ${exX},${railY + 45} ${exX},335" fill="none" stroke="#8B2635" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.82"/>`);
     svgParts.push(`<circle cx="${exX - 55}" cy="${railY}" r="4" fill="#8B2635"/>`);
+
+    extraLinks.forEach((_, tIdx) => {
+      const tx = exX + (tIdx + 1) * tailGap;
+      const upperNode = tIdx % 2 === 0;
+      const ty = upperNode ? 138 : 336;
+      const elbowY = railY + (upperNode ? -38 : 38);
+      svgParts.push(`<polyline class="l3-branch-line" data-x="${tx}" points="${tx - 26},${railY} ${tx},${elbowY} ${tx},${ty}" fill="none" stroke="#5C7496" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.78"/>`);
+      svgParts.push(`<circle cx="${tx - 26}" cy="${railY}" r="3.5" fill="#B9A372" stroke="#1E293B" stroke-width="0.8"/>`);
+    });
     l3.innerHTML = svgParts.join("");
 
     // 5. 构建 L4 真实章节节点 + EX 节点
@@ -425,7 +455,7 @@
       if (ch.isPriority) {
         const flag = document.createElement("span");
         flag.className = "node-flag";
-        flag.textContent = ch.sampleLabel ? `重点 · ${ch.sampleLabel}` : "考试核心节点";
+        flag.textContent = "考试核心节点";
         body.append(flag);
       }
 
@@ -438,8 +468,8 @@
         updateNodeStates();
         renderInspectorAndList();
         window.SEMA.saveLastRoute({
-          label: `${cfg.code} · ${ch.code}${ch.sampleHref ? " · 重点" : ""}`,
-          href: ch.sampleHref || ch.href,
+          label: `${cfg.code} · ${ch.code}`,
+          href: ch.href,
           course: cfg.code,
           chapterId: ch.id,
         });
@@ -460,6 +490,25 @@
         <span class="node-body"><span class="node-name">${cfg.exNode.title} →</span></span>
       </span>`;
     l4.append(ex);
+
+    extraLinks.forEach((ext, tIdx) => {
+      const tx = exX + (tIdx + 1) * tailGap;
+      const upperNode = tIdx % 2 === 0;
+      const ty = upperNode ? 138 : 336;
+      const res = document.createElement("a");
+      res.className = "map-node is-branch-res";
+      res.href = ext.href;
+      res.style.left = tx + "px";
+      res.style.top = ty + "px";
+      res.setAttribute("role", "listitem");
+      res.innerHTML = `
+        <span class="node-pin-wrap" aria-hidden="true"><span class="node-dot"></span></span>
+        <span class="node-plate">
+          <span class="node-head"><span class="node-code">ARC-0${tIdx + 1}</span><span class="node-range">配套资料</span></span>
+          <span class="node-body"><span class="node-name">${ext.label} →</span></span>
+        </span>`;
+      l4.append(res);
+    });
 
     syncMotionBtn();
   }
@@ -493,23 +542,9 @@
 
     document.getElementById("ins-open-chapter").href = ch.href;
     const openSample = document.getElementById("ins-open-sample");
-    if (ch.sampleHref) {
-      openSample.hidden = false;
-      openSample.href = ch.sampleHref;
-      openSample.textContent = ch.sampleLabel || "直达重点";
-    } else {
-      openSample.hidden = true;
-    }
-
+    if (openSample) openSample.hidden = true;
     const extraWrap = document.getElementById("ins-extra-links");
-    extraWrap.replaceChildren();
-    for (const ex of cfg.extraLinks || []) {
-      const a = document.createElement("a");
-      a.className = "ins-btn";
-      a.href = ex.href;
-      a.textContent = ex.label;
-      extraWrap.append(a);
-    }
+    if (extraWrap) extraWrap.replaceChildren();
 
     const ul = document.getElementById("chapter-list-ul");
     ul.replaceChildren();
@@ -547,13 +582,6 @@
     a1.href = ch.href;
     a1.textContent = "打开本章精讲 →";
     actions.append(a1);
-    if (ch.sampleHref) {
-      const a2 = document.createElement("a");
-      a2.className = "ins-btn ins-btn-gold";
-      a2.href = ch.sampleHref;
-      a2.textContent = ch.sampleLabel || "直达重点";
-      actions.append(a2);
-    }
     const a3 = document.createElement("a");
     a3.className = "ins-btn";
     a3.href = cfg.exNode.href;

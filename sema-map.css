@@ -756,6 +756,12 @@ button, a { min-height: 44px; }
 .map-node.is-branch-ex .node-plate { border-left-color: var(--mp-crimson); background: #FFF8F9; border-color: rgba(139, 38, 53, 0.28); }
 .map-node.is-branch-ex .node-code { color: var(--mp-crimson); }
 
+.map-node.is-branch-res .node-pin-wrap { border-color: #5C7496; background: #FFFFFF; }
+.map-node.is-branch-res .node-dot { background: var(--mp-gold, #B9A372); }
+.map-node.is-branch-res .node-plate { border-left-color: var(--mp-gold, #B9A372); background: #FAFBFD; border-color: rgba(92, 116, 150, 0.3); }
+.map-node.is-branch-res .node-code { color: #5C7496; }
+.map-node.is-branch-res:hover .node-plate { border-color: #1E40AF; border-left-color: #1E40AF; background: #EFF6FF; }
+
 .node-code {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.72rem;
