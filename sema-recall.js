@@ -32,24 +32,46 @@
   let allQuestions = [];
   let courseFilter = "";
   let activeIdx = 0;
+  let isFlipped = false;
 
   const courseSelect = document.getElementById("recall-course-filter");
   const progressTag = document.getElementById("recall-progress-tag");
   const pickerRow = document.getElementById("recall-picker-row");
+  const cardStage = document.getElementById("recall-card-stage");
+  const faceFront = document.getElementById("recall-face-front");
+  const faceBack = document.getElementById("recall-face-back");
+  const frontBadge = document.getElementById("recall-front-badge");
+  const toBackBtn = document.getElementById("recall-to-back-btn");
+  const toFrontBtn = document.getElementById("recall-to-front-btn");
+  const flipFrontFootBtn = document.getElementById("recall-flip-front-foot-btn");
+  const draftPreview = document.getElementById("recall-draft-preview");
   const sourceLine = document.getElementById("recall-source-line");
   const promptEl = document.getElementById("recall-question-prompt");
   const draftInput = document.getElementById("recall-draft-input");
   const maskNote = document.getElementById("recall-mask-note");
   const submitBtn = document.getElementById("recall-submit-btn");
   const resetBtn = document.getElementById("recall-reset-btn");
-  const lockedState = document.getElementById("recall-locked-state");
-  const revealedBox = document.getElementById("recall-revealed-box");
   const answerEl = document.getElementById("recall-answer-text");
   const tagGroup = document.getElementById("recall-tag-group");
   const recordStatus = document.getElementById("recall-record-status");
   const sourceLink = document.getElementById("recall-source-link");
   const sourceBtnText = document.getElementById("recall-source-btn-text");
   const nextBtn = document.getElementById("recall-next-btn");
+
+  function syncFlipState(flipped) {
+    isFlipped = Boolean(flipped);
+    if (cardStage) cardStage.classList.toggle("is-flipped", isFlipped);
+    if (faceFront) {
+      faceFront.setAttribute("aria-hidden", String(isFlipped));
+      if (isFlipped) faceFront.setAttribute("inert", "");
+      else faceFront.removeAttribute("inert");
+    }
+    if (faceBack) {
+      faceBack.setAttribute("aria-hidden", String(!isFlipped));
+      if (!isFlipped) faceBack.setAttribute("inert", "");
+      else faceBack.removeAttribute("inert");
+    }
+  }
 
   function visibleList() {
     return allQuestions.filter((q) => !courseFilter || q.course === courseFilter);
@@ -62,14 +84,21 @@
     if (progressTag) progressTag.textContent = `${answeredCount}/${list.length}`;
 
     pickerRow.replaceChildren();
-    list.slice(0, 14).forEach((q, idx) => {
+    list.forEach((q, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "rail-tab";
+      btn.className = "recall-deck-btn";
+      const rec = history[q.id];
+      const submitted = Boolean(rec && rec.submitted);
+      btn.dataset.submitted = submitted ? "true" : "false";
       btn.setAttribute("aria-pressed", String(idx === activeIdx));
-      btn.textContent = `${q.course.replace("BME", "")} #${idx + 1}`;
+      btn.innerHTML =
+        `<span class="recall-deck-code">${q.course.replace("BME", "")} #${String(idx + 1).padStart(2, "0")}</span>` +
+        `<span class="recall-deck-topic">${q.topic}</span>` +
+        `<span class="recall-deck-state">${submitted ? (rec.tag || "已核对") : "待作答"}</span>`;
       btn.addEventListener("click", () => {
         activeIdx = idx;
+        syncFlipState(false);
         render();
       });
       pickerRow.append(btn);
@@ -77,23 +106,30 @@
 
     const cur = list[activeIdx];
     if (!cur) {
+      if (frontBadge) frontBadge.textContent = "CARD #00";
+      if (toBackBtn) toBackBtn.hidden = true;
       sourceLine.textContent = "该筛选条件下暂无闭卷自测题。";
       promptEl.textContent = "请切换右上科目筛选器查看其他科目的真实练习题。";
-      lockedState.hidden = false;
-      revealedBox.hidden = true;
+      syncFlipState(false);
       return;
     }
 
+    if (frontBadge) frontBadge.textContent = `CARD #${String(activeIdx + 1).padStart(2, "0")}`;
     sourceLine.innerHTML = `<span><strong>${cur.course}</strong> · ${cur.topic}</span><span class="dk-badge">来源日 ${cur.day.slice(5)}</span>`;
     promptEl.textContent = cur.prompt;
-    draftInput.value = drafts[cur.id] || "";
+    const draftVal = drafts[cur.id] || "";
+    draftInput.value = draftVal;
 
     const rec = history[cur.id];
-    if (rec && rec.submitted) {
-      lockedState.hidden = true;
-      revealedBox.hidden = false;
+    const isSubmitted = Boolean(rec && rec.submitted);
+    if (toBackBtn) toBackBtn.hidden = !isSubmitted;
+
+    if (isSubmitted) {
       answerEl.textContent = cur.answer;
-      if (maskNote) maskNote.textContent = "本题已提交作答。可在右侧标记掌握情况或返回原章精读核对。";
+      if (draftPreview) {
+        draftPreview.textContent = draftVal.trim() ? draftVal.trim() : "（本次未填写文字草稿，直接心算核对）";
+      }
+      if (maskNote) maskNote.textContent = "本题已作答，可点击右上「查看背面答案卡 ↻」或「提交并翻转答案卡」翻看背面解析。";
       document.querySelectorAll("#recall-tag-group [data-err-tag]").forEach((b) => {
         b.setAttribute("aria-pressed", String(b.dataset.errTag === rec.tag));
       });
@@ -105,11 +141,21 @@
         if (sourceBtnText) sourceBtnText.textContent = `返回 ${cur.course} 对应章节 (${cur.topic.slice(0, 16)})`;
       }
     } else {
-      lockedState.hidden = false;
-      revealedBox.hidden = true;
-      if (maskNote) maskNote.textContent = "答案区当前保持隐藏。填写或思考后点击下方「提交答案」核对参考要点。";
+      syncFlipState(false);
+      if (maskNote) maskNote.textContent = "答案隐藏在卡片背面。思考或填写后点击「提交并翻转答案卡 ↻」揭晓核对。";
     }
   }
+
+  if (toBackBtn) {
+    toBackBtn.addEventListener("click", () => {
+      syncFlipState(true);
+    });
+  }
+  const backToFront = () => {
+    syncFlipState(false);
+  };
+  if (toFrontBtn) toFrontBtn.addEventListener("click", backToFront);
+  if (flipFrontFootBtn) flipFrontFootBtn.addEventListener("click", backToFront);
 
   if (draftInput) {
     draftInput.addEventListener("input", () => {
@@ -137,6 +183,7 @@
       };
       saveJson(HISTORY_KEY, history);
       render();
+      syncFlipState(true);
     });
   }
 
@@ -149,6 +196,7 @@
       saveJson(DRAFT_KEY, drafts);
       saveJson(HISTORY_KEY, history);
       draftInput.value = "";
+      syncFlipState(false);
       render();
     });
   }
@@ -180,6 +228,7 @@
       const list = visibleList();
       if (!list.length) return;
       activeIdx = (activeIdx + 1) % list.length;
+      syncFlipState(false);
       render();
     });
   }
@@ -188,6 +237,7 @@
     courseSelect.addEventListener("change", () => {
       courseFilter = courseSelect.value;
       activeIdx = 0;
+      syncFlipState(false);
       render();
     });
   }
