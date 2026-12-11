@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · TODAY / 今日行动任务</title>
+  <link rel="stylesheet" href="sema-deck.css?v=2">
+  <script src="sema-data.js?v=2" defer></script>
+  <script src="sema-today.js?v=2" defer></script>
+</head>
+<body class="deck-page">
+  <header class="deck-topbar">
+    <div class="deck-nav-left">
+      <a class="deck-btn deck-btn-dark" href="index.html">‹ HOME</a>
+      <a class="deck-btn" href="event.html">EVENT 活动</a>
+      <div class="deck-title-block">
+        <h1>TODAY / 今日行动任务</h1>
+        <p id="today-subtitle">众生行记三栏工坊布局 · 与 PLAN 共用同一 taskId</p>
+      </div>
+    </div>
+
+    <div class="deck-nav-right">
+      <label class="visually-hidden" for="day-picker">选择日期</label>
+      <select id="day-picker" class="deck-btn" aria-label="选择计划日期"></select>
+      <a class="deck-btn" href="study-workbench.html#study-plan">PLAN 完整计划</a>
+      <button type="button" class="deck-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
+    </div>
+  </header>
+
+  <main class="deck-grid">
+    <!-- 左栏：任务分组与列表 -->
+    <aside class="deck-rail" aria-label="今日任务分组与行动清单">
+      <div class="rail-tabs" id="group-tabs" role="group" aria-label="任务分组">
+        <button type="button" class="rail-tab" data-group="all" aria-pressed="true">全部任务</button>
+        <button type="button" class="rail-tab" data-group="focus" aria-pressed="false">主攻</button>
+        <button type="button" class="rail-tab" data-group="other" aria-pressed="false">其他科目</button>
+        <button type="button" class="rail-tab" data-group="done" aria-pressed="false">已完成</button>
+      </div>
+      <div class="rail-summary">
+        <span id="today-count-text">正在读取真实计划…</span>
+        <span id="today-minutes-text">— 分钟</span>
+      </div>
+      <div class="rail-list" id="today-task-list"></div>
+    </aside>
+
+    <!-- 中栏：开放制图空间 + 高精仪器/手稿中心物件 -->
+    <section class="deck-stage" aria-label="当前任务物件展示">
+      <div class="stage-markers" aria-hidden="true">
+        <span class="m-tl">A1 // TASK-OBJECT</span>
+        <span class="m-tr" id="stage-task-id">ID: —</span>
+        <span class="m-bl">F // SEMA-TODAY</span>
+        <span class="m-br">Z // SYNCED</span>
+      </div>
+
+      <svg class="stage-orbit-bg" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="300" cy="220" r="180" fill="none" stroke="#2548A8" stroke-width="1" stroke-dasharray="4 6" opacity="0.22"/>
+        <circle cx="300" cy="220" r="120" fill="none" stroke="#B8A06D" stroke-width="1" opacity="0.35"/>
+        <line x1="60" y1="220" x2="540" y2="220" stroke="#1E293B" stroke-width="1" opacity="0.14"/>
+        <line x1="300" y1="30" x2="300" y2="410" stroke="#1E293B" stroke-width="1" opacity="0.14"/>
+      </svg>
+
+      <div class="stage-artifact">
+        <div class="specimen-visual" id="stage-diagram">
+          <span class="specimen-badge-tag" id="stage-course-badge">BME6145</span>
+          <img class="specimen-img" src="sema-atlas/specimen-instrument.jpg" alt="学习仪器与手稿图窗" decoding="async" onerror="this.hidden=true">
+        </div>
+        <div class="stage-callouts" id="stage-callouts"></div>
+        <div class="stage-callout-box" id="stage-callout-box">选择左侧任务以查看重点条件与关联资料。</div>
+      </div>
+    </section>
+
+    <!-- 右栏：深色标题栏与行动面板 -->
+    <section class="deck-inspector" aria-live="polite" aria-label="当前行动详情">
+      <div class="inspector-head">
+        <div class="inspector-eyebrow" id="ins-eyebrow">BME6145 · 主攻</div>
+        <h2 id="ins-title">正在读取今日任务…</h2>
+      </div>
+
+      <div class="inspector-body" id="ins-body">
+        <dl class="spec-list" id="ins-specs"></dl>
+        <p class="inspector-note" id="ins-action-text"></p>
+        <details class="recall-box" id="ins-recall-box">
+          <summary>闭卷自检提示（点击展开参考要点）</summary>
+          <p id="ins-recall-prompt" style="font-weight:700;margin:0.5rem 0 0.25rem;"></p>
+          <p id="ins-recall-answer" style="margin:0;color:#334155;"></p>
+        </details>
+        <div class="inspector-actions" id="ins-actions"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,392 @@
+:root {
+  color-scheme: light;
+  --ev-bg: #FAFBFC;
+  --ev-mist: #E8EEF4;
+  --ev-ink: #141923;
+  --ev-muted: #475569;
+  --ev-cobalt: #2548A8;
+  --ev-cobalt-deep: #18327A;
+  --ev-gold: #B8A06D;
+  --ev-crimson: #8B2635;
+  --ev-border: rgba(30, 41, 59, 0.16);
+  font: 16px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ev-ink);
+  background: var(--ev-bg);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+a { color: inherit; text-decoration: none; }
+button, a { min-height: 44px; }
+:focus-visible { outline: 3px solid var(--ev-cobalt); outline-offset: 3px; }
+
+.event-page {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--ev-bg);
+}
+
+.event-topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.55rem clamp(0.75rem, 2vw, 1.5rem);
+  background: rgba(250, 251, 252, 0.94);
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.event-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+/* 明日方舟左上角黑色切角双联胶囊 */
+.ark-back-capsule {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ev-ink);
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  padding-right: 0.45rem;
+}
+
+.ark-cap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding-inline: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.ark-cap-btn:hover { background: var(--ev-cobalt); }
+
+.event-title-block h1 {
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  letter-spacing: 0.1em;
+}
+
+.event-subtitle {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ev-muted);
+}
+
+.event-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.nav-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.85rem;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 680;
+  background: #fff;
+  border: 1px solid var(--ev-border);
+  cursor: pointer;
+}
+
+.nav-chip:hover {
+  border-color: var(--ev-cobalt);
+  color: var(--ev-cobalt);
+}
+
+.nav-chip[aria-pressed="true"] {
+  background: var(--ev-ink);
+  color: #fff;
+}
+
+/* 舞台与立绘区 */
+.event-main {
+  position: relative;
+  display: grid;
+  min-height: 0;
+}
+
+.event-stage {
+  position: relative;
+  min-height: clamp(540px, calc(100svh - 68px), 880px);
+  overflow: hidden;
+  background: #F4F6FA;
+}
+
+.event-bg-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.event-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 24% center;
+}
+
+.event-atmosphere {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 36%, rgba(250, 251, 252, 0.72) 58%, rgba(244, 246, 250, 0.92) 100%);
+}
+
+.event-reticle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 众生行记式圆形徽章 + 黑色铭牌热点（无白框SaaS卡片） */
+.event-hotspots {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+}
+
+.ark-medallion {
+  position: absolute;
+  left: var(--hx);
+  top: var(--hy);
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.25rem;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.ark-medallion:hover,
+.ark-medallion:focus-visible,
+.ark-medallion.is-selected {
+  transform: translate(-50%, calc(-50% - 3px));
+}
+
+.medallion-orb {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--ev-ink);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.6), 0 8px 20px rgba(20, 25, 35, 0.16);
+}
+
+.medallion-orb::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px dashed rgba(37, 72, 168, 0.45);
+}
+
+.medallion-orb span {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--ev-ink);
+}
+
+.ark-medallion[data-kind="active"] .medallion-orb {
+  width: 68px;
+  height: 68px;
+  background: var(--ev-cobalt);
+  border-color: #fff;
+  box-shadow: 0 0 0 6px rgba(37, 72, 168, 0.22), 0 14px 28px rgba(37, 72, 168, 0.36);
+}
+
+.ark-medallion[data-kind="active"] .medallion-orb span {
+  color: #fff;
+  font-size: 0.92rem;
+}
+
+.ark-medallion[data-kind="archived"] .medallion-orb {
+  border-color: #94A3B8;
+  opacity: 0.85;
+}
+
+.medallion-tag {
+  display: grid;
+  gap: 0.08rem;
+  padding: 0.36rem 0.95rem 0.36rem 0.72rem;
+  background: rgba(20, 25, 35, 0.92);
+  color: #FAFBFC;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+  border-left: 3px solid var(--ev-gold);
+  min-width: 146px;
+}
+
+.ark-medallion[data-kind="active"] .medallion-tag {
+  background: linear-gradient(90deg, #18327A 0%, #2548A8 100%);
+  border-left-color: #93C5FD;
+}
+
+.ark-medallion[data-kind="archived"] .medallion-tag {
+  background: rgba(71, 85, 105, 0.86);
+  border-left-color: #CBD5E1;
+}
+
+.medallion-title {
+  font-size: 0.86rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.medallion-sub {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.68rem;
+  color: #CBD5E1;
+  white-space: nowrap;
+}
+
+/* 左下角实况条 */
+.event-hud-bottom {
+  position: absolute;
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.25rem);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 1rem;
+  background: rgba(20, 25, 35, 0.93);
+  color: #FAFBFC;
+  border-left: 4px solid var(--ev-gold);
+}
+
+.hud-badge {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  color: #93C5FD;
+}
+
+.hud-detail {
+  display: grid;
+  gap: 0.08rem;
+  margin-right: auto;
+}
+
+.hud-detail strong { font-size: 0.96rem; }
+.hud-detail span { font-size: 0.78rem; color: #CBD5E1; }
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.hud-btn-primary {
+  background: var(--ev-cobalt);
+  border-color: #60A5FA;
+}
+
+/* 手机窄屏紧凑列表 */
+.event-mobile-list {
+  display: none;
+  padding: 0.85rem;
+  background: var(--ev-bg);
+}
+
+.mobile-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.mobile-list-head h2 { margin: 0; font-size: 1.05rem; }
+.mobile-list-head span { font-size: 0.78rem; color: var(--ev-muted); }
+
+.mobile-course-items {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.mobile-course-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--ev-border);
+  border-left: 4px solid var(--ev-ink);
+}
+
+.mobile-course-card[data-kind="active"] {
+  border-left-color: var(--ev-cobalt);
+  background: #F4F7FF;
+}
+
+.mobile-course-card[data-kind="archived"] {
+  border-left-color: #94A3B8;
+  color: var(--ev-muted);
+}
+
+.mobile-course-card strong { display: block; font-size: 0.94rem; }
+.mobile-course-card small { display: block; font-size: 0.78rem; color: var(--ev-muted); }
+
+.mobile-course-arrow {
+  font-weight: 800;
+  color: var(--ev-cobalt);
+  white-space: nowrap;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduce"]) .ark-medallion[data-kind="active"] .medallion-orb::before {
+    animation: orb-spin 18s linear infinite;
+  }
+  @keyframes orb-spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+html[data-motion="reduce"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (max-width: 743px) {
+  .event-stage { min-height: 220px; height: 230px; }
+  .event-bg-img { object-position: 18% 15%; }
+  .event-hotspots, .event-hud-bottom { display: none; }
+  .event-mobile-list { display: block; }
+}

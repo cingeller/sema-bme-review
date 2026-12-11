@@ -1,0 +1,139 @@
+(() => {
+  "use strict";
+  if (!window.SEMA) return;
+
+  // 放在右侧留白与天体轨道上的五科徽章坐标
+  const HOTSPOT_COORDS = {
+    BME6145: { x: "68%", y: "34%" },
+    BME6111: { x: "83%", y: "24%" },
+    BME6101: { x: "62%", y: "58%" },
+    BME5110: { x: "82%", y: "48%" },
+    BME6123: { x: "75%", y: "72%" },
+  };
+
+  const motionBtn = document.getElementById("motion-toggle");
+  function syncMotionBtn() {
+    if (!motionBtn) return;
+    const reduced = window.SEMA.isReducedMotion();
+    motionBtn.setAttribute("aria-pressed", String(reduced));
+    motionBtn.textContent = reduced ? "动效：已减弱" : "动效：标准";
+  }
+  if (motionBtn) {
+    motionBtn.addEventListener("click", () => {
+      window.SEMA.setMotionPreference(window.SEMA.isReducedMotion() ? "full" : "reduce");
+      syncMotionBtn();
+    });
+    syncMotionBtn();
+  }
+
+  const hotspotsRoot = document.getElementById("event-hotspots");
+  const mobileRoot = document.getElementById("mobile-course-items");
+  const hudTitle = document.getElementById("hud-course-title");
+  const hudMeta = document.getElementById("hud-course-meta");
+  const hudActions = document.getElementById("event-hud-actions");
+
+  function updateHud(course, doneCount, totalCount) {
+    if (!hudTitle || !hudMeta || !hudActions) return;
+    hudTitle.textContent = `${course.code} · ${course.name}`;
+    const progressStr = totalCount ? `任务进度 ${doneCount}/${totalCount}` : "真实课程索引";
+    const examLabel = course.examDate ? `${Number(course.examDate.slice(5, 7))}月${Number(course.examDate.slice(8, 10))}日` : "";
+    hudMeta.textContent = `${course.status} · ${examLabel} · ${progressStr} · ${course.landmarkTheme}`;
+
+    hudActions.replaceChildren();
+    const enter = document.createElement("a");
+    enter.className = "hud-btn hud-btn-primary";
+    enter.href = course.entryHref;
+    enter.textContent = course.code === "BME6145" ? "进入 6145 地图 →" : `进入 ${course.shortCode} 课程 →`;
+    hudActions.append(enter);
+
+    if (course.cheatSheetHref) {
+      const sheet = document.createElement("a");
+      sheet.className = "hud-btn";
+      sheet.href = course.cheatSheetHref;
+      sheet.textContent = "考前速查表 PDF";
+      hudActions.append(sheet);
+    }
+
+    const legacy = document.createElement("a");
+    legacy.className = "hud-btn";
+    legacy.href = "study-workbench.html#all-courses";
+    legacy.textContent = "原课程总览";
+    hudActions.append(legacy);
+  }
+
+  function renderCourses(planDays) {
+    const allTasks = Object.values(planDays || {}).flat();
+    const mem = window.SEMA.getStudyMemory();
+
+    hotspotsRoot.replaceChildren();
+    mobileRoot.replaceChildren();
+
+    window.SEMA.COURSES.forEach((course) => {
+      const tasks = allTasks.filter((t) => t.course === course.code);
+      const done = tasks.filter((t) => mem.done[t.id]).length;
+      const total = tasks.length;
+      const coords = HOTSPOT_COORDS[course.code] || { x: "65%", y: "50%" };
+      const examText = `${Number(course.examDate.slice(5, 7))}月${Number(course.examDate.slice(8, 10))}日`;
+
+      const a = document.createElement("a");
+      a.className = "ark-medallion";
+      if (course.code === "BME6145") a.classList.add("is-selected");
+      a.dataset.kind = course.statusKind;
+      a.style.setProperty("--hx", coords.x);
+      a.style.setProperty("--hy", coords.y);
+      a.href = course.entryHref;
+      a.setAttribute("role", "listitem");
+
+      const orb = document.createElement("span");
+      orb.className = "medallion-orb";
+      orb.innerHTML = `<span>${course.shortCode}</span>`;
+
+      const tag = document.createElement("span");
+      tag.className = "medallion-tag";
+      const title = document.createElement("span");
+      title.className = "medallion-title";
+      title.textContent = `${course.name} · ${course.status}`;
+      const sub = document.createElement("span");
+      sub.className = "medallion-sub";
+      sub.textContent = total ? `${examText} · ${done}/${total}` : examText;
+      tag.append(title, sub);
+
+      a.append(orb, tag);
+      const previewCourse = () => {
+        hotspotsRoot.querySelectorAll(".ark-medallion").forEach((n) => n.classList.remove("is-selected"));
+        a.classList.add("is-selected");
+        updateHud(course, done, total);
+      };
+      a.addEventListener("mouseenter", previewCourse);
+      a.addEventListener("focus", previewCourse);
+      hotspotsRoot.append(a);
+
+      // 窄屏紧凑列表
+      const m = document.createElement("a");
+      m.className = "mobile-course-card";
+      m.dataset.kind = course.statusKind;
+      m.href = course.entryHref;
+      const mInfo = document.createElement("span");
+      const mTitle = document.createElement("strong");
+      mTitle.textContent = `${course.code} · ${course.name}（${course.status}）`;
+      const mSub = document.createElement("small");
+      mSub.textContent = total ? `${examText}考试 · 已完成 ${done}/${total} 项` : `${examText}考试`;
+      mInfo.append(mTitle, mSub);
+      const mArrow = document.createElement("span");
+      mArrow.className = "mobile-course-arrow";
+      mArrow.setAttribute("aria-hidden", "true");
+      mArrow.textContent = "进入 →";
+      m.append(mInfo, mArrow);
+      mobileRoot.append(m);
+
+      if (course.code === "BME6145") {
+        updateHud(course, done, total);
+      }
+    });
+  }
+
+  renderCourses({});
+  window.SEMA.fetchWorkbenchData().then((wb) => {
+    if (wb?.plan?.days) renderCourses(wb.plan.days);
+  });
+})();

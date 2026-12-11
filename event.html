@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · EVENT / 学期活动主场景</title>
+  <link rel="stylesheet" href="sema-event.css?v=2">
+  <script src="sema-data.js?v=2" defer></script>
+  <script src="sema-event.js?v=2" defer></script>
+</head>
+<body class="event-page">
+  <header class="event-topbar">
+    <nav class="event-nav-left" aria-label="返回导航">
+      <div class="ark-back-capsule">
+        <a class="ark-cap-btn" href="index.html" aria-label="返回 SEMA 大厅" title="HOME">‹</a>
+        <a class="ark-cap-btn ark-cap-home" href="index.html" aria-label="首页">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+        </a>
+      </div>
+      <div class="event-title-block">
+        <h1>EVENT / SEMESTER A</h1>
+        <p class="event-subtitle">众生行记式终端入口 · 点击几何节点进入对应科目</p>
+      </div>
+    </nav>
+
+    <div class="event-nav-right">
+      <a class="nav-chip" href="today.html">今日任务</a>
+      <a class="nav-chip" href="archive.html">资料档案</a>
+      <button type="button" class="nav-chip" id="motion-toggle" aria-pressed="false">动效：标准</button>
+    </div>
+  </header>
+
+  <main class="event-main">
+    <section class="event-stage" aria-label="五科活动主场景">
+      <div class="event-bg-wrap" aria-hidden="true">
+        <img
+          src="sema-atlas/event-key-visual.jpg"
+          alt=""
+          class="event-bg-img"
+          decoding="async"
+          onerror="this.hidden=true"
+        >
+        <div class="event-atmosphere"></div>
+        <!-- 众生行记：天体轨迹、黄金螺旋比例环与几何射线 -->
+        <svg class="event-reticle" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid slice">
+          <g fill="none">
+            <circle cx="980" cy="390" r="245" stroke="#2548A8" stroke-width="1" opacity="0.22"/>
+            <circle cx="980" cy="390" r="320" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 7" opacity="0.18"/>
+            <circle cx="980" cy="390" r="142" stroke="#B8A06D" stroke-width="1.1" opacity="0.42"/>
+            <line x1="650" y1="390" x2="1380" y2="390" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 6" opacity="0.18"/>
+            <line x1="980" y1="60" x2="980" y2="700" stroke="#2548A8" stroke-width="1" opacity="0.14"/>
+            <path d="M770 190 L980 390 L1220 220" stroke="#2548A8" stroke-width="1" opacity="0.24"/>
+            <path d="M790 560 L980 390 L1240 540" stroke="#1E293B" stroke-width="1" opacity="0.2"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 桌面与 iPad 4:3：明日方舟众生行记式圆形徽章 + 斜切黑色铭牌热点 -->
+      <div class="event-hotspots" id="event-hotspots" role="list" aria-label="五门课程地标入口"></div>
+
+      <!-- 左下角实况终端状态条 -->
+      <aside class="event-hud-bottom" aria-live="polite">
+        <div class="hud-badge">ACTIVITY // 真实五科</div>
+        <div class="hud-detail" id="event-hud-detail">
+          <strong id="hud-course-title">BME6145 · 应用人工智能</strong>
+          <span id="hud-course-meta">主攻科目 · 12 月 14 日考试</span>
+        </div>
+        <div class="hud-actions" id="event-hud-actions">
+          <a class="hud-btn hud-btn-primary" id="hud-primary-link" href="map-6145.html">进入 6145 地图 →</a>
+          <a class="hud-btn" href="study-workbench.html#all-courses">原课程总览</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 窄屏（手机端）紧凑等价列表 -->
+    <section class="event-mobile-list" aria-labelledby="mobile-courses-heading">
+      <div class="mobile-list-head">
+        <h2 id="mobile-courses-heading">五门课程入口</h2>
+        <span>按考试优先排序</span>
+      </div>
+      <div class="mobile-course-items" id="mobile-course-items"></div>
+    </section>
+  </main>
+</body>
+</html>

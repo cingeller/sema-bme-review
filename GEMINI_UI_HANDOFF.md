@@ -1,14 +1,16 @@
-# Gemini 首页交接
+# Gemini UI Handoff — First Batch (`ui-redesign`)
 
-在网站仓库的 `ui-redesign` 分支继续开发。本次基础排版对应《SEMA Master Plan V3》物理页 7–9。正式部署从 `main` 读取。
+**Branch:** `ui-redesign` (isolated from `main`; do not merge to `main` without Codex integration checks and user approval)
+**Preview command:** `python -m http.server 18762 --bind 127.0.0.1` from repo root -> `http://127.0.0.1:18762/`
+**Design basis:** 《SEMA / 产品策划与执行总案 V5.0》 + 125.6s reference screen recording (`众生行记UI`) + Arknights geometric HUD language.
 
-| 文件 | 接手位置 |
-| --- | --- |
-| `index.html` | 大厅结构。左侧 `.lobby-scene` 留给人物与场景，右侧 `.lobby-activity` 为主入口，下方 `.lobby-modules` 为四个功能入口。 |
-| `sema-lobby.css` | 基础网格、宽屏与竖屏规则、焦点样式及临时颜色。替换此处的表现层即可接入主题。 |
-| `sema-lobby.js` | 更新时间、兼容旧首页锚点及日程参数。 |
-| `study-workbench.html` | 原学习工作台。现有课程、任务、自检、索引、笔记和复习进度仍从这里使用。 |
+## 1. Delivered First-Batch Pages & Modules
 
-当前「继续今日学习」打开现有任务列表。最近关卡直达、衣装设置、人物、转场和独立地图场景还没有接入。原工作台继续使用同源的现有学习记录键。教学 JSON、课程路径和公开发布流程沿用 [内容交接](CONTENT_HANDOFF.md)。
-
-预览时从网站仓库的 `ui-redesign` 检出目录运行 `python -m http.server 8762 --bind 127.0.0.1`，浏览 `http://127.0.0.1:8762/`。横屏验收以 1024 × 768 和 1440 × 900 为基准，竖屏以 390 × 844 为基准。
+| Page / Module | Files | Role & Integration Notes |
+| --- | --- | --- |
+| **HOME (大厅多层立绘)** | `index.html`, `sema-lobby.css`, `sema-lobby.js` | True 3-layer parallax & motion architecture: (1) far coastal archway backdrop (`home-coastal-arch.jpg`), (2) dedicated character architectural arch + rotating astrolabe ring + sunbeams + floating motes (`.lobby-char-backdrop`), (3) multi-layer E2 character (`home-scholar-e2.png` split into `.char-body` breathing layer, `.char-cloak` coat-tail wind-sway layer, `.char-hourglass-flare` light pulse, interactive click dialogue), plus slanted `SEMESTER A` entrance (`event.html`), dynamic `继续学习` (`6145/chapter-04.html#new-p74`), and 5 module tiles. |
+| **EVENT (学期活动主场景)** | `event.html`, `sema-event.css`, `sema-event.js` | Mist-white drafting key visual (`sema-atlas/event-key-visual.jpg`) with orbital rings and 5 Arknights-style circular medallions (`BME6145`, `BME6111`, `BME6101`, `BME5110`, `BME6123`). Clicking any course opens its continuous horizontal courseware map (`map-6145.html?course=<CODE>`). Mobile (`<=743px`) renders a compact 5-course list. |
+| **MAP (五科通用连续横向课件地图 + LIST)** | `map-6145.html`, `sema-map.css`, `sema-map.js` | Supports **all 5 courses** (`?course=BME6145\|BME6111\|BME6101\|BME6123\|BME5110`) with course-specific mirrored L1 landmarks, rich R01-R03 L0 drafting watermarks/axes, 6 staggered L2 prism windows + geometric shards, 1:1 SVG orthogonal rail & 45° drop connectors (L3), and Arknights stage-pill nodes (L4) + `MT-EX` branch. Scrolling rightward progressively reveals each segment's L1 (`0–120ms`) → L2 (`120–280ms`) → L3 (`280–480ms`); fast drag & `reducedMotion` settle instantaneously. `MAP \| LIST` shares `?course=<CODE>&ch=<id>&view=map\|list`. |
+| **TODAY (今日行动任务)** | `today.html`, `sema-today.js`, `sema-deck.css` | 3-column spatial workbench (`01:40–01:54` layout): left angled task cards + `COMPLETED` stamp, center open drafting stage (`specimen-instrument.jpg` radially masked + callout switcher), right dark-header dossier with `开始学习 →`, `标记完成`, `顺延`, `跳过`. Shares `sema.study.dec06.v1` idempotently with `study-workbench.html`. |
+| **ARCHIVE (资料档案与检索)** | `archive.html`, `sema-archive.js`, `sema-deck.css` | 3-column specimen archive driven by `study-workbench.html` catalog + `BME6145` chapters + `exam-sheets/` PDFs + **full `BME6123` online pages** (`L01–L10`, `short-answers.html`, `mock-exam.html`, `mock-answers.html`, `cross.html`, `teacher-review-answers.html`, `第03讲英文页边批注.html`, `BME6123-L03-p01-41-annotated.pdf`). Supports physical page-range search (e.g. `p74` → `CH04`). |
+| **Shared Data & State Bridge** | `sema-data.js` | Centralizes `COURSES`, `COURSE_MAPS` (all 5 courses), `BME6145_CHAPTERS`, `localStorage` bridges, and live fetching of `study-workbench.html` + `content/v1/BME6145/topics.json`. |

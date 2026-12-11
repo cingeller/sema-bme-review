@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · 连续课件地图</title>
+  <link rel="stylesheet" href="sema-map.css?v=3">
+  <script src="sema-data.js?v=3" defer></script>
+  <script src="sema-map.js?v=3" defer></script>
+</head>
+<body class="map-page">
+  <!-- L5 固定 UI 顶栏（不随画布横移） -->
+  <header class="map-hud-top">
+    <div class="hud-left">
+      <a class="hud-btn hud-btn-dark" href="event.html" aria-label="返回学期活动主场景">
+        <span aria-hidden="true">‹</span>
+        <span>EVENT</span>
+      </a>
+      <a class="hud-btn hud-icon-btn" href="index.html" aria-label="返回 SEMA 大厅" title="HOME">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>
+        </svg>
+      </a>
+      <div class="hud-title-wrap">
+        <h1><span id="map-course-code">BME6145</span> <span class="title-slash">/</span> <small id="map-course-sub" lang="en">SEMESTER A CHAPTER MAP</small></h1>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button type="button" class="hud-btn hud-locate" id="locate-priority-btn">定位重点</button>
+      <div class="view-switch" role="group" aria-label="地图与列表切换">
+        <button type="button" class="switch-btn" id="mode-map-btn" aria-pressed="true">MAP 地图</button>
+        <button type="button" class="switch-btn" id="mode-list-btn" aria-pressed="false">LIST 列表</button>
+      </div>
+      <button type="button" class="hud-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
+    </div>
+  </header>
+
+  <!-- 连续横向长卷地图视图（L0-L4 分层 + 向右滑动逐段动画揭示） -->
+  <main class="map-workspace" id="map-workspace">
+    <div class="map-viewport" id="map-viewport" tabindex="0" aria-label="连续课件长卷，可横向拖动、滚轮或使用左右方向键">
+      <div class="map-canvas" id="map-canvas">
+        <!-- L0 底层：项目书 R01-R03 制图空间（大字水印 + 纵轴标尺 + 几何圆弧 + 纹理） -->
+        <div class="map-layer-l0" id="map-layer-l0" aria-hidden="true"></div>
+
+        <!-- L1 地标层：本科目专属镜像建筑地标 + 分段建筑轮廓（0.25x 视差 + 滑入动画） -->
+        <div class="map-layer-l1" id="map-layer-l1" aria-hidden="true"></div>
+
+        <!-- L2 局部图窗与色块层：随向右滑动分段擦除揭示（0-120ms -> 120-280ms -> 280-480ms） -->
+        <div class="map-layer-l2" id="map-layer-l2" aria-hidden="true"></div>
+
+        <!-- L3 技术标记与正交基线层（stroke-dashoffset 随滑入生长） -->
+        <svg class="map-layer-l3" id="map-layer-l3" aria-hidden="true"></svg>
+
+        <!-- L4 交互阶段节点层（全课程真实章节/讲次 + EX 独立分支） -->
+        <div class="map-layer-l4" id="map-layer-l4" role="list" aria-label="课程关卡节点"></div>
+      </div>
+    </div>
+
+    <!-- 选中章节简报底栏 -->
+    <aside class="chapter-inspector" id="chapter-inspector" aria-live="polite">
+      <div class="inspector-meta">
+        <div class="inspector-badges">
+          <span class="ins-code" id="ins-code">CH04</span>
+          <span class="ins-range" id="ins-range">教材 p52–77</span>
+          <span class="ins-slides" id="ins-slides">LN04 · LN05</span>
+        </div>
+        <h2 id="ins-title">04｜模糊逻辑：从体温读数到一条输出</h2>
+        <p id="ins-note">P0 首条闭环核心章节：含 p52–77 逐页精讲（p74 正式验收样页）及 Tutorial 2。</p>
+      </div>
+      <div class="inspector-actions" id="inspector-actions">
+        <a class="ins-btn ins-btn-primary" id="ins-open-chapter" href="6145/chapter-04.html">进入本章精讲 →</a>
+        <a class="ins-btn ins-btn-gold" id="ins-open-sample" href="6145/chapter-04.html#new-p74">直达 p74 样页</a>
+        <span id="ins-extra-links" style="display:contents"></span>
+        <button type="button" class="ins-btn" id="ins-toggle-list">在章节列表查看</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- LIST 等价模式 -->
+  <section class="list-workspace" id="list-workspace" hidden aria-label="章节列表与章内索引">
+    <div class="list-grid">
+      <nav class="chapter-list-nav" aria-label="课程章节目录">
+        <div class="panel-head">
+          <h2>章节目录</h2>
+          <span id="list-course-note">仅列真实章节</span>
+        </div>
+        <ul id="chapter-list-ul"></ul>
+      </nav>
+
+      <article class="chapter-index-card" id="chapter-index-card">
+        <div class="index-head">
+          <span class="ins-code" id="list-ch-code">CH04</span>
+          <h2 id="list-ch-title">04｜模糊逻辑：从体温读数到一条输出</h2>
+        </div>
+        <dl class="index-specs" id="list-ch-specs"></dl>
+        <div class="index-actions" id="list-ch-actions"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- L5 固定底部控制条（五科全部保留在横向长卷体系中直接切换） -->
+  <footer class="map-hud-bottom">
+    <nav class="course-switcher" id="course-switcher" aria-label="五科切换">
+      <span class="switcher-label">COURSES</span>
+      <button type="button" class="course-tab" data-course="BME6101">6101 制造</button>
+      <button type="button" class="course-tab" data-course="BME6111">6111 仪器</button>
+      <button type="button" class="course-tab" data-course="BME6123">6123 柔性</button>
+      <button type="button" class="course-tab" data-course="BME6145" aria-current="page">6145 AI</button>
+      <button type="button" class="course-tab" data-course="BME5110">5110 设计</button>
+    </nav>
+
+    <div class="viewport-scrubber" aria-label="连续视口区段快速定位">
+      <button type="button" class="scrub-btn" data-seg="0">01 起始区</button>
+      <button type="button" class="scrub-btn" data-seg="1">02 地标进入</button>
+      <button type="button" class="scrub-btn" data-seg="2">03 末端与支线</button>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · ARCHIVE / 资料档案与检索</title>
+  <link rel="stylesheet" href="sema-deck.css?v=2">
+  <script src="sema-data.js?v=2" defer></script>
+  <script src="sema-archive.js?v=2" defer></script>
+</head>
+<body class="deck-page">
+  <header class="deck-topbar">
+    <div class="deck-nav-left">
+      <a class="deck-btn deck-btn-dark" href="index.html">‹ HOME</a>
+      <a class="deck-btn" href="event.html">EVENT 活动</a>
+      <div class="deck-title-block">
+        <h1>ARCHIVE / 资料档案与检索</h1>
+        <p>三栏物件陈列构图 · 五科（含 6123 全部讲义与 PDF）均可直接在线打开</p>
+      </div>
+    </div>
+
+    <div class="deck-nav-right">
+      <a class="deck-btn" href="exam-sheets/index.html">6111 / 6101 速查表 PDF</a>
+      <a class="deck-btn" href="6145/resources.html">6145 全量原件库</a>
+      <button type="button" class="deck-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
+    </div>
+  </header>
+
+  <main class="deck-grid">
+    <!-- 左栏：筛选与搜索 -->
+    <aside class="deck-rail" aria-label="资料筛选与搜索">
+      <div class="rail-controls">
+        <label class="visually-hidden" for="archive-course">按科目筛选</label>
+        <select id="archive-course">
+          <option value="">全部科目</option>
+          <option value="BME6145">BME6145 · 应用人工智能</option>
+          <option value="BME6111">BME6111 · 生物医学仪器</option>
+          <option value="BME6101">BME6101 · 医疗器械制造</option>
+          <option value="BME5110">BME5110 · 生医工程设计</option>
+          <option value="BME6123">BME6123 · 柔性电子 (全量在线)</option>
+        </select>
+
+        <label class="visually-hidden" for="archive-type">按类型筛选</label>
+        <select id="archive-type">
+          <option value="">全部资料类型</option>
+          <option value="chapter">逐页精讲 / 讲义</option>
+          <option value="cheatsheet">考前两面速查 PDF</option>
+          <option value="homework">作业 / 综合题 / 简答</option>
+          <option value="source">英文批注 / 原始资料</option>
+        </select>
+
+        <label class="visually-hidden" for="archive-query">搜索关键词</label>
+        <input id="archive-query" type="search" placeholder="搜课程、讲次、物理页（如 p74）或关键词…" autocomplete="off">
+      </div>
+
+      <div class="rail-summary">
+        <span id="archive-count">正在加载真实资料索引…</span>
+        <span>全量在线直达</span>
+      </div>
+
+      <div class="rail-list" id="archive-list"></div>
+    </aside>
+
+    <!-- 中栏：开放制图空间 + 高精物件陈列 -->
+    <section class="deck-stage" aria-label="资料预览舞台">
+      <div class="stage-markers" aria-hidden="true">
+        <span class="m-tl">A1 // ARCHIVE-SPECIMEN</span>
+        <span class="m-tr" id="stage-course-tag">COURSE: —</span>
+        <span class="m-bl">IV // VERIFIED-INDEX</span>
+        <span class="m-br">F // SAME-ORIGIN</span>
+      </div>
+
+      <svg class="stage-orbit-bg" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="300" cy="220" r="180" fill="none" stroke="#2548A8" stroke-width="1" stroke-dasharray="4 6" opacity="0.22"/>
+        <circle cx="300" cy="220" r="120" fill="none" stroke="#B8A06D" stroke-width="1" opacity="0.35"/>
+        <line x1="60" y1="220" x2="540" y2="220" stroke="#1E293B" stroke-width="1" opacity="0.14"/>
+        <line x1="300" y1="30" x2="300" y2="410" stroke="#1E293B" stroke-width="1" opacity="0.14"/>
+      </svg>
+
+      <div class="stage-artifact">
+        <div class="specimen-visual" id="archive-preview-frame">
+          <span class="specimen-badge-tag" id="archive-stage-badge">ARCHIVE // ONLINE</span>
+          <img class="specimen-img" src="sema-atlas/specimen-instrument.jpg" alt="档案物件与手稿预览" decoding="async" onerror="this.hidden=true">
+        </div>
+        <div class="stage-callout-box" id="archive-preview-note">从左侧列表选择任意资料，查看来源状态及直达入口。</div>
+      </div>
+    </section>
+
+    <!-- 右栏：深色标题栏与文件详情 -->
+    <section class="deck-inspector" aria-live="polite" aria-label="文件详情与直达操作">
+      <div class="inspector-head">
+        <div class="inspector-eyebrow" id="arc-eyebrow">ARCHIVE</div>
+        <h2 id="arc-title">正在读取档案索引…</h2>
+      </div>
+
+      <div class="inspector-body">
+        <dl class="spec-list" id="arc-specs"></dl>
+        <p class="inspector-note" id="arc-desc"></p>
+        <div class="inspector-actions" id="arc-actions"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

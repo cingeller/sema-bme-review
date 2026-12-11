@@ -3,49 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SEMA · 学习大厅</title>
-  <link rel="stylesheet" href="sema-lobby.css">
-  <script src="sema-lobby.js" defer></script>
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · 大厅 / HOME</title>
+  <link rel="stylesheet" href="sema-lobby.css?v=4">
+  <script src="sema-data.js?v=3" defer></script>
+  <script src="sema-lobby.js?v=4" defer></script>
 </head>
 <body id="sema-top" class="lobby">
+  <!-- 第 1 层：首页独立远景背景（海边拱廊与灯塔，独立视差） -->
+  <div class="lobby-backdrop" aria-hidden="true">
+    <img
+      class="lobby-bg-img"
+      src="sema-atlas/home-coastal-arch.jpg"
+      alt=""
+      decoding="async"
+      onerror="this.hidden=true"
+    >
+    <div class="lobby-atmosphere"></div>
+    <div class="lobby-drafting-lines"></div>
+  </div>
+
+  <!-- 第 2 层：立绘专属背景层（石拱门线稿框 + 旋转天体仪星轨 + 阳光粒子光束，独立中景视差） -->
+  <div class="lobby-char-backdrop" aria-hidden="true">
+    <svg class="char-aura-svg" viewBox="0 0 720 820" fill="none">
+      <circle cx="330" cy="360" r="245" stroke="#2548A8" stroke-width="1.2" stroke-dasharray="5 7" opacity="0.34"/>
+      <circle class="aura-spin-slow" cx="330" cy="360" r="205" stroke="#B8A06D" stroke-width="1.4" stroke-dasharray="28 12 6 12" opacity="0.58"/>
+      <circle cx="330" cy="360" r="158" stroke="#FAFBFC" stroke-width="1.5" opacity="0.72"/>
+      <path d="M130 760V340C130 220 218 125 330 125s200 95 200 215v420" stroke="#FAFBFC" stroke-width="2" opacity="0.65"/>
+      <path d="M154 760V345C154 238 232 152 330 152s176 86 176 193v415" stroke="#B8A06D" stroke-width="1.1" opacity="0.45"/>
+      <path d="M85 110l480 420M120 75l490 410" stroke="#FAFBFC" stroke-width="1.2" opacity="0.32"/>
+    </svg>
+    <div class="char-sunbeams"></div>
+    <div class="char-motes">
+      <i style="--mx:18%;--my:28%;--md:0s"></i>
+      <i style="--mx:34%;--my:46%;--md:-2s"></i>
+      <i style="--mx:26%;--my:64%;--md:-4s"></i>
+      <i style="--mx:45%;--my:22%;--md:-1.2s"></i>
+      <i style="--mx:41%;--my:55%;--md:-3.4s"></i>
+    </div>
+  </div>
+
   <div class="lobby-shell">
     <header class="lobby-toolbar">
-      <a class="lobby-brand" href="./" aria-current="page">SEMA</a>
+      <div class="lobby-brand-group">
+        <a class="lobby-brand" href="./" aria-current="page">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>SEMA</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-section">大厅 / HOME</span>
+        <span class="brand-sub" lang="en">STUDY EXPEDITION &amp; MASTERY ARCHIVE</span>
+      </div>
+
       <div class="lobby-tools">
-        <time id="lobby-time"></time>
-        <a href="study-workbench.html#catalog">搜索资料</a>
+        <time id="lobby-time" title="北京／香港时间"></time>
+        <a class="tool-pill" href="archive.html">搜索资料</a>
+        <button type="button" class="tool-pill" id="motion-toggle" aria-pressed="false">动效：标准</button>
         <details class="lobby-system">
-          <summary>系统菜单</summary>
-          <div>
-            <a href="study-workbench.html#storage-note">学习数据</a>
+          <summary class="tool-pill">工作台与设置</summary>
+          <div class="system-menu">
+            <a href="study-workbench.html">原学习工作台</a>
             <a href="academic.html">学术工作台</a>
+            <a href="exam-sheets/index.html">6111 / 6101 速查表</a>
+            <a href="BME6123_%E5%9C%A8%E5%AE%B6%E9%80%90%E9%A1%B5%E7%B2%BE%E8%AF%BB/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html">6123 课程精读</a>
+            <a href="study-workbench.html#storage-note">学习数据与存储说明</a>
           </div>
         </details>
       </div>
     </header>
 
     <main class="lobby-main">
+      <!-- 第 3 层：多图层角色立绘舞台（风衣下摆飘动层 + 身体呼吸姿势层 + 沙漏光效层） -->
       <section class="lobby-scene" aria-labelledby="lobby-heading">
-        <div class="lobby-scene-copy">
-          <h1 id="lobby-heading">学习大厅</h1>
-          <a class="lobby-resume" href="study-workbench.html#today">继续今日学习</a>
+        <h1 id="lobby-heading" class="visually-hidden">SEMA 学习大厅</h1>
+
+        <div class="char-rig" id="char-rig">
+          <button type="button" class="char-interactive-hit" id="char-talk-btn" aria-label="与远征学者互动" aria-describedby="char-dialogue-live">
+            <!-- 3a: 人物与上身呼吸/姿态层 -->
+            <img
+              class="char-layer char-body"
+              src="sema-atlas/home-scholar-e2.png"
+              alt="SEMA 远征学者立绘"
+              width="864"
+              height="1152"
+              decoding="async"
+              draggable="false"
+              onerror="this.closest('.char-rig').classList.add('is-fallback');this.hidden=true"
+            >
+            <!-- 3b: 风衣与披风下摆独立风动层 -->
+            <img
+              class="char-layer char-cloak"
+              src="sema-atlas/home-scholar-e2.png"
+              alt=""
+              aria-hidden="true"
+              width="864"
+              height="1152"
+              decoding="async"
+              draggable="false"
+              onerror="this.hidden=true"
+            >
+            <!-- 3c: 沙漏微光与手稿星点动态层 -->
+            <span class="char-hourglass-flare" aria-hidden="true"></span>
+            <span class="char-codex-glint" aria-hidden="true"></span>
+          </button>
+
+          <div class="char-dialogue" id="char-dialogue" hidden>
+            <span class="dialogue-tag">SCHOLAR // LOG</span>
+            <p id="char-dialogue-text"></p>
+          </div>
+          <span class="visually-hidden" id="char-dialogue-live" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="lobby-scene-tag" aria-hidden="true">
+          <span class="tag-dot"></span>
+          <span>SEMA // STUDY EXPEDITION &amp; MASTERY ARCHIVE</span>
         </div>
       </section>
 
+      <!-- 右侧：倾斜主活动入口 + 继续学习直达条 + 五模块底栏 -->
       <div class="lobby-actions">
         <section class="lobby-activity" aria-labelledby="activity-heading">
-          <h2 id="activity-heading">BME 期末复习</h2>
-          <a class="lobby-activity-entry" href="study-workbench.html#all-courses">进入活动</a>
+          <div class="activity-prism-wash" aria-hidden="true"></div>
+          <div class="slanted-inner">
+            <p class="activity-eyebrow" lang="en">SEMESTER A // TERMINAL</p>
+            <h2 id="activity-heading">BME 复习活动</h2>
+            <p class="activity-meta" id="lobby-exam-meta">主攻 BME6145 · 五科真实课程通道</p>
+            <a class="lobby-activity-entry" href="event.html">
+              <span>进入活动</span>
+              <span class="entry-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
         </section>
 
-        <nav class="lobby-modules" aria-label="学习功能">
-          <a href="study-workbench.html#study-plan">学习计划</a>
-          <a href="study-workbench.html#recall">复习训练</a>
-          <a href="study-workbench.html#catalog">资料档案</a>
-          <a href="study-workbench.html#progress">个人记录</a>
+        <a class="lobby-resume" id="lobby-resume-link" href="6145/chapter-04.html#new-p74">
+          <span class="slanted-inner resume-inner">
+            <span class="resume-badge">继续学习</span>
+            <strong id="lobby-resume-label">BME6145 · CH04 · p74</strong>
+            <span class="resume-thumb" aria-hidden="true">
+              <img src="sema-atlas/map-6145-prism.jpg" alt="" decoding="async" onerror="this.hidden=true">
+            </span>
+            <span class="resume-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <nav class="lobby-modules" aria-label="学习功能入口">
+          <a class="module-tile" href="today.html">
+            <span class="module-inner">
+              <span class="module-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 14l2 2 4-4"/></svg>
+              </span>
+              <strong>今日任务</strong>
+              <small id="today-module-meta" lang="en">TODAY</small>
+            </span>
+          </a>
+          <a class="module-tile" href="study-workbench.html#study-plan">
+            <span class="module-inner">
+              <span class="module-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v14H4zM8 4v4M16 4v4M4 10h16M8 14h3m2 0h3"/></svg>
+              </span>
+              <strong>学习计划</strong>
+              <small lang="en">PLAN</small>
+            </span>
+          </a>
+          <a class="module-tile" href="study-workbench.html#recall">
+            <span class="module-inner">
+              <span class="module-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>
+              </span>
+              <strong>复习训练</strong>
+              <small lang="en">RECALL</small>
+            </span>
+          </a>
+          <a class="module-tile" href="archive.html">
+            <span class="module-inner">
+              <span class="module-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 18l9 5 9-5"/></svg>
+              </span>
+              <strong>资料档案</strong>
+              <small lang="en">ARCHIVE</small>
+            </span>
+          </a>
+          <a class="module-tile" href="study-workbench.html#progress">
+            <span class="module-inner">
+              <span class="module-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V4m0 16h16M8 16v-5m4 5V8m4 8v-9"/></svg>
+              </span>
+              <strong>个人记录</strong>
+              <small lang="en">RECORDS</small>
+            </span>
+          </a>
         </nav>
       </div>
     </main>
+
+    <footer class="lobby-footer" aria-label="页面说明">
+      <span>✦ SEMA / STUDY EXPEDITION &amp; MASTERY ARCHIVE</span>
+      <span class="footer-note">ui-redesign 预览 · 分层立绘 · 复用正式站任务与存储</span>
+    </footer>
   </div>
 </body>
 </html>
