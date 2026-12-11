@@ -89,20 +89,27 @@ button, a { min-height: 44px; }
 .title-slash { color: var(--mp-cobalt); }
 .hud-title-wrap small {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--mp-muted);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   font-weight: 650;
+}
+
+@media (max-width: 1380px) {
+  .hud-title-wrap small,
+  .title-slash {
+    display: none;
+  }
 }
 
 .hud-btn, .switch-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.78rem;
+  gap: 0.3rem;
+  padding: 0.3rem 0.66rem;
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 680;
   background: #fff;
   color: var(--mp-ink);
@@ -209,6 +216,77 @@ button, a { min-height: 44px; }
   opacity: 0.14;
   pointer-events: none;
   filter: saturate(0.85) contrast(1.04);
+}
+
+.map-avatar-chip {
+  position: relative;
+  width: 58px;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid rgba(92, 116, 150, 0.3);
+  background: #EFF3F9;
+  flex: none;
+}
+
+.map-avatar-chip img {
+  width: 100%;
+  height: 160%;
+  object-fit: cover;
+  object-position: 50% 4%;
+  filter: grayscale(1) contrast(1.42) brightness(1.06);
+  mix-blend-mode: multiply;
+}
+
+.l0-mat-strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 36%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+  filter: contrast(1.06) saturate(0.82);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+.l0-mat-strip.is-left { left: 0; }
+.l0-mat-strip.is-mid { left: 32%; opacity: 0.28; }
+.l0-mat-strip.is-right { right: 0; opacity: 0.22; }
+
+.l0-infinity-tag {
+  position: absolute;
+  top: 232px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #18327A;
+  opacity: 0.65;
+}
+.l0-infinity-tag .inf-slash {
+  display: inline-block;
+  width: 24px;
+  height: 10px;
+  background: #141923;
+  transform: skewX(-36deg);
+}
+
+.l1-mat-motif {
+  top: 28px;
+  width: 480px;
+  height: 420px;
+  opacity: 0.22;
+  mask-image: radial-gradient(ellipse at center, #000 50%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 50%, transparent 94%);
+}
+.l1-mat-motif img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
 }
 
 .l1-companion-wrap {
@@ -710,7 +788,7 @@ button, a { min-height: 44px; }
 .index-specs dd { margin: 0; font-size: 0.9rem; }
 .index-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-/* L5 固定底栏 */
+/* L5 固定底栏：众生行记项目书 67400f5a 同款斜切亮底配深藏青/电钴蓝 */
 .map-hud-bottom {
   position: relative;
   z-index: 30;
@@ -719,32 +797,45 @@ button, a { min-height: 44px; }
   justify-content: space-between;
   gap: 0.75rem;
   flex-wrap: wrap;
-  padding: 0.45rem clamp(0.75rem, 2vw, 1.4rem);
-  background: var(--mp-ink);
-  color: #FAFBFC;
+  padding: 0.42rem clamp(0.75rem, 2vw, 1.4rem);
+  background: rgba(250, 252, 255, 0.96);
+  border-top: 1px solid rgba(92, 116, 150, 0.28);
+  color: var(--mp-ink);
 }
 
 .course-switcher, .viewport-scrubber { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
-.switcher-label { font-family: monospace; font-size: 0.72rem; letter-spacing: 0.14em; color: #94A3B8; margin-right: 0.25rem; }
+.switcher-label {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding: 0.25rem 0.9rem;
+  background: #141923;
+  color: #FAFBFC;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  margin-right: 0.35rem;
+}
 
 .course-tab, .scrub-btn {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.72rem;
+  min-height: 32px !important;
+  padding: 0.2rem 0.78rem;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.08);
-  color: #E2E8F0;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid rgba(92, 116, 150, 0.26);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
   cursor: pointer;
 }
 
 .course-tab[aria-current="page"],
 .scrub-btn.is-active {
-  background: var(--mp-cobalt);
+  background: linear-gradient(100deg, #18327A, #2548A8);
   color: #fff;
-  border-color: #60A5FA;
+  border-color: #18327A;
 }
 
 html[data-motion="reduce"] * {

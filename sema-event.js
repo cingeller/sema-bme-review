@@ -54,9 +54,11 @@
     document.body.dataset.bgTheme = st.bg;
     const heroEcho = document.querySelector(".event-hero-echo");
     const heroMain = document.querySelector(".event-hero-main");
+    const evAvatar = document.getElementById("ev-avatar-img");
     const bgPhoto = document.querySelector(".event-bg-photo");
     if (heroEcho) { heroEcho.hidden = false; heroEcho.src = st.attireSrc; }
     if (heroMain) { heroMain.hidden = false; heroMain.src = st.attireSrc; }
+    if (evAvatar) { evAvatar.src = st.attireSrc; }
     if (bgPhoto) { bgPhoto.hidden = false; bgPhoto.src = st.bgSrc; }
     attireBtns.forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.evAttire === st.attire));

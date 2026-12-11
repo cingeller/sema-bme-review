@@ -82,7 +82,7 @@
     document.body.dataset.attire = st.attire;
     document.body.dataset.bgTheme = st.bg;
     document.querySelectorAll(".l0-bg-wash").forEach((img) => { img.src = st.bgSrc; });
-    document.querySelectorAll(".l1-companion-echo,.l1-companion-main").forEach((img) => { img.src = st.attireSrc; });
+    document.querySelectorAll(".l1-companion-echo,.l1-companion-main,#map-avatar-img").forEach((img) => { img.src = st.attireSrc; });
     mapAttireBtns.forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.mapAttire === st.attire));
     });
@@ -218,91 +218,101 @@
       };
     });
 
-    // 1. 构建 L0 制图底版（背景纹理 + 学科专属大字母水印 + 纵轴 + 推进箭头标尺）
+    // 1. 构建 L0 众生行记项目书全景底纹（R01-R03 留白/群像轮廓/地标水平轴 + 技术刻度 + > ∞ /）
     const st = window.SEMA.getAtelierState ? window.SEMA.getAtelierState() : { bgSrc: "sema-atlas/home-flat-bg.jpg", attireSrc: "sema-atlas/home-scholar-ark.png" };
-    const wm = cfg.watermarks || ["SEMA", "EXPEDITION", "AXIS +Y/-Y", "ARCHIVE"];
+    const wm = cfg.watermarks || ["OBSERVATORY", "GLANCE // AI", "SHRINE +Y/-Y", "SWARM NET"];
     const letters = cfg.letters || ["R", "A", "S", "E"];
     const l0Parts = [
       `<img class="l0-bg-wash" src="${st.bgSrc}" alt="" decoding="async" onerror="this.hidden=true">`,
-      `<div class="l0-grid"></div>`
+      `<img class="l0-mat-strip is-left" src="sema-atlas/mat-horizon-crowd.jpg" alt="" decoding="async" onerror="this.hidden=true">`,
+      `<img class="l0-mat-strip is-mid" src="sema-atlas/mat-map-panorama.jpg" alt="" decoding="async" onerror="this.hidden=true">`,
+      `<img class="l0-mat-strip is-right" src="sema-atlas/mat-telemetry-grid.jpg" alt="" decoding="async" onerror="this.hidden=true">`,
+      `<div class="l0-grid"></div>`,
+      `<div class="l0-infinity-tag" style="left:78px;"><span>&gt; ∞</span><i class="inf-slash"></i></div>`
     ];
     for (let i = 0; i < 4; i++) {
       const lx = Math.round(140 + i * (canvasWidth * 0.24));
-      l0Parts.push(`<div class="l0-big-letter" style="left:${lx}px;top:${i % 2 === 0 ? 48 : 240}px;">${letters[i]}</div>`);
-      l0Parts.push(`<div class="l0-watermark" style="left:${lx + 20}px;top:30px;">${wm[i % wm.length]}</div>`);
+      l0Parts.push(`<div class="l0-big-letter" style="left:${lx}px;top:${i % 2 === 0 ? 42 : 234}px;">${letters[i]}</div>`);
+      l0Parts.push(`<div class="l0-watermark" style="left:${lx + 20}px;top:24px;">${wm[i % wm.length]}</div>`);
       l0Parts.push(`<div class="l0-axis-y" style="left:${lx + 340}px;"><span>+Y</span><span>0</span><span>-Y</span></div>`);
     }
     l0.innerHTML = l0Parts.join("");
 
-    // 2. 构建各学科专属的 L1 镜像地标 + 蓝色剪影层 + 对应服饰立绘伴读身姿
+    // 2. 构建各学科专属的 L1 镜像地标 + 羽翼/圣所剪影母题 + 对应服饰立绘伴读身姿
     const landmarkX = Math.round(canvasWidth * 0.42 - 390);
     const companionHtml = `
       <div class="l1-block l1-companion-wrap is-revealed" data-x="72" style="left:72px;">
         <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
         <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
       </div>
-      <div class="l1-block l1-companion-wrap" data-x="${landmarkX + 460}" style="left:${landmarkX + 460}px;">
+      <div class="l1-block l1-mat-motif" data-x="${Math.round(canvasWidth * 0.22)}" style="left:${Math.round(canvasWidth * 0.22)}px;">
+        <img src="sema-atlas/mat-angel-wings.jpg" alt="" decoding="async" onerror="this.hidden=true">
+      </div>
+      <div class="l1-block l1-companion-wrap" data-x="${landmarkX + 470}" style="left:${landmarkX + 470}px;">
         <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
         <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
+      </div>
+      <div class="l1-block l1-mat-motif is-shrine" data-x="${canvasWidth - 780}" style="left:${canvasWidth - 780}px;">
+        <img src="sema-atlas/mat-shrine-mirror.jpg" alt="" decoding="async" onerror="this.hidden=true">
       </div>`;
     l1.innerHTML = buildCourseSilhouettes(cfg, landmarkX) + companionHtml;
     syncMapAtelier();
 
-    // 3. 构建 L2 随地图向右拖动依次展开的「2D 平面二次元建筑线稿」画框（严禁 3D/暗色厚涂图，100% 融入雾白纸基蓝图美学）
+    // 3. 构建 L2 随地图向右拖动依次展开的「众生行记 2D 建筑/星轨/观测塔图窗」画框
     const ARCH_GALLERY = {
       observatory: [
-        { img: "sema-atlas/home-flat-bg.jpg", label: "ARCH-01 // LATERANO ROSE ARCH", pos: "68% 48%" },
-        { img: "sema-atlas/event-semester-bg.jpg", label: "ARCH-02 // OBSERVATORY DOME", pos: "22% 68%" },
-        { img: "sema-atlas/map-6145-observatory.jpg", label: "ARCH-03 // PRISM SPIRE AXIS", pos: "50% 34%" },
+        { img: "sema-atlas/mat-map-panorama.jpg", label: "ARCH-01 // LATERANO RADAR", pos: "36% 24%" },
+        { img: "sema-atlas/home-flat-bg.jpg", label: "ARCH-02 // ROSE COLONNADE", pos: "68% 48%" },
+        { img: "sema-atlas/mat-shrine-mirror.jpg", label: "ARCH-03 // SHRINE MIRROR AXIS", pos: "52% 28%" },
         { img: "sema-atlas/event-semester-bg.jpg", label: "ARCH-04 // TELEMETRY TOWER", pos: "52% 48%" },
-        { img: "sema-atlas/map-5110-blueprint.jpg", label: "ARCH-05 // PAVILION ELEVATION", pos: "50% 34%" },
-        { img: "sema-atlas/map-6145-observatory.jpg", label: "ARCH-06 // INVERTED VAULT", pos: "50% 68%" },
-        { img: "sema-atlas/event-semester-bg.jpg", label: "ARCH-07 // SIGNAL HORIZON", pos: "84% 58%" },
-        { img: "sema-atlas/specimen-instrument.jpg", label: "ARCH-08 // CODEX INSTRUMENT", pos: "56% 58%" },
+        { img: "sema-atlas/mat-audience-rotunda.jpg", label: "ARCH-05 // AUDIENCE ROTUNDA", pos: "50% 42%" },
+        { img: "sema-atlas/map-6145-observatory.jpg", label: "ARCH-06 // INVERTED SPIRE", pos: "50% 68%" },
+        { img: "sema-atlas/mat-telemetry-grid.jpg", label: "ARCH-07 // MATRIX DATUM", pos: "64% 32%" },
+        { img: "sema-atlas/mat-map-panorama.jpg", label: "ARCH-08 // ORBITAL GLOBE", pos: "82% 24%" },
         { img: "sema-atlas/map-5110-blueprint.jpg", label: "EX // CITADEL TERMINAL", pos: "50% 66%" },
       ],
       telemetry: [
         { img: "sema-atlas/map-6111-signal.jpg", label: "TELE-01 // WAVE SPIRE", pos: "50% 34%" },
-        { img: "sema-atlas/event-semester-bg.jpg", label: "TELE-02 // PARABOLIC ARRAY", pos: "52% 48%" },
+        { img: "sema-atlas/mat-map-panorama.jpg", label: "TELE-02 // PARABOLIC DISH", pos: "36% 24%" },
         { img: "sema-atlas/specimen-instrument.jpg", label: "TELE-03 // COIL FOLIO", pos: "52% 52%" },
-        { img: "sema-atlas/event-semester-bg.jpg", label: "TELE-04 // HARMONIC AXIS", pos: "84% 58%" },
+        { img: "sema-atlas/mat-telemetry-grid.jpg", label: "TELE-04 // HARMONIC STAR", pos: "68% 26%" },
         { img: "sema-atlas/map-6111-signal.jpg", label: "TELE-05 // BRIDGE REFLECTION", pos: "50% 66%" },
         { img: "sema-atlas/event-semester-bg.jpg", label: "TELE-06 // GANTRY DOME", pos: "22% 68%" },
-        { img: "sema-atlas/home-flat-bg.jpg", label: "TELE-07 // SANCTUARY ARCH", pos: "68% 48%" },
+        { img: "sema-atlas/mat-horizon-crowd.jpg", label: "TELE-07 // SANCTUARY SILHOUETTE", pos: "58% 36%" },
         { img: "sema-atlas/map-6145-observatory.jpg", label: "TELE-08 // ORBITAL SPIRE", pos: "50% 34%" },
         { img: "sema-atlas/map-5110-blueprint.jpg", label: "EX // ANALOG BLUEPRINT", pos: "50% 34%" },
       ],
       mechanics: [
         { img: "sema-atlas/map-6101-relics.jpg", label: "MFG-01 // ACTUATOR SPIRE", pos: "50% 30%" },
-        { img: "sema-atlas/specimen-instrument.jpg", label: "MFG-02 // GIMBAL RIG", pos: "46% 48%" },
+        { img: "sema-atlas/mat-audience-rotunda.jpg", label: "MFG-02 // PRECISION ROTUNDA", pos: "50% 42%" },
         { img: "sema-atlas/event-semester-bg.jpg", label: "MFG-03 // GANTRY TRUSS", pos: "22% 68%" },
         { img: "sema-atlas/map-5110-blueprint.jpg", label: "MFG-04 // CANTILEVER BAY", pos: "50% 34%" },
         { img: "sema-atlas/map-6101-relics.jpg", label: "MFG-05 // DATUM ARC -Y", pos: "50% 66%" },
-        { img: "sema-atlas/home-flat-bg.jpg", label: "MFG-06 // ROSE LATTICE", pos: "68% 48%" },
+        { img: "sema-atlas/mat-shrine-mirror.jpg", label: "MFG-06 // ARCHIVE ELEVATION", pos: "50% 34%" },
         { img: "sema-atlas/map-5110-blueprint.jpg", label: "MFG-07 // QA PROJECTION", pos: "50% 66%" },
         { img: "sema-atlas/specimen-instrument.jpg", label: "MFG-08 // SPECIMEN MANUAL", pos: "58% 62%" },
-        { img: "sema-atlas/map-6145-observatory.jpg", label: "EX // TOLERANCE AXIS", pos: "50% 34%" },
+        { img: "sema-atlas/mat-telemetry-grid.jpg", label: "EX // TOLERANCE AXIS", pos: "62% 38%" },
       ],
       flex: [
         { img: "sema-atlas/map-6123-flex.jpg", label: "FLEX-01 // LAMINATE PEEL", pos: "34% 28%" },
-        { img: "sema-atlas/map-6123-flex.jpg", label: "FLEX-02 // VEIN TRACE", pos: "66% 32%" },
-        { img: "sema-atlas/event-semester-bg.jpg", label: "FLEX-03 // CURVE HARMONIC", pos: "84% 58%" },
-        { img: "sema-atlas/map-6123-flex.jpg", label: "FLEX-04 // ARRAY MATRIX", pos: "62% 72%" },
+        { img: "sema-atlas/mat-angel-wings.jpg", label: "FLEX-02 // SERPENTINE MATRIX", pos: "50% 44%" },
+        { img: "sema-atlas/map-6123-flex.jpg", label: "FLEX-03 // VEIN TRACE", pos: "66% 32%" },
+        { img: "sema-atlas/mat-horizon-crowd.jpg", label: "FLEX-04 // HALFTONE CITADEL", pos: "72% 42%" },
         { img: "sema-atlas/home-flat-bg.jpg", label: "FLEX-05 // LATERANO FILIGREE", pos: "68% 48%" },
         { img: "sema-atlas/specimen-instrument.jpg", label: "FLEX-06 // BENCH FOLIO", pos: "54% 56%" },
-        { img: "sema-atlas/map-5110-blueprint.jpg", label: "FLEX-07 // SUBSTRATE ARCH", pos: "50% 34%" },
+        { img: "sema-atlas/mat-map-panorama.jpg", label: "FLEX-07 // FLUID SUBSTRATE", pos: "82% 72%" },
         { img: "sema-atlas/map-6111-signal.jpg", label: "FLEX-08 // TRANSDUCER WAVE", pos: "50% 34%" },
         { img: "sema-atlas/map-6145-observatory.jpg", label: "EX // HYDROGEL SPIRE", pos: "50% 34%" },
       ],
       vee: [
         { img: "sema-atlas/map-5110-blueprint.jpg", label: "VEE-01 // DRAFTING WING", pos: "50% 34%" },
-        { img: "sema-atlas/event-semester-bg.jpg", label: "VEE-02 // GEODESIC HALL", pos: "22% 68%" },
+        { img: "sema-atlas/mat-map-panorama.jpg", label: "VEE-02 // OBSERVATION DISH", pos: "36% 24%" },
         { img: "sema-atlas/map-5110-blueprint.jpg", label: "VEE-03 // VEE REFLECTION", pos: "50% 66%" },
-        { img: "sema-atlas/specimen-instrument.jpg", label: "VEE-04 // VERIFICATION RIG", pos: "50% 50%" },
+        { img: "sema-atlas/mat-audience-rotunda.jpg", label: "VEE-04 // SYSTEM HALL", pos: "50% 42%" },
         { img: "sema-atlas/home-flat-bg.jpg", label: "VEE-05 // ROSE WINDOW", pos: "68% 48%" },
-        { img: "sema-atlas/map-6101-relics.jpg", label: "VEE-06 // MECHANISM SPEC", pos: "50% 30%" },
+        { img: "sema-atlas/mat-shrine-mirror.jpg", label: "VEE-06 // SHRINE SYMMETRY", pos: "52% 28%" },
         { img: "sema-atlas/event-semester-bg.jpg", label: "VEE-07 // SYSTEM SPIRE", pos: "52% 48%" },
-        { img: "sema-atlas/map-6145-observatory.jpg", label: "EX // CAPSTONE ELEVATION", pos: "50% 34%" },
+        { img: "sema-atlas/mat-telemetry-grid.jpg", label: "EX // CAPSTONE ELEVATION", pos: "68% 28%" },
       ],
     };
     const gallery = ARCH_GALLERY[cfg.theme] || ARCH_GALLERY.observatory;

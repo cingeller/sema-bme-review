@@ -57,8 +57,28 @@ button, a { min-height: 44px; }
 .event-nav-left {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.7rem;
   flex-wrap: wrap;
+}
+
+.ev-avatar-frame {
+  position: relative;
+  width: 66px;
+  height: 44px;
+  min-height: 44px !important;
+  overflow: hidden;
+  border: 1px solid rgba(92, 116, 150, 0.3);
+  background: #EFF3F9;
+  flex: none;
+}
+
+.ev-avatar-frame img {
+  width: 100%;
+  height: 160%;
+  object-fit: cover;
+  object-position: 50% 4%;
+  filter: grayscale(1) contrast(1.42) brightness(1.06);
+  mix-blend-mode: multiply;
 }
 
 .ark-back-capsule {
@@ -207,6 +227,33 @@ button, a { min-height: 44px; }
   mix-blend-mode: multiply;
   filter: saturate(0.75) contrast(1.06) brightness(1.06);
   mask-image: linear-gradient(180deg, #000 60%, transparent 98%);
+}
+
+.event-mat-overlay {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 62%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.26;
+  filter: contrast(1.08);
+  mask-image: radial-gradient(ellipse at 65% 45%, #000 45%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse at 65% 45%, #000 45%, transparent 95%);
+}
+
+.event-mat-horizon {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 62%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.2;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 48%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 48%);
 }
 
 .event-hero-stack {
