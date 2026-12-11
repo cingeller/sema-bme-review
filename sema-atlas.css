@@ -739,3 +739,35 @@ html body.atlas-course header.atlas-title-frame.has-atelier-companion {
   }
 }
 
+/* ================================================================
+   MOBILE-GAME FIXED VIEWPORT FOR NON-TEXTBOOK COURSE HUB/PORTAL PAGES
+   ================================================================ */
+@media (min-width: 768px) {
+  html body.atlas-course.atlas-hub-locked {
+    height: 100svh;
+    max-height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 12px !important;
+  }
+  html body.atlas-course.atlas-hub-locked > nav#atlas-side-navigation.sema-course-home {
+    flex: none;
+    width: 100%;
+    position: relative;
+    top: 0;
+    margin-bottom: 10px;
+  }
+  .atlas-hub-scroll {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .atlas-hub-scroll > :is(header, article, section, main) {
+    margin-top: 0 !important;
+  }
+}
+

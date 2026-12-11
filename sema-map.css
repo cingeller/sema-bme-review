@@ -126,11 +126,40 @@ button, a { min-height: 44px; }
 .switch-btn[aria-pressed="true"] { background: var(--mp-cobalt); color: #fff; }
 
 /* 地图工作区：纯平面制图底版（无3D杂图） */
+@media (min-width: 744px) {
+  .map-page {
+    height: 100svh;
+    max-height: 100svh;
+    overflow: hidden;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .map-workspace,
+  .map-viewport,
+  .list-workspace {
+    height: 100%;
+    min-height: 0;
+  }
+  .list-workspace {
+    overflow: hidden !important;
+  }
+  .list-grid {
+    height: 100%;
+    min-height: 0;
+    align-items: stretch !important;
+  }
+  .chapter-list-nav,
+  .chapter-index-card {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
 .map-workspace {
   position: relative;
   min-height: 0;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: minmax(0, 1fr) auto;
   background: linear-gradient(180deg, var(--mp-canvas-top) 0%, var(--mp-canvas-bot) 100%);
 }
 
@@ -141,7 +170,7 @@ button, a { min-height: 44px; }
   cursor: grab;
   scrollbar-width: thin;
   scrollbar-color: var(--mp-cobalt) var(--mp-mist);
-  min-height: 460px;
+  min-height: 0;
 }
 
 .map-viewport.is-dragging { cursor: grabbing; user-select: none; }

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAFBFC">
   <title>SEMA · ARCHIVE / 资料档案与检索</title>
-  <link rel="stylesheet" href="sema-deck.css?v=4">
+  <link rel="stylesheet" href="sema-deck.css?v=8">
   <script src="sema-data.js?v=5" defer></script>
-  <script src="sema-archive.js?v=4" defer></script>
+  <script src="sema-archive.js?v=6" defer></script>
 </head>
 <body class="deck-page">
   <header class="deck-topbar">
@@ -62,28 +62,20 @@
       <div class="rail-list" id="archive-list"></div>
     </aside>
 
-    <!-- 中栏：开放制图空间 + 高精物件陈列 -->
-    <section class="deck-stage" aria-label="资料预览舞台">
-      <div class="stage-markers" aria-hidden="true">
-        <span class="m-tl">A1 // ARCHIVE-SPECIMEN</span>
-        <span class="m-tr" id="stage-course-tag">COURSE: —</span>
-        <span class="m-bl">IV // VERIFIED-INDEX</span>
-        <span class="m-br">F // SAME-ORIGIN</span>
-      </div>
-
-      <svg class="stage-orbit-bg" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <circle cx="300" cy="220" r="180" fill="none" stroke="#2548A8" stroke-width="1" stroke-dasharray="4 6" opacity="0.22"/>
-        <circle cx="300" cy="220" r="120" fill="none" stroke="#B8A06D" stroke-width="1" opacity="0.35"/>
-        <line x1="60" y1="220" x2="540" y2="220" stroke="#1E293B" stroke-width="1" opacity="0.14"/>
-        <line x1="300" y1="30" x2="300" y2="410" stroke="#1E293B" stroke-width="1" opacity="0.14"/>
-      </svg>
-
-      <div class="stage-artifact">
-        <div class="specimen-visual" id="archive-preview-frame">
-          <span class="specimen-badge-tag" id="archive-stage-badge">ARCHIVE // ONLINE</span>
-          <img class="specimen-img" src="sema-atlas/specimen-instrument.jpg" alt="档案物件与手稿预览" decoding="async" onerror="this.hidden=true">
+    <!-- 中栏：实时资料内容预览窗口（对照左侧选中条目的真实网页/PDF） -->
+    <section class="deck-stage is-archive-preview" aria-label="资料实时预览舞台">
+      <div class="archive-live-stage">
+        <div class="archive-stage-bar">
+          <div class="archive-stage-meta">
+            <span class="specimen-badge-tag" id="archive-stage-badge" style="position:static;">ARCHIVE // LIVE PREVIEW</span>
+            <span id="stage-course-tag" class="archive-stage-course">COURSE: —</span>
+            <span id="archive-preview-note" class="archive-stage-note">选择左侧任意学习资料，实时加载对应正文与讲义预览。</span>
+          </div>
+          <a class="deck-btn deck-btn-primary archive-open-direct" id="archive-stage-open" href="#" target="_blank" rel="noopener">↗ 新窗口直达</a>
         </div>
-        <div class="stage-callout-box" id="archive-preview-note">从左侧列表选择任意资料，查看来源状态及直达入口。</div>
+        <div class="archive-iframe-wrap" id="archive-preview-frame">
+          <iframe id="archive-live-iframe" class="archive-live-iframe" title="选中资料实时内容预览" loading="eager"></iframe>
+        </div>
       </div>
     </section>
 

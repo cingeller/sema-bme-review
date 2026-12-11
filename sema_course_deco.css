@@ -48,6 +48,8 @@ html body:has(> .sema-course-home) {
 /* Primary reading cards across all 5 courses */
 html body.atlas-course > :is(header, article, section),
 html body.atlas-course > main > :is(header, article, section),
+html body.atlas-course .atlas-hub-scroll > :is(header, article, section),
+html body.atlas-course .atlas-hub-scroll > main > :is(header, article, section),
 html body.atlas-course .unit-guide,
 html body.atlas-course .study-unit,
 html body.atlas-course .hw-hub,

@@ -210,6 +210,31 @@
   window.addEventListener('storage', syncCourseAtelier);
   window.addEventListener('pageshow', syncCourseAtelier);
 
+  /* Mobile-game fixed viewport lock for non-textbook directory/hub portal pages */
+  const hasDenseStudyMaterials = Boolean(
+    document.querySelector('.revised-page, .hw-slide, .study-grid, .page-grid, .sema5110-pair, article.jump, .tutorial-sheet')
+  );
+  const isPortalHubPage = Boolean(
+    headerFrame &&
+    !hasDenseStudyMaterials &&
+    document.querySelector('.atlas-lecture-grid, nav[aria-label="章节目录"], .study-links, .course-cards')
+  );
+  if (isPortalHubPage && document.body) {
+    document.body.classList.add('atlas-hub-locked');
+    const scroller = document.createElement('div');
+    scroller.className = 'atlas-hub-scroll';
+    const movable = [...document.body.children].filter((el) => {
+      if (el === stageBackdrop || el === nav || el === trigger) return false;
+      if (el.id === 'sema-top' || el.classList.contains('sema-mobile-nav') || el.classList.contains('atlas-ambient')) return false;
+      if (el.tagName === 'SCRIPT') return false;
+      return true;
+    });
+    if (movable.length) {
+      document.body.appendChild(scroller);
+      movable.forEach((el) => scroller.appendChild(el));
+    }
+  }
+
   /* Mist-Cobalt Transition Curtain with matched active attire silhouette */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.addEventListener('click', (event) => {

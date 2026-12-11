@@ -203,19 +203,49 @@
     return false;
   }
 
+  const liveIframe = document.getElementById("archive-live-iframe");
+  if (liveIframe) {
+    liveIframe.addEventListener("load", () => {
+      try {
+        const doc = liveIframe.contentDocument;
+        if (!doc || !doc.head) return;
+        const st = doc.createElement("style");
+        st.textContent =
+          "#atlas-side-navigation,.atlas-drawer-trigger,.sema-mobile-nav,.atlas-stage-backdrop,.ink-pagebar,.chapter-back{display:none!important}" +
+          "html,body,html body.atlas-course{padding:10px!important;max-width:100%!important;overflow-x:hidden!important}" +
+          "html body.atlas-course>:is(header,article,section),html body.atlas-course details.revised-page>.textbook-spread{padding:12px!important;margin:8px 0!important}";
+        doc.head.appendChild(st);
+      } catch {}
+    });
+  }
+
+  let lastPreviewHref = "";
+
   function renderPreview(item) {
     const badgeEl = document.getElementById("archive-stage-badge");
     const note = document.getElementById("archive-preview-note");
+    const openDirect = document.getElementById("archive-stage-open");
     document.getElementById("stage-course-tag").textContent = `COURSE: ${item ? item.course : "—"}`;
 
     if (!item) {
       if (badgeEl) badgeEl.textContent = "NO MATCH";
       note.textContent = "请调整筛选条件或搜索关键词。";
+      if (liveIframe) liveIframe.removeAttribute("src");
+      if (openDirect) openDirect.hidden = true;
+      lastPreviewHref = "";
       return;
     }
 
     if (badgeEl) badgeEl.textContent = `${item.course} // ${item.type.toUpperCase()}`;
-    note.textContent = `${item.meta} · 点击右侧操作按钮直接在线打开对应网页或 PDF。`;
+    note.textContent = `${item.title} · ${item.meta}`;
+    if (openDirect) {
+      openDirect.hidden = false;
+      openDirect.href = item.href;
+    }
+    if (liveIframe && item.href && lastPreviewHref !== item.href) {
+      lastPreviewHref = item.href;
+      liveIframe.src = item.href;
+    }
 
     document.getElementById("arc-eyebrow").textContent = `${item.course} · ${item.status}`;
     document.getElementById("arc-title").textContent = item.title;
