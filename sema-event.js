@@ -95,12 +95,6 @@
       sheet.textContent = "考前速查表 PDF";
       hudActions.append(sheet);
     }
-
-    const legacy = document.createElement("a");
-    legacy.className = "hud-btn";
-    legacy.href = "study-workbench.html#all-courses";
-    legacy.textContent = "原课程总览";
-    hudActions.append(legacy);
   }
 
   function renderCourses(planDays) {
