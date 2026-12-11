@@ -23615,9 +23615,23 @@
         "englishLabel": "English exam notes:",
         "english": " Maximize f(θ)=w1 Dtumor(θ)−w2 Dhealthy(θ), with beam angles encoded as particle coordinates.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "本题最大化收益，与前面p118最小化平方误差不同。每个粒子是一组完整角度，而不是单个角度；三个角度就是三维向量。pbest与gbest按更高目标值更新。实际放疗需对目标剂量、组织限制及可执行角度另设约束，不能将该简化收益函数直接用作临床治疗方案。\n\n跟算与自查：把一个粒子写成完整角度向量。此题目标是最大化，更新历史记录时要比较更大的值。",
+        "chinese": "本题最大化收益，与前面p118最小化平方误差不同。每个粒子是一组完整角度，而不是单个角度；三个角度就是三维向量。pbest与gbest按更高目标值更新。实际放疗需对目标剂量、组织限制及可执行角度另设约束，不能将该简化收益函数直接用作临床治疗方案。\n\n跟算与自查：把一个粒子写成完整角度向量。此题目标是最大化，更新历史记录时要比较更大的值。\n\n【零基础第二轮扩写｜三维粒子编码与最大化目标】\n本题的粒子x=(θ₁,θ₂,θ₃)同时表示三束角度，速度v也有三个分量；一个粒子是完整候选而不是单束角度。教材目标f=w₁D_tumor−w₂D_healthy为最大化，故pbest更新条件是f(new)>f(pbest)。若把目标统一写成最小化，应使用−f并一致改变比较方向。补充纯数学算例：假设某目标值从8增加到11，则最大化时更新pbest；若从8降到6则保留旧记录。不能仅根据角度变化大小判断目标是否改善，必须评估整组角度的目标函数。本页未给剂量函数、具体权重或完整约束，不能据此计算实际治疗收益或确定临床可行方案。下一页只完成题设PSO运动公式。\n\n【English exam answer】 In this example, each particle encodes all three angles, and personal and global bests are updated by maximizing the specified objective.\n【自测】若新目标值11、旧pbest值8，如何更新？\n【答案】按最大化约定更新pbest为新候选位置及其值11。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 129，LN11；按原文索引核对，原图仍需视觉复核。"
-      }
+      },
+      "foundationVisual": {
+        "type": "flow",
+        "title": "三维PSO应用题的数学框架",
+        "items": [
+          "Particle x=(θ₁,θ₂,θ₃)",
+          "Velocity v and historical positions",
+          "Evaluate specified objective f",
+          "Maximize f: compare pbest / gbest",
+          "Update velocity and candidate",
+          "Check feasibility and re-evaluate"
+        ],
+        "caption": "仅为教材优化框架，不提供临床治疗计划。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p130": {
       "page": 130,
@@ -23627,9 +23641,49 @@
         "englishLabel": "English exam notes:",
         "english": " Given x=(30,60,90), pbest=(35,65,85), gbest=(33,62,88), v=0, the new velocity is (7.5,6.75,−6.75).",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "w=0.5,c1=c2=1.5,r1=0.7,r2=0.5，所以认知系数1.05，社会系数0.75。第一维1.05×5+0.75×3=7.5；第二维1.05×5+0.75×2=6.75；第三维1.05×(−5)+0.75×(−2)=−6.75。新角度(37.5,66.75,83.25)。本题已给pbest与当前位置不同，应视为示例的既有历史状态，而非真正初始轮。没有剂量函数数值，无法判断新角度是否提高收益。\n\n跟算与自查：三束角度逐坐标计算三个速度分量，各自加回原角度后，再用整个向量评价一次目标。",
+        "chinese": "w=0.5,c1=c2=1.5,r1=0.7,r2=0.5，所以认知系数1.05，社会系数0.75。第一维1.05×5+0.75×3=7.5；第二维1.05×5+0.75×2=6.75；第三维1.05×(−5)+0.75×(−2)=−6.75。新角度(37.5,66.75,83.25)。本题已给pbest与当前位置不同，应视为示例的既有历史状态，而非真正初始轮。没有剂量函数数值，无法判断新角度是否提高收益。\n\n跟算与自查：三束角度逐坐标计算三个速度分量，各自加回原角度后，再用整个向量评价一次目标。\n\n【零基础第二轮扩写｜三束角度原题的九个速度分项】\n原题x=(30,60,90)，v=(0,0,0)，pbest=(35,65,85)，gbest=(33,62,88)，w=.5,c₁=c₂=1.5,r₁=.7,r₂=.5。先求惯性项wv=(0,0,0)，认知系数1.05，个人位移(5,5,−5)，认知项(5.25,5.25,−5.25)；社会系数.75，群体位移(3,2,−2)，社会项(2.25,1.5,−1.5)。相加得v′=(7.5,6.75,−6.75)，再加旧位置得到(37.5,66.75,83.25)。各维计算都使用同一轮旧状态。因pbest不同于x，本题不是所有粒子刚初始化的第一步。没有目标函数评价数值，无法判断pbest或gbest是否改变；也未给完整角度限制，不能宣称新向量满足全部约束。\n\n【English exam answer】 The cognitive and social terms are computed coordinate by coordinate, then the new velocity is added to the old position.\n【自测】第三维为何减6.75？\n【答案】个人差−5与群体差−2，分别乘1.05和.75，合计−6.75。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 130，LN11；按原文索引核对，原图仍需视觉复核。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "三维速度逐分量重算",
+        "headers": [
+          "Coordinate",
+          "Inertia",
+          "Cognitive",
+          "Social",
+          "v′",
+          "x′"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "5.25",
+            "2.25",
+            "7.5",
+            "37.5"
+          ],
+          [
+            "2",
+            "0",
+            "5.25",
+            "1.5",
+            "6.75",
+            "66.75"
+          ],
+          [
+            "3",
+            "0",
+            "−5.25",
+            "−1.5",
+            "−6.75",
+            "83.25"
+          ]
+        ],
+        "caption": "沿用现有教材转录参数，未计算未给出的目标值。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p131": {
       "page": 131,
@@ -23639,9 +23693,42 @@
         "englishLabel": "English exam notes:",
         "english": " For a route with total waiting time L=120 min, the pheromone deposit is Q/120 on used components.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "将候选患者流程表示为图，η=1/d，α=1,β=2。根据允许边的τ η²归一化得到选择概率。走完路径后计算总等待L，信息素更新=(1−ρ)τ+Q/L。题目没有给Q与具体边距离，不能求唯一数值概率；若补充Q=100，则沉积约0.8333。实际流程须满足分诊、诊疗先后顺序和设备容量，不是所有节点顺序都可交换。\n\n跟算与自查：先明确哪些流程节点可作为候选下一步。每次仅在满足流程约束的候选里归一化。",
+        "chinese": "将候选患者流程表示为图，η=1/d，α=1,β=2。根据允许边的τ η²归一化得到选择概率。走完路径后计算总等待L，信息素更新=(1−ρ)τ+Q/L。题目没有给Q与具体边距离，不能求唯一数值概率；若补充Q=100，则沉积约0.8333。实际流程须满足分诊、诊疗先后顺序和设备容量，不是所有节点顺序都可交换。\n\n跟算与自查：先明确哪些流程节点可作为候选下一步。每次仅在满足流程约束的候选里归一化。\n\n【零基础第二轮扩写｜流程图编码与缺失信息的处理】\nACO流程题将节点表示为任务或服务环节，边表示允许的下一步与其成本。只有满足前置关系及其他题设约束的节点能进入allowed集合。若距离为d、信息素τ，α=1、β=2，则权重τ/d²，下一步概率为该权重除允许边权重总和。已有原题只给完整流程总等待L=120 min，故每只经过该组件的蚂蚁沉积Q/120，不能从总等待反推每条边的距离或唯一概率。补充纯数学变式：两条允许边d=2,4，τ均1，概率为(.25,.0625)/.3125=(.8,.2)；若Q=100，则L=120的沉积=.833333。若另给ρ=.5、旧τ=1且仅一只经过，则新τ=1.333333。以上假设不是原题缺失数据。\n\n【English exam answer】 The probability denominator includes only feasible next steps; a completed route of cost 120 deposits Q/120.\n【自测】原题没给Q，能否唯一算沉积？\n【答案】不能，只能写Q/120。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 131，LN11；按原文索引核对，原图仍需视觉复核。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "ACO流程题：原题与补充条件",
+        "headers": [
+          "Quantity",
+          "Given / assumption",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Route cost",
+            "Given L=120",
+            "120"
+          ],
+          [
+            "Deposit",
+            "Q not given",
+            "Q/120"
+          ],
+          [
+            "Example Q",
+            "Assume Q=100",
+            ".833333"
+          ],
+          [
+            "Example update",
+            "Assume τ=1, ρ=.5",
+            "1.333333"
+          ]
+        ],
+        "caption": "后两行为明确标注的补充算例。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p132": {
       "page": 132,
@@ -23651,9 +23738,22 @@
         "englishLabel": "English exam notes:",
         "english": " Within-cluster sum of squares is J=Σj ΣXi∈Cj ||Xi−μj||².",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "聚类是无监督学习，患者特征向量Xi有d个维度。若有k个中心，PSO粒子编码长度kd，表示全部中心。将每个样本分给最近中心，再把最小平方距离求和，目标最小化。不同特征量纲需要适当标准化，否则数值范围大的特征主导距离。若改用fitness=−J，则最大化fitness等价于最小化J。\n\n跟算与自查：每位患者先找最近中心。WCSS 累加的是到所属中心的平方距离，不是到所有中心的距离。",
+        "chinese": "聚类是无监督学习，患者特征向量Xi有d个维度。若有k个中心，PSO粒子编码长度kd，表示全部中心。将每个样本分给最近中心，再把最小平方距离求和，目标最小化。不同特征量纲需要适当标准化，否则数值范围大的特征主导距离。若改用fitness=−J，则最大化fitness等价于最小化J。\n\n跟算与自查：每位患者先找最近中心。WCSS 累加的是到所属中心的平方距离，不是到所有中心的距离。\n\n【零基础第二轮扩写｜WCSS的定义、平方距离和粒子形状】\n样本Xi∈R^d，k个中心μ₁…μₖ各有d维，因此PSO粒子可编码为长度kd的实数向量。每位样本先计算到每个中心的平方欧氏距离Dij=Σℓ(Xiℓ−μjℓ)²，再选最小者，最后J=Σi min_j Dij。平方距离与距离的最近中心排序一致，但WCSS必须累加平方值，不再开根。补充例点(1,3)到中心(0,0)的平方距离10，到(2,2)为2，归第二簇并贡献2。若两个距离相等，可采用题设固定规则；这对单点最小成本相同，但会影响后续中心更新。PSO搜索全部中心坐标，k-means则交替执行最近中心分配及均值重算。不同特征单位可能使距离被大尺度变量主导，应按题意处理预处理。\n\n【English exam answer】 WCSS is the sum of squared distances from each sample to its assigned nearest centroid.\n【自测】k=3、d=2时PSO位置向量有几维？\n【答案】6维，编码三个二维中心。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 132，LN11；按原文索引核对，原图仍需视觉复核。"
-      }
+      },
+      "foundationVisual": {
+        "type": "flow",
+        "title": "WCSS评价一个粒子",
+        "items": [
+          "Particle: k×d centroid coordinates",
+          "Compute each point-to-centroid squared distance",
+          "Choose the smallest distance for each point",
+          "Sum all selected squared distances",
+          "Minimize J or maximize −J"
+        ],
+        "caption": "评价成本前必须先完成最近中心分配。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p133": {
       "page": 133,
@@ -23663,9 +23763,66 @@
         "englishLabel": "English exam notes:",
         "english": " For centroids (2,2),(8,8), squared distance pairs for the six points are (1,85),(1,85),(13,25),(13,25),(85,1),(85,1).",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "六点依次(1,2),(2,1),(4,5),(5,4),(9,8),(8,9)。第一点到中心1为(1−2)²+(2−2)²=1，到中心2为49+36=85。第二点同为1,85；第三点(4−2)²+(5−2)²=13，另一中心16+9=25；第四点9+4=13，另一中心9+16=25；第五、六点均为85,1。前四点归簇1，后两点归簇2。\n\n跟算与自查：每行是一位患者，各列对应候选中心。先逐维计算平方差并相加，再圈出这一行最小值。",
+        "chinese": "六点依次(1,2),(2,1),(4,5),(5,4),(9,8),(8,9)。第一点到中心1为(1−2)²+(2−2)²=1，到中心2为49+36=85。第二点同为1,85；第三点(4−2)²+(5−2)²=13，另一中心16+9=25；第四点9+4=13，另一中心9+16=25；第五、六点均为85,1。前四点归簇1，后两点归簇2。\n\n跟算与自查：每行是一位患者，各列对应候选中心。先逐维计算平方差并相加，再圈出这一行最小值。\n\n【零基础第二轮扩写｜六点聚类原题的完整距离分解】\n题设中心μ₁=(2,2)、μ₂=(8,8)。六点依序(1,2)、(2,1)、(4,5)、(5,4)、(9,8)、(8,9)。P1到中心1：-1²+(0)²=1；到中心2：(-7)²+(-6)²=85；归簇1。P2到中心1：0²+(-1)²=1；到中心2：(-6)²+(-7)²=85；归簇1。P3到中心1：2²+(3)²=13；到中心2：(-4)²+(-3)²=25；归簇1。P4到中心1：3²+(2)²=13；到中心2：(-3)²+(-4)²=25；归簇1。P5到中心1：7²+(6)²=85；到中心2：(1)²+(0)²=1；归簇2。P6到中心1：6²+(7)²=85；到中心2：(0)²+(1)²=1；归簇2。注意负坐标差平方后为正；例如(1−8)²=49。每行只选较小值，前四点归簇1、后两点归簇2。原题六点及中心均来自现有教材转录，本次计算程序独立复算。\n\n【English exam answer】 Assign each sample to the centroid giving the smaller squared Euclidean distance.\n【自测】P3=(4,5)到中心1与2的平方距离？\n【答案】13和25，因此归簇1。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 133，LN11；按原文索引核对，原图仍需视觉复核。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "六点原题距离矩阵",
+        "headers": [
+          "Patient",
+          "Point",
+          "Squared distance μ1",
+          "Squared distance μ2",
+          "Cluster"
+        ],
+        "rows": [
+          [
+            "P1",
+            "(1,2)",
+            "1",
+            "85",
+            "1"
+          ],
+          [
+            "P2",
+            "(2,1)",
+            "1",
+            "85",
+            "1"
+          ],
+          [
+            "P3",
+            "(4,5)",
+            "13",
+            "25",
+            "1"
+          ],
+          [
+            "P4",
+            "(5,4)",
+            "13",
+            "25",
+            "1"
+          ],
+          [
+            "P5",
+            "(9,8)",
+            "85",
+            "1",
+            "2"
+          ],
+          [
+            "P6",
+            "(8,9)",
+            "85",
+            "1",
+            "2"
+          ]
+        ],
+        "caption": "逐行选最小值；不对距离再开平方根。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p134": {
       "page": 134,
@@ -23675,9 +23832,83 @@
         "englishLabel": "English exam notes:",
         "english": " The initial WCSS is 1+1+13+13+1+1=30; fitness is −30 if using the maximizing convention.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "教材只要求继续计算，本页补齐J=30。若执行普通k-means中心重算（与PSO速度更新不同），簇1新中心(3,3)，簇2新中心(8.5,8.5)，固定原分配时WCSS=20+1=21。ABC设备题用脉宽P、幅值A、频率R编码食物源，目标F=w1E−w2C。E为能耗，C为性能指标，必须在题设允许范围及独立安全约束下比较；未知权重和性能函数时不能声称某组参数最优。\n\n跟算与自查：把上一页圈出的最小平方距离逐行相加得到 WCSS。换到设备题时，再把设备参数写成食物源向量。",
+        "chinese": "教材只要求继续计算，本页补齐J=30。若执行普通k-means中心重算（与PSO速度更新不同），簇1新中心(3,3)，簇2新中心(8.5,8.5)，固定原分配时WCSS=20+1=21。ABC设备题用脉宽P、幅值A、频率R编码食物源，目标F=w1E−w2C。E为能耗，C为性能指标，必须在题设允许范围及独立安全约束下比较；未知权重和性能函数时不能声称某组参数最优。\n\n跟算与自查：把上一页圈出的最小平方距离逐行相加得到 WCSS。换到设备题时，再把设备参数写成食物源向量。\n\n【零基础第二轮扩写｜WCSS总和及中心均值变式】\n原题最小平方距离为1,1,13,13,1,1，总J=30。若fitness定义为−J，则为−30，最大化与最小化J等价。补充k-means变式：簇1均值=((1+2+4+5)/4,(2+1+5+4)/4)=(3,3)，簇2均值=((9+8)/2,(8+9)/2)=(8.5,8.5)。固定原分配重算平方距离：簇1为5,5,5,5，簇2为.5,.5，总21；减少9。进一步检查各点到新两中心仍保持原分配，所以此例重新分配也不改变该值。这一步是补充k-means更新，不是PSO速度迭代。ABC设备题另用参数向量(P,A,R)，目标F=w₁E−w₂C。缺少权重、测量函数和约束，不能从参数坐标直接判定目标优劣。\n\n【English exam answer】 The original WCSS is 30; recomputing the centroids in a separate k-means illustration reduces it to 21.\n【自测】若题设采用fitness=−J，原题fitness？\n【答案】−30。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 134，LN11；按原文索引核对，原图仍需视觉复核。"
-      }
+      },
+      "foundationVisual": {
+        "type": "curve",
+        "title": "六点聚类与均值重算",
+        "xLabel": "Feature 1",
+        "yLabel": "Feature 2",
+        "series": [
+          {
+            "name": "Cluster 1",
+            "mode": "points",
+            "points": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                4
+              ]
+            ]
+          },
+          {
+            "name": "Cluster 2",
+            "mode": "points",
+            "points": [
+              [
+                9,
+                8
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "name": "Original centroids",
+            "mode": "points",
+            "points": [
+              [
+                2,
+                2
+              ],
+              [
+                8,
+                8
+              ]
+            ]
+          },
+          {
+            "name": "Recomputed centroids",
+            "mode": "points",
+            "points": [
+              [
+                3,
+                3
+              ],
+              [
+                8.5,
+                8.5
+              ]
+            ]
+          }
+        ],
+        "caption": "原题WCSS=30；补充均值重算后21。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p135": {
       "page": 135,
@@ -23687,9 +23918,41 @@
         "englishLabel": "English exam notes:",
         "english": " The illustrative ABC candidate changes from (0.5,3,80) to (0.6,2.5,85). Its quality requires evaluating the given objective.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "教材给的是简化三维扰动，不是根据已指定另一食物源k计算的标准单维ABC公式。新候选分别增加0.1、减少0.5、增加5，是否更好取决于目标函数测量结果，题目未给数值。滤波器PSO题将(fl,fh)作为二维位置，SNRin=10dB，新候选为(0.7,38)Hz，测得SNRout=18dB。\n\n跟算与自查：设备扰动后检查边界，再用目标评估；滤波器参数题换成粒子的完整参数向量，速度和位置仍分开更新。",
+        "chinese": "教材给的是简化三维扰动，不是根据已指定另一食物源k计算的标准单维ABC公式。新候选分别增加0.1、减少0.5、增加5，是否更好取决于目标函数测量结果，题目未给数值。滤波器PSO题将(fl,fh)作为二维位置，SNRin=10dB，新候选为(0.7,38)Hz，测得SNRout=18dB。\n\n跟算与自查：设备扰动后检查边界，再用目标评估；滤波器参数题换成粒子的完整参数向量，速度和位置仍分开更新。\n\n【零基础第二轮扩写｜设备候选扰动与标准ABC公式区别】\n现有教材给设备参数旧向量(.5,3,80)、候选(.6,2.5,85)。差向量为(+.1,−.5,+5)，是题设给定的三维扰动，不应虚构另一食物源及φ来声称严格执行标准ABC单维更新。是否接受取决于候选是否满足题设边界以及F=w₁E−w₂C的实际评价；缺少目标值与约束，不能判断优劣。另一个PSO滤波器例给新候选(.7,38) Hz和测得SNRout=18 dB、SNRin=10 dB，位置表示两个截止频率而非速度，改善量8 dB。两题分别属于ABC候选构造和PSO候选评价，不是同一次联合迭代。所有设备参数仅为已有教材的数学示例，不能用于真实设备设定或安全验证。\n\n【English exam answer】 The stated perturbation constructs a candidate; acceptance requires feasibility and objective evaluation.\n【自测】仅知道新候选(.6,2.5,85)，能判断目标更好吗？\n【答案】不能，还需要给定目标函数的评价值及可行性信息。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 135，LN11；按原文索引核对，原图仍需视觉复核。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "教材ABC候选的三维扰动",
+        "headers": [
+          "Component",
+          "Old",
+          "Change",
+          "New"
+        ],
+        "rows": [
+          [
+            "P",
+            ".5",
+            "+.1",
+            ".6"
+          ],
+          [
+            "A",
+            "3",
+            "−.5",
+            "2.5"
+          ],
+          [
+            "R",
+            "80",
+            "+5",
+            "85"
+          ]
+        ],
+        "caption": "仅记录教材给定数学向量；缺少评价和安全约束。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p136": {
       "page": 136,
@@ -23699,9 +23962,41 @@
         "englishLabel": "English exam notes:",
         "english": " For the textbook filter example, F=1/(18−10)=0.125.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "SNR提升8dB，成本0.125。若增益为0倒数未定义，若为负会产生错误最小化偏好；可约束正增益或使用负SNR提升作为成本。实际滤波应兼顾波形保真及频带限制。群体算法结合深度学习、模糊推理可用于调参，实时优化需控制计算延迟，并行与边缘部署可降低集中计算压力。\n\n跟算与自查：把目标、惩罚和约束分别写出，再说明适应度越大越好还是越小越好，避免搜索方向反转。",
+        "chinese": "SNR提升8dB，成本0.125。若增益为0倒数未定义，若为负会产生错误最小化偏好；可约束正增益或使用负SNR提升作为成本。实际滤波应兼顾波形保真及频带限制。群体算法结合深度学习、模糊推理可用于调参，实时优化需控制计算延迟，并行与边缘部署可降低集中计算压力。\n\n跟算与自查：把目标、惩罚和约束分别写出，再说明适应度越大越好还是越小越好，避免搜索方向反转。\n\n【零基础第二轮扩写｜滤波器目标值与定义域复习】\n题设SNRin=10 dB、SNRout=18 dB，改善Δ=8 dB，F=1/Δ=.125。若同一输入的另一候选输出20 dB，则Δ=10,F=.1，按正改善域的最小化规则更好。8 dB改善意味着线性功率比乘10^(8/10)≈6.30957，不是乘8。倒数目标在Δ=0无定义，在Δ<0时可能错误偏好负改善，因此题设需约束正改善或采用其他一致目标。PSO搜索截止频率，目标评价需由滤波后信号计算，不能仅根据频率数值推出SNR。实际滤波还需波形保真、时延等指标。群体算法用于调参时，训练及评价开销会限制迭代规模；边缘部署还需明确资源与延迟预算。\n\n【English exam answer】 The given improvement is 8 dB and the reciprocal objective is 0.125 on its positive domain.\n【自测】输入10 dB、输出10 dB，F是否定义？\n【答案】不定义，改善量为0。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 136，LN11；按原文索引核对，原图仍需视觉复核。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "滤波器目标的数值与边界",
+        "headers": [
+          "SNR in",
+          "SNR out",
+          "Improvement",
+          "F"
+        ],
+        "rows": [
+          [
+            "10",
+            "18",
+            "8",
+            ".125"
+          ],
+          [
+            "10",
+            "20",
+            "10",
+            ".1"
+          ],
+          [
+            "10",
+            "10",
+            "0",
+            "Undefined"
+          ]
+        ],
+        "caption": "第一行为教材题，其余为补充数学对照。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p137": {
       "page": 137,
@@ -23711,9 +24006,42 @@
         "englishLabel": "English exam notes:",
         "english": " Choose a representation and search operator appropriate for the objective and constraints.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "ACO适合路线及组合顺序，PSO常用于连续参数与中心坐标，ABC适合多峰参数搜索，Firefly利用距离相关吸引。不同算法均不能仅凭名称保证全局最优。应用题按Input→Encoding→Objective→Update rule→Constraints→Output/validation组织英文答案。IoT、可穿戴及个性化医疗是应用方向，不代表算法本身已具备临床可靠性。本页后半为参考文献。\n\n跟算与自查：不看书写一张四列对照：算法、个体编码、更新依据、适用题型。用一条路线题和一条连续参数题自检。",
+        "chinese": "ACO适合路线及组合顺序，PSO常用于连续参数与中心坐标，ABC适合多峰参数搜索，Firefly利用距离相关吸引。不同算法均不能仅凭名称保证全局最优。应用题按Input→Encoding→Objective→Update rule→Constraints→Output/validation组织英文答案。IoT、可穿戴及个性化医疗是应用方向，不代表算法本身已具备临床可靠性。本页后半为参考文献。\n\n跟算与自查：不看书写一张四列对照：算法、个体编码、更新依据、适用题型。用一条路线题和一条连续参数题自检。\n\n【零基础第二轮扩写｜算法选择与英文设计题框架】\n路线题编码为合法节点顺序，ACO通过τ、η选择下一节点；连续参数题编码为向量，PSO使用速度与历史最佳；ABC通过食物源差分及侦察蜂探索；Firefly根据质量和距离吸引。仅凭连续或离散分类不能唯一确定最优算法，仍应考虑约束处理、目标评估费用和性能验证。考试英文结构：Define inputs and decision variables; encode feasible candidates; specify objective direction and constraints; apply the algorithm-specific update; retain the best evaluated solution; validate using appropriate independent data. 补充例聚类中心搜索需先确定k、维数、WCSS及数据尺度，再说明PSO更新与结果评价。若题目缺随机数、边界或目标函数，应保留符号表达并明确假设。参考文献不添加未核实条目。\n\n【English exam answer】 Choose the search method according to the representation, objective, constraints and evaluation budget.\n【自测】路线成本矩阵与连续聚类中心分别适合怎样编码？\n【答案】前者为合法路线排列，后者为全部中心坐标组成的向量。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 137，LN11；按原文索引核对，原图仍需视觉复核。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "群体智能应用题快速选择表",
+        "headers": [
+          "Method",
+          "Encoding example",
+          "Update mechanism"
+        ],
+        "rows": [
+          [
+            "ACO",
+            "Feasible route",
+            "Pheromone / heuristic"
+          ],
+          [
+            "PSO",
+            "Real-valued vector",
+            "Velocity and bests"
+          ],
+          [
+            "ABC",
+            "Food-source vector",
+            "Neighbour and scout"
+          ],
+          [
+            "Firefly",
+            "Candidate vector",
+            "Distance attraction"
+          ]
+        ],
+        "caption": "选择依据是编码及更新机制，不保证某方法必然优于其他方法。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p138": {
       "page": 138,
@@ -23723,9 +24051,23 @@
         "englishLabel": "English exam notes:",
         "english": " Integrated AI systems combine learning, inference and optimization to address heterogeneous biomedical problems.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "先明确三个层次：神经网络从数据学习预测函数，模糊逻辑把专家规则和程度信息转为推理输出，SA、GA和SI在候选方案中搜索较优参数。三者可以串联而非互相替代。例如医疗影像CNN输出病灶特征，模糊规则结合其他指标给风险评分，PSO在验证集上优化模型超参数。系统是否改善性能必须用独立数据和消融实验验证。教材提到诊断、资源配置、药物开发和临床工作流，考试应结合具体输入、输出与评价指标解释。\n\n跟算与自查：把组合系统拆成两个模块，逐个写它的输入和输出。中间交接量说清是概率、特征、规则强度还是候选解。",
+        "chinese": "先明确三个层次：神经网络从数据学习预测函数，模糊逻辑把专家规则和程度信息转为推理输出，SA、GA和SI在候选方案中搜索较优参数。三者可以串联而非互相替代。例如医疗影像CNN输出病灶特征，模糊规则结合其他指标给风险评分，PSO在验证集上优化模型超参数。系统是否改善性能必须用独立数据和消融实验验证。教材提到诊断、资源配置、药物开发和临床工作流，考试应结合具体输入、输出与评价指标解释。\n\n跟算与自查：把组合系统拆成两个模块，逐个写它的输入和输出。中间交接量说清是概率、特征、规则强度还是候选解。\n\n【零基础第二轮扩写｜学习、推理、优化的模块接口】\n组合系统应先给每个模块指定输入、输出和评价。例如教材框架中CNN接收影像，输出特征或分类分数；模糊规则接收定义明确的特征及其他指标，输出规则推理评分；PSO接收候选超参数向量，以验证集表现为目标返回较优参数。优化模块通常位于训练或调参环节，不代表每个患者推理都需重新运行PSO。补充示例：若CNN输出.8，后续模糊系统必须明确定义该值是概率、分数还是某隶属函数输入，不能直接当作所有规则的激活强度。独立评价需将单模型基线、加入规则、加入优化等方案在一致划分上比较，并记录预测性能及计算成本。组合更多算法不自动提高性能。\n\n【English exam answer】 Integrated systems should define explicit interfaces between learned prediction, fuzzy inference and parameter optimization.\n【自测】PSO用于超参数搜索时，最终测试集能否反复参与选择？\n【答案】不能，应使用验证集选择并保留独立测试集。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 138，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "flow",
+        "title": "综合AI系统模块接口",
+        "items": [
+          "Training / development data",
+          "CNN: learned features or scores",
+          "Fuzzy inference: rules and graded outputs",
+          "PSO: optimize candidate hyperparameters on validation",
+          "Freeze selected model",
+          "Independent test and deployment evaluation"
+        ],
+        "caption": "示意训练与推理的职责，PSO不一定在线逐样本运行。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p139": {
       "page": 139,
@@ -23735,9 +24077,22 @@
         "englishLabel": "English exam notes:",
         "english": " A neuro-fuzzy system combines trainable membership functions, fuzzy rule evaluation and weighted consequent outputs.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "神经网络擅长从数据拟合非线性函数，模糊逻辑擅长用语言变量和规则表达知识。典型Sugeno型神经模糊系统可以分为五层：①隶属函数层计算μ；②规则层计算激活强度wi（如乘积AND）；③归一化层计算w̄i=wi/Σwj；④后件层计算w̄ifi；⑤求和层输出Σw̄ifi。训练可调节隶属函数中心、宽度及后件系数。并非所有神经模糊结构都采用这五层，考试按给定模型。\n\n跟算与自查：画输入→隶属度→规则强度→归一化→输出。先让读者能手算一条规则，再解释哪些参数可由训练改变。",
+        "chinese": "神经网络擅长从数据拟合非线性函数，模糊逻辑擅长用语言变量和规则表达知识。典型Sugeno型神经模糊系统可以分为五层：①隶属函数层计算μ；②规则层计算激活强度wi（如乘积AND）；③归一化层计算w̄i=wi/Σwj；④后件层计算w̄ifi；⑤求和层输出Σw̄ifi。训练可调节隶属函数中心、宽度及后件系数。并非所有神经模糊结构都采用这五层，考试按给定模型。\n\n跟算与自查：画输入→隶属度→规则强度→归一化→输出。先让读者能手算一条规则，再解释哪些参数可由训练改变。\n\n【零基础第二轮扩写｜Sugeno型神经模糊五层计算】\n典型五层结构：第一层将输入映射为隶属度μ；第二层按前件运算得到w_i，例如两项乘积；第三层归一化w̄_i=w_i/Σw；第四层计算w̄_i f_i；第五层求和。补充两规则例：第一规则两个隶属度.8,.5，w₁=.4；第二规则.6,.5，w₂=.3。归一化权重4/7与3/7；若常数后件为2及5，输出(4/7)×2+(3/7)×5=23/7≈3.285714。若一阶Sugeno后件为p_ix+q_iy+r_i，须先代入输入计算f_i。可训练参数包括隶属函数中心、宽度与后件系数；分母0时需要模型定义回退规则。此五层是教材中典型结构，不代表所有神经模糊系统形式。\n\n【English exam answer】 A Sugeno-style neuro-fuzzy system normalizes rule strengths and sums their weighted numerical consequents.\n【自测】w₁=.4,w₂=.3，归一化权重？\n【答案】4/7和3/7。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 139，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "flow",
+        "title": "典型神经模糊五层",
+        "items": [
+          "Layer 1: memberships μ",
+          "Layer 2: rule strengths w",
+          "Layer 3: normalized weights w̄",
+          "Layer 4: weighted consequent w̄ f",
+          "Layer 5: sum output"
+        ],
+        "caption": "补充算例输出23/7；分母须非零。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p140": {
       "page": 140,
@@ -23747,9 +24102,47 @@
         "englishLabel": "English exam notes:",
         "english": " For Gaussian membership μ(x)=exp(−(x−c)²/(2σ²)), a product-rule firing strength is w1=μHighBP(140)μHighCL(240).",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "教材输入BP=140 mmHg、CL=240 mg/dL，规则High BP AND High CL→High Risk；Medium BP AND Borderline CL→Medium Risk；其他情况→Low Risk。原题未给中心c、宽度σ及后件数值，因此不存在唯一数值答案。补充演示（非原题参数）：若BP High的c=150、σ=10，则μ=exp(−0.5)=0.60653；CL High取c=240、σ=20，则μ=1，w1=0.60653。若另外两个规则的强度为0.3及0.1，代表值1、0.5、0，则输出R=(0.60653+0.15)/(0.60653+0.3+0.1)≈0.7516。其他情况规则如何计算必须由模型另行定义。若用损失L=(R−y)²训练，链式法则可用∂μ/∂c=μ(x−c)/σ²、∂μ/∂σ=μ(x−c)²/σ³，σ需保持正值。课堂照片339此前关联神经模糊推理，本轮未重审原图。\n\n跟算与自查：高斯公式先算输入离中心的距离，把它代入指数得到隶属度。算完所有规则再统一归一化。",
+        "chinese": "教材输入BP=140 mmHg、CL=240 mg/dL，规则High BP AND High CL→High Risk；Medium BP AND Borderline CL→Medium Risk；其他情况→Low Risk。原题未给中心c、宽度σ及后件数值，因此不存在唯一数值答案。补充演示（非原题参数）：若BP High的c=150、σ=10，则μ=exp(−0.5)=0.60653；CL High取c=240、σ=20，则μ=1，w1=0.60653。若另外两个规则的强度为0.3及0.1，代表值1、0.5、0，则输出R=(0.60653+0.15)/(0.60653+0.3+0.1)≈0.7516。其他情况规则如何计算必须由模型另行定义。若用损失L=(R−y)²训练，链式法则可用∂μ/∂c=μ(x−c)/σ²、∂μ/∂σ=μ(x−c)²/σ³，σ需保持正值。课堂照片339此前关联神经模糊推理，本轮未重审原图。\n\n跟算与自查：高斯公式先算输入离中心的距离，把它代入指数得到隶属度。算完所有规则再统一归一化。\n\n【零基础第二轮扩写｜高斯隶属函数原题的信息缺口与链式法则】\n教材给BP=140 mmHg、CL=240 mg/dL及三条语言规则，未给高斯中心、宽度和数值后件，因此无唯一数值风险评分。沿用已有补充示例，BP High取c=150,σ=10，指数−(140−150)²/(2×10²)=−.5，μ=0.606530660；CL High取c=240,σ=20，μ=1。乘积AND得w₁=0.606530660。另外两规则强度明确假设.3,.1，后件1,.5,0，分子0.756530660，分母1.006530660，R=0.751622072。此为补充数学演示，并非原题唯一结果。求导时μ=e^g，g=−(x−c)²/(2σ²)，链式法则得∂μ/∂c=μ(x−c)/σ²，∂μ/∂σ=μ(x−c)²/σ³。若R=Σw_i f_i/Σw_i且f_i固定，则∂R/∂w_i=(f_i−R)/Σw_i；再乘上规则与隶属函数局部导数。训练需保持σ>0，且其他情况规则的定义须由题设明确。\n\n【English exam answer】 The original question lacks Gaussian parameters and numerical consequents, so only a symbolic result is uniquely supported.\n【自测】若x=c，高斯隶属度是多少？\n【答案】1；此时对中心和宽度的局部导数均为0。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 140，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "高斯神经模糊补充演示",
+        "headers": [
+          "Rule",
+          "Firing strength",
+          "Consequent",
+          "Weighted term"
+        ],
+        "rows": [
+          [
+            "High",
+            "0.606531",
+            "1",
+            "0.606531"
+          ],
+          [
+            "Medium (assumed)",
+            ".3",
+            ".5",
+            ".15"
+          ],
+          [
+            "Low (assumed)",
+            ".1",
+            "0",
+            "0"
+          ],
+          [
+            "Result",
+            "Sum=1.006531",
+            "—",
+            "0.751622"
+          ]
+        ],
+        "caption": "所有未由教材题干给出的参数均为示意假设。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p141": {
       "page": 141,
@@ -23759,9 +24152,38 @@
         "englishLabel": "English exam notes:",
         "english": " A hybrid GA-SA uses population-based genetic operations followed by local simulated annealing refinement.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "原题10名工作人员、7天，染色体长度10×7=70，每位基因表示一名员工某天的班次。必须约束班次覆盖、工时、休息与人员资格。教材f=wc C(S)+ws S(S)同时宣称最小化成本和最大化满意度；若S表示越高越好的满意度且权重为正，应改成f=wc C−ws S，或f=wc C+ws(1−S)（满意度已归一化）。若S本身表示不满意度，则加号合理。两项尺度需处理。先初始化种群、选择、交叉及变异，再对每个子代执行SA局部搜索。\n\n跟算与自查：排班个体先按同一个目标方向评分。遗传算法生成新候选，模拟退火从选中的候选附近搜索。",
+        "chinese": "原题10名工作人员、7天，染色体长度10×7=70，每位基因表示一名员工某天的班次。必须约束班次覆盖、工时、休息与人员资格。教材f=wc C(S)+ws S(S)同时宣称最小化成本和最大化满意度；若S表示越高越好的满意度且权重为正，应改成f=wc C−ws S，或f=wc C+ws(1−S)（满意度已归一化）。若S本身表示不满意度，则加号合理。两项尺度需处理。先初始化种群、选择、交叉及变异，再对每个子代执行SA局部搜索。\n\n跟算与自查：排班个体先按同一个目标方向评分。遗传算法生成新候选，模拟退火从选中的候选附近搜索。\n\n【零基础第二轮扩写｜70基因排班编码与目标符号】\n题设10名员工、7天，每个基因表示员工某日的班次，染色体长度70。可按员工优先展开：位置(员工i−1)×7+日期j（1基编号），例如员工2第3天为第10位；若采用日期优先，索引不同，须全程统一。目标最小化时成本C越低越好，满意度S若越高越好，且权重wc,ws均正，应使用wcC−wsS，或在S∈[0,1]时用wcC+ws(1−S)。教材记录原加号若S为不满意度则合理；未定义S含义时应分别说明。补充无量纲例wc=.6,ws=.4，候选A(C=.5,S=.8)得−.02，B(.4,.5)得.04，A更优；若错误使用加号则得到.62与.44，排序反转。GA生成子代后用SA局部优化，但班次覆盖、休息及资格等约束仍须保持。\n\n【English exam answer】 For a minimization objective, a positively valued satisfaction benefit should enter with a negative sign unless it is defined as dissatisfaction.\n【自测】员工优先编码下第2名员工第3天对应哪一位？\n【答案】(2−1)×7+3=10。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 141，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "成本与满意度的符号对照",
+        "headers": [
+          "Candidate",
+          "Cost C",
+          "Satisfaction S",
+          "Correct .6C−.4S",
+          "Plus-sign comparison"
+        ],
+        "rows": [
+          [
+            "A",
+            ".5",
+            ".8",
+            "−.02",
+            ".62"
+          ],
+          [
+            "B",
+            ".4",
+            ".5",
+            ".04",
+            ".44"
+          ]
+        ],
+        "caption": "假设指标均已按同一尺度处理；补充算例展示目标方向改变。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p142": {
       "page": 142,
@@ -23771,9 +24193,23 @@
         "englishLabel": "English exam notes:",
         "english": " For minimization, accept a candidate with probability min(1,exp(−Δf/T)), where Δf=f(new)−f(current).",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "在每个GA子代上执行短程SA：设置当前解与最佳解，生成满足约束的邻域，若Δf≤0直接接受，否则抽u∈[0,1]，仅u≤exp(−Δf/T)时接受；再冷却并重复，最后可返回局部历史最佳个体用于种群替换。补充例：旧成本20、新成本23、T=5，P=e^(−3/5)≈0.5488；u=0.4接受。GA负责种群多样性，SA负责局部细化但也允许跳出局部最优。SI可进一步用于调整神经网络权重、超参数或模糊隶属函数。\n\n跟算与自查：先固定 GA 候选，算 SA 邻居的成本差再决定是否接受。若群体算法负责调参，明确它的粒子或个体编码的是参数。",
+        "chinese": "在每个GA子代上执行短程SA：设置当前解与最佳解，生成满足约束的邻域，若Δf≤0直接接受，否则抽u∈[0,1]，仅u≤exp(−Δf/T)时接受；再冷却并重复，最后可返回局部历史最佳个体用于种群替换。补充例：旧成本20、新成本23、T=5，P=e^(−3/5)≈0.5488；u=0.4接受。GA负责种群多样性，SA负责局部细化但也允许跳出局部最优。SI可进一步用于调整神经网络权重、超参数或模糊隶属函数。\n\n跟算与自查：先固定 GA 候选，算 SA 邻居的成本差再决定是否接受。若群体算法负责调参，明确它的粒子或个体编码的是参数。\n\n【零基础第二轮扩写｜GA-SA混合算法的内外循环】\n外层GA维护种群，选择、交叉、变异得到候选；内层SA针对某个子代初始化current与best，生成合法邻居并计算Δf=f(new)−f(current)。最小化时Δ≤0直接接受，否则p=exp(−Δ/T)，抽u决定是否移动。原有补充例20→23、T=5，Δ=3，p=e⁻⁰·⁶=.5488116，u=.4接受；current=23但局部best仍20。若随后候选19，则Δ=19−23=−4直接接受，best更新19。局部SA停止后可返回best供GA替换；不能把中途较差current自动当成最终精英。每个子代执行L次局部评估会增加每代预算，若种群N个子代全部细化，额外约N×L次候选评估。SI调参则需另写其编码和更新规则，不将不同算子混为一体。\n\n【English exam answer】 GA provides population-level exploration while local SA refinement uses temperature-controlled acceptance.\n【自测】20→23被接受，若此前best为20，current与best？\n【答案】current=23，best=20。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 142，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "flow",
+        "title": "GA-SA嵌套优化流程",
+        "items": [
+          "GA: evaluate population",
+          "Select → crossover → mutation",
+          "For each chosen offspring: initialize SA",
+          "SA: propose / accept / cool / record local best",
+          "Return refined best to replacement",
+          "Next generation or stop"
+        ],
+        "caption": "内层SA保留current和best，外层GA再决定生存。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p143": {
       "page": 143,
@@ -23783,9 +24219,42 @@
         "englishLabel": "English exam notes:",
         "english": " Encode neural-network hyperparameters as particle positions and evaluate each configuration on validation data. Multi-objective optimization seeks trade-offs among conflicting objectives.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "例如粒子x=(学习率,隐藏层宽度,正则化系数)。连续PSO得到层宽后须舍入并检查合法范围；每次训练神经网络后用验证集指标评估，不能在测试集上反复挑选超参数。PSO也可直接搜索网络权重，但高维网络成本很大。多目标优化同时保留多个评价量，例如最大化准确率、最小化模型延迟及能耗。与单一加权和不同，Pareto前沿保留不同取舍的非支配解。\n\n跟算与自查：在混合题里分清模型参数与模型输出。若有两个目标，把每个候选的两项指标并排比较。",
+        "chinese": "例如粒子x=(学习率,隐藏层宽度,正则化系数)。连续PSO得到层宽后须舍入并检查合法范围；每次训练神经网络后用验证集指标评估，不能在测试集上反复挑选超参数。PSO也可直接搜索网络权重，但高维网络成本很大。多目标优化同时保留多个评价量，例如最大化准确率、最小化模型延迟及能耗。与单一加权和不同，Pareto前沿保留不同取舍的非支配解。\n\n跟算与自查：在混合题里分清模型参数与模型输出。若有两个目标，把每个候选的两项指标并排比较。\n\n【零基础第二轮扩写｜PSO调参及多目标评价的数学结构】\nPSO粒子可编码(学习率,隐藏层宽度,正则化系数)。不同参数尺度差异明显，例如学习率常用log尺度，隐藏宽度需整数化，位置更新后必须按题设转换及检查边界。补充示意粒子若给宽度63.7，可按预先指定四舍五入规则转64，而非直接建立63.7个神经元。候选网络在固定训练协议下训练，验证指标给PSO评价，最终测试只用于冻结模型的独立评估。若同时考虑准确率a最大化与延迟t最小化，可写目标向量(−a,t)。单一加权成本必须给权重和尺度；Pareto方法不强制先选某个权重，而保留不同取舍。例A准确率.92、延迟30 ms，B准确率.90、延迟15 ms，二者互不支配。\n\n【English exam answer】 Hyperparameter optimization evaluates candidate configurations on validation data and respects discrete and continuous parameter constraints.\n【自测】准确率更高但延迟更大，是否必然支配另一候选？\n【答案】否，两个目标方向冲突，需逐项目标比较。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 143，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "超参数粒子及评价接口",
+        "headers": [
+          "Coordinate",
+          "Type",
+          "Feasibility check"
+        ],
+        "rows": [
+          [
+            "Learning rate",
+            "Positive real",
+            "Specified range"
+          ],
+          [
+            "Hidden width",
+            "Integer",
+            "Round / legal range"
+          ],
+          [
+            "Regularization",
+            "Nonnegative real",
+            "Specified range"
+          ],
+          [
+            "Evaluation",
+            "Validation metrics",
+            "Accuracy / latency etc."
+          ]
+        ],
+        "caption": "补充编码示例，不代表教材指定具体网络参数。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p144": {
       "page": 144,
@@ -23795,9 +24264,43 @@
         "englishLabel": "English exam notes:",
         "english": " A solution dominates another if it is no worse in every objective and strictly better in at least one objective, under a common minimization convention.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "教材放疗例为最大化肿瘤控制概率f1、最小化正常组织剂量f2，因此统一写min[−f1,f2]。补充示例（控制概率、健康组织剂量）：A=(0.9,20)，B=(0.85,15)，C=(0.8,25)。A、B均支配C，但A和B彼此不支配，前沿为{A,B}。MOGA流程：编码→多目标评价→非支配排序→拥挤距离维持多样性→选择、交叉、变异→迭代。拥挤距离倾向保留目标空间较稀疏的解，不等于决策变量欧氏距离。硬约束须先保证可行；数学最优不是临床方案自动获批。\n\n跟算与自查：以两个都要最小化的指标为例，(2,4) 支配 (3,4)，但与 (1,6) 互不支配。至少一项严格更好才构成支配。",
+        "chinese": "教材放疗例为最大化肿瘤控制概率f1、最小化正常组织剂量f2，因此统一写min[−f1,f2]。补充示例（控制概率、健康组织剂量）：A=(0.9,20)，B=(0.85,15)，C=(0.8,25)。A、B均支配C，但A和B彼此不支配，前沿为{A,B}。MOGA流程：编码→多目标评价→非支配排序→拥挤距离维持多样性→选择、交叉、变异→迭代。拥挤距离倾向保留目标空间较稀疏的解，不等于决策变量欧氏距离。硬约束须先保证可行；数学最优不是临床方案自动获批。\n\n跟算与自查：以两个都要最小化的指标为例，(2,4) 支配 (3,4)，但与 (1,6) 互不支配。至少一项严格更好才构成支配。\n\n【零基础第二轮扩写｜Pareto支配与前沿逐对判断】\n统一最小化向量g=(−f₁,f₂)。教材现有补充例A=(.9,20)、B=(.85,15)、C=(.8,25)，第一项最大化、第二项最小化。A相对C：.9>.8且20<25，故支配；B相对C同样两项更好，也支配。A相对B：第一项更好但第二项更差，互不支配，所以非支配集合{A,B}。若两点所有目标相等，则没有至少一项严格改善，不能称严格支配。补充纯数学点D=(.9,15)，同时不差于A与B并各有一项更好，则支配两者。MOGA先评价目标向量，做非支配排序，再用拥挤距离等机制维护目标空间多样性，最后进行遗传算子与替换。前沿只在已评估可行候选内成立，不自动证明全局前沿；实际医疗可行性不能由示意目标二元组决定。\n\n【English exam answer】 Dominance requires no worse performance in every objective and strictly better performance in at least one.\n【自测】A与B谁支配谁？\n【答案】互不支配；A第一项目标更好、B第二项更好。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 144，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "curve",
+        "title": "教材补充Pareto候选对照",
+        "xLabel": "Objective 1 (maximize)",
+        "yLabel": "Objective 2 (minimize)",
+        "series": [
+          {
+            "name": "Nondominated A, B",
+            "mode": "points",
+            "points": [
+              [
+                0.9,
+                20
+              ],
+              [
+                0.85,
+                15
+              ]
+            ]
+          },
+          {
+            "name": "Dominated C",
+            "mode": "points",
+            "points": [
+              [
+                0.8,
+                25
+              ]
+            ]
+          }
+        ],
+        "caption": "右侧且较低更优；A与B之间存在取舍，未连接为连续真实前沿。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p145": {
       "page": 145,
@@ -23807,9 +24310,49 @@
         "englishLabel": "English exam notes:",
         "english": " An integrated biomedical AI system requires modularity, data management, real-time processing, explainability, validation, usable interfaces and accountable governance.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "模块化使数据预处理、预测、规则和优化器可替换；数据管理包括统一格式、缺失值处理、访问控制与患者级数据划分；实时处理检查端到端延迟、设备资源和异常回退；可解释性说明模型输出依据与不确定性；Verification检查实现是否符合规格，Validation检查系统是否适合实际预期用途；界面明确警报等级及人工确认；公平性与治理关注不同人群表现、审计记录、知情同意和责任归属。教材p144–145所列法规仅作课程背景，此处不扩展现行法律结论。\n\n跟算与自查：按输入、处理、目标、约束、输出、验证逐项写。验证部分说明比较对象、独立数据以及要记录的错误。",
+        "chinese": "模块化使数据预处理、预测、规则和优化器可替换；数据管理包括统一格式、缺失值处理、访问控制与患者级数据划分；实时处理检查端到端延迟、设备资源和异常回退；可解释性说明模型输出依据与不确定性；Verification检查实现是否符合规格，Validation检查系统是否适合实际预期用途；界面明确警报等级及人工确认；公平性与治理关注不同人群表现、审计记录、知情同意和责任归属。教材p144–145所列法规仅作课程背景，此处不扩展现行法律结论。\n\n跟算与自查：按输入、处理、目标、约束、输出、验证逐项写。验证部分说明比较对象、独立数据以及要记录的错误。\n\n【零基础第二轮扩写｜系统设计七项要求与可验证指标】\n将原有七项要求转为可检查规格：模块化检查接口、版本及可替换性；数据管理检查单位、缺失值、访问权限和患者级划分；实时性测量端到端延迟与资源；可解释性记录预测依据和限制；Verification检查实现是否符合规定公式、接口及测试用例，Validation检查预期用途及实际数据表现；界面测试报警可读性和人工确认路径；治理检查访问审计、不同人群表现及责任流程。补充例延迟由采集40 ms、预处理10 ms、推理25 ms、显示15 ms串行组成，合计90 ms；若并行执行则需按实际关键路径计时。敏感度、特异度及误报率须用明确标签和独立数据评价。法规仅保留教材背景，不在本轮扩展或声称合规。\n\n【English exam answer】 Verification checks implementation against specifications; validation evaluates suitability for the intended use.\n【自测】逐项核对卷积输出是否符合手算，属于verification还是validation？\n【答案】Verification；在独立预期使用数据上评价任务表现属于validation。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 145，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "系统设计要求与检查方式",
+        "headers": [
+          "Requirement",
+          "Example check"
+        ],
+        "rows": [
+          [
+            "Modularity",
+            "Interface compatibility"
+          ],
+          [
+            "Data management",
+            "Units / split / permissions"
+          ],
+          [
+            "Real-time processing",
+            "End-to-end latency"
+          ],
+          [
+            "Explainability",
+            "Document output basis"
+          ],
+          [
+            "Verification / validation",
+            "Specification / intended use"
+          ],
+          [
+            "Interface",
+            "Alert and confirmation workflow"
+          ],
+          [
+            "Governance",
+            "Audit and subgroup evaluation"
+          ]
+        ],
+        "caption": "按教材七项框架扩写，不作法规合规结论。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p146": {
       "page": 146,
@@ -23819,9 +24362,24 @@
         "englishLabel": "English exam notes:",
         "english": " Describe the problem, data, model, optimization objective, constraints, validation and deployment workflow.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "本页为参考文献，不需背网址。综合应用题英文框架：Define the clinical problem and measurable objective. Collect and preprocess the required data. Select a suitable prediction or inference model. Encode candidate parameters and optimize them under constraints. Validate performance on independent data. Deploy with monitoring and human oversight. 例如ECG分类可用CNN提取特征、模糊规则解释多指标风险、PSO调参；最终比较基线模型与混合模型的准确率、敏感度、特异度及推理延迟。\n\n跟算与自查：综合设计题先用题目自己的要求搭出流程图，再在各步骤下写一个可执行动作。参考文献页无须记网址。",
+        "chinese": "本页为参考文献，不需背网址。综合应用题英文框架：Define the clinical problem and measurable objective. Collect and preprocess the required data. Select a suitable prediction or inference model. Encode candidate parameters and optimize them under constraints. Validate performance on independent data. Deploy with monitoring and human oversight. 例如ECG分类可用CNN提取特征、模糊规则解释多指标风险、PSO调参；最终比较基线模型与混合模型的准确率、敏感度、特异度及推理延迟。\n\n跟算与自查：综合设计题先用题目自己的要求搭出流程图，再在各步骤下写一个可执行动作。参考文献页无须记网址。\n\n【零基础第二轮扩写｜综合设计题英文作答结构与评价例】\n参考文献页补充可直接用于考试的结构：Problem说明任务与目标；Data说明采集、标签及预处理；Model说明预测/规则模块；Optimization给候选编码、目标及更新算子；Constraints说明可行域与资源；Validation用独立数据及基线对比；Deployment说明监控、异常处理与人工复核。补充假设分类评价：TP=18,FN=2,TN=72,FP=8，则sensitivity=18/20=.90，specificity=72/80=.90，precision=18/26≈.692308，accuracy=90/100=.90。不同指标分母不同，不能用准确率替代灵敏度。若混合模型延迟增加，仍需评价是否满足任务预算。该数值是教学练习，未声称存在实际训练结果。\n\n【English exam answer】 Define a measurable objective, encode and optimize feasible candidates, and validate the selected system on independent data.\n【自测】TP=18,FN=2，敏感度？\n【答案】18/(18+2)=.9。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 146，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "flow",
+        "title": "综合设计题七步",
+        "items": [
+          "Problem and measurable objective",
+          "Data and preprocessing",
+          "Prediction / inference model",
+          "Encoding and optimizer",
+          "Constraints",
+          "Independent validation",
+          "Deployment and monitoring"
+        ],
+        "caption": "可用于组织英文设计题，避免只写算法名称。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p147": {
       "page": 147,
@@ -23831,9 +24389,47 @@
         "englishLabel": "English exam notes:",
         "english": " Neural networks perform learned prediction; fuzzy logic supports graded rule-based inference; SA and GA perform heuristic optimization.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "神经网络计算先做z=Wx+b，再激活、计算损失并反向传播；CNN额外掌握卷积、池化和全连接，YOLO额外掌握框坐标、类别分数及NMS。模糊逻辑：先确定隶属函数，再计算规则激活与聚合，最后解模糊。SA：明确优化方向、生成邻居、算ΔE、按温度概率接受较差解、冷却并保留历史最优。GA：编码、适应度、选择、交叉、变异、替换。若考试混合不同算法，先辨认其状态表示及更新规则，不能把GA交叉套用到标准PSO速度更新。\n\n跟算与自查：自测：图像分类输出类别、模糊规则把程度转成结论、搜索在候选中找低成本解。三个任务的评价方法分别是什么？",
+        "chinese": "神经网络计算先做z=Wx+b，再激活、计算损失并反向传播；CNN额外掌握卷积、池化和全连接，YOLO额外掌握框坐标、类别分数及NMS。模糊逻辑：先确定隶属函数，再计算规则激活与聚合，最后解模糊。SA：明确优化方向、生成邻居、算ΔE、按温度概率接受较差解、冷却并保留历史最优。GA：编码、适应度、选择、交叉、变异、替换。若考试混合不同算法，先辨认其状态表示及更新规则，不能把GA交叉套用到标准PSO速度更新。\n\n跟算与自查：自测：图像分类输出类别、模糊规则把程度转成结论、搜索在候选中找低成本解。三个任务的评价方法分别是什么？\n\n【零基础第二轮扩写｜预测、模糊推理与启发式搜索闭卷清单】\nANN先算每层z=Wx+b、a=f(z)，再按损失定义反向传播；CNN需检查kernel、stride、padding、channels及参数；YOLO按题设网格与坐标换算，IoU和NMS分开。Fuzzy按函数断点、隶属度、规则强度、聚合及解模糊顺序；SA按当前候选成本差、温度、随机数、冷却及best；GA按编码、目标方向、选择、合法交叉、变异及替换。补充数学速算：单神经元x=2,w=.5,b=.1得z=1.1，ReLU=1.1；规则AND(min)输入.7,.4得.4；SA最小化从8到10,T=2，p=e⁻¹≈.367879；GA排列交叉产生重复元素应判不可行或按题设修复。这些独立小题帮助识别算法，而非同一网络执行全部算子。\n\n【English exam answer】 Prediction, fuzzy inference and optimization solve different subproblems and use different update rules.\n【自测】最小化SA由8到10、T=2，接受概率？\n【答案】exp(−(10−8)/2)=e⁻¹≈.367879。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 147，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "全书前五类计算考点",
+        "headers": [
+          "Module",
+          "First calculation",
+          "Final check"
+        ],
+        "rows": [
+          [
+            "ANN",
+            "z=Wx+b",
+            "Loss convention"
+          ],
+          [
+            "CNN / YOLO",
+            "Spatial operation / box",
+            "Dimensions / coordinates"
+          ],
+          [
+            "Fuzzy",
+            "Membership μ",
+            "Defuzzification denominator"
+          ],
+          [
+            "SA",
+            "ΔE",
+            "Current versus best"
+          ],
+          [
+            "GA",
+            "Fitness / selection",
+            "Legal offspring"
+          ]
+        ],
+        "caption": "补充闭卷速查表；各题以给定参数为准。"
+      },
+      "foundationRevision": "foundation-pass-2"
     },
     "BME6145.book.current.p148": {
       "page": 148,
@@ -23843,9 +24439,47 @@
         "englishLabel": "English exam notes:",
         "english": " ACO uses pheromone trails, PSO uses personal and global bests, ABC uses food-source search, and Firefly uses distance-dependent attraction.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "群体智能计算题的四个核心式：ACO的P∝τ^αη^β及τ更新；PSO的惯性+认知+社会速度项；ABC的vij=xij+φ(xij−xkj)及fit归一化；Firefly的β0 exp(−γr²)吸引及随机项。综合优化掌握神经模糊归一化加权、GA-SA局部细化和Pareto支配。推荐复习顺序：先做各算法教材计算例题，再完成Tutorial和Homework，最后按设计题模板练习应用。所有模型输出均应区分教学数学结果与实际应用验证。\n\n跟算与自查：闭卷收尾：独立算一次 ACO 概率、PSO 单坐标新速度和 Pareto 支配判断。再解释为什么每种算法选用的编码不同。",
+        "chinese": "群体智能计算题的四个核心式：ACO的P∝τ^αη^β及τ更新；PSO的惯性+认知+社会速度项；ABC的vij=xij+φ(xij−xkj)及fit归一化；Firefly的β0 exp(−γr²)吸引及随机项。综合优化掌握神经模糊归一化加权、GA-SA局部细化和Pareto支配。推荐复习顺序：先做各算法教材计算例题，再完成Tutorial和Homework，最后按设计题模板练习应用。所有模型输出均应区分教学数学结果与实际应用验证。\n\n跟算与自查：闭卷收尾：独立算一次 ACO 概率、PSO 单坐标新速度和 Pareto 支配判断。再解释为什么每种算法选用的编码不同。\n\n【零基础第二轮扩写｜群体智能与混合系统最终复习】\nACO：先算允许节点权重并归一化，路径闭环后按Q/L沉积；PSO：惯性、认知、社会三项算速度，再更新位置和pbest/gbest；ABC：成本转fitness、源差分、贪心替换及侦察蜂；Firefly：亮度、r²、指数吸引与随机项。混合系统还需区分Sugeno归一化与连续Mamdani重心，GA-SA内外循环以及Pareto支配。补充闭卷三题：ACO两允许边d=2,4且τ=1,β=2，概率.8,.2；PSO一维x=2,v=1,pbest=2,gbest=0,w=.5,c₂r₂=.5，v′=.5+0−1=−.5，x′=1.5；两个均最小化目标A=(2,3)、B=(2,4)，A支配B。遇题设缺数据先说明只能计算符号或条件结果；复习以原题、Tutorial、Homework及其对应计算为主。\n\n【English exam answer】 Identify the update rule from its variables and verify every result against the objective direction and constraints.\n【自测】PSO补充题中新的位置是多少？\n【答案】1.5，旧位置2加新速度−.5。\n（依据现有教材转录扩写；新增例题、推导及图为补充教学，未重新核验高清原页。）",
         "source": "来源：本届教材物理页 148，LN12/LN12a；按原文索引核对，原图仍需视觉复核。补充例题已标注。"
-      }
+      },
+      "foundationVisual": {
+        "type": "table",
+        "title": "全书最终计算速查",
+        "headers": [
+          "Method",
+          "Key expression",
+          "Check"
+        ],
+        "rows": [
+          [
+            "ACO",
+            "τ^αη^β / Σ weights",
+            "Allowed nodes, full tour"
+          ],
+          [
+            "PSO",
+            "wv+c₁r₁(p−x)+c₂r₂(g−x)",
+            "Old state, historical best"
+          ],
+          [
+            "ABC",
+            "xij+φ(xij−xkj)",
+            "Fitness and trials"
+          ],
+          [
+            "Firefly",
+            "β₀exp(−γr²)(xj−xi)",
+            "Brightness, squared distance"
+          ],
+          [
+            "Hybrid / Pareto",
+            "Weighted rules / dominance",
+            "Objective direction, constraints"
+          ]
+        ],
+        "caption": "全书末页补充复习表。"
+      },
+      "foundationRevision": "foundation-pass-2"
     }
   }
 }
