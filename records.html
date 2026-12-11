@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · RECORDS / 个人记录与学习观测</title>
+  <link rel="stylesheet" href="sema-deck.css?v=4">
+  <script src="sema-data.js?v=4" defer></script>
+  <script src="sema-records.js?v=1" defer></script>
+</head>
+<body class="deck-page">
+  <header class="deck-topbar">
+    <div class="deck-nav-left">
+      <a class="deck-btn deck-btn-dark" href="index.html">‹ HOME / SEMA</a>
+      <div class="deck-title-block">
+        <h1>RECORDS / 学习观测</h1>
+        <p>仅展示真实统计（分子=已完成项 / 分母=已发布项）· 无记录标未知</p>
+      </div>
+    </div>
+    <div class="deck-nav-right">
+      <select id="rec-course-filter" class="deck-btn" aria-label="按课程筛选观测">
+        <option value="">全部五科总览</option>
+        <option value="BME6145">BME6145 · 应用人工智能</option>
+        <option value="BME6111">BME6111 · 生物医学仪器</option>
+        <option value="BME6101">BME6101 · 医疗器械制造</option>
+        <option value="BME5110">BME5110 · 生医工程设计</option>
+        <option value="BME6123">BME6123 · 柔性电子</option>
+      </select>
+      <a class="deck-btn" href="recall.html">RECALL 进入复测</a>
+      <button type="button" class="deck-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
+    </div>
+  </header>
+
+  <main class="dk-panel-grid">
+    <!-- 左栏：覆盖率 -->
+    <section class="dk-panel" aria-label="覆盖率统计">
+      <div class="dk-panel-tab">覆盖率</div>
+      <div class="dk-panel-body">
+        <dl class="spec-list" id="rec-coverage-summary"></dl>
+        <ul class="dk-row-list" id="rec-course-bars"></ul>
+      </div>
+    </section>
+
+    <!-- 中栏：练习与复测 -->
+    <section class="dk-panel dk-panel-tint" aria-label="练习与复测统计">
+      <div class="dk-panel-tab dk-panel-tab-blue">练习与复测</div>
+      <div class="dk-panel-body">
+        <dl class="spec-list" id="rec-recall-summary"></dl>
+        <ul class="dk-row-list" id="rec-retest-list"></ul>
+        <a class="dk-cta-bar" href="recall.html" style="margin-top:auto;">
+          <span>进入复测</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 右栏：学习日志 -->
+    <section class="dk-panel" aria-label="学习日志与导出">
+      <div class="dk-panel-tab">学习日志</div>
+      <div class="dk-panel-body">
+        <ul class="dk-row-list" id="rec-log-list" style="flex:1;"></ul>
+        <button type="button" class="dk-cta-bar dk-cta-dark" id="rec-export-btn" style="margin-top:auto;">
+          <span>导出记录 (JSON)</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dk-footbar">
+    <span>返回 · HOME / 真实数据驱动 · 覆盖率与掌握度严格分离</span>
+    <nav class="dk-foot-links" aria-label="工坊页面切换">
+      <a href="today.html">TODAY</a>
+      <a href="plan.html">PLAN</a>
+      <a href="recall.html">RECALL</a>
+      <a href="archive.html">ARCHIVE</a>
+      <a href="records.html" aria-current="page">RECORDS</a>
+      <a href="academic.html">ACADEMIC</a>
+    </nav>
+  </footer>
+</body>
+</html>

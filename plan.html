@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · PLAN / 学习计划与日程</title>
+  <link rel="stylesheet" href="sema-deck.css?v=4">
+  <script src="sema-data.js?v=4" defer></script>
+  <script src="sema-plan.js?v=1" defer></script>
+</head>
+<body class="deck-page">
+  <header class="deck-topbar">
+    <div class="deck-nav-left">
+      <a class="deck-btn deck-btn-dark" href="index.html">‹ HOME / SEMA</a>
+      <div class="deck-title-block">
+        <h1>PLAN / 学习计划</h1>
+        <p>日程分配 · 锁定与重排同步 · 与 TODAY 共用同一 taskId</p>
+      </div>
+    </div>
+    <div class="deck-nav-right">
+      <a class="deck-btn" href="today.html">TODAY 今日行动</a>
+      <a class="deck-btn" href="event.html">EVENT 五科活动</a>
+      <button type="button" class="deck-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
+    </div>
+  </header>
+
+  <main class="dk-panel-grid is-plan">
+    <!-- 左栏：日期 / FILTER -->
+    <section class="dk-panel" aria-label="日期与课程筛选">
+      <div class="dk-panel-tab">日期 / FILTER</div>
+      <div class="dk-panel-body">
+        <div class="rail-tabs" id="plan-course-filters" role="group" aria-label="按科目筛选">
+          <button type="button" class="rail-tab" data-course="" aria-pressed="true">全部科目</button>
+          <button type="button" class="rail-tab" data-course="BME6145" aria-pressed="false">6145</button>
+          <button type="button" class="rail-tab" data-course="BME6111" aria-pressed="false">6111</button>
+          <button type="button" class="rail-tab" data-course="BME6101" aria-pressed="false">6101</button>
+          <button type="button" class="rail-tab" data-course="BME5110" aria-pressed="false">5110</button>
+          <button type="button" class="rail-tab" data-course="BME6123" aria-pressed="false">6123</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;font-size:0.82rem;padding:0.35rem 0;border-bottom:1px solid rgba(30,41,59,0.14);">
+          <label for="plan-budget-min" style="font-weight:700;">可用时长 (分钟/日)</label>
+          <input id="plan-budget-min" type="number" min="30" max="720" step="15" value="240" style="width:92px;min-height:34px;padding:0.2rem 0.45rem;border:1px solid var(--dk-border);font:inherit;">
+        </div>
+        <div id="plan-gap-summary" style="font-size:0.78rem;color:var(--dk-muted);padding:0.25rem 0;">正在读取考试日期与每日时间预算…</div>
+        <ul class="dk-row-list" id="plan-day-list"></ul>
+      </div>
+    </section>
+
+    <!-- 中栏：任务时间轴 -->
+    <section class="dk-panel dk-panel-tint" aria-label="当日任务时间轴">
+      <div class="dk-panel-tab dk-panel-tab-blue">任务时间轴 <span id="plan-timeline-date" style="font-family:monospace;font-size:0.74rem;opacity:0.88;">—</span></div>
+      <div class="dk-panel-body">
+        <div id="plan-reschedule-status" style="font-size:0.78rem;color:var(--dk-cobalt-deep);font-weight:650;">从右侧勾选锁定或直接重排未锁定任务；更改即时作用于本页与 TODAY。</div>
+        <div id="plan-timeline-list" class="dk-row-list" style="flex:1;"></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:0.45rem;margin-top:auto;">
+          <button type="button" class="dk-cta-bar" id="plan-reschedule-btn">
+            <span>重排未锁定事项</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="deck-btn" id="plan-undo-btn" disabled>撤销重排</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右栏：任务详情 -->
+    <section class="dk-panel" aria-live="polite" aria-label="选中任务详情">
+      <div class="dk-panel-tab">任务详情</div>
+      <div class="dk-panel-body" id="plan-detail-body">
+        <div class="empty-state">选择中间时间轴上的任意事项查看目标、来源、锁定与重排操作。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dk-footbar">
+    <span>返回 · HOME / 真实计划与锁定重排（仅重排未锁定未完成事项）</span>
+    <nav class="dk-foot-links" aria-label="工坊页面切换">
+      <a href="today.html">TODAY</a>
+      <a href="plan.html" aria-current="page">PLAN</a>
+      <a href="recall.html">RECALL</a>
+      <a href="archive.html">ARCHIVE</a>
+      <a href="records.html">RECORDS</a>
+      <a href="academic.html">ACADEMIC</a>
+    </nav>
+  </footer>
+</body>
+</html>

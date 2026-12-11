@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · RECALL / 闭卷自测</title>
+  <link rel="stylesheet" href="sema-deck.css?v=4">
+  <script src="sema-data.js?v=4" defer></script>
+  <script src="sema-recall.js?v=1" defer></script>
+</head>
+<body class="deck-page">
+  <header class="deck-topbar">
+    <div class="deck-nav-left">
+      <a class="deck-btn deck-btn-dark" href="index.html">‹ HOME / SEMA</a>
+      <div class="deck-title-block">
+        <h1>RECALL / 闭卷自测</h1>
+        <p>同一题两种状态 · 先闭卷作答再提交核对 · 支持按科目抽题</p>
+      </div>
+    </div>
+    <div class="deck-nav-right">
+      <select id="recall-course-filter" class="deck-btn" aria-label="按科目抽题">
+        <option value="">全部科目自测题</option>
+        <option value="BME6145">BME6145 · 应用人工智能</option>
+        <option value="BME6111">BME6111 · 生物医学仪器</option>
+        <option value="BME6101">BME6101 · 医疗器械制造</option>
+        <option value="BME5110">BME5110 · 生医工程设计</option>
+        <option value="BME6123">BME6123 · 柔性电子</option>
+      </select>
+      <a class="deck-btn" href="records.html">RECORDS 查看观测</a>
+      <button type="button" class="deck-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
+    </div>
+  </header>
+
+  <main class="dk-panel-grid is-2col">
+    <!-- 左栏：A / 作答前 -->
+    <section class="dk-panel" aria-label="A 作答前">
+      <div class="dk-panel-tab">A / 作答前 <span id="recall-progress-tag" style="font-family:monospace;font-size:0.74rem;opacity:0.86;">0/0</span></div>
+      <div class="dk-panel-body">
+        <div id="recall-picker-row" class="rail-tabs" aria-label="切换题目"></div>
+        <div id="recall-source-line" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.45rem 0;border-bottom:1px solid rgba(30,41,59,0.14);font-size:0.8rem;color:var(--dk-muted);">
+          <span>正在加载题源…</span>
+        </div>
+        <div id="recall-question-prompt" style="font-size:1.05rem;font-weight:800;line-height:1.55;padding:0.55rem 0;">请等待题源加载…</div>
+        <label for="recall-draft-input" style="font-size:0.78rem;font-weight:700;color:var(--dk-cobalt-deep);">你的闭卷作答 / 核心推导步骤（自动暂存草稿，不默认揭示答案）</label>
+        <textarea id="recall-draft-input" rows="6" placeholder="先合上资料写出关键条件、公式因果或判断理由…" style="width:100%;flex:1;min-height:110px;padding:0.65rem;border:1px solid var(--dk-border);font:inherit;resize:vertical;"></textarea>
+        <div id="recall-mask-note" style="font-size:0.76rem;color:var(--dk-muted);padding:0.35rem 0.55rem;background:#F1F4F8;border-left:3px solid var(--dk-gold);">答案区当前保持隐藏。填写或思考后点击下方「提交答案」核对参考要点。</div>
+        <div style="display:flex;gap:0.5rem;margin-top:auto;">
+          <button type="button" class="dk-cta-bar" id="recall-submit-btn">
+            <span>提交答案</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="deck-btn" id="recall-reset-btn">重答本问</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右栏：B / 提交后 -->
+    <section class="dk-panel dk-panel-tint" aria-live="polite" aria-label="B 提交后参考与反馈">
+      <div class="dk-panel-tab dk-panel-tab-blue">B / 提交后</div>
+      <div class="dk-panel-body" id="recall-feedback-body">
+        <div class="empty-state" id="recall-locked-state">
+          <strong>答案区保持隐藏（闭卷状态）</strong>
+          <p style="margin-top:0.5rem;font-size:0.84rem;">请先在左侧「A / 作答前」写下条件与结论再点击提交。提交后将在此展示参考要点、错因标签记录、待复测标记及原页返回入口。</p>
+        </div>
+        <div id="recall-revealed-box" hidden style="display:flex;flex-direction:column;gap:0.65rem;height:100%;">
+          <div style="padding:0.75rem;background:#FFFFFF;border:1px solid rgba(37,72,168,0.28);border-left:4px solid var(--dk-cobalt);">
+            <div style="font-size:0.72rem;font-family:monospace;color:var(--dk-cobalt);font-weight:800;margin-bottom:0.25rem;">REFERENCE CHECK // 判定与参考要点</div>
+            <div id="recall-answer-text" style="font-size:0.94rem;line-height:1.6;color:var(--dk-ink);"></div>
+          </div>
+
+          <div style="padding:0.65rem 0.75rem;background:#FFFFFF;border:1px solid var(--dk-border);">
+            <div style="font-size:0.76rem;font-weight:750;margin-bottom:0.4rem;">错因标签与自评状态（写入真实学习记录）</div>
+            <div class="rail-tabs" id="recall-tag-group" role="group" aria-label="错因标签">
+              <button type="button" class="rail-tab" data-err-tag="完全掌握" aria-pressed="false">完全掌握</button>
+              <button type="button" class="rail-tab" data-err-tag="概念混淆" aria-pressed="false">概念混淆</button>
+              <button type="button" class="rail-tab" data-err-tag="公式漏单位" aria-pressed="false">公式漏单位</button>
+              <button type="button" class="rail-tab" data-err-tag="需二轮复测" aria-pressed="false">需二轮复测</button>
+            </div>
+            <p id="recall-record-status" style="margin:0.45rem 0 0;font-size:0.78rem;color:var(--dk-cobalt-deep);"></p>
+          </div>
+
+          <div style="margin-top:auto;display:grid;gap:0.45rem;">
+            <a id="recall-source-link" class="dk-cta-bar" href="6145/chapter-04.html#new-p74">
+              <span id="recall-source-btn-text">返回原章节讲义</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="deck-btn" id="recall-next-btn">下一道自测题 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dk-footbar">
+    <span>返回 · HOME / 真实数据驱动 · 闭卷状态防误触揭示</span>
+    <nav class="dk-foot-links" aria-label="工坊页面切换">
+      <a href="today.html">TODAY</a>
+      <a href="plan.html">PLAN</a>
+      <a href="recall.html" aria-current="page">RECALL</a>
+      <a href="archive.html">ARCHIVE</a>
+      <a href="records.html">RECORDS</a>
+      <a href="academic.html">ACADEMIC</a>
+    </nav>
+  </footer>
+</body>
+</html>

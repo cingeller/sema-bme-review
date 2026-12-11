@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAFBFC">
   <title>SEMA · TODAY / 今日行动任务</title>
-  <link rel="stylesheet" href="sema-deck.css?v=2">
-  <script src="sema-data.js?v=2" defer></script>
-  <script src="sema-today.js?v=2" defer></script>
+  <link rel="stylesheet" href="sema-deck.css?v=4">
+  <script src="sema-data.js?v=4" defer></script>
+  <script src="sema-today.js?v=4" defer></script>
 </head>
 <body class="deck-page">
   <header class="deck-topbar">
@@ -23,7 +23,7 @@
     <div class="deck-nav-right">
       <label class="visually-hidden" for="day-picker">选择日期</label>
       <select id="day-picker" class="deck-btn" aria-label="选择计划日期"></select>
-      <a class="deck-btn" href="study-workbench.html#study-plan">PLAN 完整计划</a>
+      <a class="deck-btn" href="plan.html">PLAN 学习计划</a>
       <button type="button" class="deck-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
     </div>
   </header>
@@ -89,5 +89,17 @@
       </div>
     </section>
   </main>
+
+  <footer class="dk-footbar">
+    <span>返回 · HOME / 真实任务状态与 PLAN 共用同一 taskId</span>
+    <nav class="dk-foot-links" aria-label="工坊页面切换">
+      <a href="today.html" aria-current="page">TODAY</a>
+      <a href="plan.html">PLAN</a>
+      <a href="recall.html">RECALL</a>
+      <a href="archive.html">ARCHIVE</a>
+      <a href="records.html">RECORDS</a>
+      <a href="academic.html">ACADEMIC</a>
+    </nav>
+  </footer>
 </body>
 </html>

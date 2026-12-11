@@ -105,7 +105,7 @@
     indigo: "sema-atlas/navigator_idle.png",
   };
   const BG_SRC = {
-    "flat-editorial": "sema-atlas/home-ark-bg.jpg",
+    "flat-editorial": "sema-atlas/home-flat-bg.jpg",
     "storm-pier": "sema-atlas/home-ark-bg.jpg",
     "daylight-arch": "sema-atlas/home-coastal-arch.jpg",
     "draft-mist": "sema-atlas/home-ark-bg.jpg",
@@ -342,6 +342,30 @@
       runPatrolSequence(false);
     }
   }, 16000);
+
+  // 叠卡背面「学术研究工作台」鼠标滑过边缘即 3D 翻转（离开卡片平滑翻回）
+  const flipStage = document.getElementById("activity-flip-stage");
+  const flipPeek = document.getElementById("wb-flip-peek");
+  const flipHoverBtn = document.getElementById("wb-flip-hover");
+  const flipBackBtn = document.getElementById("wb-flip-back");
+  if (flipStage) {
+    const showBack = () => flipStage.classList.add("is-flipped");
+    const showFront = () => flipStage.classList.remove("is-flipped");
+    if (flipPeek) flipPeek.addEventListener("mouseenter", showBack);
+    if (flipHoverBtn) {
+      flipHoverBtn.addEventListener("mouseenter", showBack);
+      flipHoverBtn.addEventListener("click", showBack);
+    }
+    if (flipBackBtn) flipBackBtn.addEventListener("click", showFront);
+    flipStage.addEventListener("mouseleave", showFront);
+  }
+  try {
+    const journal = JSON.parse(localStorage.getItem("sema.research.local.journal.v1") || "[]");
+    const acadStatus = document.getElementById("lobby-academic-status");
+    if (acadStatus && Array.isArray(journal)) {
+      acadStatus.textContent = `专注计时 25:00 · 7 个前沿期刊来源 · 已存简记 ${journal.length} 篇`;
+    }
+  } catch {}
 
   const resumeLink = document.getElementById("lobby-resume-link");
   const resumeLabel = document.getElementById("lobby-resume-label");

@@ -33,8 +33,12 @@ button, a, input, select { min-height: 44px; }
 .deck-page {
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr;
-  background: var(--dk-bg);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background-color: var(--dk-bg);
+  background-image:
+    linear-gradient(to right, rgba(37, 72, 168, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 72, 168, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 /* 顶部固定栏 */
@@ -44,9 +48,16 @@ button, a, input, select { min-height: 44px; }
   justify-content: space-between;
   gap: 0.75rem;
   flex-wrap: wrap;
-  padding: 0.5rem clamp(0.75rem, 2vw, 1.4rem);
-  background: #fff;
-  border-bottom: 1px solid var(--dk-border);
+  padding: 0.48rem clamp(0.75rem, 2vw, 1.4rem);
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 2px solid var(--dk-cobalt);
+}
+
+@media (min-width: 744px) {
+  .deck-page {
+    height: 100svh;
+    overflow: hidden;
+  }
 }
 
 .deck-nav-left, .deck-nav-right {
@@ -364,6 +375,166 @@ button, a, input, select { min-height: 44px; }
 
 .inspector-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.2rem; }
 .empty-state { padding: 1.5rem; text-align: center; color: var(--dk-muted); font-size: 0.9rem; }
+
+/* Master Plan V5 图 13-19 严格三栏/双栏不整页滚动工坊容器与斜切面板标签 */
+.dk-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.4vw, 1.15rem);
+  padding: clamp(0.65rem, 1.5vw, 1.15rem) clamp(0.75rem, 2vw, 1.4rem);
+  min-height: 0;
+  height: 100%;
+}
+.dk-panel-grid.is-2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dk-panel-grid.is-plan {
+  grid-template-columns: minmax(220px, 0.78fr) minmax(0, 1.28fr) minmax(260px, 0.94fr);
+}
+.dk-panel {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(30, 41, 59, 0.24);
+  min-height: 0;
+  overflow: hidden;
+}
+.dk-panel-tint {
+  background: rgba(232, 240, 252, 0.78);
+  border-color: rgba(37, 72, 168, 0.28);
+}
+.dk-panel-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-self: flex-start;
+  min-width: min(68%, 220px);
+  padding: 0.42rem 1.4rem 0.42rem 0.85rem;
+  background: #1B2840;
+  color: #FAFBFC;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  flex: none;
+}
+.dk-panel-tab-blue {
+  background: var(--dk-cobalt);
+}
+.dk-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem 0.95rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.dk-row-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dk-row-item {
+  border-bottom: 1px solid rgba(30, 41, 59, 0.14);
+  padding: 0.52rem 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+}
+.dk-row-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.14);
+  padding: 0.54rem 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: inherit;
+  font-size: 0.86rem;
+  color: var(--dk-ink);
+  cursor: pointer;
+}
+.dk-row-btn:hover { background: rgba(37, 72, 168, 0.06); }
+.dk-row-btn[aria-current="true"] {
+  background: #E8F0FD;
+  border-left: 4px solid var(--dk-cobalt);
+  font-weight: 700;
+}
+.dk-cta-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.55rem 1.2rem 0.55rem 0.9rem;
+  background: var(--dk-cobalt);
+  color: #FFFFFF;
+  border: 0;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  cursor: pointer;
+}
+.dk-cta-bar:hover { background: var(--dk-cobalt-deep); }
+.dk-cta-dark { background: #1B2840; }
+.dk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.46rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 750;
+  border: 1px solid var(--dk-border);
+  background: #F4F7FC;
+  color: var(--dk-ink);
+}
+.dk-badge.is-blue { background: var(--dk-cobalt); color: #fff; border-color: var(--dk-cobalt); }
+.dk-badge.is-gold { background: rgba(184, 160, 109, 0.18); color: #6B4F12; border-color: var(--dk-gold); }
+.dk-footbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.42rem clamp(0.75rem, 2vw, 1.4rem);
+  background: #1B2840;
+  color: #E2E8F0;
+  font-size: 0.78rem;
+}
+.dk-foot-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.dk-foot-links a {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  color: #CBD5E1;
+  font-weight: 600;
+}
+.dk-foot-links a:hover, .dk-foot-links a[aria-current="page"] {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .deck-page { height: auto; overflow: visible; }
+  .dk-panel-grid, .dk-panel-grid.is-2col, .dk-panel-grid.is-plan { grid-template-columns: 1fr; height: auto; }
+  .dk-panel { max-height: 520px; }
+}
 
 html[data-motion="reduce"] * {
   animation: none !important;
