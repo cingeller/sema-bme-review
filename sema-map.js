@@ -198,6 +198,7 @@
     }
 
     document.body.dataset.courseTheme = cfg.theme || "observatory";
+    document.body.dataset.mapVariant = cfg.mapVariant || "horizon";
     document.getElementById("map-course-code").textContent = cfg.code;
     document.getElementById("map-course-sub").textContent = cfg.subtitle;
     document.title = `SEMA · ${cfg.title}`;
@@ -245,16 +246,31 @@
     }
     l0.innerHTML = l0Parts.join("");
 
-    // 2. 构建各学科专属的 L1 镜像地标 + 羽翼/圣所剪影母题 + 对应服饰立绘伴读身姿
+    // 2. 构建各学科专属的 L1 地标与视觉表现模式：
+    // - horizon (6145/6111/6123): 亮雾白制图长卷 (01:02 MT-1..10)，移除黑色底块，保持通透明亮
+    // - arena (6101): 交错运用视频 01:20 MT-EX 剧场回廊与深红电钴对比阵面
+    // - matrix (5110): 交错运用视频 01:30 MT-S 圣所像素羽翼对称阵面
+    const variant = cfg.mapVariant || "horizon";
     const landmarkX = Math.round(canvasWidth * 0.42 - 390);
+    const centerStageX = Math.round(canvasWidth * 0.45 - 320);
+    let motifHtml = "";
+    if (variant === "arena") {
+      motifHtml = `
+        <div class="l1-block l1-mat-stage is-arena" data-x="${centerStageX}" style="left:${centerStageX}px;">
+          <img src="sema-atlas/mat-audience-rotunda.jpg" alt="" decoding="async" onerror="this.hidden=true">
+        </div>`;
+    } else if (variant === "matrix") {
+      motifHtml = `
+        <div class="l1-block l1-mat-stage is-matrix" data-x="${centerStageX}" style="left:${centerStageX}px;">
+          <img src="sema-atlas/mat-angel-wings.jpg" alt="" decoding="async" onerror="this.hidden=true">
+        </div>`;
+    }
     const companionHtml = `
       <div class="l1-block l1-companion-wrap is-revealed" data-x="72" style="left:72px;">
         <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
         <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
       </div>
-      <div class="l1-block l1-mat-motif" data-x="${Math.round(canvasWidth * 0.22)}" style="left:${Math.round(canvasWidth * 0.22)}px;">
-        <img src="sema-atlas/mat-angel-wings.jpg" alt="" decoding="async" onerror="this.hidden=true">
-      </div>
+      ${motifHtml}
       <div class="l1-block l1-companion-wrap" data-x="${landmarkX + 470}" style="left:${landmarkX + 470}px;">
         <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
         <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
@@ -272,7 +288,7 @@
         { img: "sema-atlas/home-flat-bg.jpg", label: "ARCH-02 // ROSE COLONNADE", pos: "68% 48%" },
         { img: "sema-atlas/mat-shrine-mirror.jpg", label: "ARCH-03 // SHRINE MIRROR AXIS", pos: "52% 28%" },
         { img: "sema-atlas/event-semester-bg.jpg", label: "ARCH-04 // TELEMETRY TOWER", pos: "52% 48%" },
-        { img: "sema-atlas/mat-audience-rotunda.jpg", label: "ARCH-05 // AUDIENCE ROTUNDA", pos: "50% 42%" },
+        { img: "sema-atlas/mat-horizon-crowd.jpg", label: "ARCH-05 // SANCTUARY SILHOUETTE", pos: "58% 36%" },
         { img: "sema-atlas/map-6145-observatory.jpg", label: "ARCH-06 // INVERTED SPIRE", pos: "50% 68%" },
         { img: "sema-atlas/mat-telemetry-grid.jpg", label: "ARCH-07 // MATRIX DATUM", pos: "64% 32%" },
         { img: "sema-atlas/mat-map-panorama.jpg", label: "ARCH-08 // ORBITAL GLOBE", pos: "82% 24%" },
@@ -302,7 +318,7 @@
       ],
       flex: [
         { img: "sema-atlas/map-6123-flex.jpg", label: "FLEX-01 // LAMINATE PEEL", pos: "34% 28%" },
-        { img: "sema-atlas/mat-angel-wings.jpg", label: "FLEX-02 // SERPENTINE MATRIX", pos: "50% 44%" },
+        { img: "sema-atlas/mat-shrine-mirror.jpg", label: "FLEX-02 // SERPENTINE AXIS", pos: "50% 44%" },
         { img: "sema-atlas/map-6123-flex.jpg", label: "FLEX-03 // VEIN TRACE", pos: "66% 32%" },
         { img: "sema-atlas/mat-horizon-crowd.jpg", label: "FLEX-04 // HALFTONE CITADEL", pos: "72% 42%" },
         { img: "sema-atlas/home-flat-bg.jpg", label: "FLEX-05 // LATERANO FILIGREE", pos: "68% 48%" },
@@ -315,7 +331,7 @@
         { img: "sema-atlas/map-5110-blueprint.jpg", label: "VEE-01 // DRAFTING WING", pos: "50% 34%" },
         { img: "sema-atlas/mat-map-panorama.jpg", label: "VEE-02 // OBSERVATION DISH", pos: "36% 24%" },
         { img: "sema-atlas/map-5110-blueprint.jpg", label: "VEE-03 // VEE REFLECTION", pos: "50% 66%" },
-        { img: "sema-atlas/mat-audience-rotunda.jpg", label: "VEE-04 // SYSTEM HALL", pos: "50% 42%" },
+        { img: "sema-atlas/mat-angel-wings.jpg", label: "VEE-04 // WING MATRIX", pos: "50% 42%" },
         { img: "sema-atlas/home-flat-bg.jpg", label: "VEE-05 // ROSE WINDOW", pos: "68% 48%" },
         { img: "sema-atlas/mat-shrine-mirror.jpg", label: "VEE-06 // SHRINE SYMMETRY", pos: "52% 28%" },
         { img: "sema-atlas/event-semester-bg.jpg", label: "VEE-07 // SYSTEM SPIRE", pos: "52% 48%" },

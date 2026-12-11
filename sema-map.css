@@ -414,6 +414,43 @@ button, a { min-height: 44px; }
   mix-blend-mode: multiply;
 }
 
+/* 交错运用的另外两种地图表现形式：01:20 剧场回廊阵面 (arena) 与 01:30 圣所羽翼矩阵 (matrix) */
+.l1-mat-stage {
+  top: 18px;
+  width: 680px;
+  height: 444px;
+  opacity: 0.48;
+  mask-image: radial-gradient(ellipse 68% 72% at center, #000 44%, rgba(0, 0, 0, 0.55) 72%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at center, #000 44%, rgba(0, 0, 0, 0.55) 72%, transparent 96%);
+}
+.l1-mat-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.l1-mat-stage.is-arena img {
+  mix-blend-mode: multiply;
+  filter: contrast(1.06) saturate(1.08);
+}
+.l1-mat-stage.is-matrix {
+  opacity: 0.42;
+}
+.l1-mat-stage.is-matrix img {
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) saturate(1.05);
+}
+
+body[data-map-variant="arena"] .map-workspace {
+  background: linear-gradient(180deg, #F0F3F8 0%, #E4E9F2 100%);
+}
+body[data-map-variant="matrix"] .map-workspace {
+  background: linear-gradient(180deg, #F2F4F9 0%, #E7EBF5 100%);
+}
+body[data-map-variant="arena"] .map-node .node-plate,
+body[data-map-variant="matrix"] .map-node .node-plate {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+}
+
 .l1-companion-wrap {
   position: absolute;
   top: 6px;

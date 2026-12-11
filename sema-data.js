@@ -241,6 +241,7 @@
     BME6145: {
       code: "BME6145",
       theme: "observatory",
+      mapVariant: "horizon",
       railMode: "stepped",
       title: "应用人工智能 · 连续章节地图",
       subtitle: "OBSERVATORY AXIS // DATA SPIRE & NEURAL MATRIX",
@@ -263,6 +264,7 @@
     BME6111: {
       code: "BME6111",
       theme: "telemetry",
+      mapVariant: "horizon",
       railMode: "pulse",
       title: "生物医学仪器 · 连续课件地图",
       subtitle: "TELEMETRY TOWER // WAVEFORM & BRIDGE SCALE",
@@ -292,6 +294,7 @@
     BME6101: {
       code: "BME6101",
       theme: "mechanics",
+      mapVariant: "arena",
       railMode: "caliper",
       title: "医疗器械制造 · 连续课件地图",
       subtitle: "INDUSTRIAL RELICS // BIOMATERIAL & CNC AXIS",
@@ -323,6 +326,7 @@
     BME6123: {
       code: "BME6123",
       theme: "flex",
+      mapVariant: "horizon",
       railMode: "serpentine",
       title: "柔性电子 · 连续课件地图 (在线可读)",
       subtitle: "FLEXIBLE MEMBRANE // SERPENTINE & BIO-INTERFACE",
@@ -354,6 +358,7 @@
     BME5110: {
       code: "BME5110",
       theme: "vee",
+      mapVariant: "matrix",
       railMode: "vee",
       title: "生物医学工程设计 · 连续课件地图",
       subtitle: "DESIGN CONTROL // PROTOTYPE PAVILION & VERIFICATION",
