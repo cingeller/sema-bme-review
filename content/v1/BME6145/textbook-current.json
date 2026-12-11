@@ -363,10 +363,10 @@
         "revision": "chapter1-v3",
         "heading": "激活函数图形阅读方法 · 中英精讲",
         "englishLabel": "English exam notes:",
-        "english": " Read the horizontal axis as the pre-activation z and the vertical axis as the activation output.",
+        "english": "The figure compares twelve activation plots. ReLU is flat for negative inputs; tanh and sigmoid are S-shaped, with different outputs at zero. Leaky ReLU retains a nonzero negative-side slope. Softmax acts on a vector.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "本页文字索引没有提取到图形内容，原图尚未视觉复核。结合 p17–18 可先掌握：sigmoid 过(0,0.5)，tanh 过原点，ReLU 在 z<0 时水平、z>0 时斜率为1。Softmax 依赖整个 logit 向量，不能将其当作单个标量的固定曲线。以上是补充阅读方法，不宣称已确认本页具体图形。\n\n读曲线先找横轴输入 z 和纵轴输出，再读 z=0、一个负值、一个正值对应的高度。补充自测：哪条曲线把任何负值都压到 0？答案是 ReLU。此处是通用读图提示。",
-        "source": "来源：本届教材物理页 19，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
+        "chinese": "从上到下、从左到右读原图。第一排比较阶跃、线性与 ReLU：阶跃在 0 附近跳变，线性是一条直线，ReLU 在负半轴平坦。第二排先比较 tanh 和 sigmoid：两条都是 S 形，tanh 在原点附近过零，sigmoid 在 z=0 时为 0.5。右边的 Leaky ReLU 在负侧也保留斜率。第三、四排是更多平滑或带负侧响应的变体。复习先辨认本章手算用到的曲线，再看其余图。Softmax 需要一组输入，所以本图没有把它画成单输入曲线。\n\n读曲线先找横轴输入 z 和纵轴输出，再读 z=0、一个负值、一个正值对应的高度。补充自测：哪条曲线把任何负值都压到 0？答案是 ReLU。此处是通用读图提示。",
+        "source": "来源：本届教材 PDF 物理页 19。已查看原页中的激活函数图。"
       }
     },
     "BME6145.book.current.p020": {
