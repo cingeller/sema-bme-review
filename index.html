@@ -101,6 +101,7 @@
 
       <div class="lobby-tools">
         <time id="lobby-time" datetime="">--:--</time>
+        <button type="button" class="tool-pill tool-pill-atelier" id="atelier-open-btn" aria-expanded="false" aria-controls="atelier-drawer">工坊 / 主题换装</button>
         <button type="button" class="tool-pill" id="motion-toggle" aria-pressed="false">动效：标准</button>
         <details class="lobby-system" id="lobby-system">
           <summary class="tool-pill" aria-haspopup="menu">系统 / 兼容入口</summary>
@@ -114,17 +115,62 @@
       </div>
     </header>
 
+    <!-- ATELIER 工坊：背景主题 + 立绘衣装 + 待场动作 预览/应用/撤销面板（Master Plan V5 Page 29） -->
+    <aside class="atelier-drawer" id="atelier-drawer" hidden aria-labelledby="atelier-heading">
+      <div class="atelier-head">
+        <div>
+          <span class="atelier-eyebrow" lang="en">ATELIER // VISUAL PRESETS</span>
+          <h2 id="atelier-heading">大厅主题 · 立绘着装 · 动作模式</h2>
+        </div>
+        <button type="button" class="atelier-close" id="atelier-close-btn" aria-label="关闭工坊面板">✕</button>
+      </div>
+      <div class="atelier-body">
+        <fieldset class="atelier-group">
+          <legend>背景主题（第 1 层远景）</legend>
+          <div class="atelier-opts">
+            <button type="button" class="atelier-opt" data-bg-opt="storm-pier">暴雨圣所长堤</button>
+            <button type="button" class="atelier-opt" data-bg-opt="daylight-arch">白昼海湾拱廊</button>
+            <button type="button" class="atelier-opt" data-bg-opt="draft-mist">雾白圣堂蓝图</button>
+          </div>
+        </fieldset>
+        <fieldset class="atelier-group">
+          <legend>立绘形象与服装阶段（第 3 层）</legend>
+          <div class="atelier-opts">
+            <button type="button" class="atelier-opt" data-attire-opt="strap">II 散襟绑带</button>
+            <button type="button" class="atelier-opt" data-attire-opt="formal">I 严整研究服</button>
+            <button type="button" class="atelier-opt" data-attire-opt="indigo">III 靛金祭礼（龙裔）</button>
+          </div>
+        </fieldset>
+        <fieldset class="atelier-group">
+          <legend>待场动作演艺</legend>
+          <div class="atelier-opts">
+            <button type="button" class="atelier-opt" data-pose-opt="standard">自然呼吸与风动</button>
+            <button type="button" class="atelier-opt" data-pose-opt="resonate">圣所星轨共鸣驻留</button>
+            <button type="button" class="atelier-opt" data-pose-opt="reduce">静态展示（低动效）</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="atelier-foot">
+        <span class="atelier-note" id="atelier-status-note">已实时预览，点击「应用保存」固化至本地配置</span>
+        <div class="atelier-actions">
+          <button type="button" class="atelier-btn" id="atelier-revert-btn">撤销恢复</button>
+          <button type="button" class="atelier-btn atelier-btn-primary" id="atelier-apply-btn">应用保存</button>
+        </div>
+      </div>
+    </aside>
+
     <main class="lobby-main">
       <!-- 第 3 层：多图层角色立绘舞台（自然呼吸重心 + 双侧风衣翼独立摆动 + 圣所天体仪共鸣互动） -->
       <section class="lobby-scene" aria-labelledby="lobby-heading">
         <h1 id="lobby-heading" class="visually-hidden">SEMA 学习大厅</h1>
 
-        <div class="char-rig" id="char-rig" data-pose="idle">
+        <div class="char-rig" id="char-rig" data-pose="idle" data-attire="strap">
           <div class="char-step-shadow" aria-hidden="true"></div>
           <button type="button" class="char-interactive-hit" id="char-talk-btn" aria-label="与远征学者及圣所天体仪互动" aria-describedby="char-dialogue-live">
             <!-- 3a: 双侧风衣下摆与钴蓝飘带（位于下肢后层，风吹独立摆动） -->
             <img
               class="char-layer char-cloak-left"
+              data-attire-img
               src="sema-atlas/home-scholar-ark.png"
               alt=""
               aria-hidden="true"
@@ -136,6 +182,7 @@
             >
             <img
               class="char-layer char-cloak-right"
+              data-attire-img
               src="sema-atlas/home-scholar-ark.png"
               alt=""
               aria-hidden="true"
@@ -148,6 +195,7 @@
             <!-- 3b: 稳定锚定的下肢与战靴基础层 -->
             <img
               class="char-layer char-legs"
+              data-attire-img
               src="sema-atlas/home-scholar-ark.png"
               alt=""
               aria-hidden="true"
@@ -161,6 +209,7 @@
             <span class="char-upper-group">
               <img
                 class="char-layer char-torso"
+                data-attire-img
                 src="sema-atlas/home-scholar-ark.png"
                 alt="SEMA 远征学者立绘"
                 width="864"
@@ -171,6 +220,7 @@
               >
               <img
                 class="char-layer char-arm-astrolabe"
+                data-attire-img
                 src="sema-atlas/home-scholar-ark.png"
                 alt=""
                 aria-hidden="true"
@@ -189,7 +239,7 @@
         </div>
 
         <div class="char-dialogue" id="char-dialogue" hidden>
-          <span class="dialogue-tag">SCHOLAR // LATERANO OBSERVATORY</span>
+          <span class="dialogue-tag" id="char-dialogue-tag">SCHOLAR // LATERANO OBSERVATORY</span>
           <p id="char-dialogue-text"></p>
         </div>
 
@@ -198,9 +248,14 @@
             <span class="tag-dot"></span>
             <span id="scene-state-label">SEMA // SANCTUARY IDLE</span>
           </div>
+          <div class="attire-switch" role="group" aria-label="好感换装阶段">
+            <span class="bond-badge" id="bond-level-label">TRUST · LV.1</span>
+            <button type="button" class="attire-btn" data-attire-btn="formal" aria-pressed="false" title="阶段 I：严整研究服">I 正装</button>
+            <button type="button" class="attire-btn" data-attire-btn="strap" aria-pressed="true" title="阶段 II：敞怀机能绑带（完成任务自动解锁或自由预览）">II 散襟绑带</button>
+          </div>
           <button type="button" class="scene-action-pill" id="scene-patrol-btn" title="触发圣所天体仪共鸣与待场互动">
             <span class="cross-pip" aria-hidden="true">✛</span>
-            <span>圣所共鸣 / 互动</span>
+            <span>圣所共鸣</span>
           </button>
         </div>
       </section>
@@ -262,15 +317,13 @@
             <span class="resume-badge">继续学习</span>
             <strong id="lobby-resume-label">BME6145 · CH04 · p74</strong>
             <span class="resume-waypoint" lang="en">WAYPOINT</span>
-            <span class="resume-thumb" aria-hidden="true">
-              <img src="sema-atlas/home-ark-bg.jpg" alt="" decoding="async" onerror="this.hidden=true">
-            </span>
             <span class="resume-arrow" aria-hidden="true">→</span>
           </span>
         </a>
 
         <nav class="lobby-modules" aria-label="学习功能入口">
-          <a class="module-tile" href="today.html">
+          <a class="module-tile m-today" href="today.html">
+            <span class="module-wash" aria-hidden="true"></span>
             <span class="module-inner">
               <span class="module-idx" lang="en">01</span>
               <span class="module-icon" aria-hidden="true">
@@ -280,7 +333,8 @@
               <small id="today-module-meta" lang="en">TODAY</small>
             </span>
           </a>
-          <a class="module-tile" href="study-workbench.html#study-plan">
+          <a class="module-tile m-plan" href="study-workbench.html#study-plan">
+            <span class="module-wash" aria-hidden="true"></span>
             <span class="module-inner">
               <span class="module-idx" lang="en">02</span>
               <span class="module-icon" aria-hidden="true">
@@ -290,7 +344,8 @@
               <small lang="en">PLAN</small>
             </span>
           </a>
-          <a class="module-tile" href="study-workbench.html#recall">
+          <a class="module-tile m-recall" href="study-workbench.html#recall">
+            <span class="module-wash" aria-hidden="true"></span>
             <span class="module-inner">
               <span class="module-idx" lang="en">03</span>
               <span class="module-icon" aria-hidden="true">
@@ -300,7 +355,8 @@
               <small lang="en">RECALL</small>
             </span>
           </a>
-          <a class="module-tile" href="archive.html">
+          <a class="module-tile m-archive" href="archive.html">
+            <span class="module-wash" aria-hidden="true"></span>
             <span class="module-inner">
               <span class="module-idx" lang="en">04</span>
               <span class="module-icon" aria-hidden="true">
@@ -310,7 +366,8 @@
               <small lang="en">ARCHIVE</small>
             </span>
           </a>
-          <a class="module-tile" href="study-workbench.html#progress">
+          <a class="module-tile m-records" href="study-workbench.html#progress">
+            <span class="module-wash" aria-hidden="true"></span>
             <span class="module-inner">
               <span class="module-idx" lang="en">05</span>
               <span class="module-icon" aria-hidden="true">

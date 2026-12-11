@@ -73,11 +73,200 @@
   const stateLabel = document.getElementById("scene-state-label");
   const patrolBtn = document.getElementById("scene-patrol-btn");
 
-  const lines = [
-    "圣所天体仪刚和掌里的黄铜星盘对上频道——先把 BME6145 CH04 p74 这道关拿下，剩下的我带你一路推进。",
-    "暴雨后的观测长堤还挺凉快……别发呆，点右上「进入活动」，五门课的连续长卷已经挂在终端上了。",
-    "这批数据推导先自己随手演一遍再去资料档案核对原页，放心，搞定之后有的是余裕。"
-  ];
+  const linesByAttire = {
+    formal: [
+      "初见态 · 仪表和沙漏都按规范校好了。先通读 BME6145 CH04 p74，再按章节图依次展开。",
+      "每完成一组今日复习任务，好感度与着装阶段都会随之推进，先从手头的推导题开始吧。",
+      "公式先自己手算一遍，再去资料档案核对原页，流程越严密越不易出错。"
+    ],
+    strap: [
+      "默契态 · 任务推进了这么多，风衣搭在肩上也没关系吧？先把 CH04 p74 拿稳，其余的长卷我带你顺过去。",
+      "暴雨后的观测长堤风刚好……别只盯着看，点右上「进入活动」，五门课的蓝图已经挂在终端上了。",
+      "掌中的黄铜星盘与圣所共振了——把难点拆开逐个击破，搞定之后有的是余裕。"
+    ],
+    indigo: [
+      "信赖态 · 靛金祭礼已切换完毕。无论是深海潮汐还是圣堂观测台，长卷进度都实时同步中。",
+      "五门科目的考前速查与逐页批注已经按章节归位，点击右上「进入活动」即可直接登舰。",
+      "节奏保持得很好，先把今天最核心的重点例题刷完再休息。"
+    ],
+  };
+
+  const ATTIRE_KEY = "sema.ui.attireStage";
+  const ATELIER_KEY = "sema.ui.atelier.v1";
+  const attireImgs = [...document.querySelectorAll("[data-attire-img]")];
+  const attireBtns = [...document.querySelectorAll("[data-attire-btn]")];
+  const bondLabel = document.getElementById("bond-level-label");
+  const dialogueTag = document.getElementById("char-dialogue-tag");
+  const bgImgEl = document.querySelector(".lobby-bg-img");
+
+  const ATTIRE_SRC = {
+    formal: "sema-atlas/home-scholar-e2.png",
+    strap: "sema-atlas/home-scholar-ark.png",
+    indigo: "sema-atlas/navigator_idle.png",
+  };
+  const BG_SRC = {
+    "storm-pier": "sema-atlas/home-ark-bg.jpg",
+    "daylight-arch": "sema-atlas/home-coastal-arch.jpg",
+    "draft-mist": "sema-atlas/home-ark-bg.jpg",
+  };
+
+  let savedAtelier = { bg: "storm-pier", attire: localStorage.getItem(ATTIRE_KEY) || "strap", poseMode: "standard" };
+  try {
+    const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      savedAtelier = {
+        bg: BG_SRC[raw.bg] ? raw.bg : "storm-pier",
+        attire: ATTIRE_SRC[raw.attire] ? raw.attire : savedAtelier.attire,
+        poseMode: ["standard", "resonate", "reduce"].includes(raw.poseMode) ? raw.poseMode : "standard",
+      };
+    }
+  } catch {}
+
+  let currentAttire = savedAtelier.attire;
+  let draftAtelier = { ...savedAtelier };
+
+  function applyAttire(stage, saveManual) {
+    currentAttire = ATTIRE_SRC[stage] ? stage : "strap";
+    draftAtelier.attire = currentAttire;
+    if (saveManual) {
+      savedAtelier.attire = currentAttire;
+      try {
+        localStorage.setItem(ATTIRE_KEY, currentAttire);
+        localStorage.setItem(ATELIER_KEY, JSON.stringify(savedAtelier));
+      } catch {}
+    }
+    if (charRig) charRig.setAttribute("data-attire", currentAttire);
+    attireImgs.forEach((img) => {
+      if (img.getAttribute("src") !== ATTIRE_SRC[currentAttire]) {
+        img.src = ATTIRE_SRC[currentAttire];
+      }
+    });
+    attireBtns.forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.attireBtn === currentAttire));
+    });
+    if (dialogueTag) {
+      dialogueTag.textContent = currentAttire === "formal"
+        ? "SCHOLAR // STAGE I · FORMAL"
+        : currentAttire === "indigo"
+        ? "NAVIGATOR // STAGE III · INDIGO"
+        : "SCHOLAR // STAGE II · STRAPPED";
+    }
+  }
+
+  function applyBackground(bgKey) {
+    const key = BG_SRC[bgKey] ? bgKey : "storm-pier";
+    draftAtelier.bg = key;
+    document.body.dataset.bgTheme = key;
+    if (bgImgEl && bgImgEl.getAttribute("src") !== BG_SRC[key]) {
+      bgImgEl.src = BG_SRC[key];
+    }
+  }
+
+  function applyPoseMode(mode) {
+    const m = ["standard", "resonate", "reduce"].includes(mode) ? mode : "standard";
+    draftAtelier.poseMode = m;
+    if (m === "reduce") {
+      window.SEMA.setMotionPreference("reduce");
+      syncMotionBtn();
+      clearChoreo();
+      setPose("idle", "SEMA // STATIC EXHIBITION", false);
+    } else {
+      window.SEMA.setMotionPreference("full");
+      syncMotionBtn();
+      if (m === "resonate") {
+        clearChoreo();
+        setPose("resonate", "SEMA // SANCTUARY RESONANCE", true);
+      } else {
+        setPose("idle", "SEMA // SANCTUARY IDLE", false);
+      }
+    }
+  }
+
+  const atelierDrawer = document.getElementById("atelier-drawer");
+  const atelierOpenBtn = document.getElementById("atelier-open-btn");
+  const atelierCloseBtn = document.getElementById("atelier-close-btn");
+  const atelierApplyBtn = document.getElementById("atelier-apply-btn");
+  const atelierRevertBtn = document.getElementById("atelier-revert-btn");
+  const atelierNote = document.getElementById("atelier-status-note");
+
+  function syncAtelierUi() {
+    document.querySelectorAll("[data-bg-opt]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.bgOpt === draftAtelier.bg));
+    });
+    document.querySelectorAll("[data-attire-opt]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.attireOpt === draftAtelier.attire));
+    });
+    document.querySelectorAll("[data-pose-opt]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.poseOpt === draftAtelier.poseMode));
+    });
+  }
+
+  if (atelierOpenBtn && atelierDrawer) {
+    atelierOpenBtn.addEventListener("click", () => {
+      const opening = atelierDrawer.hidden;
+      atelierDrawer.hidden = !opening;
+      atelierOpenBtn.setAttribute("aria-expanded", String(opening));
+      if (opening) syncAtelierUi();
+    });
+  }
+  if (atelierCloseBtn && atelierDrawer) {
+    atelierCloseBtn.addEventListener("click", () => {
+      atelierDrawer.hidden = true;
+      if (atelierOpenBtn) atelierOpenBtn.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  document.querySelectorAll("[data-bg-opt]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyBackground(btn.dataset.bgOpt);
+      syncAtelierUi();
+      if (atelierNote) atelierNote.textContent = "已实时预览背景，点击「应用保存」固化";
+    });
+  });
+  document.querySelectorAll("[data-attire-opt]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyAttire(btn.dataset.attireOpt, false);
+      syncAtelierUi();
+      if (atelierNote) atelierNote.textContent = "已实时预览立绘衣装，点击「应用保存」固化";
+    });
+  });
+  document.querySelectorAll("[data-pose-opt]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyPoseMode(btn.dataset.poseOpt);
+      syncAtelierUi();
+      if (atelierNote) atelierNote.textContent = "已实时预览动作模式，点击「应用保存」固化";
+    });
+  });
+
+  if (atelierApplyBtn) {
+    atelierApplyBtn.addEventListener("click", () => {
+      savedAtelier = { ...draftAtelier };
+      try {
+        localStorage.setItem(ATTIRE_KEY, savedAtelier.attire);
+        localStorage.setItem(ATELIER_KEY, JSON.stringify(savedAtelier));
+      } catch {}
+      if (atelierNote) atelierNote.textContent = "✓ 外观与动作配置已应用并保存";
+    });
+  }
+  if (atelierRevertBtn) {
+    atelierRevertBtn.addEventListener("click", () => {
+      draftAtelier = { ...savedAtelier };
+      applyBackground(savedAtelier.bg);
+      applyAttire(savedAtelier.attire, false);
+      applyPoseMode(savedAtelier.poseMode);
+      syncAtelierUi();
+      if (atelierNote) atelierNote.textContent = "已撤销预览并恢复上次已保存配置";
+    });
+  }
+
+  attireBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyAttire(btn.dataset.attireBtn, true);
+      syncAtelierUi();
+      triggerDialogueLine();
+    });
+  });
+
   let lineIdx = 0;
   let hideTimer = 0;
   let choreoTimers = [];
@@ -113,7 +302,8 @@
 
   function triggerDialogueLine() {
     if (!talkBox || !talkText) return;
-    const msg = lines[lineIdx % lines.length];
+    const pool = linesByAttire[currentAttire] || linesByAttire.strap;
+    const msg = pool[lineIdx % pool.length];
     lineIdx++;
     talkText.textContent = msg;
     if (talkLive) talkLive.textContent = msg;
@@ -121,6 +311,11 @@
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => { talkBox.hidden = true; }, 4200);
   }
+
+  applyBackground(savedAtelier.bg);
+  applyAttire(savedAtelier.attire, false);
+  if (savedAtelier.poseMode !== "standard") applyPoseMode(savedAtelier.poseMode);
+  syncAtelierUi();
 
   if (talkBtn) {
     talkBtn.addEventListener("click", () => {
@@ -170,6 +365,10 @@
       sanityVal.textContent = `${doneCount}/${allTasks.length}`;
       const pct = Math.max(8, Math.round((doneCount / allTasks.length) * 100));
       sanityFill.style.width = `${pct}%`;
+      if (bondLabel) {
+        const trustLv = doneCount >= Math.ceil(allTasks.length * 0.5) ? 3 : doneCount >= 5 ? 2 : 1;
+        bondLabel.textContent = `TRUST · LV.${trustLv}`;
+      }
     }
 
     const examMeta = document.getElementById("lobby-exam-meta");
