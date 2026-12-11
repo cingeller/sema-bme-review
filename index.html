@@ -1,45 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FAFBFC">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SEMA · 大厅 / HOME</title>
-  <link rel="stylesheet" href="sema-lobby.css?v=4">
-  <script src="sema-data.js?v=3" defer></script>
-  <script src="sema-lobby.js?v=4" defer></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23182850'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23C8AF76' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FAFBFC'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="sema-lobby.css">
+  <script src="sema-data.js" defer></script>
+  <script src="sema-lobby.js" defer></script>
 </head>
 <body id="sema-top" class="lobby">
-  <!-- 第 1 层：首页独立远景背景（海边拱廊与灯塔，独立视差） -->
+  <!-- 第 1 层：首页独立远景背景（暴雨海岸观测长堤 + 拉特兰圣堂钟楼与玫瑰花窗远景剪影，独立视差） -->
   <div class="lobby-backdrop" aria-hidden="true">
     <img
       class="lobby-bg-img"
-      src="sema-atlas/home-coastal-arch.jpg"
+      src="sema-atlas/home-ark-bg.jpg"
       alt=""
       decoding="async"
       onerror="this.hidden=true"
     >
+    <!-- 远景教堂十字尖塔与花窗圣光投影（与远景背景绑定，独立于人物与近景圣所） -->
+    <svg class="lobby-cathedral-horizon" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <linearGradient id="cathedralLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(226, 238, 255, 0.24)"/>
+          <stop offset="65%" stop-color="rgba(184, 160, 109, 0.08)"/>
+          <stop offset="100%" stop-color="rgba(16, 26, 40, 0)"/>
+        </linearGradient>
+      </defs>
+      <!-- 远景海岸圣堂双尖塔与哥特玫瑰花窗线稿 -->
+      <g opacity="0.46" stroke="rgba(226, 232, 240, 0.34)" stroke-width="1.2">
+        <path d="M1260 660V255l34-108 34 108v405M1140 660V340l24-76 24 76v320M1395 660V355l22-68 22 68v305"/>
+        <!-- 教堂尖顶十字徽标 -->
+        <path d="M1294 96v56M1274 118h40" stroke="rgba(200, 175, 118, 0.72)" stroke-width="1.8"/>
+        <path d="M1164 236v28M1154 246h20" stroke="rgba(200, 175, 118, 0.45)" stroke-width="1.3"/>
+        <path d="M1417 262v26M1407 272h20" stroke="rgba(200, 175, 118, 0.45)" stroke-width="1.3"/>
+        <!-- 圣堂玫瑰花窗同心几何 -->
+        <circle cx="1294" cy="332" r="44" stroke="rgba(200, 175, 118, 0.45)"/>
+        <circle cx="1294" cy="332" r="28" stroke="rgba(96, 165, 250, 0.4)"/>
+        <path d="M1250 332h88M1294 288v88M1263 301l62 62M1325 301l-62 62"/>
+      </g>
+      <!-- 圣堂穹顶倾泻而下的丁达尔斜向光束 -->
+      <polygon points="1040,0 1294,0 1010,900 720,900" fill="url(#cathedralLight)" opacity="0.52"/>
+      <polygon points="520,0 640,0 380,900 180,900" fill="url(#cathedralLight)" opacity="0.34"/>
+    </svg>
     <div class="lobby-atmosphere"></div>
+    <div class="lobby-rain"></div>
     <div class="lobby-drafting-lines"></div>
   </div>
 
-  <!-- 第 2 层：立绘专属背景层（石拱门线稿框 + 旋转天体仪星轨 + 阳光粒子光束，独立中景视差） -->
-  <div class="lobby-char-backdrop" aria-hidden="true">
+  <!-- 第 2 层：立绘专属 E2 圣所场景层（浮空残破哥特圣所 + 拉特兰律法光环十字 + 悬吊天体仪，与人物产生共鸣互动） -->
+  <div class="lobby-char-backdrop" id="char-backdrop" aria-hidden="true">
     <svg class="char-aura-svg" viewBox="0 0 720 820" fill="none">
-      <circle cx="330" cy="360" r="245" stroke="#2548A8" stroke-width="1.2" stroke-dasharray="5 7" opacity="0.34"/>
-      <circle class="aura-spin-slow" cx="330" cy="360" r="205" stroke="#B8A06D" stroke-width="1.4" stroke-dasharray="28 12 6 12" opacity="0.58"/>
-      <circle cx="330" cy="360" r="158" stroke="#FAFBFC" stroke-width="1.5" opacity="0.72"/>
-      <path d="M130 760V340C130 220 218 125 330 125s200 95 200 215v420" stroke="#FAFBFC" stroke-width="2" opacity="0.65"/>
-      <path d="M154 760V345C154 238 232 152 330 152s176 86 176 193v415" stroke="#B8A06D" stroke-width="1.1" opacity="0.45"/>
-      <path d="M85 110l480 420M120 75l490 410" stroke="#FAFBFC" stroke-width="1.2" opacity="0.32"/>
+      <g class="aura-spin-slow">
+        <circle cx="360" cy="330" r="248" stroke="rgba(200,175,118,0.45)" stroke-width="1.2" stroke-dasharray="10 7"/>
+        <circle cx="360" cy="330" r="298" stroke="rgba(96,165,250,0.34)" stroke-width="1" stroke-dasharray="4 10"/>
+        <circle cx="360" cy="330" r="186" stroke="rgba(226,232,240,0.22)" stroke-width="1"/>
+        <!-- 拉特兰十二律法刻度翼 -->
+        <path d="M360 68v26M360 566v26M98 330h26M596 330h26" stroke="rgba(200,175,118,0.58)" stroke-width="1.8"/>
+      </g>
+      <!-- 拉特兰圣堂花窗十字准星 -->
+      <path d="M360 44v582M74 330h572" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+      <path d="M360 112v62M336 138h48" stroke="rgba(200,175,118,0.68)" stroke-width="1.6"/>
+      <polygon points="360,54 632,330 360,606 88,330" stroke="rgba(200,175,118,0.25)" stroke-width="1"/>
     </svg>
-    <div class="char-sunbeams"></div>
+    <div class="char-sacred-beam"></div>
+    <div class="char-vignette-stage">
+      <img
+        class="char-vignette-img"
+        src="sema-atlas/home-char-vignette.png"
+        alt=""
+        width="864"
+        height="1152"
+        decoding="async"
+        onerror="this.hidden=true"
+      >
+      <div class="sanctuary-node-ring" id="sanctuary-node-ring"></div>
+    </div>
     <div class="char-motes">
-      <i style="--mx:18%;--my:28%;--md:0s"></i>
-      <i style="--mx:34%;--my:46%;--md:-2s"></i>
-      <i style="--mx:26%;--my:64%;--md:-4s"></i>
-      <i style="--mx:45%;--my:22%;--md:-1.2s"></i>
-      <i style="--mx:41%;--my:55%;--md:-3.4s"></i>
+      <i style="--mx:22%;--my:26%;--md:0s"></i>
+      <i style="--mx:70%;--my:24%;--md:1.1s"></i>
+      <i style="--mx:46%;--my:42%;--md:2.2s"></i>
+      <i style="--mx:74%;--my:58%;--md:0.7s"></i>
+      <i style="--mx:28%;--my:62%;--md:1.7s"></i>
+      <i style="--mx:52%;--my:18%;--md:2.7s"></i>
     </div>
   </div>
 
@@ -56,33 +100,32 @@
       </div>
 
       <div class="lobby-tools">
-        <time id="lobby-time" title="北京／香港时间"></time>
-        <a class="tool-pill" href="archive.html">搜索资料</a>
+        <time id="lobby-time" datetime="">--:--</time>
         <button type="button" class="tool-pill" id="motion-toggle" aria-pressed="false">动效：标准</button>
-        <details class="lobby-system">
-          <summary class="tool-pill">工作台与设置</summary>
-          <div class="system-menu">
-            <a href="study-workbench.html">原学习工作台</a>
-            <a href="academic.html">学术工作台</a>
-            <a href="exam-sheets/index.html">6111 / 6101 速查表</a>
-            <a href="BME6123_%E5%9C%A8%E5%AE%B6%E9%80%90%E9%A1%B5%E7%B2%BE%E8%AF%BB/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html">6123 课程精读</a>
-            <a href="study-workbench.html#storage-note">学习数据与存储说明</a>
+        <details class="lobby-system" id="lobby-system">
+          <summary class="tool-pill" aria-haspopup="menu">系统 / 兼容入口</summary>
+          <div class="system-menu" role="menu">
+            <a href="study-workbench.html" role="menuitem">正式复习工作台</a>
+            <a href="today.html" role="menuitem">今日任务清单</a>
+            <a href="archive.html" role="menuitem">资料档案库</a>
+            <a href="event.html" role="menuitem">BME 复习活动</a>
           </div>
         </details>
       </div>
     </header>
 
     <main class="lobby-main">
-      <!-- 第 3 层：多图层角色立绘舞台（风衣下摆飘动层 + 身体呼吸姿势层 + 沙漏光效层） -->
+      <!-- 第 3 层：多图层角色立绘舞台（自然呼吸重心 + 双侧风衣翼独立摆动 + 圣所天体仪共鸣互动） -->
       <section class="lobby-scene" aria-labelledby="lobby-heading">
         <h1 id="lobby-heading" class="visually-hidden">SEMA 学习大厅</h1>
 
-        <div class="char-rig" id="char-rig">
-          <button type="button" class="char-interactive-hit" id="char-talk-btn" aria-label="与远征学者互动" aria-describedby="char-dialogue-live">
-            <!-- 3a: 人物与上身呼吸/姿态层 -->
+        <div class="char-rig" id="char-rig" data-pose="idle">
+          <div class="char-step-shadow" aria-hidden="true"></div>
+          <button type="button" class="char-interactive-hit" id="char-talk-btn" aria-label="与远征学者及圣所天体仪互动" aria-describedby="char-dialogue-live">
+            <!-- 3a: 躯干与稳定下肢基础层（脚踝锚定于圣所石台，呼吸微动不滑步不摇摆） -->
             <img
               class="char-layer char-body"
-              src="sema-atlas/home-scholar-e2.png"
+              src="sema-atlas/home-scholar-ark.png"
               alt="SEMA 远征学者立绘"
               width="864"
               height="1152"
@@ -90,10 +133,10 @@
               draggable="false"
               onerror="this.closest('.char-rig').classList.add('is-fallback');this.hidden=true"
             >
-            <!-- 3b: 风衣与披风下摆独立风动层 -->
+            <!-- 3b: 外侧左风衣下摆独立风动层（避开双腿与靴子） -->
             <img
-              class="char-layer char-cloak"
-              src="sema-atlas/home-scholar-e2.png"
+              class="char-layer char-cloak-left"
+              src="sema-atlas/home-scholar-ark.png"
               alt=""
               aria-hidden="true"
               width="864"
@@ -102,36 +145,91 @@
               draggable="false"
               onerror="this.hidden=true"
             >
-            <!-- 3c: 沙漏微光与手稿星点动态层 -->
+            <!-- 3c: 外侧右衣摆与肩带独立风动层（避开双腿与靴子） -->
+            <img
+              class="char-layer char-cloak-right"
+              src="sema-atlas/home-scholar-ark.png"
+              alt=""
+              aria-hidden="true"
+              width="864"
+              height="1152"
+              decoding="async"
+              draggable="false"
+              onerror="this.hidden=true"
+            >
+            <!-- 3d: 手持仪器与胸前微光星点动态层 -->
             <span class="char-hourglass-flare" aria-hidden="true"></span>
             <span class="char-codex-glint" aria-hidden="true"></span>
           </button>
-
-          <div class="char-dialogue" id="char-dialogue" hidden>
-            <span class="dialogue-tag">SCHOLAR // LOG</span>
-            <p id="char-dialogue-text"></p>
-          </div>
           <span class="visually-hidden" id="char-dialogue-live" role="status" aria-live="polite"></span>
         </div>
 
-        <div class="lobby-scene-tag" aria-hidden="true">
-          <span class="tag-dot"></span>
-          <span>SEMA // STUDY EXPEDITION &amp; MASTERY ARCHIVE</span>
+        <div class="char-dialogue" id="char-dialogue" hidden>
+          <span class="dialogue-tag">SCHOLAR // LATERANO OBSERVATORY</span>
+          <p id="char-dialogue-text"></p>
+        </div>
+
+        <div class="lobby-scene-controls">
+          <div class="lobby-scene-tag" aria-hidden="true">
+            <span class="tag-dot"></span>
+            <span id="scene-state-label">SEMA // SANCTUARY IDLE</span>
+          </div>
+          <button type="button" class="scene-action-pill" id="scene-patrol-btn" title="触发圣所天体仪共鸣与待场互动">
+            <span class="cross-pip" aria-hidden="true">✛</span>
+            <span>圣所共鸣 / 互动</span>
+          </button>
         </div>
       </section>
 
-      <!-- 右侧：倾斜主活动入口 + 继续学习直达条 + 五模块底栏 -->
+      <!-- 右侧：明日方舟 PRTS 终端装饰条 + 倾斜主活动入口 + 继续学习航路点 + 五模块战术牌组 + 播报条 -->
       <div class="lobby-actions">
+        <!-- PRTS 指挥终端顶栏装饰 -->
+        <div class="hud-prts-strip" aria-label="系统状态遥测">
+          <div class="prts-left">
+            <span class="prts-badge">PRTS // TERMINAL</span>
+            <span class="prts-serial">LAT-SEMA · 06145</span>
+          </div>
+          <div class="prts-sanity">
+            <span class="sanity-label" lang="en">PROGRESS</span>
+            <div class="sanity-track" aria-hidden="true">
+              <span class="sanity-fill" id="hud-sanity-fill"></span>
+            </div>
+            <strong class="sanity-val" id="hud-sanity-val">--/--</strong>
+          </div>
+          <div class="prts-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
         <section class="lobby-activity" aria-labelledby="activity-heading">
           <div class="activity-prism-wash" aria-hidden="true"></div>
+          <!-- 众生行记拉特兰玫瑰花窗与圣堂十字水印装饰 -->
+          <svg class="activity-sacred-crest" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <circle cx="110" cy="110" r="88" stroke="rgba(200,175,118,0.45)" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <circle cx="110" cy="110" r="56" stroke="rgba(122,167,255,0.4)" stroke-width="1.2"/>
+            <path d="M110 12v196M12 110h196" stroke="rgba(200,175,118,0.42)" stroke-width="1.2"/>
+            <path d="M110 54v112M82 92h56" stroke="rgba(248,250,252,0.52)" stroke-width="2.2"/>
+            <polygon points="110,24 196,110 110,196 24,110" stroke="rgba(122,167,255,0.3)" stroke-width="1"/>
+          </svg>
+          <div class="activity-scanline" aria-hidden="true"></div>
+          <div class="activity-hazard" aria-hidden="true"></div>
+          <span class="hud-corner c-tl" aria-hidden="true"></span>
+          <span class="hud-corner c-br" aria-hidden="true"></span>
           <div class="slanted-inner">
-            <p class="activity-eyebrow" lang="en">SEMESTER A // TERMINAL</p>
+            <div class="activity-top-row">
+              <p class="activity-eyebrow" lang="en">SIDE STORY // 众生行记 TERMINAL</p>
+              <span class="activity-sector" lang="en">SECTOR-04 · 5 SUBJECTS</span>
+            </div>
             <h2 id="activity-heading">BME 复习活动</h2>
             <p class="activity-meta" id="lobby-exam-meta">主攻 BME6145 · 五科真实课程通道</p>
-            <a class="lobby-activity-entry" href="event.html">
-              <span>进入活动</span>
-              <span class="entry-arrow" aria-hidden="true">→</span>
-            </a>
+            <div class="activity-cta-row">
+              <a class="lobby-activity-entry" href="event.html">
+                <span class="entry-tag" lang="en">ENTER</span>
+                <span>进入活动</span>
+                <span class="entry-arrow" aria-hidden="true">→</span>
+              </a>
+              <span class="activity-sub-code" lang="en">MAP + ARCHIVE SYNC</span>
+            </div>
           </div>
         </section>
 
@@ -139,6 +237,7 @@
           <span class="slanted-inner resume-inner">
             <span class="resume-badge">继续学习</span>
             <strong id="lobby-resume-label">BME6145 · CH04 · p74</strong>
+            <span class="resume-waypoint" lang="en">WAYPOINT</span>
             <span class="resume-thumb" aria-hidden="true">
               <img src="sema-atlas/map-6145-prism.jpg" alt="" decoding="async" onerror="this.hidden=true">
             </span>
@@ -149,6 +248,7 @@
         <nav class="lobby-modules" aria-label="学习功能入口">
           <a class="module-tile" href="today.html">
             <span class="module-inner">
+              <span class="module-idx" lang="en">01</span>
               <span class="module-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 14l2 2 4-4"/></svg>
               </span>
@@ -158,6 +258,7 @@
           </a>
           <a class="module-tile" href="study-workbench.html#study-plan">
             <span class="module-inner">
+              <span class="module-idx" lang="en">02</span>
               <span class="module-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v14H4zM8 4v4M16 4v4M4 10h16M8 14h3m2 0h3"/></svg>
               </span>
@@ -167,6 +268,7 @@
           </a>
           <a class="module-tile" href="study-workbench.html#recall">
             <span class="module-inner">
+              <span class="module-idx" lang="en">03</span>
               <span class="module-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>
               </span>
@@ -176,6 +278,7 @@
           </a>
           <a class="module-tile" href="archive.html">
             <span class="module-inner">
+              <span class="module-idx" lang="en">04</span>
               <span class="module-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 18l9 5 9-5"/></svg>
               </span>
@@ -185,6 +288,7 @@
           </a>
           <a class="module-tile" href="study-workbench.html#progress">
             <span class="module-inner">
+              <span class="module-idx" lang="en">05</span>
               <span class="module-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V4m0 16h16M8 16v-5m4 5V8m4 8v-9"/></svg>
               </span>
@@ -193,12 +297,18 @@
             </span>
           </a>
         </nav>
+
+        <div class="hud-dispatch-bar" aria-live="off">
+          <span class="dispatch-pip" aria-hidden="true"></span>
+          <span class="dispatch-tag" lang="en">DISPATCH</span>
+          <span class="dispatch-text">众生行记五科长卷已同步 · BME6123 资料全量在线可检</span>
+        </div>
       </div>
     </main>
 
     <footer class="lobby-footer" aria-label="页面说明">
-      <span>✦ SEMA / STUDY EXPEDITION &amp; MASTERY ARCHIVE</span>
-      <span class="footer-note">ui-redesign 预览 · 分层立绘 · 复用正式站任务与存储</span>
+      <span>✛ SEMA / STUDY EXPEDITION &amp; MASTERY ARCHIVE</span>
+      <span class="footer-note">ui-redesign 预览 · 三层分离演艺 · 复用正式站任务与存储</span>
     </footer>
   </div>
 </body>

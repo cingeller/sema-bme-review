@@ -63,29 +63,89 @@
     });
   }, { passive: true });
 
-  // 点击立绘互动对话
+  // 点击立绘与圣所场景互动 + 周期性巡行踱步演艺
   const talkBtn = document.getElementById("char-talk-btn");
+  const charRig = document.getElementById("char-rig");
+  const charBackdrop = document.getElementById("char-backdrop");
   const talkBox = document.getElementById("char-dialogue");
   const talkText = document.getElementById("char-dialogue-text");
   const talkLive = document.getElementById("char-dialogue-live");
+  const stateLabel = document.getElementById("scene-state-label");
+  const patrolBtn = document.getElementById("scene-patrol-btn");
+
   const lines = [
-    "先从 BME6145 CH04 p74 闭环打通，再按科目地图依次推进。",
-    "点击右上方进入活动，五门课都有各自的连续章节长卷。",
-    "公式与数值先自己手算一遍，再去资料档案核对原页。"
+    "圣所天体仪已重新校准——先打通 BME6145 CH04 p74 闭环，再向右侧长卷推进。",
+    "暴雨后的钟楼观测台还留着五门课的航路刻痕，点击右上「进入活动」即可切入。",
+    "举起沙漏时能看到拉特兰星轨与天体仪共鸣，数值与推导先手算，再去档案校对。"
   ];
   let lineIdx = 0;
   let hideTimer = 0;
-  if (talkBtn && talkBox && talkText) {
+  let choreoTimers = [];
+  let choreoBusy = false;
+
+  function clearChoreo() {
+    choreoTimers.forEach((t) => clearTimeout(t));
+    choreoTimers = [];
+    choreoBusy = false;
+  }
+
+  function setPose(pose, labelText, resonate) {
+    if (charRig) charRig.setAttribute("data-pose", pose);
+    if (stateLabel && labelText) stateLabel.textContent = labelText;
+    if (charBackdrop) charBackdrop.classList.toggle("is-resonating", Boolean(resonate));
+  }
+
+  function runPatrolSequence(showDialogue) {
+    if (choreoBusy) clearChoreo();
+    choreoBusy = true;
+
+    setPose("resonate", "SEMA // SANCTUARY RESONANCE", true);
+    if (showDialogue) triggerDialogueLine();
+
+    choreoTimers.push(setTimeout(() => {
+      setPose("contemplate", "SEMA // OBSERVING HORIZON", false);
+    }, 3200));
+    choreoTimers.push(setTimeout(() => {
+      setPose("idle", "SEMA // SANCTUARY IDLE", false);
+      choreoBusy = false;
+    }, 6400));
+  }
+
+  function triggerDialogueLine() {
+    if (!talkBox || !talkText) return;
+    const msg = lines[lineIdx % lines.length];
+    lineIdx++;
+    talkText.textContent = msg;
+    if (talkLive) talkLive.textContent = msg;
+    talkBox.hidden = false;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { talkBox.hidden = true; }, 4200);
+  }
+
+  if (talkBtn) {
     talkBtn.addEventListener("click", () => {
-      const msg = lines[lineIdx % lines.length];
-      lineIdx++;
-      talkText.textContent = msg;
-      if (talkLive) talkLive.textContent = msg;
-      talkBox.hidden = false;
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => { talkBox.hidden = true; }, 3800);
+      runPatrolSequence(true);
     });
   }
+
+  if (patrolBtn) {
+    patrolBtn.addEventListener("click", () => {
+      runPatrolSequence(true);
+    });
+  }
+
+  // 页面静置时偶尔触发自然的凝视/圣所星轨共鸣演出（不平移人物）
+  setTimeout(() => {
+    if (!choreoBusy && !window.SEMA.isReducedMotion()) {
+      setPose("contemplate", "SEMA // OBSERVING HORIZON", false);
+      setTimeout(() => { if (!choreoBusy) setPose("idle", "SEMA // SANCTUARY IDLE", false); }, 3400);
+    }
+  }, 4200);
+  setInterval(() => {
+    if (!choreoBusy && !document.hidden && !window.SEMA.isReducedMotion()) {
+      runPatrolSequence(false);
+    }
+  }, 16000);
 
   const resumeLink = document.getElementById("lobby-resume-link");
   const resumeLabel = document.getElementById("lobby-resume-label");
@@ -103,6 +163,13 @@
     const todayMeta = document.getElementById("today-module-meta");
     if (todayMeta && allTasks.length) {
       todayMeta.textContent = `TODAY · ${doneCount}/${allTasks.length}`;
+    }
+    const sanityVal = document.getElementById("hud-sanity-val");
+    const sanityFill = document.getElementById("hud-sanity-fill");
+    if (sanityVal && sanityFill && allTasks.length) {
+      sanityVal.textContent = `${doneCount}/${allTasks.length}`;
+      const pct = Math.max(8, Math.round((doneCount / allTasks.length) * 100));
+      sanityFill.style.width = `${pct}%`;
     }
 
     const examMeta = document.getElementById("lobby-exam-meta");

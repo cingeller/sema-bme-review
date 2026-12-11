@@ -4,8 +4,11 @@ All new art assets in `sema-atlas/` are original AI-generated illustrations crea
 
 | Asset Path | Dimensions / Aspect | Layer / Usage | Source / Notes |
 | --- | --- | --- | --- |
-| `sema-atlas/home-coastal-arch.jpg` | 16:9 JPG (811 KB) | HOME Layer 1 far coastal archway & lighthouse backdrop | Generated for SEMA (`image-generator`); independent `0.15x` mouse parallax layer. |
-| `sema-atlas/home-scholar-e2.png` | 3:4 PNG (transparent, 864×1152) | HOME Layer 3 multi-layer character (`.char-body` + `.char-cloak`) | Generated (`image-generator`) & flood-fill keyed to transparent PNG; split via CSS clip-path for independent coat sway, breathing, hourglass flare, and `0.62x` parallax. |
+| `sema-atlas/home-ark-bg.jpg` | 16:9 JPG (1344×756) | HOME Layer 1 stormy coastal pier, gothic arches & distant lighthouse backdrop | Generated for SEMA (`image-generator`); paired with SVG Laterano twin-spire cross & rose-window light shafts (`0.15x` parallax). |
+| `sema-atlas/home-char-vignette.png` | 3:4 PNG (transparent, 864×1152) | HOME Layer 2 character's own E2 gothic sanctuary ruins & astrolabe vignette | Generated (`image-generator`) & keyed (outer pure white + inner arch sky voids transparent) so Layer 1 storm shows through the arches (`0.38x` parallax + sanctuary resonance halo). |
+| `sema-atlas/home-scholar-ark.png` | 3:4 PNG (transparent, 864×1152) | HOME Layer 3 Thorns/Pont-inspired tactical researcher character | Generated (`image-generator`) & flood-fill keyed to transparent PNG; grounded stance with subtle chest breathing, split `.char-cloak-left` / `.char-cloak-right` hem flutter, and telemetry glow. |
+| `sema-atlas/home-coastal-arch.jpg` | 16:9 JPG (811 KB) | Standby bright daylight coastal arch backdrop | Retained in `sema-atlas/` for alternate daylight lobby themes. |
+| `sema-atlas/home-scholar-e2.png` | 3:4 PNG (transparent, 864×1152) | Standby earlier scholar sprite | Retained in `sema-atlas/`. |
 | `sema-atlas/event-key-visual.jpg` | 16:9 JPG (612 KB) | EVENT (`event.html`) Arknights-style operator & observatory panorama | Generated for SEMA; right 48% fades to mist-white for floating circular course medallions. |
 | `sema-atlas/map-6145-observatory.jpg` | 16:9 JPG (395 KB) | BME6145 MAP L1 mirrored AI Data Observatory spire | Blended (`multiply` + radial mask) with `0.22x` scroll parallax & reveal animation. |
 | `sema-atlas/map-6111-signal.jpg` | 16:9 JPG | BME6111 MAP L1 mirrored telemetry tower & ECG waveform landmark | Generated for SEMA; course-specific L1 landmark. |
