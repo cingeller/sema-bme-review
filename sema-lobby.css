@@ -526,22 +526,22 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
   filter: drop-shadow(0 24px 34px rgba(4, 8, 16, 0.58));
 }
 
-/* 骨骼层级拆分：下肢稳固锚定 + 腰胯父级呼吸偏摆 + 手持星盘前臂独立微抬 + 双侧风衣翼吹拂 */
+/* 骨骼层级拆分：下肢稳固锚定 + 腰胯父级呼吸偏摆 + 双侧藏蓝金边披肩风衣独立微拂 */
 .char-cloak-left {
   z-index: 0;
-  clip-path: polygon(4% 40%, 39% 40%, 36% 79%, 4% 79%);
-  transform-origin: 38% 42%;
+  clip-path: polygon(22% 18%, 39% 18%, 38% 50%, 22% 50%);
+  transform-origin: 38% 22%;
 }
 
 .char-cloak-right {
   z-index: 0;
-  clip-path: polygon(60% 42%, 86% 42%, 86% 79%, 60% 79%);
-  transform-origin: 61% 44%;
+  clip-path: polygon(61% 18%, 87% 18%, 87% 50%, 61% 50%);
+  transform-origin: 62% 22%;
 }
 
 .char-legs {
   z-index: 1;
-  clip-path: polygon(35% 43%, 63% 43%, 66% 100%, 28% 100%);
+  clip-path: polygon(38% 43%, 64% 43%, 66% 100%, 34% 100%);
   transform-origin: 50% 96%;
 }
 
@@ -557,18 +557,16 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
 
 .char-torso {
   z-index: 2;
-  clip-path: polygon(12% 0%, 64% 0%, 64% 31%, 63.5% 46%, 36% 46.5%, 36% 41%, 12% 41%);
+  clip-path: polygon(32% 0%, 64% 0%, 64% 45.5%, 39% 45.5%, 39% 57%, 31% 57%, 31% 43%, 32% 43%);
   transform-origin: 49% 46%;
   transition: filter 0.5s ease;
 }
 
 .char-arm-astrolabe {
-  z-index: 3;
-  clip-path: polygon(63.2% 31%, 74% 22.5%, 88% 22.5%, 88% 45.5%, 63.2% 45.5%);
-  transform-origin: 64.5% 35%;
+  display: none;
 }
 
-/* 阶段 I 严整正装态（home-scholar-e2.png）自适应切分，避免误裁手书 */
+/* 阶段 I 大正装态（home-scholar-e2.png）自适应切分，避免误裁手书与沙漏 */
 .char-rig[data-attire="formal"] .char-cloak-left {
   clip-path: polygon(4% 48%, 35% 48%, 34% 88%, 4% 88%);
 }
@@ -600,12 +598,12 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
 
 .char-hourglass-flare {
   position: absolute;
-  left: 65%;
-  top: 29%;
-  width: 92px;
-  height: 92px;
+  left: 52%;
+  top: 18%;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(200, 175, 118, 0.42) 0%, rgba(96, 165, 250, 0.24) 46%, transparent 74%);
+  background: radial-gradient(circle, rgba(200, 175, 118, 0.38) 0%, rgba(96, 165, 250, 0.24) 46%, transparent 74%);
   pointer-events: none;
   z-index: 4;
   transition: transform 0.55s ease, opacity 0.55s ease;
@@ -618,12 +616,12 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
 
 .char-codex-glint {
   position: absolute;
-  left: 44%;
-  top: 27%;
+  left: 53%;
+  top: 43%;
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(79, 124, 255, 0.28) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(200, 175, 118, 0.32) 0%, transparent 70%);
   pointer-events: none;
   z-index: 4;
   transition: transform 0.55s ease;
