@@ -90,7 +90,7 @@
       status: "主攻",
       statusKind: "active",
       entryHref: "map-6145.html?course=BME6145",
-      legacyHref: "6145/%E4%B8%89%E4%BB%BD%E8%B5%84%E6%96%99%E5%AF%B9%E7%85%A7%E7%B2%BE%E8%AE%B2.html",
+      legacyHref: "map-6145.html?course=BME6145",
       landmarkTheme: "数据观测塔 · 矩阵碎片 · 网络轴",
     },
     {
@@ -102,7 +102,7 @@
       status: "备考",
       statusKind: "upcoming",
       entryHref: "map-6145.html?course=BME6111",
-      legacyHref: "BME6111_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html",
+      legacyHref: "map-6145.html?course=BME6111",
       cheatSheetHref: "exam-sheets/index.html?course=BME6111&lang=en",
       landmarkTheme: "测量仪器 · 信号塔 · 波形刻度",
     },
@@ -115,7 +115,7 @@
       status: "备考",
       statusKind: "upcoming",
       entryHref: "map-6145.html?course=BME6101",
-      legacyHref: "BME6101_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html",
+      legacyHref: "map-6145.html?course=BME6101",
       cheatSheetHref: "exam-sheets/index.html?course=BME6101&lang=en",
       landmarkTheme: "工业遗迹 · 材料剖面 · 装配轴",
     },
@@ -128,7 +128,7 @@
       status: "打底",
       statusKind: "upcoming",
       entryHref: "map-6145.html?course=BME5110",
-      legacyHref: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html",
+      legacyHref: "map-6145.html?course=BME5110",
       landmarkTheme: "工程蓝图 · 原型空间 · 结构标注",
     },
     {
@@ -140,7 +140,7 @@
       status: "已归档",
       statusKind: "archived",
       entryHref: "map-6145.html?course=BME6123",
-      legacyHref: "BME6123_%E5%9C%A8%E5%AE%B6%E9%80%90%E9%A1%B5%E7%B2%BE%E8%AF%BB/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html",
+      legacyHref: "map-6145.html?course=BME6123",
       landmarkTheme: "薄膜 · 叶脉 · 柔性电路",
     },
   ];
@@ -255,6 +255,10 @@
       exNode: { code: "MT-EX", tag: "自测", title: "闭卷综合自测", href: "6145/practice.html" },
       extraLinks: [
         { label: "HW1 & HW2 题解", href: "6145/HW1%E4%B8%8EHW2%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html" },
+        { label: "98 张课堂照片", href: "6145/%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/%E7%85%A7%E7%89%87.html" },
+        { label: "三份资料对照", href: "6145/%E4%B8%89%E4%BB%BD%E8%B5%84%E6%96%99%E5%AF%B9%E7%85%A7%E7%B2%BE%E8%AE%B2.html" },
+        { label: "原版书对照", href: "6145/%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/book.html" },
+        { label: "数值核算表", href: "6145/%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B.html#numerics" },
         { label: "6145 原件档案", href: "6145/resources.html" },
       ],
       chapters: BME6145_CHAPTERS,
@@ -542,7 +546,7 @@
 
   applyMotionAttribute();
 
-  // 全局明日方舟《众生行记》00:04–00:06 多层轮廓剪影＋飞鸟羽毛＋棱镜碎片＋星轨字母转场动画
+  // 全局明日方舟《众生行记》00:04–00:06 多层雾白剪影＋动漫感群鸟突进＋细钢蓝金线稿转场
   function initRouteTransitions() {
     if (typeof document === "undefined" || !document.head) return;
     const style = document.createElement("style");
@@ -550,40 +554,68 @@
     style.textContent = `
       .sema-curtain{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;visibility:hidden;opacity:0}
       .sema-curtain.is-active{visibility:visible;opacity:1}
-      .sema-curtain-wash{position:absolute;inset:0;background:radial-gradient(circle at 52% 48%,rgba(246,248,252,.98) 0%,rgba(229,236,247,.97) 52%,rgba(208,219,237,.96) 100%)}
-      .sema-curtain-wash::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(30,64,175,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(30,64,175,.055) 1px,transparent 1px);background-size:64px 64px}
+      .sema-curtain-wash{position:absolute;inset:0;background:radial-gradient(circle at 52% 48%,rgba(248,249,252,.985) 0%,rgba(236,240,246,.975) 56%,rgba(222,228,238,.97) 100%)}
+      .sema-curtain-wash::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(74,102,144,.048) 1px,transparent 1px),linear-gradient(to bottom,rgba(74,102,144,.048) 1px,transparent 1px);background-size:64px 64px}
+      .sema-curtain-inkveil{position:absolute;inset:0;background:linear-gradient(118deg,rgba(22,27,36,.94) 0%,rgba(29,36,49,.88) 48%,rgba(244,246,250,0) 100%);opacity:0;pointer-events:none}
       .sema-curtain-sil-back{position:absolute;left:50%;top:50%;width:min(62vw,760px);height:92vh;transform:translate(-56%,-48%);opacity:0;pointer-events:none}
-      .sema-curtain-sil-back img{width:100%;height:100%;object-fit:contain;filter:brightness(0) saturate(100%) invert(56%) sepia(28%) saturate(900%) hue-rotate(192deg) opacity(.22)}
+      .sema-curtain-sil-back img{width:100%;height:100%;object-fit:contain;filter:brightness(0) grayscale(1) opacity(.14)}
       .sema-curtain-sil-hero{position:absolute;left:50%;top:50%;width:min(44vw,520px);height:84vh;transform:translate(-44%,-46%);opacity:0;pointer-events:none}
-      .sema-curtain-sil-hero .sil-glow{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0) saturate(100%) invert(24%) sepia(84%) saturate(2200%) hue-rotate(214deg) drop-shadow(0 0 18px rgba(30,64,175,.38));transform:translate(8px,4px) scale(1.015);opacity:.48}
-      .sema-curtain-sil-hero .sil-cut{position:relative;width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 0 2px #1E40AF)}
+      .sema-curtain-sil-hero .sil-glow{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0) opacity(.11);transform:translate(10px,5px) scale(1.014)}
+      .sema-curtain-sil-hero .sil-cut{position:relative;width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(.95px 0 0 #5C7496) drop-shadow(-.95px 0 0 #5C7496) drop-shadow(0 .95px 0 #5C7496) drop-shadow(0 -.95px 0 #5C7496)}
       .sema-curtain-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
       .sema-curtain-orbit{transform-origin:800px 450px}
-      .sema-curtain-flock,.sema-curtain-shards{will-change:transform,opacity}
-      .sema-curtain-core{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;align-items:center;gap:.65rem;padding:.34rem 1rem;background:#111827;color:#F8FAFC;border-left:5px solid #C8A04A;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:8px 8px 0 rgba(30,64,175,.16)}
-      .sema-curtain-label{font-size:.72rem;font-weight:800;letter-spacing:.22em;color:#FDE68A}
-      .sema-curtain-sub{font-size:.66rem;letter-spacing:.14em;color:#E2E8F0;padding-left:.6rem;border-left:1px solid rgba(248,250,252,.22)}
-      .sema-curtain.is-leaving{animation:semaWashIn .42s cubic-bezier(.22,1,.36,1) forwards}
-      .sema-curtain.is-leaving .sema-curtain-sil-back{animation:semaSilBackIn .44s cubic-bezier(.16,1,.3,1) forwards}
-      .sema-curtain.is-leaving .sema-curtain-sil-hero{animation:semaSilHeroIn .44s cubic-bezier(.16,1,.3,1) forwards}
-      .sema-curtain.is-leaving .sema-curtain-orbit{animation:semaOrbitLock .44s cubic-bezier(.16,1,.3,1) forwards}
-      .sema-curtain.is-leaving .sema-curtain-flock{animation:semaDovesSweepIn .44s cubic-bezier(.18,0,.15,1) forwards}
-      .sema-curtain.is-leaving .sema-curtain-shards{animation:semaShardsRushIn .42s cubic-bezier(.18,0,.2,1) forwards}
-      .sema-curtain.is-arriving{animation:semaWashOut .46s cubic-bezier(.22,1,.36,1) forwards}
+      .sema-speedline{stroke-dasharray:520;stroke-dashoffset:520;opacity:0}
+      .sema-curtain-flock-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+      .sema-bird{position:absolute;will-change:transform,opacity;pointer-events:none}
+      .sema-bird svg{width:100%;height:auto;display:block;overflow:visible;transform-origin:center}
+      .sema-shard{will-change:transform,opacity}
+      .sema-curtain-core{position:absolute;left:50%;bottom:6.5%;transform:translateX(-50%);display:flex;align-items:center;gap:.65rem;padding:.34rem 1rem;background:#161C24;color:#F8FAFC;border-left:4px solid #B9A372;border-top:1px solid rgba(92,116,150,.32);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:6px 6px 0 rgba(51,65,85,.14)}
+      .sema-curtain-label{font-size:.7rem;font-weight:800;letter-spacing:.22em;color:#E7D5AE}
+      .sema-curtain-sub{font-size:.66rem;letter-spacing:.14em;color:#CBD5E1;padding-left:.6rem;border-left:1px solid rgba(248,250,252,.2)}
+
+      .sema-curtain.is-leaving{animation:semaWashIn .48s cubic-bezier(.22,1,.36,1) forwards}
+      .sema-curtain.is-leaving .sema-curtain-inkveil{animation:semaInkVeilIn .46s cubic-bezier(.16,1,.3,1) forwards}
+      .sema-curtain.is-leaving .sema-curtain-sil-back{animation:semaSilBackIn .46s cubic-bezier(.16,1,.3,1) forwards}
+      .sema-curtain.is-leaving .sema-curtain-sil-hero{animation:semaSilHeroIn .46s cubic-bezier(.16,1,.3,1) forwards}
+      .sema-curtain.is-leaving .sema-curtain-orbit{animation:semaOrbitLock .48s cubic-bezier(.16,1,.3,1) forwards}
+      .sema-curtain.is-leaving .sema-speedline{animation:semaSpeedSlash .44s cubic-bezier(.14,.92,.24,1) forwards}
+      .sema-curtain.is-leaving .sema-bird.b-fast{animation:semaBirdDashFast .46s cubic-bezier(.12,.92,.2,1) var(--bd,0ms) both}
+      .sema-curtain.is-leaving .sema-bird.b-mid{animation:semaBirdDashMid .46s cubic-bezier(.16,.88,.25,1) var(--bd,0ms) both}
+      .sema-curtain.is-leaving .sema-bird.b-high{animation:semaBirdDashHigh .46s cubic-bezier(.18,.86,.28,1) var(--bd,0ms) both}
+      .sema-curtain.is-leaving .sema-bird svg{animation:semaWingSnap .26s cubic-bezier(.4,0,.2,1) var(--bd,0ms) 2 alternate}
+      .sema-curtain.is-leaving .sema-shard.s-a{animation:semaShardCutA .46s cubic-bezier(.14,.94,.24,1) var(--sd,0ms) both}
+      .sema-curtain.is-leaving .sema-shard.s-b{animation:semaShardCutB .46s cubic-bezier(.14,.94,.24,1) var(--sd,0ms) both}
+
+      .sema-curtain.is-arriving{animation:semaWashOut .48s cubic-bezier(.22,1,.36,1) forwards}
+      .sema-curtain.is-arriving .sema-curtain-inkveil{opacity:0}
       .sema-curtain.is-arriving .sema-curtain-sil-back{opacity:1;animation:semaSilOut .42s ease forwards}
       .sema-curtain.is-arriving .sema-curtain-sil-hero{opacity:1;animation:semaSilOut .38s ease forwards}
-      .sema-curtain.is-arriving .sema-curtain-flock{animation:semaDovesSweepOut .44s cubic-bezier(.22,1,.36,1) forwards}
-      .sema-curtain.is-arriving .sema-curtain-shards{animation:semaShardsRushOut .42s cubic-bezier(.22,1,.36,1) forwards}
-      @keyframes semaWashIn{0%{opacity:0}26%{opacity:1}100%{opacity:1}}
-      @keyframes semaWashOut{0%{opacity:1}55%{opacity:1}100%{opacity:0}}
-      @keyframes semaSilBackIn{0%{opacity:0;transform:translate(-59%,-48%) scale(1.06)}45%{opacity:.85}100%{opacity:1;transform:translate(-56%,-48%) scale(1)}}
-      @keyframes semaSilHeroIn{0%{opacity:0;transform:translate(-40%,-46%) scale(.94)}40%{opacity:1}100%{opacity:1;transform:translate(-44%,-46%) scale(1)}}
-      @keyframes semaSilOut{0%{opacity:1}100%{opacity:0;transform:translate(-48%,-48%) scale(1.05)}}
-      @keyframes semaOrbitLock{0%{transform:scale(1.16) rotate(-12deg);opacity:.15}100%{transform:scale(1) rotate(0deg);opacity:1}}
-      @keyframes semaDovesSweepIn{0%{transform:translate3d(-220px,130px,0) scale(.86);opacity:0}30%{opacity:1}100%{transform:translate3d(25px,-15px,0) scale(1.02);opacity:1}}
-      @keyframes semaDovesSweepOut{0%{transform:translate3d(25px,-15px,0) scale(1.02);opacity:1}100%{transform:translate3d(260px,-150px,0) scale(1.12);opacity:0}}
-      @keyframes semaShardsRushIn{0%{transform:translate3d(180px,45px,0) scale(.9);opacity:0}100%{transform:translate3d(-10px,-8px,0) scale(1);opacity:1}}
-      @keyframes semaShardsRushOut{0%{transform:translate3d(-10px,-8px,0) scale(1);opacity:1}100%{transform:translate3d(-220px,-70px,0) scale(1.08);opacity:0}}
+      .sema-curtain.is-arriving .sema-speedline{animation:semaSpeedSlashOut .42s ease forwards}
+      .sema-curtain.is-arriving .sema-bird.b-fast{animation:semaBirdExitFast .44s cubic-bezier(.2,.78,.28,1) var(--bd,0ms) both}
+      .sema-curtain.is-arriving .sema-bird.b-mid{animation:semaBirdExitMid .44s cubic-bezier(.2,.78,.28,1) var(--bd,0ms) both}
+      .sema-curtain.is-arriving .sema-bird.b-high{animation:semaBirdExitHigh .44s cubic-bezier(.2,.78,.28,1) var(--bd,0ms) both}
+      .sema-curtain.is-arriving .sema-bird svg{animation:semaWingSnap .24s ease var(--bd,0ms) 2 alternate}
+      .sema-curtain.is-arriving .sema-shard.s-a,.sema-curtain.is-arriving .sema-shard.s-b{animation:semaShardExit .42s cubic-bezier(.22,1,.36,1) var(--sd,0ms) both}
+
+      @keyframes semaWashIn{0%{opacity:0}22%{opacity:1}100%{opacity:1}}
+      @keyframes semaWashOut{0%{opacity:1}54%{opacity:1}100%{opacity:0}}
+      @keyframes semaInkVeilIn{0%{opacity:.95;transform:translateX(-8%)}46%{opacity:.52;transform:translateX(0)}100%{opacity:0;transform:translateX(12%)}}
+      @keyframes semaSilBackIn{0%{opacity:0;transform:translate(-61%,-48%) scale(1.07)}42%{opacity:.88}100%{opacity:1;transform:translate(-56%,-48%) scale(1)}}
+      @keyframes semaSilHeroIn{0%{opacity:0;transform:translate(-38%,-46%) scale(.93)}38%{opacity:1}100%{opacity:1;transform:translate(-44%,-46%) scale(1)}}
+      @keyframes semaSilOut{0%{opacity:1}100%{opacity:0;transform:translate(-48%,-49%) scale(1.04)}}
+      @keyframes semaOrbitLock{0%{transform:scale(1.14) rotate(-8deg);opacity:.15}100%{transform:scale(1) rotate(0deg);opacity:1}}
+      @keyframes semaSpeedSlash{0%{stroke-dashoffset:520;opacity:0}35%{opacity:.85}100%{stroke-dashoffset:0;opacity:.62}}
+      @keyframes semaSpeedSlashOut{0%{stroke-dashoffset:0;opacity:.65}100%{stroke-dashoffset:-520;opacity:0}}
+      @keyframes semaBirdDashFast{0%{transform:translate3d(-240px,150px,0) rotate(calc(var(--rot,-10deg) - 10deg)) scale(.74);opacity:0}24%{opacity:1}100%{transform:translate3d(28px,-18px,0) rotate(var(--rot,-10deg)) scale(1.06);opacity:1}}
+      @keyframes semaBirdDashMid{0%{transform:translate3d(-190px,110px,0) rotate(calc(var(--rot,-6deg) - 8deg)) scale(.84);opacity:0}28%{opacity:1}100%{transform:translate3d(18px,-12px,0) rotate(var(--rot,-6deg)) scale(1.02);opacity:1}}
+      @keyframes semaBirdDashHigh{0%{transform:translate3d(-140px,75px,0) rotate(calc(var(--rot,-4deg) - 6deg)) scale(.88);opacity:0}30%{opacity:.95}100%{transform:translate3d(12px,-8px,0) rotate(var(--rot,-4deg)) scale(1);opacity:.95}}
+      @keyframes semaBirdExitFast{0%{transform:translate3d(28px,-18px,0) rotate(var(--rot,-10deg)) scale(1.06);opacity:1}100%{transform:translate3d(340px,-220px,0) rotate(calc(var(--rot,-10deg) + 8deg)) scale(1.18);opacity:0}}
+      @keyframes semaBirdExitMid{0%{transform:translate3d(18px,-12px,0) rotate(var(--rot,-6deg)) scale(1.02);opacity:1}100%{transform:translate3d(270px,-170px,0) rotate(calc(var(--rot,-6deg) + 8deg)) scale(1.12);opacity:0}}
+      @keyframes semaBirdExitHigh{0%{transform:translate3d(12px,-8px,0) rotate(var(--rot,-4deg)) scale(1);opacity:.95}100%{transform:translate3d(210px,-130px,0) rotate(calc(var(--rot,-4deg) + 8deg)) scale(1.08);opacity:0}}
+      @keyframes semaWingSnap{0%{transform:scaleY(1) skewX(0deg)}100%{transform:scaleY(.72) skewX(-6deg)}}
+      @keyframes semaShardCutA{0%{transform:translate3d(190px,75px,0) rotate(10deg) scale(.84);opacity:0}100%{transform:translate3d(0,0,0) rotate(0deg) scale(1);opacity:1}}
+      @keyframes semaShardCutB{0%{transform:translate3d(-150px,90px,0) rotate(-8deg) scale(.86);opacity:0}100%{transform:translate3d(0,0,0) rotate(0deg) scale(1);opacity:1}}
+      @keyframes semaShardExit{0%{transform:translate3d(0,0,0) scale(1);opacity:1}100%{transform:translate3d(-190px,-85px,0) rotate(-6deg) scale(1.06);opacity:0}}
       html[data-motion="reduce"] .sema-curtain{display:none!important}
     `;
     document.head.appendChild(style);
@@ -592,47 +624,66 @@
     curtain.id = "sema-route-curtain";
     curtain.className = "sema-curtain";
     curtain.setAttribute("aria-hidden", "true");
+    // 锐利二次元振翅/掠空飞鸟剪影路径（细长尖翼＋分叉尾羽）
+    const SWIFT_GLIDE = "M76 8c9-7 21-8 31-3-8 6-12 13-13 21 18 13 38 30 48 52-24-7-44-21-58-38-11 16-26 30-45 38 2-15 8-28 16-40-20 7-42 9-64 4 21-14 38-31 50-51-15-4-30-6-45-3 22-14 48-17 70-7 4 9 7 18 10 27Z";
+    const SWIFT_BANK = "M68 12c10-10 24-12 36-7-10 8-14 16-14 25 22 10 44 25 58 46-28-5-50-17-66-33-9 18-24 34-44 43 0-16 6-30 14-44-18 10-38 14-59 10 19-16 33-34 42-56-16-1-31 0-46 6 20-18 46-24 68-15 4 9 7 17 11 25Z";
+    const SWIFT_DIVE = "M52 10c8-6 18-7 27-3-7 5-11 11-11 18 16 11 32 24 41 42-20-6-37-18-49-32-9 13-22 25-38 31 2-12 7-23 13-33-16 6-34 7-52 3 18-11 32-25 42-41-12-3-24-4-36-2 18-11 39-14 57-6 3 7 4 14 6 23Z";
+
     curtain.innerHTML =
       '<div class="sema-curtain-wash"></div>' +
+      '<div class="sema-curtain-inkveil"></div>' +
       '<div class="sema-curtain-sil-back"><img src="sema-atlas/home-char-vignette.png" alt=""></div>' +
       '<div class="sema-curtain-sil-hero"><img class="sil-glow" src="sema-atlas/home-scholar-ark.png" alt=""><img class="sil-cut" src="sema-atlas/home-scholar-ark.png" alt=""></div>' +
       '<svg class="sema-curtain-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">' +
+        '<defs>' +
+          '<pattern id="curtainDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8A9BB2" opacity=".45"/></pattern>' +
+        '</defs>' +
         '<g class="sema-curtain-orbit">' +
-          '<circle cx="800" cy="450" r="285" stroke="#1E40AF" stroke-width="1.6" stroke-dasharray="12 6" opacity="0.7"/>' +
-          '<circle cx="800" cy="450" r="375" stroke="#2548A8" stroke-width="1" opacity="0.32"/>' +
-          '<circle cx="800" cy="450" r="195" stroke="#C8A04A" stroke-width="1.4" opacity="0.72"/>' +
-          '<path d="M800 50v800M260 450h1080" stroke="rgba(30,64,175,0.28)" stroke-width="1.2"/>' +
-          '<circle cx="860" cy="365" r="22" stroke="#1E40AF" stroke-width="1.5"/>' +
-          '<circle cx="745" cy="520" r="18" stroke="#1E40AF" stroke-width="1.4"/>' +
-          '<line x1="745" y1="502" x2="860" y2="387" stroke="#2548A8" stroke-width="1.2"/>' +
-          '<polygon points="800,115 1135,450 800,785 465,450" stroke="rgba(200,160,74,0.42)" stroke-width="1.2"/>' +
-          '<rect x="520" y="210" width="18" height="18" stroke="#C8A04A" stroke-width="1.5" fill="#F6F8FC"/>' +
-          '<line x1="538" y1="219" x2="652" y2="318" stroke="#C8A04A" stroke-width="1.2"/>' +
-          '<text x="275" y="472" fill="#1E40AF" font-family="Georgia,serif" font-weight="700" font-size="112" opacity="0.9">E</text>' +
-          '<text x="1025" y="295" fill="#1E40AF" font-family="Georgia,serif" font-weight="700" font-size="76" opacity="0.8">A</text>' +
-          '<text x="1220" y="575" fill="#1E40AF" font-family="Georgia,serif" font-weight="700" font-size="88" opacity="0.88">S</text>' +
+          '<rect x="130" y="120" width="96" height="48" fill="url(#curtainDots)"/>' +
+          '<rect x="1340" y="690" width="108" height="48" fill="url(#curtainDots)"/>' +
+          '<circle cx="800" cy="450" r="290" stroke="#5C7496" stroke-width="1" stroke-dasharray="10 6" opacity="0.48"/>' +
+          '<circle cx="800" cy="450" r="392" stroke="#647D9E" stroke-width="0.8" opacity="0.26"/>' +
+          '<circle cx="800" cy="450" r="198" stroke="#B9A372" stroke-width="1" opacity="0.56"/>' +
+          '<path d="M800 35v830M210 450h1180" stroke="rgba(92,116,150,0.22)" stroke-width="0.9"/>' +
+          '<circle cx="865" cy="360" r="22" stroke="#5C7496" stroke-width="0.95" opacity="0.65"/>' +
+          '<circle cx="740" cy="522" r="18" stroke="#5C7496" stroke-width="0.95" opacity="0.65"/>' +
+          '<line x1="740" y1="504" x2="865" y2="382" stroke="#647D9E" stroke-width="0.9" opacity="0.5"/>' +
+          '<polygon points="800,108 1142,450 800,792 458,450" stroke="rgba(185,163,114,0.42)" stroke-width="0.95"/>' +
+          '<rect x="518" y="208" width="16" height="16" stroke="#B9A372" stroke-width="1.1" fill="#F8F9FC"/>' +
+          '<line x1="534" y1="216" x2="656" y2="318" stroke="#B9A372" stroke-width="0.95" opacity="0.72"/>' +
+          '<text x="275" y="476" stroke="#5C7496" stroke-width="1.1" fill="rgba(92,116,150,0.12)" font-family="Georgia,serif" font-weight="700" font-size="110">E</text>' +
+          '<text x="1030" y="294" stroke="#5C7496" stroke-width="1" fill="rgba(92,116,150,0.10)" font-family="Georgia,serif" font-weight="700" font-size="74">A</text>' +
+          '<text x="1225" y="576" stroke="#5C7496" stroke-width="1.1" fill="rgba(92,116,150,0.12)" font-family="Georgia,serif" font-weight="700" font-size="88">S</text>' +
         '</g>' +
         '<g class="sema-curtain-shards">' +
-          /* 双向折射晶体与飞溅水墨片 */
-          '<polygon points="180,670 430,540 355,615" fill="#1E40AF" opacity="0.82"/>' +
-          '<polygon points="180,670 355,615 310,655" fill="#93C5FD" opacity="0.85"/>' +
-          '<polygon points="365,255 560,190 485,270" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.8"/>' +
-          '<polygon points="485,270 560,190 520,282" fill="#CBD5E1" opacity="0.72"/>' +
-          '<polygon points="1075,185 1315,120 1200,225" fill="#1E40AF" opacity="0.75"/>' +
-          '<polygon points="1160,645 1410,515 1295,665" fill="#93C5FD" stroke="#1E40AF" stroke-width="1.4" opacity="0.84"/>' +
-          '<polygon points="710,165 820,120 790,198" fill="#FFFFFF" stroke="#C8A04A" stroke-width="1.5"/>' +
+          '<g class="sema-shard s-a" style="--sd:0ms"><polygon points="150,695 445,525 365,610" fill="rgba(226,232,240,.65)" stroke="#5C7496" stroke-width="1"/><polygon points="210,665 365,610 315,650" fill="rgba(255,255,255,.78)" stroke="#94A3B8" stroke-width=".8"/></g>' +
+          '<g class="sema-shard s-b" style="--sd:30ms"><polygon points="350,248 565,176 485,264" fill="rgba(255,255,255,.84)" stroke="#5C7496" stroke-width="1"/><polygon points="485,264 565,176 522,276" fill="rgba(203,213,225,.55)"/></g>' +
+          '<g class="sema-shard s-a" style="--sd:45ms"><polygon points="1075,182 1345,108 1210,224" fill="rgba(241,245,249,.8)" stroke="#647D9E" stroke-width=".95"/></g>' +
+          '<g class="sema-shard s-b" style="--sd:20ms"><polygon points="1165,648 1435,505 1300,670" fill="rgba(255,255,255,.78)" stroke="#5C7496" stroke-width="1"/></g>' +
+          '<g class="sema-shard s-a" style="--sd:60ms"><polygon points="705,156 825,112 792,194" fill="rgba(255,255,255,.86)" stroke="#B9A372" stroke-width="1.1"/></g>' +
+          '<g class="sema-shard s-b" style="--sd:40ms"><polygon points="940,685 1035,620 998,708" fill="rgba(226,232,240,.6)" stroke="#B9A372" stroke-width=".9"/></g>' +
         '</g>' +
-        '<g class="sema-curtain-flock">' +
-          /* 精细分羽飞鸽剪影（头颈朝右上↗、展开主羽翼与扇形尾羽） */
-          '<g transform="translate(460,515) scale(1.05)"><path d="M58 6c8-6 20-8 28-4-7 5-10 11-11 18 14 14 28 32 33 52-18-8-34-21-46-35-10 12-23 23-38 29-2-12 2-24 8-34-14 4-28 5-42 2 14-11 26-24 34-40-10-4-20-6-30-5 15-10 34-12 52-6 4 8 8 15 12 23Z" fill="#1E40AF"/></g>' +
-          '<g transform="translate(885,360) scale(1.38) rotate(-8)"><path d="M58 6c8-6 20-8 28-4-7 5-10 11-11 18 14 14 28 32 33 52-18-8-34-21-46-35-10 12-23 23-38 29-2-12 2-24 8-34-14 4-28 5-42 2 14-11 26-24 34-40-10-4-20-6-30-5 15-10 34-12 52-6 4 8 8 15 12 23Z" fill="#1E40AF"/></g>' +
-          '<g transform="translate(655,255) scale(1.0) rotate(5)"><path d="M58 6c8-6 20-8 28-4-7 5-10 11-11 18 14 14 28 32 33 52-18-8-34-21-46-35-10 12-23 23-38 29-2-12 2-24 8-34-14 4-28 5-42 2 14-11 26-24 34-40-10-4-20-6-30-5 15-10 34-12 52-6 4 8 8 15 12 23Z" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.2"/></g>' +
-          '<g transform="translate(1080,535) scale(1.12) rotate(-12)"><path d="M58 6c8-6 20-8 28-4-7 5-10 11-11 18 14 14 28 32 33 52-18-8-34-21-46-35-10 12-23 23-38 29-2-12 2-24 8-34-14 4-28 5-42 2 14-11 26-24 34-40-10-4-20-6-30-5 15-10 34-12 52-6 4 8 8 15 12 23Z" fill="#17223B"/></g>' +
-          '<g transform="translate(335,310) scale(0.85) rotate(-4)"><path d="M58 6c8-6 20-8 28-4-7 5-10 11-11 18 14 14 28 32 33 52-18-8-34-21-46-35-10 12-23 23-38 29-2-12 2-24 8-34-14 4-28 5-42 2 14-11 26-24 34-40-10-4-20-6-30-5 15-10 34-12 52-6 4 8 8 15 12 23Z" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.2"/></g>' +
-          '<g transform="translate(1165,245) scale(0.95) rotate(-6)"><path d="M58 6c8-6 20-8 28-4-7 5-10 11-11 18 14 14 28 32 33 52-18-8-34-21-46-35-10 12-23 23-38 29-2-12 2-24 8-34-14 4-28 5-42 2 14-11 26-24 34-40-10-4-20-6-30-5 15-10 34-12 52-6 4 8 8 15 12 23Z" fill="#93C5FD" stroke="#1E40AF" stroke-width="1.8"/></g>' +
-          '<g transform="translate(970,615) scale(0.78) rotate(8)"><path d="M58 6c8-6 20-8 28-4-7 5-10 11-11 18 14 14 28 32 33 52-18-8-34-21-46-35-10 12-23 23-38 29-2-12 2-24 8-34-14 4-28 5-42 2 14-11 26-24 34-40-10-4-20-6-30-5 15-10 34-12 52-6 4 8 8 15 12 23Z" fill="#CBD5E1" stroke="#1E40AF" stroke-width="1.8"/></g>' +
+        '<g class="sema-curtain-speedlines">' +
+          '<path class="sema-speedline" d="M60 760 Q480 510 1120 190" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path class="sema-speedline" d="M180 820 Q680 540 1360 150" stroke="#5C7496" stroke-width="1.1" stroke-linecap="round"/>' +
+          '<path class="sema-speedline" d="M-40 620 Q460 390 1040 120" stroke="#B9A372" stroke-width="1.1" stroke-linecap="round"/>' +
+          '<path class="sema-speedline" d="M420 860 Q880 590 1520 260" stroke="#475569" stroke-width="1.3" stroke-linecap="round"/>' +
         '</g>' +
       '</svg>' +
+      '<div class="sema-curtain-flock-layer">' +
+        /* HTML 百分比精确定位 11 只锐利二次元飞鸟（彻底避免 SVG CTM 叠压，各自独立延迟/角度/振翅弧线突进） */
+        '<div class="sema-bird b-fast" style="left:11%;top:62%;width:185px;--rot:-14deg;--bd:0ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_BANK + '" fill="#1C2330"/></svg></div>' +
+        '<div class="sema-bird b-fast" style="left:54%;top:32%;width:162px;--rot:-10deg;--bd:35ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_GLIDE + '" fill="#1E293B"/></svg></div>' +
+        '<div class="sema-bird b-mid" style="left:36%;top:22%;width:124px;--rot:4deg;--bd:18ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_GLIDE + '" fill="#FFFFFF" stroke="#5C7496" stroke-width="2"/></svg></div>' +
+        '<div class="sema-bird b-fast" style="left:65%;top:53%;width:142px;--rot:-15deg;--bd:55ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_BANK + '" fill="#263142"/></svg></div>' +
+        '<div class="sema-bird b-mid" style="left:28%;top:49%;width:118px;--rot:-6deg;--bd:42ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_DIVE + '" fill="#FFFFFF" stroke="#5C7496" stroke-width="2"/></svg></div>' +
+        '<div class="sema-bird b-high" style="left:17%;top:28%;width:92px;--rot:-4deg;--bd:65ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_GLIDE + '" fill="#FFFFFF" stroke="#5C7496" stroke-width="2.2"/></svg></div>' +
+        '<div class="sema-bird b-mid" style="left:72%;top:20%;width:110px;--rot:-9deg;--bd:75ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_DIVE + '" fill="#E2E8F0" stroke="#5C7496" stroke-width="1.8"/></svg></div>' +
+        '<div class="sema-bird b-high" style="left:59%;top:64%;width:86px;--rot:7deg;--bd:85ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_GLIDE + '" fill="#CBD5E1" stroke="#647D9E" stroke-width="2"/></svg></div>' +
+        '<div class="sema-bird b-high" style="left:45%;top:13%;width:74px;--rot:-12deg;--bd:28ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_DIVE + '" fill="#334155"/></svg></div>' +
+        '<div class="sema-bird b-fast" style="left:41%;top:69%;width:136px;--rot:-18deg;--bd:70ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_BANK + '" fill="#FFFFFF" stroke="#475569" stroke-width="2"/></svg></div>' +
+        '<div class="sema-bird b-high" style="left:81%;top:38%;width:80px;--rot:-8deg;--bd:95ms"><svg viewBox="-10 -15 165 110" fill="none"><path d="' + SWIFT_GLIDE + '" fill="#475569"/></svg></div>' +
+      '</div>' +
       '<div class="sema-curtain-core">' +
         '<span class="sema-curtain-label">SEMA // LATERANO TRANSIT</span>' +
         '<span class="sema-curtain-sub">SYNCHRONIZING ARCHIVE VIEW</span>' +
@@ -648,6 +699,31 @@
       const backSrc = SCRIPT_ROOT ? SCRIPT_ROOT + "sema-atlas/home-char-vignette.png" : "sema-atlas/home-char-vignette.png";
       if (back && back.getAttribute("src") !== backSrc) back.src = backSrc;
     };
+
+    const playRouteCurtain = (href, labelText) => {
+      syncCurtainSprites();
+      if (!curtain.parentNode && document.body) document.body.appendChild(curtain);
+      const sub = curtain.querySelector(".sema-curtain-sub");
+      if (sub) {
+        const clean = String(labelText || "").replace(/\s+/g, " ").trim().slice(0, 26);
+        sub.textContent = clean ? `ENTERING // ${clean}` : "SYNCHRONIZING ARCHIVE VIEW";
+      }
+      try { sessionStorage.setItem("sema.transit.ts", String(Date.now())); } catch {}
+      curtain.classList.remove("is-arriving");
+      curtain.classList.add("is-active", "is-leaving");
+
+      let navigated = false;
+      const go = () => {
+        if (navigated) return;
+        navigated = true;
+        location.href = href;
+      };
+      window.setTimeout(go, 460);
+    };
+
+    if (typeof window !== "undefined") {
+      window.__semaPlayRouteCurtain = playRouteCurtain;
+    }
 
     const mountCurtain = () => {
       if (!document.body) return;
@@ -665,7 +741,7 @@
           curtain.classList.add("is-active", "is-arriving");
           window.setTimeout(() => {
             curtain.classList.remove("is-active", "is-arriving");
-          }, 470);
+          }, 480);
         }
       } catch {}
     };
@@ -695,24 +771,7 @@
       if (isReducedMotion()) return;
 
       e.preventDefault();
-      syncCurtainSprites();
-      if (!curtain.parentNode && document.body) document.body.appendChild(curtain);
-      const sub = curtain.querySelector(".sema-curtain-sub");
-      if (sub) {
-        const name = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 26);
-        sub.textContent = name ? `ENTERING // ${name}` : "SYNCHRONIZING ARCHIVE VIEW";
-      }
-      try { sessionStorage.setItem("sema.transit.ts", String(Date.now())); } catch {}
-      curtain.classList.remove("is-arriving");
-      curtain.classList.add("is-active", "is-leaving");
-
-      let navigated = false;
-      const go = () => {
-        if (navigated) return;
-        navigated = true;
-        location.href = targetUrl.href;
-      };
-      window.setTimeout(go, 420);
+      playRouteCurtain(targetUrl.href, a.textContent || "");
     });
   }
 

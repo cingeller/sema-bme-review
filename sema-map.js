@@ -204,9 +204,9 @@
       else btn.removeAttribute("aria-current");
     });
 
-    const spacing = 310;
+    const spacing = 355;
     const startX = 240;
-    canvasWidth = Math.max(2900, startX + chs.length * spacing + 280);
+    canvasWidth = Math.max(3360, startX + chs.length * spacing + 320);
     canvas.style.setProperty("--canvas-w", canvasWidth + "px");
 
     nodePositions = {};
@@ -248,21 +248,94 @@
     l1.innerHTML = buildCourseSilhouettes(cfg, landmarkX) + companionHtml;
     syncMapAtelier();
 
-    // 3. 构建 L2 纯平面建筑线稿局部窗 + 棱形几何碎片（彻底剔除 3D 霓虹城市图）
-    const winPositions = [
-      { left: 370, top: 34, w: 176, h: 52, pos: "32% 28%", tag: `AXIS-01 // ${cfg.code}` },
-      { left: 790, top: 382, w: 172, h: 50, pos: "52% 68%", tag: `DATUM // +Y/-Y` },
-      { left: Math.round(canvasWidth * 0.44), top: 32, w: 186, h: 54, pos: "50% 42%", tag: `SPIRE // CORE` },
-      { left: Math.round(canvasWidth * 0.56), top: 380, w: 174, h: 50, pos: "64% 58%", tag: `SECTION // B` },
-      { left: canvasWidth - 960, top: 34, w: 182, h: 52, pos: "48% 35%", tag: `SYNTHESIS // END` },
-      { left: canvasWidth - 460, top: 36, w: 168, h: 50, pos: "72% 45%", tag: `EX // TERMINAL` },
-    ];
-    const l2Html = winPositions.map((w) => `
-      <div class="l2-window" data-x="${w.left}" style="left:${w.left}px;top:${w.top}px;width:${w.w}px;height:${w.h}px;">
-        <img src="${cfg.landmarkImg}" alt="" decoding="async" style="object-position:${w.pos};" onerror="this.hidden=true">
+    // 3. 构建 L2 随地图向右拖动依次展开的「2D 平面二次元建筑线稿」画框（严禁 3D/暗色厚涂图，100% 融入雾白纸基蓝图美学）
+    const ARCH_GALLERY = {
+      observatory: [
+        { img: "sema-atlas/home-flat-bg.jpg", label: "ARCH-01 // LATERANO ROSE ARCH", pos: "68% 48%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "ARCH-02 // OBSERVATORY DOME", pos: "22% 68%" },
+        { img: "sema-atlas/map-6145-observatory.jpg", label: "ARCH-03 // PRISM SPIRE AXIS", pos: "50% 34%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "ARCH-04 // TELEMETRY TOWER", pos: "52% 48%" },
+        { img: "sema-atlas/map-5110-blueprint.jpg", label: "ARCH-05 // PAVILION ELEVATION", pos: "50% 34%" },
+        { img: "sema-atlas/map-6145-observatory.jpg", label: "ARCH-06 // INVERTED VAULT", pos: "50% 68%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "ARCH-07 // SIGNAL HORIZON", pos: "84% 58%" },
+        { img: "sema-atlas/specimen-instrument.jpg", label: "ARCH-08 // CODEX INSTRUMENT", pos: "56% 58%" },
+        { img: "sema-atlas/map-5110-blueprint.jpg", label: "EX // CITADEL TERMINAL", pos: "50% 66%" },
+      ],
+      telemetry: [
+        { img: "sema-atlas/map-6111-signal.jpg", label: "TELE-01 // WAVE SPIRE", pos: "50% 34%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "TELE-02 // PARABOLIC ARRAY", pos: "52% 48%" },
+        { img: "sema-atlas/specimen-instrument.jpg", label: "TELE-03 // COIL FOLIO", pos: "52% 52%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "TELE-04 // HARMONIC AXIS", pos: "84% 58%" },
+        { img: "sema-atlas/map-6111-signal.jpg", label: "TELE-05 // BRIDGE REFLECTION", pos: "50% 66%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "TELE-06 // GANTRY DOME", pos: "22% 68%" },
+        { img: "sema-atlas/home-flat-bg.jpg", label: "TELE-07 // SANCTUARY ARCH", pos: "68% 48%" },
+        { img: "sema-atlas/map-6145-observatory.jpg", label: "TELE-08 // ORBITAL SPIRE", pos: "50% 34%" },
+        { img: "sema-atlas/map-5110-blueprint.jpg", label: "EX // ANALOG BLUEPRINT", pos: "50% 34%" },
+      ],
+      mechanics: [
+        { img: "sema-atlas/map-6101-relics.jpg", label: "MFG-01 // ACTUATOR SPIRE", pos: "50% 30%" },
+        { img: "sema-atlas/specimen-instrument.jpg", label: "MFG-02 // GIMBAL RIG", pos: "46% 48%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "MFG-03 // GANTRY TRUSS", pos: "22% 68%" },
+        { img: "sema-atlas/map-5110-blueprint.jpg", label: "MFG-04 // CANTILEVER BAY", pos: "50% 34%" },
+        { img: "sema-atlas/map-6101-relics.jpg", label: "MFG-05 // DATUM ARC -Y", pos: "50% 66%" },
+        { img: "sema-atlas/home-flat-bg.jpg", label: "MFG-06 // ROSE LATTICE", pos: "68% 48%" },
+        { img: "sema-atlas/map-5110-blueprint.jpg", label: "MFG-07 // QA PROJECTION", pos: "50% 66%" },
+        { img: "sema-atlas/specimen-instrument.jpg", label: "MFG-08 // SPECIMEN MANUAL", pos: "58% 62%" },
+        { img: "sema-atlas/map-6145-observatory.jpg", label: "EX // TOLERANCE AXIS", pos: "50% 34%" },
+      ],
+      flex: [
+        { img: "sema-atlas/map-6123-flex.jpg", label: "FLEX-01 // LAMINATE PEEL", pos: "34% 28%" },
+        { img: "sema-atlas/map-6123-flex.jpg", label: "FLEX-02 // VEIN TRACE", pos: "66% 32%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "FLEX-03 // CURVE HARMONIC", pos: "84% 58%" },
+        { img: "sema-atlas/map-6123-flex.jpg", label: "FLEX-04 // ARRAY MATRIX", pos: "62% 72%" },
+        { img: "sema-atlas/home-flat-bg.jpg", label: "FLEX-05 // LATERANO FILIGREE", pos: "68% 48%" },
+        { img: "sema-atlas/specimen-instrument.jpg", label: "FLEX-06 // BENCH FOLIO", pos: "54% 56%" },
+        { img: "sema-atlas/map-5110-blueprint.jpg", label: "FLEX-07 // SUBSTRATE ARCH", pos: "50% 34%" },
+        { img: "sema-atlas/map-6111-signal.jpg", label: "FLEX-08 // TRANSDUCER WAVE", pos: "50% 34%" },
+        { img: "sema-atlas/map-6145-observatory.jpg", label: "EX // HYDROGEL SPIRE", pos: "50% 34%" },
+      ],
+      vee: [
+        { img: "sema-atlas/map-5110-blueprint.jpg", label: "VEE-01 // DRAFTING WING", pos: "50% 34%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "VEE-02 // GEODESIC HALL", pos: "22% 68%" },
+        { img: "sema-atlas/map-5110-blueprint.jpg", label: "VEE-03 // VEE REFLECTION", pos: "50% 66%" },
+        { img: "sema-atlas/specimen-instrument.jpg", label: "VEE-04 // VERIFICATION RIG", pos: "50% 50%" },
+        { img: "sema-atlas/home-flat-bg.jpg", label: "VEE-05 // ROSE WINDOW", pos: "68% 48%" },
+        { img: "sema-atlas/map-6101-relics.jpg", label: "VEE-06 // MECHANISM SPEC", pos: "50% 30%" },
+        { img: "sema-atlas/event-semester-bg.jpg", label: "VEE-07 // SYSTEM SPIRE", pos: "52% 48%" },
+        { img: "sema-atlas/map-6145-observatory.jpg", label: "EX // CAPSTONE ELEVATION", pos: "50% 34%" },
+      ],
+    };
+    const gallery = ARCH_GALLERY[cfg.theme] || ARCH_GALLERY.observatory;
+    const winPositions = chs.map((ch, idx) => {
+      const p = nodePositions[ch.id];
+      const item = gallery[idx % gallery.length];
+      const nodeIsUpper = p.y < 240;
+      // 放在当前章节节点的垂直对侧（+Y/-Y 交替空区）并微调横向错落
+      const top = nodeIsUpper ? (316 + (idx % 2) * 18) : (26 + (idx % 2) * 20);
+      const w = idx % 3 === 1 ? 236 : 208;
+      const h = idx % 2 === 0 ? 114 : 102;
+      const left = Math.max(210, p.x - Math.round(w * 0.42) + (idx % 2 === 0 ? 18 : -14));
+      return { left, top, w, h, img: item.img, pos: item.pos, tag: `${item.label} · ${ch.code}`, altDir: idx % 2 === 0 ? "top" : "bot" };
+    });
+    const exGalleryItem = gallery[chs.length % gallery.length];
+    winPositions.push({
+      left: Math.min(canvasWidth - 280, startX + chs.length * spacing - 90),
+      top: 30,
+      w: 232,
+      h: 112,
+      img: exGalleryItem.img,
+      pos: exGalleryItem.pos,
+      tag: `${exGalleryItem.label}`,
+      altDir: "top",
+    });
+
+    const l2Html = winPositions.map((w, idx) => `
+      <div class="l2-window l2-dir-${w.altDir}" data-x="${w.left}" style="left:${w.left}px;top:${w.top}px;width:${w.w}px;height:${w.h}px;--l2-delay:${(idx % 3) * 45}ms;">
+        <img src="${w.img}" alt="" decoding="async" style="object-position:${w.pos};" onerror="this.hidden=true">
+        <span class="l2-crosshair" aria-hidden="true"></span>
         <span class="l2-win-tag">${w.tag}</span>
       </div>
-      <div class="l2-shard" data-x="${w.left - 30}" style="left:${w.left - 30}px;top:${w.top + 12}px;width:20px;height:20px;"></div>
+      <div class="l2-shard" data-x="${w.left - 24}" style="left:${w.left - 24}px;top:${w.top + 14}px;width:16px;height:16px;"></div>
     `).join("");
     l2.innerHTML = l2Html;
 
@@ -484,9 +557,7 @@
     }
   }
 
-  // 滑入视口渐进动画调度（0-120ms L1 -> 120-280ms L2 -> 280-480ms L3）
-  let lastScrollLeft = 0;
-  let lastScrollTime = 0;
+  // 滑入视口渐进动画调度（0-120ms L1 -> 120-480ms L2 建筑画框展开 -> 280-520ms L3）
   let parallaxQueued = false;
 
   function updateParallaxAndReveal() {
@@ -501,21 +572,15 @@
     const segIdx = ratio < 0.32 ? 0 : ratio < 0.68 ? 1 : 2;
     scrubBtns.forEach((b, i) => b.classList.toggle("is-active", i === segIdx));
 
-    const now = performance.now();
-    const dt = Math.max(16, now - lastScrollTime);
-    const speed = Math.abs(sx - lastScrollLeft) / dt;
-    lastScrollLeft = sx;
-    lastScrollTime = now;
-    const isFastDrag = speed > 1.6 || window.SEMA.isReducedMotion();
-
+    const reduceMotion = window.SEMA.isReducedMotion();
     const viewLeft = sx - 120;
-    const viewRight = sx + viewport.clientWidth + 140;
+    const viewRight = sx + viewport.clientWidth - 24;
 
     document.querySelectorAll(".l1-block,.l2-window,.l2-shard,.l3-branch-line").forEach((el) => {
       const ex = Number(el.dataset.x || el.offsetLeft || 0);
-      const ew = el.offsetWidth || 260;
+      const ew = el.offsetWidth || 220;
       if (ex + ew >= viewLeft && ex <= viewRight) {
-        if (isFastDrag) el.classList.add("is-instant");
+        if (reduceMotion) el.classList.add("is-instant");
         else el.classList.remove("is-instant");
         el.classList.add("is-revealed");
       }

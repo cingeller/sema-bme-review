@@ -67,6 +67,65 @@
     syncCourseAtelier();
   }
 
+  /* Unify cross-course navigation -> single horizontal map per subject, removing legacy duplicate hubs */
+  const rawCourseCode = (nav?.querySelector('.atlas-course-code')?.textContent || '').trim();
+  const pathUpper = decodeURIComponent(location.pathname).toUpperCase();
+  const currentCourse =
+    /BME\d{4}/.test(rawCourseCode)
+      ? rawCourseCode.match(/BME\d{4}/)[0]
+      : (['BME6145', 'BME6111', 'BME6101', 'BME6123', 'BME5110'].find((c) => pathUpper.includes(c) || pathUpper.includes('/' + c.slice(3) + '/')) || 'BME6145');
+
+  const COURSE_SHORT_TO_CODE = {
+    '6123': 'BME6123',
+    '6145': 'BME6145',
+    '6111': 'BME6111',
+    '6101': 'BME6101',
+    '5110': 'BME5110',
+  };
+
+  if (nav) {
+    nav.querySelectorAll('.atlas-rail-links a').forEach((a) => {
+      const codeNum = (a.querySelector('small')?.textContent || a.textContent || '').match(/\d{4}/)?.[0];
+      const fullCode = COURSE_SHORT_TO_CODE[codeNum];
+      if (!fullCode) return;
+      a.href = `${SCRIPT_ROOT}map-6145.html?course=${fullCode}`;
+      if (fullCode === currentCourse) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+
+    const homeAnchor = nav.querySelector('a[href$="index.html"]:not(.atlas-rail-brand)');
+    if (homeAnchor && !nav.querySelector('.atlas-nav-map-btn')) {
+      const mapBtn = document.createElement('a');
+      mapBtn.className = 'atlas-nav-map-btn';
+      mapBtn.href = `${SCRIPT_ROOT}map-6145.html?course=${currentCourse}`;
+      mapBtn.textContent = `‹ ${currentCourse.replace('BME', '')} 章节地图`;
+      homeAnchor.insertAdjacentElement('afterend', mapBtn);
+    }
+
+    const mobileDir = nav.querySelector('a.atlas-mobile-directory');
+    if (mobileDir) {
+      mobileDir.href = `${SCRIPT_ROOT}map-6145.html?course=${currentCourse}`;
+      mobileDir.textContent = '章节地图';
+    }
+  }
+
+  /* If opened via old legacy monolithic 6145 page, clarify consolidation and offer 1-click return to unified map */
+  if (pathUpper.includes('/6145/') && pathUpper.includes('从这里开始.HTML')) {
+    const firstHeader = document.querySelector('header.atlas-title-frame, .study6145-body > header');
+    if (firstHeader && !document.querySelector('.atlas-legacy-notice')) {
+      const notice = document.createElement('aside');
+      notice.className = 'atlas-legacy-notice';
+      notice.innerHTML =
+        '<p><strong>SEMA // 入口统一说明：</strong>本页为早期 139 页合集旧版入口（CH01–CH08 正文与本章精讲完全相同）。日常复习请统一从「6145 章节地图」进入；本页仅保留「数值核算表 (#numerics)」作对照跳转。</p>' +
+        '<div class="atlas-legacy-notice-actions">' +
+          `<a class="is-primary" href="${SCRIPT_ROOT}map-6145.html?course=BME6145">← 返回 BME6145 章节地图</a>` +
+          '<a href="#numerics">直达数值核算表</a>' +
+          `<a href="${SCRIPT_ROOT}6145/%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/%E7%85%A7%E7%89%87.html">98 张课堂照片</a>` +
+        '</div>';
+      firstHeader.insertAdjacentElement('beforebegin', notice);
+    }
+  }
+
   /* Collapse static `open` directory menus in unified single-row top bar */
   if (dir) {
     dir.open = false;
@@ -265,15 +324,31 @@
 
       const st = readAtelier();
       event.preventDefault();
+      if (!document.getElementById('sema-atlas-transit-style')) {
+        const stStyle = document.createElement('style');
+        stStyle.id = 'sema-atlas-transit-style';
+        stStyle.textContent = `
+          @keyframes atlasBirdDash{0%{transform:translate3d(-240px,150px,0) rotate(-14deg) scale(.8);opacity:0}25%{opacity:1}100%{transform:translate3d(40px,-25px,0) rotate(2deg) scale(1.06);opacity:1}}
+          @keyframes atlasSlashIn{0%{stroke-dashoffset:480;opacity:0}100%{stroke-dashoffset:0;opacity:.65}}
+        `;
+        document.head.appendChild(stStyle);
+      }
       const curtain = document.createElement('div');
       curtain.setAttribute('aria-hidden', 'true');
       curtain.style.cssText =
         'position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;' +
-        'background:radial-gradient(circle at 52% 48%,rgba(246,248,252,.98) 0%,rgba(225,234,248,.97) 100%);' +
-        'border-left:4px solid #1E40AF;opacity:0;transform:translateX(4%);' +
-        'transition:opacity 180ms cubic-bezier(.16,1,.3,1),transform 240ms cubic-bezier(.16,1,.3,1);';
+        'background:radial-gradient(circle at 52% 48%,rgba(248,249,252,.985) 0%,rgba(232,237,245,.975) 100%);' +
+        'border-left:2px solid #5C7496;opacity:0;transform:translateX(3%);' +
+        'transition:opacity 180ms cubic-bezier(.16,1,.3,1),transform 260ms cubic-bezier(.16,1,.3,1);';
       curtain.innerHTML =
-        `<img src="${st.attireSrc}" alt="" style="position:absolute;left:50%;top:50%;width:min(42vw,480px);height:82vh;object-fit:contain;transform:translate(-44%,-46%);filter:brightness(0) invert(1) drop-shadow(0 0 4px #1E40AF);opacity:.9;">`;
+        `<img src="${st.attireSrc}" alt="" style="position:absolute;left:50%;top:50%;width:min(42vw,480px);height:82vh;object-fit:contain;transform:translate(-44%,-46%);filter:brightness(0) invert(1) drop-shadow(.95px 0 0 #5C7496) drop-shadow(-.95px 0 0 #5C7496) drop-shadow(0 .95px 0 #5C7496) drop-shadow(0 -.95px 0 #5C7496);opacity:.96;">` +
+        `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;" fill="none">` +
+          `<circle cx="800" cy="450" r="290" stroke="#5C7496" stroke-width="1" stroke-dasharray="10 6" opacity=".48"/>` +
+          `<circle cx="800" cy="450" r="196" stroke="#B9A372" stroke-width="1" opacity=".55"/>` +
+          `<path d="M80 760 Q520 490 1220 170" stroke="#334155" stroke-width="1.5" style="stroke-dasharray:480;animation:atlasSlashIn .36s cubic-bezier(.16,1,.3,1) forwards"/>` +
+          `<g style="animation:atlasBirdDash .38s cubic-bezier(.14,.92,.22,1) both"><path d="M290 610c14-14 34-16 50-8-12 10-16 20-16 32 30 14 60 34 76 62-36-7-66-24-88-46-12 24-34 45-62 56 2-21 10-40 20-58-24 12-50 18-78 12 26-20 46-44 58-72-20-2-40 0-60 8 28-24 62-30 92-18 5 11 9 22 10 32Z" fill="#1C2330"/></g>` +
+          `<g style="animation:atlasBirdDash .38s cubic-bezier(.14,.92,.22,1) 30ms both"><path d="M980 265c9-7 21-8 31-3-8 6-12 13-13 21 18 13 38 30 48 52-24-7-44-21-58-38-11 16-26 30-45 38 2-15 8-28 16-40-20 7-42 9-64 4 21-14 38-31 50-51-15-4-30-6-45-3 22-14 48-17 70-7 4 9 7 18 10 27Z" fill="#FFFFFF" stroke="#5C7496" stroke-width="1.6"/></g>` +
+        `</svg>`;
       document.body.appendChild(curtain);
       requestAnimationFrame(() => {
         curtain.style.opacity = '1';
@@ -281,7 +356,7 @@
       });
       setTimeout(() => {
         location.href = dest.href;
-      }, 220);
+      }, 280);
     });
   }
 })();
