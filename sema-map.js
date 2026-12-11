@@ -340,12 +340,13 @@
     });
 
     const l2Html = winPositions.map((w, idx) => `
-      <div class="l2-window l2-dir-${w.altDir}" data-x="${w.left}" style="left:${w.left}px;top:${w.top}px;width:${w.w}px;height:${w.h}px;--l2-delay:${(idx % 3) * 45}ms;">
+      <div class="l2-window l2-dir-${w.altDir}" data-x="${w.left}" style="left:${w.left}px;top:${w.top}px;width:${w.w}px;height:${w.h}px;--l2-p:1;">
+        <div class="l2-cel-fill is-tone-${idx % 4}" aria-hidden="true"></div>
         <img src="${w.img}" alt="" decoding="async" style="object-position:${w.pos};" onerror="this.hidden=true">
         <span class="l2-crosshair" aria-hidden="true"></span>
         <span class="l2-win-tag">${w.tag}</span>
       </div>
-      <div class="l2-shard" data-x="${w.left - 24}" style="left:${w.left - 24}px;top:${w.top + 14}px;width:16px;height:16px;"></div>
+      <div class="l2-shard" data-x="${w.left - 24}" style="left:${w.left - 24}px;top:${w.top + 14}px;width:16px;height:16px;--l2-p:1;"></div>
     `).join("");
     l2.innerHTML = l2Html;
 
@@ -583,10 +584,31 @@
     scrubBtns.forEach((b, i) => b.classList.toggle("is-active", i === segIdx));
 
     const reduceMotion = window.SEMA.isReducedMotion();
-    const viewLeft = sx - 120;
-    const viewRight = sx + viewport.clientWidth - 24;
+    const vw = viewport.clientWidth || 1280;
+    const viewLeft = sx - 140;
+    const viewRight = sx + vw - 16;
 
-    document.querySelectorAll(".l1-block,.l2-window,.l2-shard,.l3-branch-line").forEach((el) => {
+    // 随地图横向拖动持续计算每个画框从无到有（--l2-p: 0 -> 1）渐进放大的实时比例
+    document.querySelectorAll(".l2-window,.l2-shard").forEach((el) => {
+      const ex = Number(el.dataset.x || el.offsetLeft || 0);
+      const screenLeft = ex - sx * 0.92;
+      let p = 0;
+      if (reduceMotion) {
+        p = screenLeft <= vw * 0.95 && screenLeft + (el.offsetWidth || 220) >= -80 ? 1 : 0;
+        el.classList.add("is-instant");
+      } else {
+        el.classList.remove("is-instant");
+        const startEdge = vw * 0.97;
+        const fullEdge = vw * 0.54;
+        if (screenLeft >= startEdge) p = 0;
+        else if (screenLeft <= fullEdge) p = 1;
+        else p = (startEdge - screenLeft) / Math.max(1, startEdge - fullEdge);
+      }
+      el.style.setProperty("--l2-p", p.toFixed(3));
+      el.classList.toggle("is-revealed", p >= 0.08);
+    });
+
+    document.querySelectorAll(".l1-block,.l3-branch-line").forEach((el) => {
       const ex = Number(el.dataset.x || el.offsetLeft || 0);
       const ew = el.offsetWidth || 220;
       if (ex + ew >= viewLeft && ex <= viewRight) {

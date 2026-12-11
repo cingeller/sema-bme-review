@@ -438,14 +438,91 @@ button, a { min-height: 44px; }
 
 .l2-window {
   position: absolute;
-  border: 1px solid rgba(92, 116, 150, 0.38);
-  background: linear-gradient(155deg, rgba(250, 252, 255, 0.9), rgba(235, 241, 249, 0.78));
+  border: 1px solid rgba(79, 106, 144, 0.45);
+  background: #F6F8FC;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(51, 65, 85, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
-  opacity: 0;
-  clip-path: inset(0 100% 0 0);
-  transform: translate3d(20px, 6px, 0) scaleX(0.86);
-  transform-origin: left center;
+  box-shadow: 0 6px 18px rgba(30, 41, 59, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  opacity: clamp(0, calc(var(--l2-p, 1) * 1.35), 1);
+  transform: scale(calc(0.06 + var(--l2-p, 1) * 0.94));
+  transform-origin: center center;
+  transition: transform 80ms linear, opacity 80ms linear;
+  will-change: transform, opacity;
+}
+
+/* 二次元硬边平涂底色块（cel-shaded flat color zones under line-art） */
+.l2-cel-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.l2-cel-fill.is-tone-0 {
+  background:
+    linear-gradient(180deg, #B9D4F5 0%, #B9D4F5 54%, #E6EFFA 54%, #E6EFFA 82%, #F3EBD8 82%, #F3EBD8 100%);
+}
+.l2-cel-fill.is-tone-0::before {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 0;
+  width: 28%;
+  height: 54%;
+  background: #9CC0EC;
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+}
+
+.l2-cel-fill.is-tone-1 {
+  background:
+    linear-gradient(90deg, #EAF0FA 0%, #EAF0FA 64%, #3B63C4 64%, #3B63C4 100%);
+}
+.l2-cel-fill.is-tone-1::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  bottom: 0;
+  width: 46%;
+  height: 36%;
+  background: #DFC996;
+  clip-path: polygon(0 28%, 88% 0, 100% 100%, 0 100%);
+}
+
+.l2-cel-fill.is-tone-2 {
+  background:
+    linear-gradient(155deg, #E8EEF8 0%, #E8EEF8 58%, #C4D6F2 58%, #C4D6F2 100%);
+}
+.l2-cel-fill.is-tone-2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  width: 100%;
+  height: 22%;
+  background: rgba(139, 38, 53, 0.22);
+}
+.l2-cel-fill.is-tone-2::after {
+  content: "";
+  position: absolute;
+  right: 10%;
+  bottom: 10%;
+  width: 24%;
+  height: 46%;
+  background: rgba(37, 72, 168, 0.28);
+}
+
+.l2-cel-fill.is-tone-3 {
+  background:
+    linear-gradient(180deg, #C7DCF6 0%, #C7DCF6 48%, #F4ECDA 48%, #F4ECDA 100%);
+}
+.l2-cel-fill.is-tone-3::before {
+  content: "";
+  position: absolute;
+  left: 16%;
+  top: 16%;
+  width: 34%;
+  height: 68%;
+  background: rgba(212, 184, 118, 0.42);
+  clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%);
 }
 
 .l2-window::before {
@@ -491,32 +568,16 @@ button, a { min-height: 44px; }
 
 .l2-shard {
   position: absolute;
-  background: linear-gradient(135deg, rgba(92, 116, 150, 0.16), rgba(185, 163, 114, 0.22));
-  border: 1px solid rgba(92, 116, 150, 0.44);
-  opacity: 0;
-  transform: scale(0.68) rotate(45deg);
-}
-
-.l2-window.is-revealed {
-  opacity: 1;
-  clip-path: inset(0 0 0 0);
-  transform: translate3d(0, 0, 0) scaleX(1);
-  transition:
-    clip-path 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--l2-delay, 60ms),
-    opacity 320ms ease var(--l2-delay, 40ms),
-    transform 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--l2-delay, 60ms);
-}
-
-.l2-shard.is-revealed {
-  opacity: 1;
-  transform: scale(1) rotate(45deg);
-  transition: opacity 280ms ease 110ms, transform 360ms cubic-bezier(0.16, 1, 0.3, 1) 110ms;
+  background: linear-gradient(135deg, rgba(92, 116, 150, 0.24), rgba(185, 163, 114, 0.28));
+  border: 1px solid rgba(92, 116, 150, 0.48);
+  opacity: clamp(0, calc(var(--l2-p, 1) * 1.4), 1);
+  transform: scale(calc(0.1 + var(--l2-p, 1) * 0.9)) rotate(45deg);
+  transition: transform 80ms linear, opacity 80ms linear;
 }
 
 .l2-window.is-instant,
 .l2-shard.is-instant {
   opacity: 1;
-  clip-path: inset(0 0 0 0);
   transform: none;
   transition: none !important;
 }
@@ -526,30 +587,16 @@ button, a { min-height: 44px; }
 }
 
 .l2-window img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   mix-blend-mode: multiply;
-  filter: contrast(1.06) saturate(0.86);
-  opacity: 0.92;
-  transform: scale(1.14);
-  transition: transform 820ms cubic-bezier(0.16, 1, 0.3, 1) var(--l2-delay, 60ms);
-}
-
-.l2-window.is-revealed img {
+  filter: contrast(1.16) saturate(0.95);
+  opacity: 0.94;
   transform: scale(1.04);
-  animation: l2ArchPan 14s ease-in-out infinite alternate;
-}
-
-.l2-window.is-instant img {
-  transform: scale(1.02);
-  animation: none !important;
-}
-
-@keyframes l2ArchPan {
-  0% { transform: scale(1.04) translate3d(-1.5%, 0, 0); }
-  100% { transform: scale(1.1) translate3d(1.5%, -1%, 0); }
 }
 
 .l2-win-tag {
