@@ -105,17 +105,18 @@
     indigo: "sema-atlas/navigator_idle.png",
   };
   const BG_SRC = {
+    "flat-editorial": "sema-atlas/home-ark-bg.jpg",
     "storm-pier": "sema-atlas/home-ark-bg.jpg",
     "daylight-arch": "sema-atlas/home-coastal-arch.jpg",
     "draft-mist": "sema-atlas/home-ark-bg.jpg",
   };
 
-  let savedAtelier = { bg: "storm-pier", attire: localStorage.getItem(ATTIRE_KEY) || "strap", poseMode: "standard" };
+  let savedAtelier = { bg: "flat-editorial", attire: localStorage.getItem(ATTIRE_KEY) || "strap", poseMode: "standard" };
   try {
     const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || "null");
     if (raw && typeof raw === "object") {
       savedAtelier = {
-        bg: BG_SRC[raw.bg] ? raw.bg : "storm-pier",
+        bg: BG_SRC[raw.bg] ? raw.bg : "flat-editorial",
         attire: ATTIRE_SRC[raw.attire] ? raw.attire : savedAtelier.attire,
         poseMode: ["standard", "resonate", "reduce"].includes(raw.poseMode) ? raw.poseMode : "standard",
       };
@@ -154,7 +155,7 @@
   }
 
   function applyBackground(bgKey) {
-    const key = BG_SRC[bgKey] ? bgKey : "storm-pier";
+    const key = BG_SRC[bgKey] ? bgKey : "flat-editorial";
     draftAtelier.bg = key;
     document.body.dataset.bgTheme = key;
     if (bgImgEl && bgImgEl.getAttribute("src") !== BG_SRC[key]) {
