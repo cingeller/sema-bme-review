@@ -1,170 +1,765 @@
-/* SEMA course pages: the study dashboard's palette, tuned for long reading. */
-html{color-scheme:dark;--sema-page:#1a2332;--sema-panel:#1e2d3d;--sema-deep:#162435;--sema-nav:#253b58;--sema-gold:#c69738;--sema-copper:#9c8048;--sema-bright:#f1ce83;--sema-ink:#e8dcc8;--sema-muted:#a8b7c8;--sema-line:#c697386b;--sema-serif:"Cinzel","Noto Serif SC","Songti SC","SimSun",serif}
-html:has(.sema-course-home){background:var(--sema-page);scroll-padding-top:68px;scrollbar-color:#a4854b var(--sema-deep)}
-html body:has(>.sema-course-home){color:var(--sema-ink);background:radial-gradient(ellipse at 100% 0,#253b58 0,transparent 36rem),var(--sema-page);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;max-width:1280px;margin-inline:auto;padding-inline:clamp(12px,3vw,36px)}
-body>.sema-course-home{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin:0 auto 14px;padding:5px 9px;border:0;border-bottom:4px double var(--sema-gold);border-radius:0;background:#21344c;color:var(--sema-ink);max-width:1120px}
-body>.sema-course-home a{font-weight:650;font-size:.88rem;line-height:1.35;display:inline-flex;align-items:center;min-height:40px;padding:3px 8px;color:var(--sema-bright);text-decoration:none}
-body>.sema-course-home a:last-child{margin-left:auto}body>.sema-course-home strong{font-family:var(--sema-serif);letter-spacing:.09em;color:var(--sema-bright);margin-right:auto}
-body:has(>.sema-course-home)>.sema-mobile-nav{position:static;border-radius:0}
-body:has(>.sema-course-home) :where(.study-links,.study-page-nav,nav:not(.sema-course-home)){gap:.4rem .7rem}
-body:has(>.sema-course-home) :is(header,main,article,section,.card,.task,.study-unit,.breaks>div,.hw-slide,.hw-end){
- background-color:var(--sema-panel);color:var(--sema-ink);border-color:var(--sema-line);border-radius:3px
-}
-body:has(>.sema-course-home) :is(header,article,.card,.task,.study-unit,.hw-slide,.hw-end){box-shadow:0 4px 14px #0b111c40}
-body:has(>.sema-course-home) header,body:has(>.sema-course-home)>h1{
- position:relative;isolation:isolate;border:1px solid var(--sema-gold);
- box-shadow:inset 0 0 0 3px #192836,inset 0 0 0 4px #c6973859;
- background:linear-gradient(112deg,#192736 27%,#253b58 85%)
-}
-body:has(>.sema-course-home)>h1{padding:clamp(16px,4vw,38px);margin-block:14px 22px}
-body:has(>.sema-course-home) header::after{
- content:"";position:absolute;z-index:-1;inset:4px;pointer-events:none;
- background:repeating-conic-gradient(from 240deg at 94% 100%,#c697384d 0 .25deg,transparent .35deg 11deg);
- mask-image:linear-gradient(90deg,transparent 38%,#000)
-}
-body:has(>.sema-course-home) :is(h1,h2,h3,h4){color:var(--sema-bright);font-family:var(--sema-serif);line-height:1.35}
-body:has(>.sema-course-home) h1{color:var(--sema-ink);text-wrap:balance}
-body:has(>.sema-course-home) :is(a,summary){color:var(--sema-bright);text-underline-offset:.19em}
-body:has(>.sema-course-home) :is(a,summary,button,input,select):focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
-body:has(>.sema-course-home) :is(nav:not(.sema-course-home) a,button){text-decoration:none;color:var(--sema-bright);background:#253b58;border:1px solid var(--sema-line);border-radius:2px;padding:.34rem .55rem;display:inline-flex;align-items:center;min-height:38px;transition:background .3s ease,color .3s ease,border-color .3s ease}
-body:has(>.sema-course-home) :is(nav a,button):hover{border-color:var(--sema-bright);background:#314963}
-body:has(>.sema-course-home) :is(nav a,button):active{background:var(--sema-bright);color:#192536}
-body:has(>.sema-course-home) :is(.sub,.small,.quiet,.tags,.muted,.meta,figcaption,header p){color:var(--sema-muted)}
-body:has(>.sema-course-home) :is(.notes,.en,.dual,.study-note,.study-card,.study-answer,.study-details,details,.study-wrong,.study-exam,blockquote,.tag,pre,.task,form){
- background:#213247;color:var(--sema-ink);border-color:var(--sema-line);border-radius:2px
-}
-body:has(>.sema-course-home) :is(.study-wrong,.study-exam,.notes,.en){border:1px solid var(--sema-line)}
-body:has(>.sema-course-home) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
- color:var(--sema-ink);background:var(--sema-deep);border:1px solid var(--sema-line)
-}
-body:has(>.sema-course-home) input::placeholder,body:has(>.sema-course-home) textarea::placeholder{color:var(--sema-muted)}
-body:has(>.sema-course-home) input:where([type=checkbox],[type=radio]){accent-color:var(--sema-gold)}
-body:has(>.sema-course-home) :is(td,th){border-color:#718097;color:var(--sema-ink);background:#1e2d3d}
-body:has(>.sema-course-home) th{color:var(--sema-bright);background:#2b415a}
-body:has(>.sema-course-home) th a{color:var(--sema-bright)}
-body:has(>.sema-course-home) img{border-color:var(--sema-line)}
-body:has(>.sema-course-home) :where(figure img,.study-source img,.hw-pair img){background:#fff}
-body:has(>.sema-course-home) .sema-return:focus{outline-offset:0}
-body:has(>.sema-course-home) .sema-ink-fab{background:#26394a;color:var(--sema-bright);border-color:var(--sema-gold)}
-body:has(>.sema-course-home) .sema-title-divider{display:flex;align-items:center;gap:10px;color:var(--sema-bright);font-size:.54rem;margin:12px 0 8px}
-.sema-title-divider::before,.sema-title-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c6973826,var(--sema-gold))}
-.sema-title-divider::after{transform:scaleX(-1)}
-/* BME5110: source figure beside its explanation, with matching anchors. */
-.sema5110-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start}
-.sema5110-pair>*,.sema5110-route>*{min-width:0}
-.sema5110-pair figure{margin:0}.sema5110-pair img{width:100%;height:auto;max-width:100%}
-.sema5110-read{max-width:72ch}.sema5110-read .notes{margin-block:.3rem .55rem}
-.sema5110-read h3{font-size:1.04rem;margin:.65rem 0 .23rem}
-.sema5110-read h3:first-child{margin-top:0}.sema5110-page-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
-.sema5110-page-title label{font-size:.86rem;font-family:"Noto Sans SC",sans-serif;min-height:34px;display:inline-flex;align-items:center;gap:5px}
-.sema5110-prereq dl{margin-block:12px}.sema5110-prereq dt{font-weight:700;color:var(--sema-bright);margin-top:.8rem}.sema5110-prereq dd{margin:2px 0 0;max-width:75ch}
-.sema5110-route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
-.sema5110-route li{margin-block:.3rem}
-.sema5110-example li{margin-block:.4rem}
-.sema5110-prereq{scroll-margin-top:62px}
-body:has(>.sema-course-home) .sema5110-jump{position:static;max-width:100%;flex-wrap:wrap}
-#page-number{max-width:86px}
-@media(max-width:767px){
- body>.sema-course-home{margin-inline:0}
- .sema5110-pair,.sema5110-route{grid-template-columns:minmax(0,1fr)}
- .sema5110-read{max-width:none}
- body:has(>.sema-course-home) :is(article,section){max-width:100%;min-width:0}
-}
-@media(prefers-reduced-motion:reduce){body:has(>.sema-course-home) *{scroll-behavior:auto!important;transition:none!important}}
-@media print{
- html:has(.sema-course-home){color-scheme:light;background:white}
- body:has(>.sema-course-home),body:has(>.sema-course-home) *{background-color:white!important;color:#151515!important;box-shadow:none!important}
- .sema-course-home,body:has(>.sema-course-home) header::after,.sema-title-divider{display:none!important}
- body:has(>.sema-course-home) :is(header,article,section){background-image:none}
- .sema5110-pair{display:block}
-}
-/* Legacy page palettes are overridden only on course pages. */
-html:root:has(.sema-course-home){color-scheme:dark;--ink:#e8dcc8;--muted:#a8b7c8;--surface:#1e2d3d;--bg:#1a2332;--line:#c697386b;--link:#f1ce83;--yellow:#253b58;--green:#213247;--blue:#213247;--rose:#382c32}
-html:root body:has(>.sema-course-home) :is(details summary,.prompt,.used){color:var(--sema-bright)}
-html:root body:has(>.sema-course-home) :is(.answer,.key,.note){background:#213247;color:var(--sema-ink)}
-html:root body:has(>.sema-course-home) .sema-image-bar{background:#213247;color:var(--sema-ink)}
-html:root body:has(>.sema-course-home) .sema-image-viewport{background:#e8e2d5}
-html:root body:has(>.sema-course-home) .sema-local-only{color:var(--sema-muted)}
-.sema5110-topic{margin:-2px 0 14px;padding:0 0 12px;border-bottom:1px solid var(--sema-line)}
-.sema5110-topic h3{margin:.15rem 0 .35rem}.sema5110-topic p{margin:.25rem 0 0;max-width:75ch}
-@media print{html:root body:has(>.sema-course-home) :is(details summary,.prompt,.used,.answer,.key,.note){color:#151515;background:white}}
-
-/* Keep specialized course callouts legible when switching their legacy palettes. */
-html body:has(>.sema-course-home) :is(.page-meta .size,.page-terms dt,.page-terms dt span,.unit-jump,.topic-range,.term-list,.method,.study-learn,.study-refs,.study-concept-zh,.hw-slide h2 small,.hw-note .hw-meta,.hw-cn,.hw-wrong,.study-chain){color:#bccbd9!important}
-html body:has(>.sema-course-home) :is(.hw-cn strong,.hw-wrong strong,.study-chain strong,.hw-tf strong,.study-prompt strong,.study-mark){color:#f4d58c!important}
-html body:has(>.sema-course-home) :is(.study-write,.study-answer,.deep-answer,.exercise,.page-wrong,.page-exam,.hw-end,.hw-links){
- background:#23364c!important;color:var(--sema-ink)!important;border-color:var(--sema-line)!important
-}
-html body:has(>.sema-course-home) :is(.study-write strong,.study-answer summary,.deep-answer h3,.exercise label,.exercise label span,.page-wrong strong,.page-exam strong,.hw-end h2){
- color:#f4d58c!important
-}
-html body:has(>.sema-course-home) .exact-answer,
-html body:has(>.sema-course-home) .exact-answer :is(h3,h4,p,li){color:#1f3044!important}
-html body:has(>.sema-course-home) .exact-answer{background:#fbf8e9!important;border-color:#d6caab!important}
-html body:has(>.sema-course-home) :is(.study-answer p,.deep-answer p,.exercise p,.hw-end p){color:var(--sema-ink)!important}
-html body:has(>.sema-course-home) :is(.study-formula,.priority .study-formula){background:#422f31!important;color:#ffdfb0!important;border-color:#b88162!important}
-html body:has(>.sema-course-home) .study-formula strong{color:#ffdfb0!important}
-@media print{
- html body:has(>.sema-course-home) :is(.study-write,.study-answer,.deep-answer,.exercise,.page-wrong,.page-exam,.exact-answer,.hw-end,.hw-links,.study-formula,.priority .study-formula){background:#fff!important;color:#151515!important;border-color:#aaa!important}
- html body:has(>.sema-course-home) :is(.page-terms dt,.page-terms dt span,.study-concept-zh,.hw-slide h2 small,.hw-note .hw-meta,.hw-cn,.hw-wrong,.study-chain,.study-formula strong,.deep-answer p,.study-write strong,.exercise p){color:#151515!important}
-}
-html body:has(>.sema-course-home) :is(.study-concepts div,.study-badge,.study-answer p,.study-missed .study-log,.unit-guide .method){
- background:#263b52!important;color:var(--sema-ink)!important;border-color:var(--sema-line)!important
-}
-html body:has(>.sema-course-home) :is(.study-concepts dt,.study-concepts .study-concept-term-en,.study-concepts dd.study-concept-en,.study-materials td::before,.hw-hub .hw-links label){
- color:#d9cbb5!important
-}
-@media print{
- html body:has(>.sema-course-home) :is(.study-concepts div,.study-badge,.study-answer p,.study-missed .study-log,.unit-guide .method){
-  background:white!important;color:#151515!important
- }
+/* SEMA Unified Course Study Stylesheet — Mist-White Blueprint & Klein-Blue Edition */
+:root,
+html {
+  color-scheme: light;
+  --sema-page: #F5F7FB;
+  --sema-panel: #FFFFFF;
+  --sema-deep: #EDF1F8;
+  --sema-nav: #FFFFFF;
+  --sema-cobalt: #1E40AF;
+  --sema-cobalt-soft: #EFF6FF;
+  --sema-obsidian: #111827;
+  --sema-gold: #C8A04A;
+  --sema-gold-soft: #FEF9EC;
+  --sema-gold-line: rgba(200, 160, 74, 0.42);
+  --sema-ink: #0F172A;
+  --sema-muted: #475569;
+  --sema-line: rgba(15, 23, 42, 0.11);
+  --sema-line-strong: rgba(30, 64, 175, 0.24);
+  --sema-serif: "Cinzel", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sema-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --sema-mono: "JetBrains Mono", "Consolas", "SFMono-Regular", monospace;
 }
 
+html:has(.sema-course-home) {
+  background-color: var(--sema-page);
+  scroll-padding-top: 78px;
+  scrollbar-color: rgba(30, 64, 175, 0.35) var(--sema-deep);
+}
 
-/* Wide slide reader. The original slide gets most of a wide viewport. */
-html body:has(>.sema-course-home):has(:is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair)){
- width:100%;
- max-width:1880px;
- padding-inline:clamp(8px,1.45vw,27px);
+html body.atlas-course,
+html body:has(> .sema-course-home) {
+  color: var(--sema-ink);
+  background-color: var(--sema-page);
+  background-image:
+    radial-gradient(ellipse 60% 38% at 88% 0%, rgba(30, 64, 175, 0.065), transparent 70%),
+    linear-gradient(to right, rgba(30, 64, 175, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.042) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  background-position: 0 0, top center, top center;
+  font-family: var(--sema-sans);
+  font-size: 16.5px;
+  line-height: 1.74;
+  max-width: min(1320px, 100vw);
+  margin-inline: auto;
+  padding: 0 clamp(14px, 2.8vw, 34px) 56px;
 }
-body:has(>.sema-course-home):has(:is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair))>.sema-course-home{
- max-width:none;
+
+/* Primary reading cards across all 5 courses */
+html body.atlas-course > :is(header, article, section),
+html body.atlas-course > main > :is(header, article, section),
+html body.atlas-course .unit-guide,
+html body.atlas-course .study-unit,
+html body.atlas-course .hw-hub,
+html body.atlas-course .hw-slide,
+html body.atlas-course .hw-end,
+html body.atlas-course .revision-current,
+html body.atlas-course .exam-triage-index,
+html body.atlas-course .sema5110-prereq {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.93) !important;
+  backdrop-filter: blur(8px);
+  color: var(--sema-ink) !important;
+  border: 1px solid var(--sema-line) !important;
+  border-top: 3px solid var(--sema-obsidian) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045) !important;
+  padding: clamp(16px, 2.6vw, 30px) !important;
+  margin: 18px 0 !important;
 }
-body:has(>.sema-course-home) :is(main,.study6145-body):has(:is(.sema5110-pair,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair)){
- width:100%;
- max-width:none;
- padding-inline:0;
+
+html body.atlas-course > main {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
 }
-body:has(>.sema-course-home) article:has(>:is(.sema5110-pair,.study-grid,.page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair)){
- margin-block:0 clamp(11px,1.2vw,20px);
- padding:clamp(11px,1.35vw,22px);
+
+/* Typography & headings */
+html body.atlas-course :is(h1, h2, h3, h4) {
+  color: var(--sema-obsidian);
+  font-family: var(--sema-sans);
+  font-weight: 750;
+  letter-spacing: -0.01em;
 }
-body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair){
- display:grid;
- grid-template-columns:minmax(0,1fr) clamp(290px,30%,484px);
- gap:clamp(12px,1.4vw,25px);
- align-items:start;
+
+html body.atlas-course > article > h2,
+html body.atlas-course > main > article > h2,
+html body.atlas-course .study-unit > h2,
+html body.atlas-course .hw-slide > h2,
+html body.atlas-course .unit-guide > h2 {
+  margin-top: 0;
+  padding-bottom: 10px;
+  padding-left: 12px;
+  border-bottom: 1px solid var(--sema-line);
+  border-left: 4px solid var(--sema-cobalt);
+  font-size: clamp(1.18rem, 2.2vw, 1.48rem);
 }
-body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair)>*{
- min-width:0;
+
+html body.atlas-course .hw-slide > h2 small {
+  color: var(--sema-cobalt);
+  font-family: var(--sema-mono);
+  font-weight: 700;
+  background: var(--sema-cobalt-soft);
+  border: 1px solid rgba(30, 64, 175, 0.2);
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-size: 0.78em;
 }
-body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair) figure{
- width:100%;
- max-width:none;
- margin:0;
+
+html body.atlas-course :is(p, li, dd, dt, summary, td, th, figcaption) {
+  color: var(--sema-ink);
 }
-body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair) figure img{
- display:block;
- width:100%;
- max-width:none;
- height:auto;
+
+html body.atlas-course .sub,
+html body.atlas-course .quiet,
+html body.atlas-course .size,
+html body.atlas-course figcaption,
+html body.atlas-course .topic-range,
+html body.atlas-course .unit-jump,
+html body.atlas-course .study-note,
+html body.atlas-course .muted,
+html body.atlas-course small {
+  color: var(--sema-muted) !important;
 }
-body:has(>.sema-course-home) .sema5110-page-title h2{margin-block:.12em .55em}
-@media(max-width:999px){
- body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair){
-   grid-template-columns:minmax(0,1fr);
- }
+
+html body.atlas-course a {
+  color: var(--sema-cobalt);
+  text-decoration-color: rgba(30, 64, 175, 0.32);
+  text-underline-offset: 0.22em;
 }
-@media print{
- body:has(>.sema-course-home) :is(.sema5110-pair,article .study-grid,article .page-grid,.hw-pair,.l03-pair,.slide-answer-pair,.case-answer-pair){display:block}
+
+html body.atlas-course a:hover {
+  color: #172554;
+  text-decoration-color: currentColor;
+}
+
+html body.atlas-course a:focus-visible,
+html body.atlas-course summary:focus-visible,
+html body.atlas-course button:focus-visible,
+html body.atlas-course input:focus-visible {
+  outline: 2px solid var(--sema-cobalt);
+  outline-offset: 2px;
+}
+
+/* 6145 Chapter Back Link */
+html body.atlas-course .chapter-back {
+  margin: 12px 0 4px;
+}
+
+html body.atlas-course .chapter-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--sema-panel);
+  border: 1px solid var(--sema-line-strong);
+  border-left: 3px solid var(--sema-cobalt);
+  border-radius: 3px;
+  color: var(--sema-cobalt);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+html body.atlas-course .chapter-back a:hover {
+  background: var(--sema-cobalt-soft);
+  transform: translateX(-2px);
+}
+
+/* Textbook Spreads & Study Cards (6145 revision-current + revised-page) */
+html body.atlas-course .revision-current {
+  background: #F8FAFE !important;
+  border: 1px solid var(--sema-line-strong) !important;
+  border-top: 3px solid var(--sema-cobalt) !important;
+}
+
+html body.atlas-course .revision-current > h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 4px 12px;
+  background: var(--sema-obsidian);
+  color: #FFFFFF;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
+  border-left: 4px solid var(--sema-gold);
+}
+
+html body.atlas-course details.revised-page {
+  background: #FFFFFF !important;
+  backdrop-filter: none;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-radius: 4px !important;
+  margin: 14px 0 !important;
+  padding: 0 !important;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  overflow: visible;
+  scroll-margin-top: 84px;
+}
+
+html body.atlas-course details.revised-page[open] {
+  border-color: rgba(30, 64, 175, 0.3) !important;
+}
+
+html body.atlas-course details.revised-page > summary {
+  padding: 12px 16px;
+  background: #F1F5FA;
+  border-bottom: 1px solid transparent;
+  color: var(--sema-obsidian);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+html body.atlas-course details.revised-page[open] > summary {
+  background: #EEF4FF;
+  border-bottom-color: rgba(30, 64, 175, 0.16);
+  border-left: 4px solid var(--sema-cobalt);
+  color: #172554;
+}
+
+html body.atlas-course details.revised-page > .textbook-spread {
+  padding: clamp(14px, 2vw, 22px);
+  margin-top: 0;
+}
+
+html body.atlas-course .textbook-source {
+  background: #FAFBFE;
+  border: 1px solid var(--sema-line);
+  border-radius: 3px;
+  padding: 10px;
+}
+
+@container (min-width: 760px) {
+  html body.atlas-course .textbook-source {
+    position: sticky;
+    top: 76px;
+  }
+}
+
+html body.atlas-course .textbook-scan img,
+html body.atlas-course .hw-pair img,
+html body.atlas-course .page-grid img,
+html body.atlas-course .study-grid img,
+html body.atlas-course .sema5110-pair img,
+html body.atlas-course .evidence img,
+html body.atlas-course .original-page img {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 3px;
+  background: #FFFFFF;
+}
+
+html body.atlas-course .textbook-source > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 2px;
+}
+
+html body.atlas-course .textbook-source > p a {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: var(--sema-panel);
+  border: 1px solid var(--sema-line-strong);
+  border-radius: 2px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html body.atlas-course .textbook-source > p a:hover {
+  background: var(--sema-cobalt-soft);
+}
+
+html body.atlas-course .textbook-explanation > section > h3:first-child {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sema-line);
+  font-size: 1.05rem;
+  color: var(--sema-obsidian);
+}
+
+html body.atlas-course .textbook-explanation p[lang="en"] {
+  background: var(--sema-cobalt-soft);
+  border: 1px solid rgba(30, 64, 175, 0.18);
+  border-left: 3px solid var(--sema-cobalt);
+  border-radius: 2px;
+  padding: 10px 13px;
+  margin: 10px 0;
+  color: #0F172A;
+  font-size: 0.94rem;
+}
+
+html body.atlas-course .textbook-explanation p[lang="en"] strong {
+  color: var(--sema-cobalt);
+}
+
+html body.atlas-course .textbook-explanation h4 {
+  margin: 14px 0 6px;
+  font-size: 0.93rem;
+  color: #78350F;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  background: var(--sema-gold-soft);
+  border: 1px solid var(--sema-gold-line);
+  border-radius: 2px;
+}
+
+html body.atlas-course .textbook-explanation p[lang="zh-CN"] {
+  background: #FFFDF8;
+  border: 1px solid rgba(200, 160, 74, 0.28);
+  border-left: 3px solid var(--sema-gold);
+  border-radius: 2px;
+  padding: 9px 13px;
+  margin-top: 4px;
+}
+
+/* 6145 Units & Three-Column Evidence Boards */
+html body.atlas-course .unit {
+  border-top: 2px solid var(--sema-cobalt);
+  margin: 28px 0 14px;
+  padding-top: 16px;
+}
+
+html body.atlas-course .unit > h3 {
+  border-left: 4px solid var(--sema-cobalt);
+  padding-left: 10px;
+  margin-top: 0;
+}
+
+html body.atlas-course .evidence > div {
+  background: #F8FAFC !important;
+  border: 1px solid var(--sema-line);
+  border-top: 2px solid var(--sema-obsidian);
+  border-radius: 3px;
+  padding: 12px;
+}
+
+html body.atlas-course .evidence > div > h4 {
+  color: var(--sema-obsidian);
+  border-bottom: 1px solid var(--sema-line);
+  padding-bottom: 6px;
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+}
+
+html body.atlas-course .photo-review {
+  background: #FFFFFF !important;
+  border: 1px solid var(--sema-line);
+  border-left: 3px solid var(--sema-cobalt) !important;
+  border-radius: 2px;
+  padding: 9px 11px;
+  margin-top: 8px;
+  color: var(--sema-ink);
+}
+
+/* Topic Study Dynamic Blocks (from 6145/topic-study.js) */
+html body.atlas-course .sema-topic-materials {
+  border-top: 2px solid var(--sema-line-strong) !important;
+}
+
+html body.atlas-course .sema-topic-source,
+html body.atlas-course .sema-original-archive {
+  background: #F8FAFE !important;
+  border: 1px solid var(--sema-line) !important;
+  border-left: 3px solid var(--sema-cobalt) !important;
+  border-radius: 4px !important;
+}
+
+/* Generic Details / Collapsible Answer Cards */
+html body.atlas-course details:not(.revised-page):not(.atlas-rail-directory):not(.study-details):not(.hw-jumps):not(.study-group):not(.source-slide-zh) {
+  background: #F8FAFC;
+  border: 1px solid var(--sema-line);
+  border-left: 3px solid var(--sema-gold);
+  border-radius: 3px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
+html body.atlas-course details:not(.revised-page):not(.atlas-rail-directory) > summary {
+  color: var(--sema-obsidian);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Course-Specific Modules Harmonized to Mist-White & Klein-Blue */
+/* BME6123 */
+html body.atlas-course .hw-links label {
+  background: #F1F5FA !important;
+  border: 1px solid var(--sema-line-strong);
+  border-radius: 3px;
+  color: var(--sema-ink);
+}
+
+html body.atlas-course .hw-links input {
+  accent-color: var(--sema-cobalt);
+}
+
+html body.atlas-course .hw-note {
+  background: #F8FAFD !important;
+  border: 1px solid var(--sema-line) !important;
+  border-left: 4px solid var(--sema-cobalt) !important;
+  border-radius: 3px !important;
+  color: var(--sema-ink) !important;
+  padding: 12px 16px !important;
+}
+
+html body.atlas-course .hw-priority .hw-note {
+  border-left-color: var(--sema-gold) !important;
+  background: #FFFEFA !important;
+}
+
+html body.atlas-course .hw-note .hw-meta {
+  color: var(--sema-cobalt) !important;
+  font-family: var(--sema-mono);
+  font-size: 0.85rem;
+}
+
+html body.atlas-course .hw-cn,
+html body.atlas-course .hw-wrong {
+  color: var(--sema-muted) !important;
+}
+
+html body.atlas-course .hw-jumps nav a {
+  background: #F1F5FA !important;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: var(--sema-obsidian);
+  font-family: var(--sema-mono);
+  font-size: 0.85rem;
+}
+
+html body.atlas-course .hw-jumps nav a:hover {
+  background: var(--sema-cobalt) !important;
+  color: #FFFFFF !important;
+}
+
+/* Sticky source slide on desktop 6123 pages */
+@media (min-width: 900px) {
+  html body.atlas-course .hw-pair > figure {
+    position: sticky;
+    top: 76px;
+  }
+}
+
+/* Exam Triage Index (6123) */
+html body.atlas-course .exam-triage-index {
+  background: #F8FAFE !important;
+  border: 1px solid var(--sema-line-strong) !important;
+  border-top: 3px solid var(--sema-cobalt) !important;
+}
+
+html body.atlas-course .exam-triage-links a {
+  border: 1px solid var(--sema-line-strong);
+  background: #FFFFFF;
+  color: var(--sema-cobalt);
+  border-radius: 2px;
+  text-decoration: none;
+  font-family: var(--sema-mono);
+  font-size: 0.84rem;
+}
+
+html body.atlas-course .exam-triage-links a:hover {
+  background: var(--sema-cobalt-soft);
+}
+
+html body.atlas-course .exam-triage-tag[data-tier="core"] {
+  background: var(--sema-obsidian);
+  color: #FFFFFF;
+  border-color: var(--sema-obsidian);
+}
+
+html body.atlas-course .exam-triage-tag[data-tier="skim"] {
+  background: var(--sema-cobalt-soft);
+  color: var(--sema-cobalt);
+}
+
+/* BME6111 */
+html body.atlas-course .unit-guide .method,
+html body.atlas-course .foundation-part {
+  background: var(--sema-cobalt-soft) !important;
+  border: 1px solid rgba(30, 64, 175, 0.18);
+  border-left: 3px solid var(--sema-cobalt);
+  border-radius: 3px !important;
+}
+
+html body.atlas-course .deep-answer,
+html body.atlas-course .exercise,
+html body.atlas-course .study-answer {
+  background: #F8FAFC !important;
+  border: 1px solid var(--sema-line);
+  border-left: 3px solid var(--sema-cobalt);
+  border-radius: 3px !important;
+}
+
+html body.atlas-course .exercise details {
+  background: #FFFFFF !important;
+  border: 1px solid var(--sema-line);
+}
+
+html body.atlas-course .page-wrong,
+html body.atlas-course .study-wrong {
+  background: #FFFBEB !important;
+  border: 1px solid rgba(200, 160, 74, 0.35);
+  border-left: 4px solid var(--sema-gold) !important;
+  border-radius: 3px !important;
+}
+
+html body.atlas-course .page-exam,
+html body.atlas-course .study-exam,
+html body.atlas-course .question-original {
+  background: var(--sema-cobalt-soft) !important;
+  border: 1px solid rgba(30, 64, 175, 0.2);
+  border-left: 4px solid var(--sema-cobalt) !important;
+  border-radius: 3px !important;
+}
+
+/* BME6101 */
+html body.atlas-course .study-card,
+html body.atlas-course .study-details,
+html body.atlas-course .study-diagram {
+  background: #F8FAFC !important;
+  border: 1px solid var(--sema-line) !important;
+  border-radius: 3px !important;
+}
+
+html body.atlas-course .study-page-explanation {
+  background: var(--sema-cobalt-soft) !important;
+  border: 1px solid rgba(30, 64, 175, 0.22) !important;
+  border-left: 4px solid var(--sema-cobalt) !important;
+  color: var(--sema-ink) !important;
+  border-radius: 3px;
+}
+
+html body.atlas-course .study-page-explanation h3 {
+  color: var(--sema-cobalt) !important;
+}
+
+html body.atlas-course .study-meta {
+  border-bottom: 1px solid var(--sema-line);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+/* BME5110 */
+html body.atlas-course .sema5110-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  align-items: start;
+}
+
+html body.atlas-course .sema5110-pair > *,
+html body.atlas-course .sema5110-read > * {
+  min-width: 0;
+}
+
+html body.atlas-course .sema5110-pair figure {
+  margin: 0;
+}
+
+html body.atlas-course .sema5110-pair img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 920px) {
+  html body.atlas-course .sema5110-pair > figure {
+    position: sticky;
+    top: 124px;
+  }
+}
+
+html body.atlas-course .notes {
+  background: #F8FAFC !important;
+  border: 1px solid var(--sema-line);
+  border-left: 4px solid var(--sema-cobalt) !important;
+  border-radius: 2px;
+}
+
+html body.atlas-course .en {
+  background: var(--sema-cobalt-soft) !important;
+  border: 1px solid rgba(30, 64, 175, 0.18);
+  border-left: 4px solid var(--sema-obsidian) !important;
+  border-radius: 2px;
+}
+
+html body.atlas-course .breaks > div {
+  background: #F8FAFC;
+  border: 1px solid var(--sema-line);
+  border-top: 2px solid var(--sema-cobalt);
+  border-radius: 3px;
+}
+
+html body.atlas-course .tag {
+  background: var(--sema-cobalt-soft);
+  color: var(--sema-cobalt);
+  border: 1px solid rgba(30, 64, 175, 0.16);
+}
+
+html body.atlas-course form.sema5110-jump {
+  position: sticky;
+  top: 58px !important;
+  z-index: 8;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--sema-line-strong) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  border-radius: 3px !important;
+}
+
+/* 6145 book.html lines & study highlight pills */
+html body.atlas-course .line {
+  background: #F8FAFE !important;
+  border-left: 3px solid var(--sema-cobalt) !important;
+}
+
+html body.atlas-course .english {
+  color: #1E3A8A !important;
+}
+
+/* Formula, Write, Answer Callouts */
+html body.atlas-course .study-formula {
+  border-left: 3px solid var(--sema-cobalt);
+  padding-left: 12px;
+  margin-left: 4px;
+  background: #F8FAFE;
+}
+
+html body.atlas-course .study-write {
+  border-left: 3px solid var(--sema-gold);
+  background: #FEF9EC !important;
+  color: var(--sema-ink) !important;
+  border-radius: 2px;
+  padding: 5px 10px;
+}
+
+html body.atlas-course .exact-answer {
+  border: 1px solid rgba(30, 64, 175, 0.25);
+  border-left: 4px solid var(--sema-cobalt);
+  background: #F4F7FE;
+  color: var(--sema-ink);
+  padding: 12px 15px;
+  border-radius: 3px;
+}
+
+/* Tables */
+html body.atlas-course table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--sema-panel);
+  border: 1px solid var(--sema-line);
+}
+
+html body.atlas-course th {
+  background: var(--sema-obsidian) !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border-bottom: 2px solid var(--sema-cobalt) !important;
+  padding: 9px 11px;
+}
+
+html body.atlas-course td {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09) !important;
+  color: var(--sema-ink);
+  padding: 9px 11px;
+}
+
+html body.atlas-course tbody tr:nth-child(even) td {
+  background: #FAFBFD;
+}
+
+html body.atlas-course tbody tr:hover td {
+  background: #F1F5FE;
+}
+
+/* Buttons & Form Inputs */
+html body.atlas-course button:not(.atlas-drawer-trigger),
+html body.atlas-course .sema-pager button {
+  background: var(--sema-panel);
+  color: var(--sema-obsidian);
+  border: 1px solid var(--sema-line-strong);
+  border-radius: 3px;
+  padding: 6px 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+html body.atlas-course button:not(.atlas-drawer-trigger):hover,
+html body.atlas-course .sema-pager button:hover {
+  background: var(--sema-cobalt);
+  color: #FFFFFF;
+  border-color: var(--sema-cobalt);
+}
+
+html body.atlas-course :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select) {
+  background: #FFFFFF;
+  color: var(--sema-ink);
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  border-radius: 3px;
+}
+
+/* Compact slide grid on narrow viewports */
+@media (max-width: 999px) {
+  html body.atlas-course .sema5110-pair {
+    grid-template-columns: 1fr;
+  }
+  html body.atlas-course :is(.slides, .evidence, .photos) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  html body.atlas-course {
+    padding: 0 8px 40px;
+  }
+  html body.atlas-course > :is(header, article, section),
+  html body.atlas-course > main > :is(header, article, section) {
+    padding: 14px 12px !important;
+  }
+}
+
+@media print {
+  html,
+  body.atlas-course {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  html body.atlas-course > :is(header, article, section),
+  html body.atlas-course > main > :is(header, article, section),
+  html body.atlas-course .revision-current,
+  html body.atlas-course details.revised-page {
+    background: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+  html body.atlas-course th {
+    background: #F1F5F9 !important;
+    color: #000000 !important;
+  }
+  html body.atlas-course .sema5110-pair {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  html body.atlas-course .textbook-source,
+  html body.atlas-course .hw-pair > figure,
+  html body.atlas-course .sema5110-pair > figure {
+    position: static !important;
+  }
 }

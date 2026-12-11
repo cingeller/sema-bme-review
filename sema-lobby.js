@@ -202,12 +202,17 @@
     });
   }
 
+  let snapshotAtelier = { ...savedAtelier };
+
   if (atelierOpenBtn && atelierDrawer) {
     atelierOpenBtn.addEventListener("click", () => {
       const opening = atelierDrawer.hidden;
       atelierDrawer.hidden = !opening;
       atelierOpenBtn.setAttribute("aria-expanded", String(opening));
-      if (opening) syncAtelierUi();
+      if (opening) {
+        snapshotAtelier = { ...savedAtelier };
+        syncAtelierUi();
+      }
     });
   }
   if (atelierCloseBtn && atelierDrawer) {
@@ -217,46 +222,56 @@
     });
   }
 
+  function persistAtelierDraft() {
+    savedAtelier = { ...draftAtelier };
+    try {
+      localStorage.setItem(ATTIRE_KEY, savedAtelier.attire);
+      localStorage.setItem(ATELIER_KEY, JSON.stringify(savedAtelier));
+      if (window.SEMA?.setAtelierState) window.SEMA.setAtelierState(savedAtelier);
+    } catch {}
+  }
+
   document.querySelectorAll("[data-bg-opt]").forEach((btn) => {
     btn.addEventListener("click", () => {
       applyBackground(btn.dataset.bgOpt);
+      persistAtelierDraft();
       syncAtelierUi();
-      if (atelierNote) atelierNote.textContent = "已实时预览背景，点击「应用保存」固化";
+      if (atelierNote) atelierNote.textContent = "已同步背景配置至全局与章节视图";
     });
   });
   document.querySelectorAll("[data-attire-opt]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      applyAttire(btn.dataset.attireOpt, false);
+      applyAttire(btn.dataset.attireOpt, true);
+      persistAtelierDraft();
       syncAtelierUi();
-      if (atelierNote) atelierNote.textContent = "已实时预览立绘衣装，点击「应用保存」固化";
+      if (atelierNote) atelierNote.textContent = "已同步立绘服饰至全局与章节视图";
     });
   });
   document.querySelectorAll("[data-pose-opt]").forEach((btn) => {
     btn.addEventListener("click", () => {
       applyPoseMode(btn.dataset.poseOpt);
+      persistAtelierDraft();
       syncAtelierUi();
-      if (atelierNote) atelierNote.textContent = "已实时预览动作模式，点击「应用保存」固化";
+      if (atelierNote) atelierNote.textContent = "已同步动作模式设置";
     });
   });
 
   if (atelierApplyBtn) {
     atelierApplyBtn.addEventListener("click", () => {
-      savedAtelier = { ...draftAtelier };
-      try {
-        localStorage.setItem(ATTIRE_KEY, savedAtelier.attire);
-        localStorage.setItem(ATELIER_KEY, JSON.stringify(savedAtelier));
-      } catch {}
+      persistAtelierDraft();
+      snapshotAtelier = { ...savedAtelier };
       if (atelierNote) atelierNote.textContent = "✓ 外观与动作配置已应用并保存";
     });
   }
   if (atelierRevertBtn) {
     atelierRevertBtn.addEventListener("click", () => {
-      draftAtelier = { ...savedAtelier };
-      applyBackground(savedAtelier.bg);
-      applyAttire(savedAtelier.attire, false);
-      applyPoseMode(savedAtelier.poseMode);
+      draftAtelier = { ...snapshotAtelier };
+      applyBackground(snapshotAtelier.bg);
+      applyAttire(snapshotAtelier.attire, true);
+      applyPoseMode(snapshotAtelier.poseMode);
+      persistAtelierDraft();
       syncAtelierUi();
-      if (atelierNote) atelierNote.textContent = "已撤销预览并恢复上次已保存配置";
+      if (atelierNote) atelierNote.textContent = "已撤销更改并恢复打开前配置";
     });
   }
 
@@ -411,4 +426,18 @@
       }
     }
   });
+
+  function syncFromStorage() {
+    try {
+      const latest = window.SEMA?.getAtelierState ? window.SEMA.getAtelierState() : null;
+      if (!latest) return;
+      savedAtelier = { bg: latest.bg, attire: latest.attire, poseMode: latest.poseMode };
+      draftAtelier = { ...savedAtelier };
+      applyBackground(savedAtelier.bg);
+      applyAttire(savedAtelier.attire, false);
+      syncAtelierUi();
+    } catch {}
+  }
+  window.addEventListener("pageshow", syncFromStorage);
+  window.addEventListener("storage", syncFromStorage);
 })();

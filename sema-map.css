@@ -171,6 +171,71 @@ button, a { min-height: 44px; }
   background-size: 72px 72px, 72px 72px, 100% 100%, 100% 100%;
 }
 
+.l0-bg-wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.14;
+  pointer-events: none;
+  filter: saturate(0.85) contrast(1.04);
+}
+
+.l1-companion-wrap {
+  position: absolute;
+  top: 6px;
+  height: calc(100% - 6px);
+  width: 390px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
+}
+
+.l1-companion-echo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: translate(10px, 4px) scale(1.02);
+  opacity: 0.24;
+  filter: brightness(0) saturate(100%) invert(23%) sepia(72%) saturate(1850%) hue-rotate(207deg);
+}
+
+.l1-companion-main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0.56;
+}
+
+.hud-attire-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--mp-border);
+  background: #fff;
+}
+
+.hud-attire-btn {
+  min-height: 44px;
+  padding: 0 0.65rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 0;
+  background: transparent;
+  color: var(--mp-muted);
+  cursor: pointer;
+}
+
+.hud-attire-btn[aria-pressed="true"] {
+  background: var(--mp-cobalt);
+  color: #fff;
+}
+
 .l0-big-letter {
   position: absolute;
   font-family: Georgia, "Times New Roman", serif;

@@ -56,6 +56,42 @@
     syncMotionBtn();
   }
 
+  const hudRight = document.querySelector(".hud-right");
+  let mapAttireBtns = [];
+  if (hudRight && window.SEMA.getAtelierState) {
+    const grp = document.createElement("div");
+    grp.className = "hud-attire-group";
+    grp.setAttribute("role", "group");
+    grp.setAttribute("aria-label", "随行立绘服饰切换");
+    grp.innerHTML =
+      '<button type="button" class="hud-attire-btn" data-map-attire="formal">I 正装</button>' +
+      '<button type="button" class="hud-attire-btn" data-map-attire="strap">II 礼装</button>';
+    hudRight.insertBefore(grp, hudRight.firstChild);
+    mapAttireBtns = [...grp.querySelectorAll("[data-map-attire]")];
+    mapAttireBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.SEMA.setAtelierState({ attire: btn.dataset.mapAttire });
+        syncMapAtelier();
+      });
+    });
+  }
+
+  function syncMapAtelier() {
+    if (!window.SEMA.getAtelierState) return;
+    const st = window.SEMA.getAtelierState();
+    document.body.dataset.attire = st.attire;
+    document.body.dataset.bgTheme = st.bg;
+    document.querySelectorAll(".l0-bg-wash").forEach((img) => { img.src = st.bgSrc; });
+    document.querySelectorAll(".l1-companion-echo,.l1-companion-main").forEach((img) => { img.src = st.attireSrc; });
+    mapAttireBtns.forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.mapAttire === st.attire));
+    });
+  }
+
+  window.addEventListener("storage", syncMapAtelier);
+  window.addEventListener("pageshow", syncMapAtelier);
+  window.addEventListener("sema:atelier-change", syncMapAtelier);
+
   function syncUrl() {
     const u = new URL(location.href);
     u.searchParams.set("course", activeCourse);
@@ -182,10 +218,14 @@
       };
     });
 
-    // 1. 构建 L0 制图底版（学科专属大字母水印 + 纵轴 + 推进箭头标尺）
+    // 1. 构建 L0 制图底版（背景纹理 + 学科专属大字母水印 + 纵轴 + 推进箭头标尺）
+    const st = window.SEMA.getAtelierState ? window.SEMA.getAtelierState() : { bgSrc: "sema-atlas/home-flat-bg.jpg", attireSrc: "sema-atlas/home-scholar-ark.png" };
     const wm = cfg.watermarks || ["SEMA", "EXPEDITION", "AXIS +Y/-Y", "ARCHIVE"];
     const letters = cfg.letters || ["R", "A", "S", "E"];
-    const l0Parts = [`<div class="l0-grid"></div>`];
+    const l0Parts = [
+      `<img class="l0-bg-wash" src="${st.bgSrc}" alt="" decoding="async" onerror="this.hidden=true">`,
+      `<div class="l0-grid"></div>`
+    ];
     for (let i = 0; i < 4; i++) {
       const lx = Math.round(140 + i * (canvasWidth * 0.24));
       l0Parts.push(`<div class="l0-big-letter" style="left:${lx}px;top:${i % 2 === 0 ? 48 : 240}px;">${letters[i]}</div>`);
@@ -194,9 +234,19 @@
     }
     l0.innerHTML = l0Parts.join("");
 
-    // 2. 构建各学科专属的 L1 镜像地标 + 蓝色剪影层
+    // 2. 构建各学科专属的 L1 镜像地标 + 蓝色剪影层 + 对应服饰立绘伴读身姿
     const landmarkX = Math.round(canvasWidth * 0.42 - 390);
-    l1.innerHTML = buildCourseSilhouettes(cfg, landmarkX);
+    const companionHtml = `
+      <div class="l1-block l1-companion-wrap is-revealed" data-x="72" style="left:72px;">
+        <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
+        <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
+      </div>
+      <div class="l1-block l1-companion-wrap" data-x="${landmarkX + 460}" style="left:${landmarkX + 460}px;">
+        <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
+        <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
+      </div>`;
+    l1.innerHTML = buildCourseSilhouettes(cfg, landmarkX) + companionHtml;
+    syncMapAtelier();
 
     // 3. 构建 L2 纯平面建筑线稿局部窗 + 棱形几何碎片（彻底剔除 3D 霓虹城市图）
     const winPositions = [

@@ -26,6 +26,48 @@
     syncMotionBtn();
   }
 
+  // 同步大厅选择的服装与背景（一一对应）
+  const navRight = document.querySelector(".event-nav-right");
+  let attireBtns = [];
+  if (navRight && window.SEMA.getAtelierState) {
+    const sw = document.createElement("div");
+    sw.className = "event-attire-switch";
+    sw.setAttribute("role", "group");
+    sw.setAttribute("aria-label", "服饰同步切换");
+    sw.innerHTML =
+      '<button type="button" class="event-attire-btn" data-ev-attire="formal">I 正装</button>' +
+      '<button type="button" class="event-attire-btn" data-ev-attire="strap">II 礼装</button>';
+    navRight.insertBefore(sw, navRight.firstChild);
+    attireBtns = [...sw.querySelectorAll("[data-ev-attire]")];
+    attireBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.SEMA.setAtelierState({ attire: btn.dataset.evAttire });
+        syncEventAtelier();
+      });
+    });
+  }
+
+  function syncEventAtelier() {
+    if (!window.SEMA.getAtelierState) return;
+    const st = window.SEMA.getAtelierState();
+    document.body.dataset.attire = st.attire;
+    document.body.dataset.bgTheme = st.bg;
+    const heroEcho = document.querySelector(".event-hero-echo");
+    const heroMain = document.querySelector(".event-hero-main");
+    const bgPhoto = document.querySelector(".event-bg-photo");
+    if (heroEcho) { heroEcho.hidden = false; heroEcho.src = st.attireSrc; }
+    if (heroMain) { heroMain.hidden = false; heroMain.src = st.attireSrc; }
+    if (bgPhoto) { bgPhoto.hidden = false; bgPhoto.src = st.bgSrc; }
+    attireBtns.forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.evAttire === st.attire));
+    });
+  }
+
+  syncEventAtelier();
+  window.addEventListener("storage", syncEventAtelier);
+  window.addEventListener("pageshow", syncEventAtelier);
+  window.addEventListener("sema:atelier-change", syncEventAtelier);
+
   const hotspotsRoot = document.getElementById("event-hotspots");
   const mobileRoot = document.getElementById("mobile-course-items");
   const hudTitle = document.getElementById("hud-course-title");

@@ -5,6 +5,80 @@
   const TASK_STATUS_KEY = "sema.ui.taskStatus.v1";
   const MOTION_KEY = "sema.ui.reducedMotion";
   const LAST_ROUTE_KEY = "sema.ui.lastRoute";
+  const ATTIRE_KEY = "sema.ui.attireStage";
+  const ATELIER_KEY = "sema.ui.atelier.v1";
+
+  const SCRIPT_ROOT = (() => {
+    try {
+      const cs = document.currentScript;
+      if (cs && cs.src) return new URL("./", cs.src).href;
+    } catch {}
+    return "";
+  })();
+
+  const ATELIER_CONFIG = {
+    attires: {
+      formal: { key: "formal", label: "I 正装", shortLabel: "I 正装", tag: "STAGE I · 正装", rel: "sema-atlas/home-scholar-e2.png" },
+      strap: { key: "strap", label: "II 礼装", shortLabel: "II 礼装", tag: "STAGE II · 藏蓝鎏金", rel: "sema-atlas/home-scholar-ark.png" },
+      indigo: { key: "indigo", label: "III 靛金祭礼", shortLabel: "III 靛金", tag: "STAGE III · 靛金", rel: "sema-atlas/navigator_idle.png" },
+    },
+    backgrounds: {
+      "flat-editorial": { key: "flat-editorial", label: "圣堂雾白纸基", rel: "sema-atlas/home-flat-bg.jpg" },
+      "storm-pier": { key: "storm-pier", label: "海岸栈桥", rel: "sema-atlas/home-ark-bg.jpg" },
+      "daylight-arch": { key: "daylight-arch", label: "白昼拱廊", rel: "sema-atlas/home-coastal-arch.jpg" },
+      "draft-mist": { key: "draft-mist", label: "雾白制图稿", rel: "sema-atlas/home-ark-bg.jpg" },
+    },
+  };
+
+  function getAtelierState() {
+    let attire = "strap";
+    let bg = "flat-editorial";
+    let poseMode = "standard";
+    try {
+      const legacy = localStorage.getItem(ATTIRE_KEY);
+      if (ATELIER_CONFIG.attires[legacy]) attire = legacy;
+      const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || "null");
+      if (raw && typeof raw === "object") {
+        if (ATELIER_CONFIG.backgrounds[raw.bg]) bg = raw.bg;
+        if (ATELIER_CONFIG.attires[raw.attire]) attire = raw.attire;
+        if (["standard", "resonate", "reduce"].includes(raw.poseMode)) poseMode = raw.poseMode;
+      }
+    } catch {}
+    const attCfg = ATELIER_CONFIG.attires[attire] || ATELIER_CONFIG.attires.strap;
+    const bgCfg = ATELIER_CONFIG.backgrounds[bg] || ATELIER_CONFIG.backgrounds["flat-editorial"];
+    return {
+      attire: attCfg.key,
+      attireLabel: attCfg.label,
+      attireShort: attCfg.shortLabel,
+      attireTag: attCfg.tag,
+      attireRel: attCfg.rel,
+      attireSrc: SCRIPT_ROOT ? SCRIPT_ROOT + attCfg.rel : attCfg.rel,
+      bg: bgCfg.key,
+      bgLabel: bgCfg.label,
+      bgRel: bgCfg.rel,
+      bgSrc: SCRIPT_ROOT ? SCRIPT_ROOT + bgCfg.rel : bgCfg.rel,
+      poseMode,
+    };
+  }
+
+  function setAtelierState(patch) {
+    const cur = getAtelierState();
+    const next = {
+      bg: patch && ATELIER_CONFIG.backgrounds[patch.bg] ? patch.bg : cur.bg,
+      attire: patch && ATELIER_CONFIG.attires[patch.attire] ? patch.attire : cur.attire,
+      poseMode: patch && ["standard", "resonate", "reduce"].includes(patch.poseMode) ? patch.poseMode : cur.poseMode,
+    };
+    try {
+      localStorage.setItem(ATTIRE_KEY, next.attire);
+      localStorage.setItem(ATELIER_KEY, JSON.stringify(next));
+      if (document.documentElement) {
+        document.documentElement.dataset.attire = next.attire;
+        document.documentElement.dataset.bgTheme = next.bg;
+      }
+      window.dispatchEvent(new CustomEvent("sema:atelier-change", { detail: getAtelierState() }));
+    } catch {}
+    return getAtelierState();
+  }
 
   const COURSES = [
     {
@@ -564,8 +638,25 @@
         '<span class="sema-curtain-sub">SYNCHRONIZING ARCHIVE VIEW</span>' +
       '</div>';
 
+    const syncCurtainSprites = () => {
+      const state = getAtelierState();
+      const glow = curtain.querySelector(".sil-glow");
+      const cut = curtain.querySelector(".sil-cut");
+      const back = curtain.querySelector(".sema-curtain-sil-back img");
+      if (glow && glow.getAttribute("src") !== state.attireSrc) glow.src = state.attireSrc;
+      if (cut && cut.getAttribute("src") !== state.attireSrc) cut.src = state.attireSrc;
+      const backSrc = SCRIPT_ROOT ? SCRIPT_ROOT + "sema-atlas/home-char-vignette.png" : "sema-atlas/home-char-vignette.png";
+      if (back && back.getAttribute("src") !== backSrc) back.src = backSrc;
+    };
+
     const mountCurtain = () => {
       if (!document.body) return;
+      const st = getAtelierState();
+      if (document.documentElement) {
+        document.documentElement.dataset.attire = st.attire;
+        document.documentElement.dataset.bgTheme = st.bg;
+      }
+      syncCurtainSprites();
       if (!curtain.parentNode) document.body.appendChild(curtain);
       try {
         const ts = Number(sessionStorage.getItem("sema.transit.ts") || "0");
@@ -604,6 +695,7 @@
       if (isReducedMotion()) return;
 
       e.preventDefault();
+      syncCurtainSprites();
       if (!curtain.parentNode && document.body) document.body.appendChild(curtain);
       const sub = curtain.querySelector(".sema-curtain-sub");
       if (sub) {
@@ -630,6 +722,9 @@
     COURSES,
     BME6145_CHAPTERS,
     COURSE_MAPS,
+    ATELIER_CONFIG,
+    getAtelierState,
+    setAtelierState,
     getStudyMemory,
     toggleTaskDone,
     getTaskStatuses,
