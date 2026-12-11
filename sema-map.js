@@ -79,6 +79,77 @@
   modeListBtn.addEventListener("click", () => setViewMode("list"));
   document.getElementById("ins-toggle-list").addEventListener("click", () => setViewMode("list"));
 
+  function buildCourseSilhouettes(cfg, landmarkX) {
+    const endX = canvasWidth - 940;
+    const accents = {
+      observatory: {
+        left: `
+          <circle cx="240" cy="222" r="168" stroke="#2548A8" stroke-width="1.1" stroke-dasharray="4 7" opacity="0.24"/>
+          <circle cx="240" cy="222" r="112" stroke="#2548A8" stroke-width="1.4" opacity="0.32"/>
+          <path d="M120 222V86l28-56 28 56v136M288 222V104l22-46 22 46v118" fill="rgba(37,72,168,0.09)"/>
+          <path d="M120 222V358l28 56 28-56V222M288 222V340l22 46 22-46V222" fill="rgba(37,72,168,0.05)"/>
+          <path d="M460 118c16-14 34-10 44 4c-12 2-20 8-28 18c-8-10-12-16-16-22Z" fill="#2548A8" opacity="0.28"/>
+          <path d="M518 92c12-10 24-7 32 3c-9 1-16 6-22 13c-5-7-8-12-10-16Z" fill="#2548A8" opacity="0.2"/>`,
+        right: `
+          <circle cx="410" cy="222" r="176" stroke="#2548A8" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.26"/>
+          <path d="M140 222Q280 96 410 222T680 222" stroke="#2548A8" stroke-width="1.4" opacity="0.28"/>
+          <path d="M140 222Q280 348 410 222T680 222" stroke="#1E293B" stroke-width="1" opacity="0.2"/>
+          <rect x="360" y="172" width="100" height="100" stroke="#B8A06D" stroke-width="1.3" opacity="0.45" transform="rotate(45 410 222)"/>`,
+      },
+      telemetry: {
+        left: `
+          <circle cx="260" cy="222" r="170" stroke="#0E7490" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.28"/>
+          <circle cx="260" cy="222" r="96" stroke="#0E7490" stroke-width="1.6" opacity="0.34"/>
+          <path d="M40 222h140l22-36 18 118 26-196 24 166 18-52h190" stroke="#0E7490" stroke-width="2.1" opacity="0.42"/>
+          <path d="M40 222h140l22 36 18-118 26 196 24-166 18 52h190" stroke="#0E7490" stroke-width="1" opacity="0.16"/>`,
+        right: `
+          <path d="M90 222a160 160 0 0 1 320 0a160 160 0 0 1 320 0" stroke="#0E7490" stroke-width="1.4" opacity="0.3"/>
+          <path d="M170 222a80 80 0 0 1 160 0a80 80 0 0 1 160 0" stroke="#0E7490" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.34"/>
+          <path d="M90 222a160 160 0 0 0 320 0a160 160 0 0 0 320 0" stroke="#155E75" stroke-width="1" opacity="0.18"/>`,
+      },
+      mechanics: {
+        left: `
+          <circle cx="250" cy="222" r="154" stroke="#1E3A8A" stroke-width="2" stroke-dasharray="14 8" opacity="0.3"/>
+          <circle cx="250" cy="222" r="92" stroke="#9A3412" stroke-width="1.4" opacity="0.36"/>
+          <rect x="130" y="92" width="240" height="260" stroke="#1E3A8A" stroke-width="1.1" opacity="0.22"/>
+          <path d="M130 310Q210 130 390 104" stroke="#1E3A8A" stroke-width="1.6" opacity="0.32"/>
+          <path d="M130 134Q210 314 390 340" stroke="#9A3412" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.28"/>`,
+        right: `
+          <polygon points="410,64 560,222 410,380 260,222" fill="rgba(30,58,138,0.06)" stroke="#1E3A8A" stroke-width="1.4" opacity="0.35"/>
+          <circle cx="410" cy="222" r="68" stroke="#9A3412" stroke-width="1.6" stroke-dasharray="8 6" opacity="0.4"/>
+          <path d="M150 222h520M410 50v344" stroke="#1E3A8A" stroke-width="1" opacity="0.24"/>`,
+      },
+      flex: {
+        left: `
+          <path d="M30 172c70-56 140 56 210 0s140 56 210 0 140 56 210 0" stroke="#0284C7" stroke-width="2.4" opacity="0.36"/>
+          <path d="M30 272c70 56 140-56 210 0s140-56 210 0 140-56 210 0" stroke="#B45309" stroke-width="1.6" opacity="0.32"/>
+          <circle cx="240" cy="172" r="24" fill="rgba(2,132,199,0.1)" stroke="#0284C7" stroke-width="1.3"/>
+          <circle cx="450" cy="272" r="24" fill="rgba(180,83,9,0.08)" stroke="#B45309" stroke-width="1.2"/>`,
+        right: `
+          <path d="M80 180c80-66 160 66 240 0s160 66 240 0 140 66 210 0" stroke="#0284C7" stroke-width="2" opacity="0.32"/>
+          <path d="M80 264c80 66 160-66 240 0s160-66 240 0 140-66 210 0" stroke="#0369A1" stroke-width="1.3" stroke-dasharray="6 5" opacity="0.28"/>`,
+      },
+      vee: {
+        left: `
+          <polygon points="120,222 280,82 440,222" fill="rgba(49,46,129,0.07)" stroke="#312E81" stroke-width="1.3" opacity="0.34"/>
+          <polygon points="120,222 280,362 440,222" fill="rgba(49,46,129,0.04)" stroke="#312E81" stroke-width="1" stroke-dasharray="4 4" opacity="0.28"/>
+          <circle cx="280" cy="222" r="126" stroke="#B8A06D" stroke-width="1.3" opacity="0.4"/>`,
+        right: `
+          <path d="M120 96L410 348L700 96" stroke="#312E81" stroke-width="2" opacity="0.36"/>
+          <path d="M220 182h380M290 244h240" stroke="#B8A06D" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.45"/>
+          <circle cx="410" cy="222" r="158" stroke="#312E81" stroke-width="1" opacity="0.24"/>`,
+      },
+    };
+    const pack = accents[cfg.theme] || accents.observatory;
+    return `
+      <svg class="l1-block l1-silhouette" data-x="20" style="left:20px;width:740px;" viewBox="0 0 740 444" fill="none">${pack.left}</svg>
+      <div class="l1-block l1-observatory-wrap" data-x="${landmarkX}" style="left:${landmarkX}px;">
+        <img src="${cfg.landmarkImg}" alt="" class="l1-observatory-img" decoding="async" onerror="this.hidden=true">
+      </div>
+      <svg class="l1-block l1-silhouette" data-x="${endX}" style="left:${endX}px;width:820px;" viewBox="0 0 820 444" fill="none">${pack.right}</svg>
+    `;
+  }
+
   function buildCourseMap() {
     const cfg = getCourseCfg();
     const chs = cfg.chapters;
@@ -86,6 +157,7 @@
       selectedId = cfg.defaultId || chs[0].id;
     }
 
+    document.body.dataset.courseTheme = cfg.theme || "observatory";
     document.getElementById("map-course-code").textContent = cfg.code;
     document.getElementById("map-course-sub").textContent = cfg.subtitle;
     locateBtn.textContent = cfg.locateLabel;
@@ -96,23 +168,23 @@
       else btn.removeAttribute("aria-current");
     });
 
-    // 动态计算宽画布尺寸（每章约 310px 间距，保留充足留白与三段连续视口）
     const spacing = 310;
     const startX = 240;
     canvasWidth = Math.max(2900, startX + chs.length * spacing + 280);
     canvas.style.setProperty("--canvas-w", canvasWidth + "px");
 
     nodePositions = {};
+    const yPattern = cfg.nodeY || [];
     chs.forEach((c, idx) => {
       nodePositions[c.id] = {
         x: startX + idx * spacing,
-        y: idx % 2 === 0 ? 152 : 326,
+        y: yPattern[idx % yPattern.length] || (idx % 2 === 0 ? 148 : 328),
       };
     });
 
-    // 1. 构建丰富 L0 制图背景层（R01-R03 大字母水印 + 纵轴 + 分区标题）
+    // 1. 构建 L0 制图底版（学科专属大字母水印 + 纵轴 + 推进箭头标尺）
     const wm = cfg.watermarks || ["SEMA", "EXPEDITION", "AXIS +Y/-Y", "ARCHIVE"];
-    const letters = ["R", "A", "S", "E"];
+    const letters = cfg.letters || ["R", "A", "S", "E"];
     const l0Parts = [`<div class="l0-grid"></div>`];
     for (let i = 0; i < 4; i++) {
       const lx = Math.round(140 + i * (canvasWidth * 0.24));
@@ -122,62 +194,62 @@
     }
     l0.innerHTML = l0Parts.join("");
 
-    // 2. 构建丰富 L1 镜像建筑地标层（主地标 + 前后结构剪影，随滑入揭示）
+    // 2. 构建各学科专属的 L1 镜像地标 + 蓝色剪影层
     const landmarkX = Math.round(canvasWidth * 0.42 - 390);
-    l1.innerHTML = `
-      <svg class="l1-block l1-silhouette" data-x="20" style="left:20px;width:740px;" viewBox="0 0 740 444" fill="none">
-        <circle cx="260" cy="222" r="164" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6" opacity="0.22"/>
-        <circle cx="260" cy="222" r="108" stroke="#2548A8" stroke-width="1.3" opacity="0.28"/>
-        <path d="M40 296h460M130 296l56-134 48 64 62-104 54 174" stroke="#1E293B" stroke-width="1.4" opacity="0.25"/>
-        <rect x="470" y="74" width="175" height="106" stroke="#B8A06D" stroke-width="1.3" opacity="0.4"/>
-      </svg>
-      <div class="l1-block l1-observatory-wrap" data-x="${landmarkX}" style="left:${landmarkX}px;">
-        <img src="${cfg.landmarkImg}" alt="" class="l1-observatory-img" decoding="async" onerror="this.hidden=true">
-      </div>
-      <svg class="l1-block l1-silhouette" data-x="${canvasWidth - 940}" style="left:${canvasWidth - 940}px;width:820px;" viewBox="0 0 820 444" fill="none">
-        <circle cx="410" cy="222" r="176" stroke="#2548A8" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.26"/>
-        <path d="M90 120 260 222 440 138 610 258 750 155" stroke="#2548A8" stroke-width="1.4" opacity="0.32"/>
-        <path d="M90 324 260 222 440 306 610 186 750 315" stroke="#1E293B" stroke-width="1.1" opacity="0.22"/>
-        <rect x="355" y="167" width="110" height="110" stroke="#B8A06D" stroke-width="1.3" opacity="0.42" transform="rotate(45 410 222)"/>
-      </svg>
-    `;
+    l1.innerHTML = buildCourseSilhouettes(cfg, landmarkX);
 
-    // 3. 构建丰富 L2 分段局部图窗 + 棱形碎片（向右滑动时渐进揭示）
+    // 3. 构建 L2 纯平面建筑线稿局部窗 + 棱形几何碎片（彻底剔除 3D 霓虹城市图）
     const winPositions = [
-      { left: 380, top: 36, w: 225, h: 78, pos: "12% 35%", tag: `SEG-01 // ${cfg.code}` },
-      { left: 790, top: 365, w: 215, h: 74, pos: "32% 62%", tag: `AXIS // TELEMETRY` },
-      { left: Math.round(canvasWidth * 0.44), top: 34, w: 245, h: 84, pos: "52% 45%", tag: `LANDMARK // CORE` },
-      { left: Math.round(canvasWidth * 0.56), top: 364, w: 220, h: 74, pos: "68% 58%", tag: `PRISM // DETAIL` },
-      { left: canvasWidth - 960, top: 36, w: 240, h: 82, pos: "84% 48%", tag: `END // SYNTHESIS` },
-      { left: canvasWidth - 460, top: 38, w: 215, h: 76, pos: "92% 35%", tag: `EX // TERMINAL` },
+      { left: 370, top: 34, w: 176, h: 52, pos: "32% 28%", tag: `AXIS-01 // ${cfg.code}` },
+      { left: 790, top: 382, w: 172, h: 50, pos: "52% 68%", tag: `DATUM // +Y/-Y` },
+      { left: Math.round(canvasWidth * 0.44), top: 32, w: 186, h: 54, pos: "50% 42%", tag: `SPIRE // CORE` },
+      { left: Math.round(canvasWidth * 0.56), top: 380, w: 174, h: 50, pos: "64% 58%", tag: `SECTION // B` },
+      { left: canvasWidth - 960, top: 34, w: 182, h: 52, pos: "48% 35%", tag: `SYNTHESIS // END` },
+      { left: canvasWidth - 460, top: 36, w: 168, h: 50, pos: "72% 45%", tag: `EX // TERMINAL` },
     ];
     const l2Html = winPositions.map((w) => `
       <div class="l2-window" data-x="${w.left}" style="left:${w.left}px;top:${w.top}px;width:${w.w}px;height:${w.h}px;">
-        <img src="${cfg.windowImg}" alt="" decoding="async" style="object-position:${w.pos};" onerror="this.hidden=true">
+        <img src="${cfg.landmarkImg}" alt="" decoding="async" style="object-position:${w.pos};" onerror="this.hidden=true">
         <span class="l2-win-tag">${w.tag}</span>
       </div>
-      <div class="l2-shard" data-x="${w.left - 34}" style="left:${w.left - 34}px;top:${w.top + 14}px;width:26px;height:26px;"></div>
+      <div class="l2-shard" data-x="${w.left - 30}" style="left:${w.left - 30}px;top:${w.top + 12}px;width:20px;height:20px;"></div>
     `).join("");
     l2.innerHTML = l2Html;
 
-    // 4. 构建 L3 1:1 SVG 正交水平基线 + 45° 折角引线
+    // 4. 构建各学科独有拓扑的 L3 SVG 轨线与 45° 引线
     const railY = 240;
     const exX = startX + chs.length * spacing + 40;
     l3.setAttribute("viewBox", `0 0 ${canvasWidth} 480`);
     l3.style.width = canvasWidth + "px";
 
+    const accent = getComputedStyle(document.body).getPropertyValue("--mp-cobalt").trim() || "#2548A8";
+    let mainRailSvg = `<line x1="90" y1="${railY}" x2="${exX + 90}" y2="${railY}" stroke="#1E293B" stroke-width="1.8" opacity="0.48"/>`;
+    if (cfg.railMode === "pulse") {
+      const mid = Math.round(canvasWidth * 0.44);
+      mainRailSvg = `<polyline points="90,${railY} ${mid - 160},${railY} ${mid - 135},${railY - 14} ${mid - 110},${railY} ${mid - 86},${railY + 18} ${mid - 64},${railY - 128} ${mid - 42},${railY + 92} ${mid - 20},${railY} ${mid + 20},${railY - 22} ${mid + 56},${railY} ${exX + 90},${railY}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.62"/>`;
+    } else if (cfg.railMode === "serpentine") {
+      const segs = [];
+      for (let x = 90; x < exX + 40; x += 240) {
+        segs.push(`Q ${x + 60},${railY - 28} ${x + 120},${railY} T ${x + 240},${railY}`);
+      }
+      mainRailSvg = `<path d="M 90,${railY} ${segs.join(" ")}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.52"/>`;
+    } else if (cfg.railMode === "vee") {
+      const midX = Math.round(startX + ((chs.length - 1) * spacing) / 2);
+      mainRailSvg += `<polyline points="${startX},${railY} ${midX},366 ${startX + (chs.length - 1) * spacing},${railY}" fill="none" stroke="${accent}" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.42"/>`;
+    }
+
     const svgParts = [
-      `<line x1="90" y1="${railY}" x2="${exX + 90}" y2="${railY}" stroke="#1E293B" stroke-width="2" opacity="0.52"/>`,
-      `<line x1="90" y1="${railY - 4}" x2="${exX + 90}" y2="${railY - 4}" stroke="#2548A8" stroke-width="0.9" stroke-dasharray="6 8" opacity="0.35"/>`,
-      `<circle cx="90" cy="${railY}" r="5" fill="#1E293B"/>`,
+      mainRailSvg,
+      `<line x1="90" y1="${railY - 5}" x2="${exX + 90}" y2="${railY - 5}" stroke="${accent}" stroke-width="0.9" stroke-dasharray="5 8" opacity="0.3"/>`,
+      `<circle cx="90" cy="${railY}" r="4.5" fill="#1E293B"/>`,
     ];
 
     for (const c of chs) {
       const p = nodePositions[c.id];
       const dy = p.y < railY ? -1 : 1;
       const elbowY = railY + dy * 38;
-      svgParts.push(`<polyline class="l3-branch-line" data-x="${p.x}" points="${p.x - 28},${railY} ${p.x},${elbowY} ${p.x},${p.y}" fill="none" stroke="#2548A8" stroke-width="1.8" opacity="0.74"/>`);
-      svgParts.push(`<circle cx="${p.x - 28}" cy="${railY}" r="3.5" fill="#2548A8"/>`);
+      svgParts.push(`<polyline class="l3-branch-line" data-x="${p.x}" points="${p.x - 28},${railY} ${p.x},${elbowY} ${p.x},${p.y}" fill="none" stroke="${accent}" stroke-width="1.7" opacity="0.74"/>`);
+      svgParts.push(`<circle cx="${p.x - 28}" cy="${railY}" r="3.5" fill="${accent}"/>`);
     }
 
     svgParts.push(`<polyline class="l3-branch-line" data-x="${exX}" points="${exX - 55},${railY} ${exX},${railY + 45} ${exX},335" fill="none" stroke="#8B2635" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.82"/>`);
@@ -374,6 +446,7 @@
     const ratio = sx / maxScroll;
 
     l1.style.setProperty("--parallax-x", Math.round(sx * 0.22) + "px");
+    l2.style.setProperty("--parallax-l2", Math.round(sx * 0.08) + "px");
 
     const segIdx = ratio < 0.32 ? 0 : ratio < 0.68 ? 1 : 2;
     scrubBtns.forEach((b, i) => b.classList.toggle("is-active", i === segIdx));

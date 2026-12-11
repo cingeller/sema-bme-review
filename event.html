@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FAFBFC">
+  <meta name="theme-color" content="#F4F7FB">
   <title>SEMA · EVENT / 学期活动主场景</title>
-  <link rel="stylesheet" href="sema-event.css?v=2">
-  <script src="sema-data.js?v=2" defer></script>
-  <script src="sema-event.js?v=2" defer></script>
+  <link rel="stylesheet" href="sema-event.css?v=3">
+  <script src="sema-data.js?v=3" defer></script>
+  <script src="sema-event.js?v=3" defer></script>
 </head>
 <body class="event-page">
   <header class="event-topbar">
@@ -20,7 +20,7 @@
       </div>
       <div class="event-title-block">
         <h1>EVENT / SEMESTER A</h1>
-        <p class="event-subtitle">众生行记式终端入口 · 点击几何节点进入对应科目</p>
+        <p class="event-subtitle">众生行记 · 雾白圣堂与蓝调剪影节点总览</p>
       </div>
     </nav>
 
@@ -34,32 +34,80 @@
   <main class="event-main">
     <section class="event-stage" aria-label="五科活动主场景">
       <div class="event-bg-wrap" aria-hidden="true">
+        <div class="event-sky-wash"></div>
+
+        <!-- 远景蓝色剪影圣堂与天体建筑轮廓（对应众生行记 00:05-00:59 明亮雾白蓝调剪影语言） -->
         <img
-          src="sema-atlas/event-key-visual.jpg"
+          src="sema-atlas/home-char-vignette.png"
           alt=""
-          class="event-bg-img"
+          class="event-sil-far"
           decoding="async"
           onerror="this.hidden=true"
         >
-        <div class="event-atmosphere"></div>
-        <!-- 众生行记：天体轨迹、黄金螺旋比例环与几何射线 -->
+        <img
+          src="sema-atlas/home-char-vignette.png"
+          alt=""
+          class="event-sil-arch"
+          decoding="async"
+          onerror="this.hidden=true"
+        >
+
+        <!-- 蓝色人物重影剪影 + 主立绘雾白渐隐前景 -->
+        <div class="event-hero-stack">
+          <img
+            src="sema-atlas/home-scholar-ark.png"
+            alt=""
+            class="event-hero-echo"
+            decoding="async"
+            onerror="this.hidden=true"
+          >
+          <img
+            src="sema-atlas/home-scholar-ark.png"
+            alt=""
+            class="event-hero-main"
+            decoding="async"
+            onerror="this.hidden=true"
+          >
+        </div>
+
+        <!-- 众生行记：蓝色剪影鸽群、圣堂玫瑰花窗投影、破碎棱镜碎片与轨道准星 -->
         <svg class="event-reticle" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="blueSilFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2548A8" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#2548A8" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
           <g fill="none">
-            <circle cx="980" cy="390" r="245" stroke="#2548A8" stroke-width="1" opacity="0.22"/>
-            <circle cx="980" cy="390" r="320" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 7" opacity="0.18"/>
-            <circle cx="980" cy="390" r="142" stroke="#B8A06D" stroke-width="1.1" opacity="0.42"/>
-            <line x1="650" y1="390" x2="1380" y2="390" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 6" opacity="0.18"/>
-            <line x1="980" y1="60" x2="980" y2="700" stroke="#2548A8" stroke-width="1" opacity="0.14"/>
-            <path d="M770 190 L980 390 L1220 220" stroke="#2548A8" stroke-width="1" opacity="0.24"/>
-            <path d="M790 560 L980 390 L1240 540" stroke="#1E293B" stroke-width="1" opacity="0.2"/>
+            <!-- 右侧雾白天空天体轨迹环与十字准星 -->
+            <circle cx="990" cy="378" r="248" stroke="#2548A8" stroke-width="1.1" opacity="0.24"/>
+            <circle cx="990" cy="378" r="326" stroke="#1E3A8A" stroke-width="1" stroke-dasharray="5 8" opacity="0.16"/>
+            <circle cx="990" cy="378" r="144" stroke="#B8A06D" stroke-width="1.2" opacity="0.45"/>
+            <line x1="620" y1="378" x2="1390" y2="378" stroke="#2548A8" stroke-width="1" stroke-dasharray="3 6" opacity="0.18"/>
+            <line x1="990" y1="54" x2="990" y2="710" stroke="#2548A8" stroke-width="1" opacity="0.16"/>
+            <path d="M770 190 L990 378 L1220 210" stroke="#2548A8" stroke-width="1.1" opacity="0.24"/>
+            <path d="M790 555 L990 378 L1250 530" stroke="#1E3A8A" stroke-width="1" opacity="0.18"/>
+
+            <!-- 远景雾白圣堂尖塔与花窗蓝色剪影 -->
+            <path d="M620 780V325l36-95 36 95v455M740 780V410l24-66 24 66v370M1180 780V380l28-76 28 76v400" fill="url(#blueSilFade)"/>
+            <path d="M656 188v40M642 204h28" stroke="#2548A8" stroke-width="1.6" opacity="0.28"/>
+
+            <!-- 飞鸟与浮空棱镜蓝色剪影（致敬 00:05-00:08 飞羽碎片） -->
+            <path d="M510 154c16-14 34-12 46 2c-12 2-22 8-30 18c-8-10-12-16-16-20Z" fill="#2548A8" opacity="0.28"/>
+            <path d="M582 124c12-10 26-8 34 3c-10 1-18 6-24 14c-6-8-8-13-10-17Z" fill="#2548A8" opacity="0.2"/>
+            <path d="M1260 158c18-14 38-10 48 6c-14 2-24 8-32 18c-8-10-12-18-16-24Z" fill="#1E3A8A" opacity="0.22"/>
+            <polygon points="555,235 588,215 572,265" fill="#2548A8" opacity="0.16"/>
+            <polygon points="154,195 196,174 182,226" fill="#2548A8" opacity="0.18"/>
+            <polygon points="642,462 674,442 664,492" fill="#B8A06D" opacity="0.24"/>
           </g>
         </svg>
+        <div class="event-atmosphere"></div>
       </div>
 
-      <!-- 桌面与 iPad 4:3：明日方舟众生行记式圆形徽章 + 斜切黑色铭牌热点 -->
+      <!-- 桌面与 iPad 4:3：明日方舟众生行记式圆形徽章 + 轻雾白斜切铭牌热点 -->
       <div class="event-hotspots" id="event-hotspots" role="list" aria-label="五门课程地标入口"></div>
 
-      <!-- 左下角实况终端状态条 -->
+      <!-- 左下角轻雾白实况终端状态条 -->
       <aside class="event-hud-bottom" aria-live="polite">
         <div class="hud-badge">ACTIVITY // 真实五科</div>
         <div class="hud-detail" id="event-hud-detail">

@@ -195,10 +195,10 @@ button { font: inherit; }
   z-index: 2;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   padding: max(0.75rem, env(safe-area-inset-top))
     max(var(--sema-gap), env(safe-area-inset-right))
-    max(0.75rem, env(safe-area-inset-bottom))
+    max(0.85rem, env(safe-area-inset-bottom))
     max(var(--sema-gap), env(safe-area-inset-left));
   gap: clamp(0.45rem, 1vw, 0.9rem);
 }
@@ -338,57 +338,81 @@ button { font: inherit; }
   filter: drop-shadow(0 24px 34px rgba(4, 8, 16, 0.58));
 }
 
-.char-body {
-  z-index: 2;
-  transform-origin: 50% 94%;
-  transition: filter 0.5s ease;
-}
-
-/* 仅对左右外侧飘起的风衣下摆与飘带边缘进行微风拂动，避开中间腿部与双靴 */
+/* 骨骼层级拆分：下肢稳固锚定 + 腰胯父级呼吸偏摆 + 手持星盘前臂独立微抬 + 双侧风衣翼吹拂 */
 .char-cloak-left {
-  z-index: 1;
-  clip-path: polygon(16% 52%, 37% 56%, 35% 78%, 16% 78%);
-  transform-origin: 36% 54%;
+  z-index: 0;
+  clip-path: polygon(4% 40%, 39% 40%, 36% 79%, 4% 79%);
+  transform-origin: 38% 42%;
 }
 
 .char-cloak-right {
-  z-index: 1;
-  clip-path: polygon(64% 43%, 82% 43%, 82% 69%, 64% 66%);
-  transform-origin: 64% 46%;
+  z-index: 0;
+  clip-path: polygon(60% 42%, 86% 42%, 86% 79%, 60% 79%);
+  transform-origin: 61% 44%;
 }
 
-.char-rig[data-pose="resonate"] .char-body {
-  filter: drop-shadow(0 24px 34px rgba(4, 8, 16, 0.58)) drop-shadow(0 0 18px rgba(200, 175, 118, 0.28));
+.char-legs {
+  z-index: 1;
+  clip-path: polygon(35% 43%, 63% 43%, 66% 100%, 28% 100%);
+  transform-origin: 50% 96%;
+}
+
+.char-upper-group {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  transform-origin: 49% 46%;
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.char-torso {
+  z-index: 2;
+  clip-path: polygon(12% 0%, 64% 0%, 64% 31%, 63.5% 46%, 36% 46.5%, 36% 41%, 12% 41%);
+  transform-origin: 49% 46%;
+  transition: filter 0.5s ease;
+}
+
+.char-arm-astrolabe {
+  z-index: 3;
+  clip-path: polygon(63.2% 31%, 74% 22.5%, 88% 22.5%, 88% 45.5%, 63.2% 45.5%);
+  transform-origin: 64.5% 35%;
+}
+
+.char-rig[data-pose="resonate"] .char-torso,
+.char-rig[data-pose="resonate"] .char-arm-astrolabe {
+  filter: drop-shadow(0 24px 34px rgba(4, 8, 16, 0.58)) drop-shadow(0 0 18px rgba(200, 175, 118, 0.32));
 }
 
 .char-hourglass-flare {
   position: absolute;
-  left: 30%;
-  top: 52%;
-  width: 74px;
-  height: 74px;
+  left: 65%;
+  top: 29%;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(200, 175, 118, 0.34) 0%, rgba(96, 165, 250, 0.22) 45%, transparent 74%);
+  background: radial-gradient(circle, rgba(200, 175, 118, 0.42) 0%, rgba(96, 165, 250, 0.24) 46%, transparent 74%);
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
   transition: transform 0.55s ease, opacity 0.55s ease;
 }
 
 .char-rig[data-pose="resonate"] .char-hourglass-flare {
-  transform: scale(1.38);
-  opacity: 0.96;
+  transform: scale(1.42);
+  opacity: 1;
 }
 
 .char-codex-glint {
   position: absolute;
-  left: 52%;
-  top: 22%;
-  width: 64px;
-  height: 64px;
+  left: 44%;
+  top: 27%;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(79, 124, 255, 0.26) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(79, 124, 255, 0.28) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
   transition: transform 0.55s ease;
 }
 
@@ -530,9 +554,9 @@ button { font: inherit; }
 
 .activity-prism-wash {
   position: absolute;
-  inset: 0 0 0 40%;
-  background: url("sema-atlas/map-6145-prism.jpg") center / cover no-repeat;
-  opacity: 0.34;
+  inset: 0 0 0 38%;
+  background: url("sema-atlas/home-ark-bg.jpg") 75% center / cover no-repeat;
+  opacity: 0.28;
   mask-image: linear-gradient(90deg, transparent, #000 52%);
   pointer-events: none;
 }
@@ -695,7 +719,7 @@ button { font: inherit; }
   border: 1px solid var(--sema-border);
 }
 
-/* 立绘自然呼吸与微风衣摆动效关键帧 */
+/* 立绘骨骼层级自然呼吸与风动关键帧 */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="reduce"]) .aura-spin-slow {
     transform-origin: 360px 330px;
@@ -704,23 +728,35 @@ button { font: inherit; }
   html:not([data-motion="reduce"]) .char-vignette-img {
     animation: vignette-float 8.5s ease-in-out infinite;
   }
-  html:not([data-motion="reduce"]) .char-body {
-    animation: human-breathe 4.8s ease-in-out infinite;
+  html:not([data-motion="reduce"]) .char-upper-group {
+    animation: torso-sway 5.4s ease-in-out infinite;
+  }
+  html:not([data-motion="reduce"]) .char-rig[data-pose="contemplate"] .char-upper-group {
+    animation: torso-contemplate 3.4s ease-in-out infinite;
+  }
+  html:not([data-motion="reduce"]) .char-rig[data-pose="resonate"] .char-upper-group {
+    animation: torso-resonate 2.6s ease-in-out infinite;
+  }
+  html:not([data-motion="reduce"]) .char-arm-astrolabe {
+    animation: arm-astrolabe-lift 4.1s ease-in-out infinite;
+  }
+  html:not([data-motion="reduce"]) .char-rig[data-pose="resonate"] .char-arm-astrolabe {
+    animation: arm-astrolabe-inspect 2.2s ease-in-out infinite;
   }
   html:not([data-motion="reduce"]) .char-cloak-left {
-    animation: coat-flutter-left 5.2s ease-in-out infinite;
+    animation: coat-flutter-left 3.8s ease-in-out infinite;
   }
   html:not([data-motion="reduce"]) .char-cloak-right {
-    animation: coat-flutter-right 4.7s ease-in-out infinite;
+    animation: coat-flutter-right 4.3s ease-in-out infinite;
   }
   html:not([data-motion="reduce"]) .char-rig[data-pose="resonate"] .char-cloak-left {
-    animation: coat-flutter-left 2.4s ease-in-out infinite;
+    animation: coat-flutter-left 2.1s ease-in-out infinite;
   }
   html:not([data-motion="reduce"]) .char-rig[data-pose="resonate"] .char-cloak-right {
-    animation: coat-flutter-right 2.2s ease-in-out infinite;
+    animation: coat-flutter-right 2.3s ease-in-out infinite;
   }
   html:not([data-motion="reduce"]) .char-hourglass-flare {
-    animation: hourglass-glow 3.4s ease-in-out infinite;
+    animation: hourglass-glow 3.0s ease-in-out infinite;
   }
   html:not([data-motion="reduce"]) .activity-scanline {
     animation: hud-scan 5.6s linear infinite;
@@ -731,20 +767,37 @@ button { font: inherit; }
   }
   @keyframes aura-rotate { to { transform: rotate(360deg); } }
   @keyframes vignette-float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-  /* 纯垂直锚定肺部微呼吸（足底不抬起不晃动，自然扩张舒缓） */
-  @keyframes human-breathe {
-    0%, 100% { transform: scaleY(1) translateY(0px); }
-    50% { transform: scaleY(1.007) translateY(-1px); }
+  /* 上半身沿腰胯柔和呼吸与重心微移，下肢与双靴稳固站立 */
+  @keyframes torso-sway {
+    0%, 100% { transform: translateY(0px) rotate(-0.35deg); }
+    50% { transform: translateY(-3px) rotate(0.65deg); }
+  }
+  @keyframes torso-contemplate {
+    0%, 100% { transform: translateY(-1px) rotate(0.3deg); }
+    50% { transform: translateY(-4px) rotate(1.3deg); }
+  }
+  @keyframes torso-resonate {
+    0%, 100% { transform: translateY(-2px) rotate(-0.5deg); }
+    50% { transform: translateY(-5px) rotate(1.1deg); }
+  }
+  /* 手持黄铜星盘与卷轴前臂自然微抬 */
+  @keyframes arm-astrolabe-lift {
+    0%, 100% { transform: rotate(0deg) translateY(0px); }
+    50% { transform: rotate(-2.4deg) translateY(-2px); }
+  }
+  @keyframes arm-astrolabe-inspect {
+    0%, 100% { transform: rotate(-1.5deg) translateY(-1px); }
+    50% { transform: rotate(-4.2deg) translateY(-3px); }
   }
   @keyframes coat-flutter-left {
     0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(1.1deg) translateX(-1.5px); }
+    50% { transform: rotate(2.1deg) translateX(-2px); }
   }
   @keyframes coat-flutter-right {
     0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-1.0deg) translateX(1.5px); }
+    50% { transform: rotate(-2.2deg) translateX(2px); }
   }
-  @keyframes hourglass-glow { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 0.92; transform: scale(1.12); } }
+  @keyframes hourglass-glow { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 0.96; transform: scale(1.16); } }
   @keyframes hud-scan { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 0.72; } 88% { opacity: 0.72; } 100% { transform: translateY(190px); opacity: 0; } }
   @keyframes mote-float { 0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.35; } 50% { transform: rotate(45deg) translateY(-16px); opacity: 0.92; } }
 }

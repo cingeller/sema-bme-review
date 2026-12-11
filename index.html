@@ -122,18 +122,7 @@
         <div class="char-rig" id="char-rig" data-pose="idle">
           <div class="char-step-shadow" aria-hidden="true"></div>
           <button type="button" class="char-interactive-hit" id="char-talk-btn" aria-label="与远征学者及圣所天体仪互动" aria-describedby="char-dialogue-live">
-            <!-- 3a: 躯干与稳定下肢基础层（脚踝锚定于圣所石台，呼吸微动不滑步不摇摆） -->
-            <img
-              class="char-layer char-body"
-              src="sema-atlas/home-scholar-ark.png"
-              alt="SEMA 远征学者立绘"
-              width="864"
-              height="1152"
-              decoding="async"
-              draggable="false"
-              onerror="this.closest('.char-rig').classList.add('is-fallback');this.hidden=true"
-            >
-            <!-- 3b: 外侧左风衣下摆独立风动层（避开双腿与靴子） -->
+            <!-- 3a: 双侧风衣下摆与钴蓝飘带（位于下肢后层，风吹独立摆动） -->
             <img
               class="char-layer char-cloak-left"
               src="sema-atlas/home-scholar-ark.png"
@@ -145,7 +134,6 @@
               draggable="false"
               onerror="this.hidden=true"
             >
-            <!-- 3c: 外侧右衣摆与肩带独立风动层（避开双腿与靴子） -->
             <img
               class="char-layer char-cloak-right"
               src="sema-atlas/home-scholar-ark.png"
@@ -157,9 +145,45 @@
               draggable="false"
               onerror="this.hidden=true"
             >
-            <!-- 3d: 手持仪器与胸前微光星点动态层 -->
-            <span class="char-hourglass-flare" aria-hidden="true"></span>
-            <span class="char-codex-glint" aria-hidden="true"></span>
+            <!-- 3b: 稳定锚定的下肢与战靴基础层 -->
+            <img
+              class="char-layer char-legs"
+              src="sema-atlas/home-scholar-ark.png"
+              alt=""
+              aria-hidden="true"
+              width="864"
+              height="1152"
+              decoding="async"
+              draggable="false"
+              onerror="this.hidden=true"
+            >
+            <!-- 3c: 父级腰胯关节组：躯干呼吸与重心微倾 + 子级手持星盘前臂微抬 -->
+            <span class="char-upper-group">
+              <img
+                class="char-layer char-torso"
+                src="sema-atlas/home-scholar-ark.png"
+                alt="SEMA 远征学者立绘"
+                width="864"
+                height="1152"
+                decoding="async"
+                draggable="false"
+                onerror="this.closest('.char-rig').classList.add('is-fallback');this.hidden=true"
+              >
+              <img
+                class="char-layer char-arm-astrolabe"
+                src="sema-atlas/home-scholar-ark.png"
+                alt=""
+                aria-hidden="true"
+                width="864"
+                height="1152"
+                decoding="async"
+                draggable="false"
+                onerror="this.hidden=true"
+              >
+              <!-- 3d: 掌中黄铜星盘与胸前扣具星点动态层 -->
+              <span class="char-hourglass-flare" aria-hidden="true"></span>
+              <span class="char-codex-glint" aria-hidden="true"></span>
+            </span>
           </button>
           <span class="visually-hidden" id="char-dialogue-live" role="status" aria-live="polite"></span>
         </div>
@@ -239,7 +263,7 @@
             <strong id="lobby-resume-label">BME6145 · CH04 · p74</strong>
             <span class="resume-waypoint" lang="en">WAYPOINT</span>
             <span class="resume-thumb" aria-hidden="true">
-              <img src="sema-atlas/map-6145-prism.jpg" alt="" decoding="async" onerror="this.hidden=true">
+              <img src="sema-atlas/home-ark-bg.jpg" alt="" decoding="async" onerror="this.hidden=true">
             </span>
             <span class="resume-arrow" aria-hidden="true">→</span>
           </span>
@@ -305,11 +329,6 @@
         </div>
       </div>
     </main>
-
-    <footer class="lobby-footer" aria-label="页面说明">
-      <span>✛ SEMA / STUDY EXPEDITION &amp; MASTERY ARCHIVE</span>
-      <span class="footer-note">ui-redesign 预览 · 三层分离演艺 · 复用正式站任务与存储</span>
-    </footer>
   </div>
 </body>
 </html>
