@@ -252,228 +252,228 @@
     "BME6145.book.current.p010": {
       "page": 10,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "AI 的定义与医疗应用 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Artificial intelligence enables machines to perform tasks involving perception, reasoning, learning and decision-making.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "AI 是使计算机能够执行感知、推理、学习与决策等智能任务的技术体系。医疗影像分类属于感知与识别，疾病风险预测属于学习与预测，排班属于优化。不要把所有 AI 都理解成神经网络。模型在测试集表现好不等同于临床有效，仍需独立验证。",
+        "chinese": "AI 是使计算机能够执行感知、推理、学习与决策等智能任务的技术体系。医疗影像分类属于感知与识别，疾病风险预测属于学习与预测，排班属于优化。不要把所有 AI 都理解成神经网络。模型在测试集表现好不等同于临床有效，仍需独立验证。\n\n判断题先问系统要完成什么任务。例：输入胸片，输出类别，任务是分类；输入同一批病人的既往资料，输出未来风险，任务是预测；输入排班限制，输出成本较低的班表，任务是优化。自测：把若干可行班表按等待时间排序，属于哪一类？答案：优化。",
         "source": "来源：本届教材物理页 10，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p011": {
       "page": 11,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "AI 与 CI · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Computational intelligence emphasizes adaptive, biologically inspired and fuzzy computational methods.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "AI 是较宽的研究领域，CI 强调神经网络、模糊逻辑、进化计算、群体智能等处理复杂、不确定问题的方法。模糊逻辑处理程度上的模糊性；遗传算法通过种群搜索；模拟退火通过概率接受较差解。CI 与 AI 存在交叉，不能画成完全互斥集合。",
+        "chinese": "AI 是较宽的研究领域，CI 强调神经网络、模糊逻辑、进化计算、群体智能等处理复杂、不确定问题的方法。模糊逻辑处理程度上的模糊性；遗传算法通过种群搜索；模拟退火通过概率接受较差解。CI 与 AI 存在交叉，不能画成完全互斥集合。\n\n先看难点：如果题目说「血压有点高」，需要用隶属度表达程度；如果题目说「从许多合法路线中找短路线」，需要搜索。看到保留一群候选并交叉，选遗传算法；看到单条路线偶尔接受变长，选模拟退火。",
         "source": "来源：本届教材物理页 11，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p012": {
       "page": 12,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "AI、ML、DL 的层级 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Deep learning is a subset of machine learning, which is a subset of artificial intelligence.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "AI ⊃ ML ⊃ DL。监督学习使用标签（如良恶性），无监督学习寻找结构（如患者聚类），强化学习通过奖励学习策略。深度学习用多层神经网络提取层级特征。传统规则诊断可以属于 AI 而不属于 ML。1943 年阈值神经元模型与 1950 年代感知机是历史基础。",
+        "chinese": "AI ⊃ ML ⊃ DL。监督学习使用标签（如良恶性），无监督学习寻找结构（如患者聚类），强化学习通过奖励学习策略。深度学习用多层神经网络提取层级特征。传统规则诊断可以属于 AI 而不属于 ML。1943 年阈值神经元模型与 1950 年代感知机是历史基础。\n\n先用三个问题区分学习方式：每张图是否有标准答案？若有，属于监督学习。是否只要求找相似组？属于无监督学习。是否要根据动作得到的奖惩调整策略？属于强化学习。自测：用人工标签训练多层网络识别图像，同时属于 AI、ML 和 DL。",
         "source": "来源：本届教材物理页 12，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p013": {
       "page": 13,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "数学基础与计算能力 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Linear algebra represents data and transformations; probability describes uncertainty; optimization adjusts model parameters.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "GPU 的并行计算适合矩阵运算，大规模数据支持统计学习。学习本课程时将数学分为四件事：向量和矩阵存数据、概率描述随机性、激活与损失建立模型、优化方法降低目标函数。向量表示一个病人的多个特征，矩阵可以同时表示多位病人。",
+        "chinese": "GPU 的并行计算适合矩阵运算，大规模数据支持统计学习。学习本课程时将数学分为四件事：向量和矩阵存数据、概率描述随机性、激活与损失建立模型、优化方法降低目标函数。向量表示一个病人的多个特征，矩阵可以同时表示多位病人。\n\n设第一个人的两个特征是 [2,8]，第二个人是 [3,5]。每一行是一人，每一列是一种特征，所以数据矩阵是 2×2。若再加一位只添一行，形状变成 3×2。先说清行列是谁，再看后面的乘法。",
         "source": "来源：本届教材物理页 13，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p014": {
       "page": 14,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "向量、矩阵与乘法 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " For A of size m×n and B of size n×p, C=AB has size m×p, with Cik=Σj Aij Bjk.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "矩阵加法必须同形状，逐元素相加；矩阵乘法是左矩阵的一行与右矩阵的一列做点积。补充例题：A=[[1,2],[3,4]], B=[[2,0],[1,3]]，AB=[[4,6],[10,12]]。第一项 1×2+2×1=4。AB 通常不等于 BA。神经网络使用 z=Wx+b；若 x 为 n×1，W 为 m×n，则 z 与 b 均为 m×1。行列式和逆矩阵用于方阵；det(A)≠0 才有逆矩阵。",
+        "chinese": "矩阵加法必须同形状，逐元素相加；矩阵乘法是左矩阵的一行与右矩阵的一列做点积。补充例题：A=[[1,2],[3,4]], B=[[2,0],[1,3]]，AB=[[4,6],[10,12]]。第一项 1×2+2×1=4。AB 通常不等于 BA。神经网络使用 z=Wx+b；若 x 为 n×1，W 为 m×n，则 z 与 b 均为 m×1。行列式和逆矩阵用于方阵；det(A)≠0 才有逆矩阵。\n\n求右下角先找 A 的第 2 行 [3,4] 和 B 的第 2 列 [0,3]，对应乘再加：3×0＋4×3=12。自测：W 是 3×2，x 是 2×1，输出有几个数？内维 2 能对齐，外维为 3×1，所以有三个数。",
         "source": "来源：本届教材物理页 14，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p015": {
       "page": 15,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "特征值、PCA 与描述统计 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " An eigenvector satisfies Av=λv. PCA identifies directions of maximal variance using covariance eigenvectors.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "特征向量 v 必须非零。Av 与 v 平行，λ 表示缩放倍数。例如 A=diag(3,1)，v=(1,0) 的特征值为3。PCA 先中心化数据，再计算协方差矩阵，选取最大特征值对应的特征向量作为主成分。均值为 Σxi/N；中位数是排序后的中间位置；总体方差为 Σ(xi−mean)²/N，样本方差常用 N−1 作分母；标准差为方差开根号。补充例：2,4,6 的均值4、总体方差8/3、标准差1.633。",
+        "chinese": "特征向量 v 必须非零。Av 与 v 平行，λ 表示缩放倍数。例如 A=diag(3,1)，v=(1,0) 的特征值为3。PCA 先中心化数据，再计算协方差矩阵，选取最大特征值对应的特征向量作为主成分。均值为 Σxi/N；中位数是排序后的中间位置；总体方差为 Σ(xi−mean)²/N，样本方差常用 N−1 作分母；标准差为方差开根号。补充例：2,4,6 的均值4、总体方差8/3、标准差1.633。\n\n方差手算先用 4 作中心，三项偏差为 −2、0、2。分别平方得 4、0、4，再取平均得 8/3。标准差开根号回到原数据的单位。理解 PCA 时，把协方差矩阵的特征向量想成数据云的伸展方向，最大特征值对应伸展最强的方向。",
         "source": "来源：本届教材物理页 15，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p016": {
       "page": 16,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "概率、期望与神经元净输入 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " E[X]=Σx P(X=x); P(A∩B)=P(A)P(B|A). A neuron computes z=Σwi xi+b before activation.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "公平骰子每个点数概率1/6，期望=(1+2+3+4+5+6)/6=3.5，期望不要求是一次实际结果。条件概率表示 A 已发生时 B 的概率，只有独立时才可写 P(A∩B)=P(A)P(B)。神经元先算每个输入与权重的乘积，再求和加偏置，最后激活；权重不是质量，偏置不是预测误差。",
+        "chinese": "公平骰子每个点数概率1/6，期望=(1+2+3+4+5+6)/6=3.5，期望不要求是一次实际结果。条件概率表示 A 已发生时 B 的概率，只有独立时才可写 P(A∩B)=P(A)P(B)。神经元先算每个输入与权重的乘积，再求和加偏置，最后激活；权重不是质量，偏置不是预测误差。\n\n试把同一神经元写成一条流水线：若 x=[2,3]、w=[0.5,−1]、b=1，则 z=2×0.5＋3×(−1)＋1=−1。这个数是激活前的加权和，若下一步用 ReLU，输出才是 0。",
         "source": "来源：本届教材物理页 16，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p017": {
       "page": 17,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "四种激活函数 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Sigmoid: 1/(1+exp(−z)); tanh: (exp(z)−exp(−z))/(exp(z)+exp(−z)); ReLU: max(0,z); softmax: exp(zi)/Σj exp(zj).",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "Sigmoid 输出(0,1)，适合二分类输出；tanh 输出(−1,1)，以零为中心；ReLU 保留正值、负值置零，常用于隐藏层；Softmax 将多个 logit 共同归一化，输出之和为1，用于互斥多分类。Sigmoid 导数 s(1−s)，tanh 导数1−tanh²(z)，ReLU 在正区导数1、负区0，零点不可导而实现通常选定次梯度。多个纯仿射层叠加仍是仿射变换，因此需要非线性激活。",
+        "chinese": "Sigmoid 输出(0,1)，适合二分类输出；tanh 输出(−1,1)，以零为中心；ReLU 保留正值、负值置零，常用于隐藏层；Softmax 将多个 logit 共同归一化，输出之和为1，用于互斥多分类。Sigmoid 导数 s(1−s)，tanh 导数1−tanh²(z)，ReLU 在正区导数1、负区0，零点不可导而实现通常选定次梯度。多个纯仿射层叠加仍是仿射变换，因此需要非线性激活。\n\n先看输出任务，再选函数。单个二分类得分可用 sigmoid，多类别互斥得分一起用 softmax。自测：给 ReLU 输入 −2、0、3，输出 0、0、3。若给 sigmoid 输入 0，因为 e⁰=1，输出 1/2。",
         "source": "来源：本届教材物理页 17，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p018": {
       "page": 18,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "教材三道激活函数原题精解 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Compute the weighted sum before applying sigmoid; apply ReLU elementwise; normalize exponentials for softmax.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "① x=(0.5,−1.5), w=(2,−2), b=0.1。z=2×0.5+(−2)×(−1.5)+0.1=4.1。sigmoid=1/(1+e^(−4.1))≈0.9837。② 输入[1,−1,0,2.5,−0.5]，ReLU 输出[1,0,0,2.5,0]。③ logits=[3,1,0.2]，指数约[20.0855,2.7183,1.2214]，总和24.0252，分别相除得到[0.8360,0.1131,0.0508]（四位小数）；教材首项0.8352有误。可用减去最大 logit 后再取指数，结果相同且更稳定。",
+        "chinese": "① x=(0.5,−1.5), w=(2,−2), b=0.1。z=2×0.5+(−2)×(−1.5)+0.1=4.1。sigmoid=1/(1+e^(−4.1))≈0.9837。② 输入[1,−1,0,2.5,−0.5]，ReLU 输出[1,0,0,2.5,0]。③ logits=[3,1,0.2]，指数约[20.0855,2.7183,1.2214]，总和24.0252，分别相除得到[0.8360,0.1131,0.0508]（四位小数）；教材首项0.8352有误。可用减去最大 logit 后再取指数，结果相同且更稳定。\n\n第三题按「取指数→求总和→每项除总和」写三行。最大得分 3 对应最大概率，三个概率加起来应约等于 1。第一题先算完整 z，再送进 sigmoid。不要对两项乘积分别做 sigmoid。",
         "source": "来源：本届教材物理页 18，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p019": {
       "page": 19,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "激活函数图形阅读方法 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Read the horizontal axis as the pre-activation z and the vertical axis as the activation output.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "本页文字索引没有提取到图形内容，原图尚未视觉复核。结合 p17–18 可先掌握：sigmoid 过(0,0.5)，tanh 过原点，ReLU 在 z<0 时水平、z>0 时斜率为1。Softmax 依赖整个 logit 向量，不能将其当作单个标量的固定曲线。以上是补充阅读方法，不宣称已确认本页具体图形。",
+        "chinese": "本页文字索引没有提取到图形内容，原图尚未视觉复核。结合 p17–18 可先掌握：sigmoid 过(0,0.5)，tanh 过原点，ReLU 在 z<0 时水平、z>0 时斜率为1。Softmax 依赖整个 logit 向量，不能将其当作单个标量的固定曲线。以上是补充阅读方法，不宣称已确认本页具体图形。\n\n读曲线先找横轴输入 z 和纵轴输出，再读 z=0、一个负值、一个正值对应的高度。补充自测：哪条曲线把任何负值都压到 0？答案是 ReLU。此处是通用读图提示。",
         "source": "来源：本届教材物理页 19，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p020": {
       "page": 20,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "四种损失函数 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " BCE=−mean[y ln(p)+(1−y)ln(1−p)]; CCE=−Σc yc ln(pc); MSE=mean[(y−ŷ)²]; MAE=mean[|y−ŷ|].",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "分类任务常用交叉熵，回归常用 MSE 或 MAE。BCE 中标签为1时只剩−ln(p)，为0时只剩−ln(1−p)。CCE 单样本 one-hot 标签只保留正确类别的负对数，多样本再取平均。MSE 平方放大较大误差；MAE 线性惩罚。补充例：真实阳性 y=1，预测概率0.8，BCE=−ln0.8=0.2231；若概率0.2，损失1.6094。对数通常为自然对数。",
+        "chinese": "分类任务常用交叉熵，回归常用 MSE 或 MAE。BCE 中标签为1时只剩−ln(p)，为0时只剩−ln(1−p)。CCE 单样本 one-hot 标签只保留正确类别的负对数，多样本再取平均。MSE 平方放大较大误差；MAE 线性惩罚。补充例：真实阳性 y=1，预测概率0.8，BCE=−ln0.8=0.2231；若概率0.2，损失1.6094。对数通常为自然对数。\n\n先问错在什么地方。分类看正确类别分到多少概率，回归看预测值离实际值多远。若两个误差为 1 与 3，则 MAE=(1＋3)/2=2，MSE=(1²＋3²)/2=5。后者的单位是原单位的平方。",
         "source": "来源：本届教材物理页 20，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p021": {
       "page": 21,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "MSE 原题与梯度下降起点 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " The mean squared error is the average of squared residuals. Gradient descent moves parameters opposite to the gradient.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "教材 y=[2,4,6]、ŷ=[2.5,3.5,5.5]。残差 y−ŷ=[−0.5,0.5,0.5]，平方均为0.25，MSE=(0.25+0.25+0.25)/3=0.25；MAE=0.5，RMSE=0.5。损失衡量预测误差，梯度衡量改变参数时损失的变化率。二者不能混为一谈。",
+        "chinese": "教材 y=[2,4,6]、ŷ=[2.5,3.5,5.5]。残差 y−ŷ=[−0.5,0.5,0.5]，平方均为0.25，MSE=(0.25+0.25+0.25)/3=0.25；MAE=0.5，RMSE=0.5。损失衡量预测误差，梯度衡量改变参数时损失的变化率。二者不能混为一谈。\n\n逐列对应三个样本。第一个预测大了 0.5，另外两个各小了 0.5。若把误差直接平均，正负会抵消；平方后每个样本都贡献 0.25。自测：把预测与实际的相减顺序反过来，MSE 仍相同。",
         "source": "来源：本届教材物理页 21，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p022": {
       "page": 22,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "梯度下降公式与学习率 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " θnew=θold−η∇J(θold), where η is the positive learning rate.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "梯度指向局部最陡上升方向，所以最小化损失时减去梯度。梯度为负则参数增加，为正则参数减少。学习率过小收敛慢，过大可越过最小点甚至发散。每轮先用同一组旧参数计算所有偏导，再同时更新；终止条件可为最大迭代数、梯度足够小或损失改善足够小。非凸问题不保证全局最优。",
+        "chinese": "梯度指向局部最陡上升方向，所以最小化损失时减去梯度。梯度为负则参数增加，为正则参数减少。学习率过小收敛慢，过大可越过最小点甚至发散。每轮先用同一组旧参数计算所有偏导，再同时更新；终止条件可为最大迭代数、梯度足够小或损失改善足够小。非凸问题不保证全局最优。\n\n补充手算：若旧 w=2、梯度=−3、学习率=0.1，则新 w=2−0.1×(−3)=2.3。负梯度表示向右挪一点会让损失降下来，因此更新后 w 增大。",
         "source": "来源：本届教材物理页 22，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p023": {
       "page": 23,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "线性回归梯度下降原题：推导与第一步 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " For J=mean[(y−mx−b)²], ∂J/∂m=−(2/N)Σx(y−mx−b), ∂J/∂b=−(2/N)Σ(y−mx−b).",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "教材数据(1,2),(2,2.5),(3,3)，m=b=0，α=0.01。令 ri=yi−mxi−b，则 ∂ri/∂m=−xi、∂ri/∂b=−1。对 ri² 使用链式法则得到 2ri×(−xi) 与 2ri×(−1)。初始预测均0，J=(4+6.25+9)/3=6.416667。∂J/∂m=−2(2+5+9)/3=−10.666667，∂J/∂b=−2(2+2.5+3)/3=−5。更新 m=0.106667、b=0.05。",
+        "chinese": "教材数据(1,2),(2,2.5),(3,3)，m=b=0，α=0.01。令 ri=yi−mxi−b，则 ∂ri/∂m=−xi、∂ri/∂b=−1。对 ri² 使用链式法则得到 2ri×(−xi) 与 2ri×(−1)。初始预测均0，J=(4+6.25+9)/3=6.416667。∂J/∂m=−2(2+5+9)/3=−10.666667，∂J/∂b=−2(2+2.5+3)/3=−5。更新 m=0.106667、b=0.05。\n\n计算时列三列 x、残差 r、x×r。初始 r 为 2、2.5、3，所以 x×r 为 2、5、9。斜率偏导用第三列求和，截距偏导用第二列求和，两者都乘 −2/3。两个新参数均由同一轮旧参数算出。",
         "source": "来源：本届教材物理页 23，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p024": {
       "page": 24,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "第二次迭代与离散重心法 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " The discrete centroid is C=Σxi μ(xi)/Σμ(xi), assuming uniformly spaced samples or discrete singleton weights.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "用 p23 更新后的旧参数 m=0.106667,b=0.05，预测[0.156667,0.263333,0.37]；残差[1.843333,2.236667,2.63]。新的梯度约−9.471111、−4.473333，第二次更新 m≈0.201378、b≈0.094733。最终最优直线为 y=0.5x+1.5（这三个点恰好共线）。重心法将模糊输出转化为具体数值：补充例 x=[10,20,30]、μ=[0.2,0.5,0.3]，C=(2+10+9)/1=21。连续形式为 ∫xμ(x)dx/∫μ(x)dx；分母为0时不能直接计算。隶属度不是事件概率。",
+        "chinese": "用 p23 更新后的旧参数 m=0.106667,b=0.05，预测[0.156667,0.263333,0.37]；残差[1.843333,2.236667,2.63]。新的梯度约−9.471111、−4.473333，第二次更新 m≈0.201378、b≈0.094733。最终最优直线为 y=0.5x+1.5（这三个点恰好共线）。重心法将模糊输出转化为具体数值：补充例 x=[10,20,30]、μ=[0.2,0.5,0.3]，C=(2+10+9)/1=21。连续形式为 ∫xμ(x)dx/∫μ(x)dx；分母为0时不能直接计算。隶属度不是事件概率。\n\n第二轮把同一组新 m、b 代入三个点。以 x=2 为例，ŷ=0.106667×2＋0.05=0.263334，r≈2.236666。重心题另起一行，先算分子 Σxμ，再算分母 Σμ。若所有 μ 同比放大，分子分母同比放大，重心保持不变。",
         "source": "来源：本届教材物理页 24，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p025": {
       "page": 25,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "五类课程算法的应用选择 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Neural networks learn patterns; fuzzy logic represents graded concepts; simulated annealing, genetic algorithms and swarm methods search for optimized solutions.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "神经网络：影像或生理信号分类预测；模糊逻辑：将高心率、低血氧等程度信息转为规则输出；模拟退火：单个当前解加邻域随机搜索；遗传算法：种群、选择、交叉、变异；群体智能：多个候选个体借助群体信息优化。应用题先写输入、目标、算法机制及输出，不要只列算法名称。",
+        "chinese": "神经网络：影像或生理信号分类预测；模糊逻辑：将高心率、低血氧等程度信息转为规则输出；模拟退火：单个当前解加邻域随机搜索；遗传算法：种群、选择、交叉、变异；群体智能：多个候选个体借助群体信息优化。应用题先写输入、目标、算法机制及输出，不要只列算法名称。\n\n考试写四句即可：输入是什么、希望最大化或最小化什么、候选解怎么更新、输出是什么。例：排班输入为约束与待排任务，目标是降低等待成本；用交换两项生成邻居，再用接受规则选下一步；输出为搜索到的最好班表。",
         "source": "来源：本届教材物理页 25，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p026": {
       "page": 26,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "放疗优化与模拟退火原题 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " For minimization, accept a better solution; accept a worse solution with probability exp(−ΔE/T), where ΔE=E(new)−E(current).",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "剂量向量 x 是决策变量，E(x) 为待最小化的综合目标。实际建模需要兼顾靶区剂量不足和正常组织受照惩罚，不能仅最小化全部剂量。生成邻居 x′，计算 ΔE。若 ΔE≤0 直接接受；否则生成 u∼U(0,1)，当 u<P=e^(−ΔE/T) 时接受。补充例 ΔE=5,T=10，P≈0.6065；T=1 时 P≈0.00674。温度下降使接受较差解更困难，先探索再收敛。保留历史最优解，详见教材 p78–95。",
+        "chinese": "剂量向量 x 是决策变量，E(x) 为待最小化的综合目标。实际建模需要兼顾靶区剂量不足和正常组织受照惩罚，不能仅最小化全部剂量。生成邻居 x′，计算 ΔE。若 ΔE≤0 直接接受；否则生成 u∼U(0,1)，当 u<P=e^(−ΔE/T) 时接受。补充例 ΔE=5,T=10，P≈0.6065；T=1 时 P≈0.00674。温度下降使接受较差解更困难，先探索再收敛。保留历史最优解，详见教材 p78–95。\n\n补充只练概率判断：当 ΔE=5、T=10 时，P≈0.6065。抽到 u=0.4 就接受，抽到 u=0.8 就拒绝。即使接受较差的候选，也继续另存之前找到的最好解。",
         "source": "来源：本届教材物理页 26，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p027": {
       "page": 27,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "医疗AI发展与系统设计 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Personalized medicine, explainability, multimodal integration, drug discovery and real-time monitoring are major application directions.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "个体化医疗利用患者差异选择策略；可解释AI帮助理解模型决策；多模态融合连接影像、基因、电子病历及传感器；药物研发可辅助筛选候选分子；实时监测利用可穿戴传感数据发现异常。设计题可以写数据采集→预处理→算法→验证→临床工作流，并考虑隐私、外部验证、误报漏报及可解释性。",
+        "chinese": "个体化医疗利用患者差异选择策略；可解释AI帮助理解模型决策；多模态融合连接影像、基因、电子病历及传感器；药物研发可辅助筛选候选分子；实时监测利用可穿戴传感数据发现异常。设计题可以写数据采集→预处理→算法→验证→临床工作流，并考虑隐私、外部验证、误报漏报及可解释性。\n\n系统设计题可用四行展开：输入什么，怎样处理，怎样验证，怎样交给使用者。以监测为例，可写采集时序、标出缺失、在独立数据上统计误报与漏报、展示报警及原因。",
         "source": "来源：本届教材物理页 27，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
     "BME6145.book.current.p028": {
       "page": 28,
       "section": {
-        "revision": "chapter1-v2",
+        "revision": "chapter1-v3",
         "heading": "参考文献页与第一章复习出口 · 中英精讲",
         "englishLabel": "English exam notes:",
         "english": " Review the mathematical foundations before proceeding to neural networks and fuzzy logic.",
         "chineseLabel": "中文原理与解题：",
-        "chinese": "本页为参考文献，不需要把网址当作计算考点。第一章复习时应能独立完成矩阵乘法、四种激活函数、四种损失函数、梯度下降两轮更新及重心法。下一步阅读教材 p29–41 神经网络；p52–62 模糊逻辑；p78–86 模拟退火。",
+        "chinese": "本页为参考文献，不需要把网址当作计算考点。第一章复习时应能独立完成矩阵乘法、四种激活函数、四种损失函数、梯度下降两轮更新及重心法。下一步阅读教材 p29–41 神经网络；p52–62 模糊逻辑；p78–86 模拟退火。\n\n闭卷自测按独立动作练：不看答案算一个 2×2 乘积；给同一组预测算 MSE 和 MAE；写出梯度下降更新并检查方向；最后算一次加权重心。哪一步停住，就回去看对应页的例题。",
         "source": "来源：本届教材物理页 28，LN01；按原文索引核对，原图仍需视觉复核。补充例题已明确标注。"
       }
     },
