@@ -198,15 +198,20 @@
     if (existing) existing.replaceWith(section);
     else {
       const image = article.querySelector("img");
-      (image.closest("a") ?? image).after(section);
+      const target = article.querySelector(".textbook-explanation");
+      if (target) target.append(section);
+      else (image.closest("a") ?? image).after(section);
     }
     article.dataset.reviewedSource = "v1";
   }
 
   window.SEMAReviewedContent = { load, applyPage };
-  const pages = document.querySelectorAll('article.jump[id^="p"]');
+  // Both the full textbook and the chapter pages are primary reading routes.
+  const pages = document.querySelectorAll('article.jump[id^="p"], details.revised-page[id^="new-p"]');
   if (pages.length) {
-    Promise.all(Array.from(pages, (article) => applyPage(article, Number(article.id.slice(1)))))
-      .catch((error) => console.error("SEMA textbook data:", error));
+    Promise.all(Array.from(pages, (article) => {
+      const match = article.id.match(/^(?:new-)?p(\d+)$/);
+      return match ? applyPage(article, Number(match[1])) : Promise.resolve();
+    })).catch((error) => console.error("SEMA textbook data:", error));
   }
 })();
