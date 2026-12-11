@@ -15,7 +15,10 @@
   const modeMapBtn = document.getElementById("mode-map-btn");
   const modeListBtn = document.getElementById("mode-list-btn");
   const motionBtn = document.getElementById("motion-toggle");
+  const locateDropdown = document.getElementById("locate-dropdown");
   const locateBtn = document.getElementById("locate-priority-btn");
+  const locateBtnText = document.getElementById("locate-btn-text");
+  const locateMenu = document.getElementById("locate-menu");
   const scrubBtns = [...document.querySelectorAll(".scrub-btn")];
   const courseTabs = [...document.querySelectorAll(".course-tab")];
 
@@ -27,6 +30,7 @@
   let topicsData = null;
   let canvasWidth = 3000;
   let nodePositions = {};
+  let tailNodes = [];
 
   function getCourseCfg() {
     return window.SEMA.COURSE_MAPS[activeCourse] || window.SEMA.COURSE_MAPS.BME6145;
@@ -196,7 +200,6 @@
     document.body.dataset.courseTheme = cfg.theme || "observatory";
     document.getElementById("map-course-code").textContent = cfg.code;
     document.getElementById("map-course-sub").textContent = cfg.subtitle;
-    locateBtn.textContent = cfg.locateLabel;
     document.title = `SEMA · ${cfg.title}`;
 
     courseTabs.forEach((btn) => {
@@ -467,6 +470,7 @@
         syncUrl();
         updateNodeStates();
         renderInspectorAndList();
+        syncLocateDropdownUI();
         window.SEMA.saveLastRoute({
           label: `${cfg.code} · ${ch.code}`,
           href: ch.href,
@@ -477,9 +481,11 @@
       l4.append(btn);
     }
 
+    tailNodes = [];
     const ex = document.createElement("a");
     ex.className = "map-node is-branch-ex";
     ex.href = cfg.exNode.href;
+    ex.dataset.tailId = "tail-ex";
     ex.style.left = exX + "px";
     ex.style.top = "335px";
     ex.setAttribute("role", "listitem");
@@ -490,26 +496,32 @@
         <span class="node-body"><span class="node-name">${cfg.exNode.title} →</span></span>
       </span>`;
     l4.append(ex);
+    tailNodes.push({ id: "tail-ex", code: cfg.exNode.code, title: cfg.exNode.title, tag: cfg.exNode.tag, kind: "ex", x: exX, el: ex });
 
     extraLinks.forEach((ext, tIdx) => {
       const tx = exX + (tIdx + 1) * tailGap;
       const upperNode = tIdx % 2 === 0;
       const ty = upperNode ? 138 : 336;
+      const resCode = `ARC-0${tIdx + 1}`;
+      const tailId = `tail-arc-${tIdx + 1}`;
       const res = document.createElement("a");
       res.className = "map-node is-branch-res";
       res.href = ext.href;
+      res.dataset.tailId = tailId;
       res.style.left = tx + "px";
       res.style.top = ty + "px";
       res.setAttribute("role", "listitem");
       res.innerHTML = `
         <span class="node-pin-wrap" aria-hidden="true"><span class="node-dot"></span></span>
         <span class="node-plate">
-          <span class="node-head"><span class="node-code">ARC-0${tIdx + 1}</span><span class="node-range">配套资料</span></span>
+          <span class="node-head"><span class="node-code">${resCode}</span><span class="node-range">配套资料</span></span>
           <span class="node-body"><span class="node-name">${ext.label} →</span></span>
         </span>`;
       l4.append(res);
+      tailNodes.push({ id: tailId, code: resCode, title: ext.label, tag: "配套资料", kind: "res", x: tx, el: res });
     });
 
+    buildLocateDropdownMenu();
     syncMotionBtn();
   }
 
@@ -705,7 +717,7 @@
   };
 
   function pulseNodePing(chId) {
-    const node = l4.querySelector(`.map-node[data-ch="${chId}"]`);
+    const node = l4.querySelector(`.map-node[data-ch="${chId}"], .map-node[data-tail-id="${chId}"]`);
     if (!node) return;
     node.classList.remove("is-locate-ping");
     void node.offsetWidth;
@@ -713,19 +725,90 @@
     window.setTimeout(() => node.classList.remove("is-locate-ping"), 950);
   }
 
-  function updateLocateLabel(targetId) {
+  function setLocateOpen(open) {
+    if (!locateMenu || !locateBtn) return;
+    locateMenu.hidden = !open;
+    locateBtn.setAttribute("aria-expanded", String(open));
+  }
+
+  function syncLocateDropdownUI() {
     const cfg = getCourseCfg();
-    const cycle = PRIORITY_CYCLES[activeCourse] || [cfg.defaultId || cfg.chapters[0].id];
-    const idx = cycle.indexOf(targetId || selectedId);
-    if (idx !== -1 && cycle.length > 1) {
-      const nextId = cycle[(idx + 1) % cycle.length];
-      const nextCh = cfg.chapters.find((c) => c.id === nextId);
-      if (nextCh) {
-        locateBtn.textContent = `定位重点 · ${nextCh.code} ${nextCh.shortTitle}`;
-        return;
-      }
+    const cur = cfg.chapters.find((c) => c.id === selectedId) || cfg.chapters[0];
+    if (locateBtnText && cur) {
+      locateBtnText.textContent = `章节定位 · ${cur.code} ${cur.shortTitle}`;
     }
-    locateBtn.textContent = cfg.locateLabel;
+    if (locateMenu) {
+      locateMenu.querySelectorAll(".locate-menu-item[data-ch-id]").forEach((btn) => {
+        btn.setAttribute("aria-current", String(btn.dataset.chId === cur?.id));
+      });
+    }
+  }
+
+  function scrollToTailNode(tailItem) {
+    if (!tailItem) return;
+    setLocateOpen(false);
+    if (currentView === "list") setViewMode("map");
+    const targetLeft = Math.max(0, tailItem.x - viewport.clientWidth * 0.52);
+    viewport.scrollTo({
+      left: targetLeft,
+      behavior: window.SEMA.isReducedMotion() ? "auto" : "smooth",
+    });
+    pulseNodePing(tailItem.id);
+  }
+
+  function buildLocateDropdownMenu() {
+    if (!locateMenu) return;
+    const cfg = getCourseCfg();
+    const prioritySet = new Set(PRIORITY_CYCLES[activeCourse] || [cfg.defaultId]);
+    locateMenu.replaceChildren();
+
+    const head = document.createElement("div");
+    head.className = "locate-menu-head";
+    head.textContent = `${cfg.code} // 点击章节滑动定位`;
+    locateMenu.append(head);
+
+    cfg.chapters.forEach((ch) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "locate-menu-item";
+      btn.setAttribute("role", "menuitem");
+      btn.dataset.chId = ch.id;
+      const isPrio = ch.isPriority || prioritySet.has(ch.id);
+      const tagClass = isPrio ? "locate-item-tag is-priority" : "locate-item-tag";
+      const tagText = isPrio ? "重点" : ch.bookRange;
+      btn.innerHTML =
+        `<span class="locate-item-code">${ch.code}</span>` +
+        `<span class="locate-item-title">${ch.shortTitle}</span>` +
+        `<span class="${tagClass}">${tagText}</span>`;
+      btn.addEventListener("click", () => {
+        setLocateOpen(false);
+        scrollToChapter(ch.id, true, true);
+      });
+      locateMenu.append(btn);
+    });
+
+    if (tailNodes.length) {
+      const subHead = document.createElement("div");
+      subHead.className = "locate-menu-group";
+      subHead.textContent = "末端支线与配套资料";
+      locateMenu.append(subHead);
+
+      tailNodes.forEach((tn) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `locate-menu-item ${tn.kind === "ex" ? "is-tail-ex" : "is-tail-res"}`;
+        btn.setAttribute("role", "menuitem");
+        btn.dataset.tailId = tn.id;
+        btn.innerHTML =
+          `<span class="locate-item-code">${tn.code}</span>` +
+          `<span class="locate-item-title">${tn.title}</span>` +
+          `<span class="locate-item-tag">${tn.tag}</span>`;
+        btn.addEventListener("click", () => scrollToTailNode(tn));
+        locateMenu.append(btn);
+      });
+    }
+
+    syncLocateDropdownUI();
   }
 
   function scrollToChapter(chId, smooth = true, ping = false) {
@@ -737,7 +820,7 @@
     syncUrl();
     updateNodeStates();
     renderInspectorAndList();
-    updateLocateLabel(ch.id);
+    syncLocateDropdownUI();
     if (currentView === "list") setViewMode("map");
     const targetLeft = Math.max(0, pos.x - viewport.clientWidth * 0.45);
     viewport.scrollTo({
@@ -747,19 +830,24 @@
     if (ping) pulseNodePing(ch.id);
   }
 
-  locateBtn.addEventListener("click", () => {
-    const cfg = getCourseCfg();
-    const cycle = PRIORITY_CYCLES[activeCourse] || [cfg.defaultId || cfg.chapters[0].id];
-    const defaultTarget = cfg.defaultId || cfg.chapters[0].id;
-    const idx = cycle.indexOf(selectedId);
-    const curPos = nodePositions[selectedId];
-    const curScroll = curPos ? Math.max(0, curPos.x - viewport.clientWidth * 0.45) : 0;
-    const isCenteredOnCycle = idx !== -1 && Math.abs(viewport.scrollLeft - curScroll) < 28;
+  if (locateBtn) {
+    locateBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setLocateOpen(locateMenu ? locateMenu.hidden : false);
+    });
+  }
 
-    const nextTarget = isCenteredOnCycle && cycle.length > 1
-      ? cycle[(idx + 1) % cycle.length]
-      : defaultTarget;
-    scrollToChapter(nextTarget, true, true);
+  document.addEventListener("pointerdown", (e) => {
+    if (locateDropdown && !locateDropdown.contains(e.target)) {
+      setLocateOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && locateMenu && !locateMenu.hidden) {
+      setLocateOpen(false);
+      locateBtn?.focus();
+    }
   });
 
   scrubBtns.forEach((btn) => {
