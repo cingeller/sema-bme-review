@@ -94,6 +94,15 @@
     });
 
     const homeAnchor = nav.querySelector('a[href$="index.html"]:not(.atlas-rail-brand)');
+    if (homeAnchor && !nav.querySelector('.atlas-avatar-chip')) {
+      const avatarChip = document.createElement('a');
+      avatarChip.className = 'atlas-avatar-chip';
+      avatarChip.href = `${SCRIPT_ROOT}index.html`;
+      avatarChip.title = 'SEMA // 众生行记主页';
+      avatarChip.setAttribute('aria-label', 'SEMA 首页');
+      avatarChip.innerHTML = '<img class="atlas-nav-avatar" alt="" decoding="async">';
+      homeAnchor.insertAdjacentElement('beforebegin', avatarChip);
+    }
     if (homeAnchor && !nav.querySelector('.atlas-nav-map-btn')) {
       const mapBtn = document.createElement('a');
       mapBtn.className = 'atlas-nav-map-btn';
@@ -108,6 +117,33 @@
       mobileDir.textContent = '章节地图';
     }
   }
+
+  /* Rewrite remaining legacy "从这里开始.html" back-links & strip harsh yellow emoji inside nav chips */
+  const unifiedCourseMapHref = `${SCRIPT_ROOT}map-6145.html?course=${currentCourse}`;
+  document.querySelectorAll(
+    'header.atlas-title-frame > a, .exam-triage-index a, .sema-mobile-nav a, .chapter-back a, header.atlas-title-frame nav a'
+  ).forEach((a) => {
+    const rawHref = a.getAttribute('href') || '';
+    let decodedHref = rawHref;
+    try {
+      decodedHref = decodeURIComponent(rawHref);
+    } catch {}
+    const txt = a.textContent.trim();
+    if (/^(全部讲次|本课入口|返回本课入口|返回课程总览|返回.+目录|返回.+逐页复习)$/.test(txt)) {
+      a.href = unifiedCourseMapHref;
+      a.textContent = `‹ ${currentCourse.replace('BME', '')} 章节地图`;
+      return;
+    }
+    if (decodedHref.includes('从这里开始.html') && !decodedHref.includes('#numerics')) {
+      a.href = unifiedCourseMapHref;
+      if (decodedHref.includes('#exam-triage')) {
+        a.textContent = `‹ ${currentCourse.replace('BME', '')} 章节地图 / 速览`;
+      }
+    }
+    if (a.closest('.study-jump-links') && txt.startsWith('✍')) {
+      a.textContent = txt.replace(/^✍\s*/, '');
+    }
+  });
 
   /* If opened via old legacy monolithic 6145 page, clarify consolidation and offer 1-click return to unified map */
   if (pathUpper.includes('/6145/') && pathUpper.includes('从这里开始.HTML')) {
@@ -251,7 +287,7 @@
     document.querySelectorAll('.atlas-stage-bg, .atlas-companion-bg').forEach((img) => {
       if (img.getAttribute('src') !== st.bgSrc) img.src = st.bgSrc;
     });
-    document.querySelectorAll('.atlas-stage-portrait, .atlas-stage-portrait-echo, .atlas-companion-sprite').forEach((img) => {
+    document.querySelectorAll('.atlas-stage-portrait, .atlas-stage-portrait-echo, .atlas-companion-sprite, .atlas-nav-avatar').forEach((img) => {
       if (img.getAttribute('src') !== st.attireSrc) img.src = st.attireSrc;
     });
     document.querySelectorAll('.atlas-companion-tag').forEach((el) => {
