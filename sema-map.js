@@ -636,7 +636,39 @@
     }
   });
 
-  function scrollToChapter(chId, smooth = true) {
+  const PRIORITY_CYCLES = {
+    BME6145: ["c4", "c2", "c5", "c7"],
+    BME6111: ["n07", "n03", "n08"],
+    BME6101: ["l09iii", "l04i", "l11"],
+    BME6123: ["l03", "l07", "l04"],
+    BME5110: ["l1", "l7", "l9", "l11"],
+  };
+
+  function pulseNodePing(chId) {
+    const node = l4.querySelector(`.map-node[data-ch="${chId}"]`);
+    if (!node) return;
+    node.classList.remove("is-locate-ping");
+    void node.offsetWidth;
+    node.classList.add("is-locate-ping");
+    window.setTimeout(() => node.classList.remove("is-locate-ping"), 950);
+  }
+
+  function updateLocateLabel(targetId) {
+    const cfg = getCourseCfg();
+    const cycle = PRIORITY_CYCLES[activeCourse] || [cfg.defaultId || cfg.chapters[0].id];
+    const idx = cycle.indexOf(targetId || selectedId);
+    if (idx !== -1 && cycle.length > 1) {
+      const nextId = cycle[(idx + 1) % cycle.length];
+      const nextCh = cfg.chapters.find((c) => c.id === nextId);
+      if (nextCh) {
+        locateBtn.textContent = `定位重点 · ${nextCh.code} ${nextCh.shortTitle}`;
+        return;
+      }
+    }
+    locateBtn.textContent = cfg.locateLabel;
+  }
+
+  function scrollToChapter(chId, smooth = true, ping = false) {
     const cfg = getCourseCfg();
     const ch = cfg.chapters.find((c) => c.id === chId) || cfg.chapters[0];
     const pos = nodePositions[ch.id];
@@ -645,17 +677,29 @@
     syncUrl();
     updateNodeStates();
     renderInspectorAndList();
+    updateLocateLabel(ch.id);
     if (currentView === "list") setViewMode("map");
     const targetLeft = Math.max(0, pos.x - viewport.clientWidth * 0.45);
     viewport.scrollTo({
       left: targetLeft,
       behavior: (!smooth || window.SEMA.isReducedMotion()) ? "auto" : "smooth",
     });
+    if (ping) pulseNodePing(ch.id);
   }
 
   locateBtn.addEventListener("click", () => {
     const cfg = getCourseCfg();
-    scrollToChapter(cfg.defaultId || cfg.chapters[0].id);
+    const cycle = PRIORITY_CYCLES[activeCourse] || [cfg.defaultId || cfg.chapters[0].id];
+    const defaultTarget = cfg.defaultId || cfg.chapters[0].id;
+    const idx = cycle.indexOf(selectedId);
+    const curPos = nodePositions[selectedId];
+    const curScroll = curPos ? Math.max(0, curPos.x - viewport.clientWidth * 0.45) : 0;
+    const isCenteredOnCycle = idx !== -1 && Math.abs(viewport.scrollLeft - curScroll) < 28;
+
+    const nextTarget = isCenteredOnCycle && cycle.length > 1
+      ? cycle[(idx + 1) % cycle.length]
+      : defaultTarget;
+    scrollToChapter(nextTarget, true, true);
   });
 
   scrubBtns.forEach((btn) => {

@@ -581,6 +581,16 @@ button, a { min-height: 44px; }
 }
 .map-node[data-state="selected"] .node-dot { background: #FFFFFF; }
 
+.map-node.is-locate-ping .node-pin-wrap {
+  animation: nodeLocateBeacon 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes nodeLocateBeacon {
+  0% { box-shadow: 0 0 0 0 rgba(184, 160, 109, 0.85), 0 0 0 6px rgba(37, 72, 168, 0.35); transform: scale(1.28); }
+  65% { box-shadow: 0 0 0 22px rgba(184, 160, 109, 0), 0 0 0 12px rgba(37, 72, 168, 0); transform: scale(1.06); }
+  100% { box-shadow: 0 0 0 5px rgba(37, 72, 168, 0.22); transform: scale(1); }
+}
+
 .node-plate {
   display: grid;
   margin-left: -12px;
