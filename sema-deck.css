@@ -337,6 +337,30 @@ button, a, input, select { min-height: 44px; }
   box-shadow: 0 8px 20px rgba(20, 25, 35, 0.06);
 }
 
+.callout-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.callout-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px !important;
+  padding: 0.24rem 0.62rem;
+  background: #F4F7FC;
+  border: 1px solid rgba(37, 72, 168, 0.28);
+  color: var(--dk-cobalt-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.callout-link:hover {
+  background: var(--dk-cobalt);
+  color: #FFFFFF;
+}
+
 /* 右栏：深色标题栏 + 档案卡 */
 .deck-inspector {
   display: flex;

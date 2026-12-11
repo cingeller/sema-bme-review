@@ -18,6 +18,7 @@
   }
 
   let planData = null;
+  let catalogGroups = [];
   let activeDay = new URLSearchParams(location.search).get("day") || "";
   let activeGroup = "all";
   let selectedTaskId = "";
@@ -26,6 +27,58 @@
   const dayPicker = document.getElementById("day-picker");
   const listRoot = document.getElementById("today-task-list");
   const groupBtns = [...document.querySelectorAll("#group-tabs .rail-tab")];
+
+  function resolveRelatedMaterials(task) {
+    if (!task) return [];
+    const seen = new Set();
+    const out = [];
+    const pushItem = (label, url) => {
+      if (!label || !url) return;
+      const cleanUrl = String(url).trim();
+      if (!cleanUrl || seen.has(cleanUrl)) return;
+      seen.add(cleanUrl);
+      out.push({ label: String(label).trim(), url: cleanUrl });
+    };
+
+    for (const r of task.related || []) {
+      pushItem(r.label, r.url);
+    }
+
+    const shortTopic = String(task.topic || "").split("·")[0].trim() || "本节主讲义";
+    if (task.url) {
+      pushItem(`主入口 · ${shortTopic}`, task.url);
+    }
+
+    const hay = `${task.topic || ""} ${task.action || ""} ${task.kind || ""}`;
+    const cfg = window.SEMA?.COURSE_MAPS?.[task.course];
+    if (cfg) {
+      for (const ch of cfg.chapters || []) {
+        const kw = String(ch.shortTitle || "").replace(/[与、\s]/g, "");
+        if (kw && (hay.includes(ch.code) || hay.includes(ch.shortTitle) || (kw.length >= 2 && hay.includes(kw.slice(0, 2))))) {
+          pushItem(`${ch.code} · ${ch.shortTitle}`, ch.sampleHref || ch.href);
+        }
+      }
+      for (const ex of cfg.extraLinks || []) {
+        pushItem(ex.label, ex.href);
+      }
+      if (cfg.exNode) {
+        pushItem(`${cfg.exNode.title} (${cfg.exNode.tag || "自测"})`, cfg.exNode.href);
+      }
+      pushItem(`${cfg.code} 连续章节地图`, `map-6145.html?course=${cfg.code}`);
+    }
+
+    const catGroup = catalogGroups.find((g) => g.course === task.course);
+    if (catGroup) {
+      for (const item of catGroup.items || []) {
+        if (out.length >= 6) break;
+        if (!item.localOnly && item.href) {
+          pushItem(item.title, item.href);
+        }
+      }
+    }
+
+    return out.slice(0, 6);
+  }
 
   function getDayTasks() {
     if (!planData?.days) return [];
@@ -59,9 +112,10 @@
 
     const calloutsRoot = document.getElementById("stage-callouts");
     const calloutBox = document.getElementById("stage-callout-box");
+    const relatedList = resolveRelatedMaterials(task);
     const callouts = [
       { key: "action", label: "任务目标", text: task.action },
-      { key: "related", label: `相关资料 (${(task.related || []).length})`, text: (task.related || []).length ? task.related.map((r) => r.label).join(" · ") : "主入口即对应讲义/题解页" },
+      { key: "related", label: `相关资料 (${relatedList.length})`, items: relatedList },
       { key: "prompt", label: "自检问题", text: task.prompt || "完成后合上资料口头复述要点。" },
     ];
     calloutsRoot.replaceChildren();
@@ -78,7 +132,25 @@
       calloutsRoot.append(b);
     });
     const currentCallout = callouts.find((c) => c.key === activeCallout) || callouts[0];
-    calloutBox.textContent = currentCallout.text;
+    if (currentCallout.key === "related") {
+      calloutBox.replaceChildren();
+      if (currentCallout.items.length) {
+        const listEl = document.createElement("div");
+        listEl.className = "callout-link-list";
+        currentCallout.items.forEach((item) => {
+          const link = document.createElement("a");
+          link.className = "callout-link";
+          link.href = item.url;
+          link.innerHTML = `<span>${item.label}</span><span aria-hidden="true">↗</span>`;
+          listEl.append(link);
+        });
+        calloutBox.append(listEl);
+      } else {
+        calloutBox.textContent = "该任务主入口即对应讲义/题解页。";
+      }
+    } else {
+      calloutBox.textContent = currentCallout.text;
+    }
 
     document.getElementById("ins-eyebrow").textContent = `${task.course} · ${task.kind} · ${statusLabel}`;
     document.getElementById("ins-title").textContent = task.topic;
@@ -218,6 +290,7 @@
 
   window.SEMA.fetchWorkbenchData().then((wb) => {
     planData = wb?.plan || { days: {} };
+    catalogGroups = wb?.catalogGroups || [];
     const dayKeys = Object.keys(planData.days || {}).sort();
     const todayISO = window.SEMA.getShanghaiDateISO();
     if (!activeDay || !Object.hasOwn(planData.days, activeDay)) {
