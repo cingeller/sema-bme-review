@@ -628,6 +628,24 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
   filter: drop-shadow(0 24px 34px rgba(4, 8, 16, 0.58));
 }
 
+.sema-live2d-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  filter: drop-shadow(0 24px 34px rgba(4, 8, 16, 0.58));
+}
+
+.sema-live2d-video.is-playing {
+  opacity: 1;
+}
+
 .is-live2d-replaced {
   opacity: 0 !important;
 }

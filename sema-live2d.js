@@ -839,6 +839,92 @@
     canvas.hidden = true;
     container.appendChild(canvas);
 
+    // Seamless drop-in <video> overlay for Codex-generated waist-string tease clip (sema-atlas/stage3-waist-tease.webm / .mp4)
+    const videoEl = document.createElement("video");
+    videoEl.className = "sema-live2d-video" + (opts.extraClass ? " " + opts.extraClass + "-video" : "");
+    videoEl.setAttribute("aria-hidden", "true");
+    videoEl.playsInline = true;
+    videoEl.muted = true;
+    videoEl.preload = "none";
+    videoEl.hidden = true;
+    container.appendChild(videoEl);
+    let videoPlaying = false;
+    let videoAvailable = null; // null = unchecked, true = ready, false = not yet added
+
+    function stopWaistVideo() {
+      if (!videoPlaying && videoEl.hidden) return;
+      videoPlaying = false;
+      videoEl.classList.remove("is-playing");
+      try {
+        videoEl.pause();
+        videoEl.currentTime = 0;
+      } catch {}
+      setTimeout(() => {
+        if (!videoPlaying) videoEl.hidden = true;
+      }, 240);
+    }
+
+    videoEl.addEventListener("ended", stopWaistVideo);
+    videoEl.addEventListener("error", () => {
+      if (videoEl.dataset.fallbackTried !== "1" && videoEl.src.includes(".webm")) {
+        videoEl.dataset.fallbackTried = "1";
+        videoEl.src = "sema-atlas/stage3-waist-tease.mp4";
+        videoEl.load();
+        videoEl.play().catch(() => {
+          videoAvailable = false;
+          stopWaistVideo();
+        });
+        return;
+      }
+      videoAvailable = false;
+      stopWaistVideo();
+    });
+
+    function tryPlayWaistVideo() {
+      if (videoAvailable === false || !enabled) return false;
+      if (videoPlaying) return true;
+      videoEl.dataset.fallbackTried = "0";
+      if (!videoEl.src) {
+        videoEl.src = "sema-atlas/stage3-waist-tease.webm";
+      }
+      videoEl.hidden = false;
+      videoEl.currentTime = 0;
+      const pPlay = videoEl.play();
+      if (pPlay && typeof pPlay.then === "function") {
+        pPlay
+          .then(() => {
+            videoAvailable = true;
+            videoPlaying = true;
+            // Clear slime while custom video plays so transition is spotless
+            slimePopTarget = 0;
+            slimeTarget = 0;
+            slimeIdleRemaining = 0;
+            videoEl.classList.add("is-playing");
+          })
+          .catch(() => {
+            if (videoEl.dataset.fallbackTried !== "1" && videoEl.src.includes(".webm")) {
+              videoEl.dataset.fallbackTried = "1";
+              videoEl.src = "sema-atlas/stage3-waist-tease.mp4";
+              videoEl.play().then(() => {
+                videoAvailable = true;
+                videoPlaying = true;
+                slimePopTarget = 0;
+                slimeTarget = 0;
+                slimeIdleRemaining = 0;
+                videoEl.classList.add("is-playing");
+              }).catch(() => {
+                videoAvailable = false;
+                stopWaistVideo();
+              });
+            } else {
+              videoAvailable = false;
+              stopWaistVideo();
+            }
+          });
+      }
+      return true;
+    }
+
     const ctx = canvas.getContext("2d", { alpha: true });
     let layers = null;
     let layersPromise = null;
@@ -937,6 +1023,7 @@
           }
         });
       } else {
+        stopWaistVideo();
         canvas.hidden = true;
         container.classList.remove("is-live2d-ready");
         if (fallbackImg) fallbackImg.classList.remove("is-live2d-replaced");
@@ -968,6 +1055,19 @@
 
     function triggerZone(zone, clientRelX, clientRelY) {
       const z = ZONE_META[zone] ? zone : "chest";
+      // Dedicated waist-string hotspot -> seamlessly play Codex waist-tease video if present!
+      const hitWaistString =
+        typeof clientRelX === "number" &&
+        typeof clientRelY === "number" &&
+        clientRelX >= 0.41 &&
+        clientRelX <= 0.65 &&
+        clientRelY >= 0.46 &&
+        clientRelY <= 0.63;
+      if (hitWaistString) {
+        tryPlayWaistVideo();
+      } else if (videoPlaying) {
+        stopWaistVideo();
+      }
       activeZone = z;
       actionElapsed = 0;
       actionDuration = ZONE_META[z].duration;
