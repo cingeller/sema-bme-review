@@ -442,13 +442,13 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
     linear-gradient(90deg, rgba(16, 26, 40, 0.25) 0%, rgba(16, 26, 40, 0.05) 50%, rgba(16, 26, 40, 0.45) 100%);
 }
 
-/* 阶段 III 靛金祭礼（navigator_idle.png）完整渲染适配 */
+/* 阶段 III 单肩垂坠圣袍（home-scholar-stage3.png）完整渲染适配 */
 .char-rig[data-attire="indigo"] .char-cloak-left,
 .char-rig[data-attire="indigo"] .char-cloak-right,
 .char-rig[data-attire="indigo"] .char-arm-astrolabe { display: none; }
-.char-rig[data-attire="indigo"] .char-legs { clip-path: polygon(30% 45%, 72% 45%, 78% 100%, 24% 100%); }
+.char-rig[data-attire="indigo"] .char-legs { clip-path: polygon(26% 45%, 70% 45%, 76% 100%, 22% 100%); }
 .char-rig[data-attire="indigo"] .char-torso { clip-path: none; }
-.char-rig[data-attire="indigo"] .char-hourglass-flare { left: 16%; top: 20%; }
+.char-rig[data-attire="indigo"] .char-hourglass-flare { left: 73%; top: 21%; }
 
 .lobby-system { position: relative; }
 .lobby-system summary { list-style: none; }

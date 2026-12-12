@@ -36,7 +36,8 @@
     sw.setAttribute("aria-label", "服饰同步切换");
     sw.innerHTML =
       '<button type="button" class="event-attire-btn" data-ev-attire="formal">I 正装</button>' +
-      '<button type="button" class="event-attire-btn" data-ev-attire="strap">II 礼装</button>';
+      '<button type="button" class="event-attire-btn" data-ev-attire="strap">II 礼装</button>' +
+      '<button type="button" class="event-attire-btn" data-ev-attire="indigo">III 圣袍</button>';
     navRight.insertBefore(sw, navRight.firstChild);
     attireBtns = [...sw.querySelectorAll("[data-ev-attire]")];
     attireBtns.forEach((btn) => {

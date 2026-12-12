@@ -85,9 +85,9 @@
       "掌中的黄铜星盘与圣所共振了——把难点拆开逐个击破，搞定之后有的是余裕。"
     ],
     indigo: [
-      "信赖态 · 靛金祭礼已切换完毕。无论是深海潮汐还是圣堂观测台，长卷进度都实时同步中。",
-      "五门科目的考前速查与逐页批注已经按章节归位，点击右上「进入活动」即可直接登舰。",
-      "节奏保持得很好，先把今天最核心的重点例题刷完再休息。"
+      "信赖态 · 单肩圣袍与星盘长杖都校准好了，今晚把重点题刷完再休息。",
+      "圣所长廊的风比平时凉一点……正好让人保持清醒，先把 6145 CH04 和 6101 核对完。",
+      "五门课的考前清单与逐页讲义都在终端同步中，随时点右上「进入活动」出发。"
     ],
   };
 
@@ -102,7 +102,7 @@
   const ATTIRE_SRC = {
     formal: "sema-atlas/home-scholar-e2.png?v=3",
     strap: "sema-atlas/home-scholar-ark.png?v=3",
-    indigo: "sema-atlas/navigator_idle.png",
+    indigo: "sema-atlas/home-scholar-stage3.png?v=1",
   };
   const BG_SRC = {
     "flat-editorial": "sema-atlas/home-flat-bg.jpg",
@@ -149,7 +149,7 @@
       dialogueTag.textContent = currentAttire === "formal"
         ? "SCHOLAR // STAGE I · FORMAL"
         : currentAttire === "indigo"
-        ? "NAVIGATOR // STAGE III · INDIGO"
+        ? "SCHOLAR // STAGE III · SANCTUARY ROBE"
         : "SCHOLAR // STAGE II · STRAPPED";
     }
   }
