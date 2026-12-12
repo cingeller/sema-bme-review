@@ -48,6 +48,17 @@
     });
   }
 
+  const EV_STAGE_BG = {
+    formal: "sema-atlas/home-vignette-stage1.png?v=1",
+    strap: "sema-atlas/home-vignette-stage2.png?v=1",
+    indigo: "sema-atlas/home-vignette-stage3.png?v=1",
+  };
+  const EV_HALF_SIL = {
+    formal: "sema-atlas/home-sil-e2.png?v=1",
+    strap: "sema-atlas/home-sil-ark.png?v=1",
+    indigo: "sema-atlas/home-sil-stage3.png?v=1",
+  };
+
   function syncEventAtelier() {
     if (!window.SEMA.getAtelierState) return;
     const st = window.SEMA.getAtelierState();
@@ -57,10 +68,15 @@
     const heroMain = document.querySelector(".event-hero-main");
     const evAvatar = document.getElementById("ev-avatar-img");
     const bgPhoto = document.querySelector(".event-bg-photo");
-    if (heroEcho) { heroEcho.hidden = false; heroEcho.src = st.attireSrc; }
+    const stageBackdrop = document.querySelector(".event-irene-backdrop");
+    if (heroEcho) { heroEcho.hidden = false; heroEcho.src = EV_HALF_SIL[st.attire] || st.attireSrc; }
     if (heroMain) { heroMain.hidden = false; heroMain.src = st.attireSrc; }
     if (evAvatar) { evAvatar.src = st.attireSrc; }
     if (bgPhoto) { bgPhoto.hidden = false; bgPhoto.src = st.bgSrc; }
+    if (stageBackdrop && EV_STAGE_BG[st.attire]) {
+      stageBackdrop.hidden = false;
+      stageBackdrop.src = EV_STAGE_BG[st.attire];
+    }
     attireBtns.forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.evAttire === st.attire));
     });
