@@ -446,9 +446,39 @@ body[data-map-variant="arena"] .map-workspace {
 body[data-map-variant="matrix"] .map-workspace {
   background: linear-gradient(180deg, #F2F4F9 0%, #E7EBF5 100%);
 }
-body[data-map-variant="arena"] .map-node .node-plate,
-body[data-map-variant="matrix"] .map-node .node-plate {
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+body[data-map-variant="arena"] .viewport-scrubber,
+body[data-map-variant="matrix"] .viewport-scrubber {
+  display: none !important;
+}
+.map-canvas.is-radial-canvas {
+  margin-inline: auto;
+}
+.map-canvas.is-radial-canvas .l1-mat-stage.is-radial-center {
+  left: 590px !important;
+  top: 240px !important;
+  width: 520px;
+  height: 410px;
+  transform: translate(-50%, -50%) !important;
+  opacity: 0.72;
+  mask-image: radial-gradient(ellipse 68% 72% at center, #000 50%, rgba(0, 0, 0, 0.55) 76%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at center, #000 50%, rgba(0, 0, 0, 0.55) 76%, transparent 98%);
+}
+.map-canvas.is-radial-canvas .map-node .node-plate {
+  min-width: 152px;
+  max-width: 170px;
+  padding: 0.3rem 0.65rem 0.32rem 1.08rem;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+}
+.map-canvas.is-radial-canvas .map-node .node-name {
+  font-size: 0.78rem;
+}
+.list-actions-divider {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.25rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mp-muted);
 }
 
 .l1-companion-wrap {

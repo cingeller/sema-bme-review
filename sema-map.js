@@ -212,73 +212,105 @@
     const startX = 240;
     const tailGap = 240;
     const extraLinks = cfg.extraLinks || [];
-    const exX = startX + chs.length * spacing + 40;
-    const tailEndX = exX + extraLinks.length * tailGap;
-    canvasWidth = Math.max(3360, tailEndX + 360);
+    const variant = cfg.mapVariant || "horizon";
+    const isRadial = variant === "arena" || variant === "matrix";
+
+    let exX = startX + chs.length * spacing + 40;
+    let tailEndX = exX + extraLinks.length * tailGap;
+    canvasWidth = isRadial ? 1180 : Math.max(3360, tailEndX + 360);
+    canvas.classList.toggle("is-radial-canvas", isRadial);
     canvas.style.setProperty("--canvas-w", canvasWidth + "px");
 
     nodePositions = {};
-    const yPattern = cfg.nodeY || [];
-    chs.forEach((c, idx) => {
-      nodePositions[c.id] = {
-        x: startX + idx * spacing,
-        y: yPattern[idx % yPattern.length] || (idx % 2 === 0 ? 148 : 328),
-      };
-    });
+    const radialTailCoords = [];
+    if (isRadial) {
+      const cx = 590;
+      const cy = 240;
+      const rx = 468;
+      const ry = 192;
+      const totalRing = chs.length + 1 + extraLinks.length;
+      const angleAt = (i) => -Math.PI * 0.84 + (i / totalRing) * Math.PI * 2;
+      chs.forEach((c, idx) => {
+        const a = angleAt(idx);
+        nodePositions[c.id] = {
+          x: Math.round(cx + rx * Math.cos(a)),
+          y: Math.round(cy + ry * Math.sin(a)),
+          angle: a,
+        };
+      });
+      const exA = angleAt(chs.length);
+      radialTailCoords.push({ kind: "ex", x: Math.round(cx + rx * Math.cos(exA)), y: Math.round(cy + ry * Math.sin(exA)), angle: exA });
+      extraLinks.forEach((_, tIdx) => {
+        const a = angleAt(chs.length + 1 + tIdx);
+        radialTailCoords.push({ kind: "res", x: Math.round(cx + rx * Math.cos(a)), y: Math.round(cy + ry * Math.sin(a)), angle: a });
+      });
+    } else {
+      const yPattern = cfg.nodeY || [];
+      chs.forEach((c, idx) => {
+        nodePositions[c.id] = {
+          x: startX + idx * spacing,
+          y: yPattern[idx % yPattern.length] || (idx % 2 === 0 ? 148 : 328),
+        };
+      });
+    }
 
-    // 1. 构建 L0 众生行记项目书全景底纹（R01-R03 留白/群像轮廓/地标水平轴 + 技术刻度 + > ∞ /）
+    // 1. 构建 L0 众生行记项目书全景底纹
     const st = window.SEMA.getAtelierState ? window.SEMA.getAtelierState() : { bgSrc: "sema-atlas/home-flat-bg.jpg", attireSrc: "sema-atlas/home-scholar-ark.png" };
     const wm = cfg.watermarks || ["OBSERVATORY", "GLANCE // AI", "SHRINE +Y/-Y", "SWARM NET"];
     const letters = cfg.letters || ["R", "A", "S", "E"];
-    const l0Parts = [
-      `<img class="l0-bg-wash" src="${st.bgSrc}" alt="" decoding="async" onerror="this.hidden=true">`,
-      `<img class="l0-mat-strip is-left" src="sema-atlas/mat-horizon-crowd.jpg" alt="" decoding="async" onerror="this.hidden=true">`,
-      `<img class="l0-mat-strip is-mid" src="sema-atlas/mat-map-panorama.jpg" alt="" decoding="async" onerror="this.hidden=true">`,
-      `<img class="l0-mat-strip is-right" src="sema-atlas/mat-telemetry-grid.jpg" alt="" decoding="async" onerror="this.hidden=true">`,
-      `<div class="l0-grid"></div>`,
-      `<div class="l0-infinity-tag" style="left:78px;"><span>&gt; ∞</span><i class="inf-slash"></i></div>`
-    ];
-    for (let i = 0; i < 4; i++) {
-      const lx = Math.round(140 + i * (canvasWidth * 0.24));
-      l0Parts.push(`<div class="l0-big-letter" style="left:${lx}px;top:${i % 2 === 0 ? 42 : 234}px;">${letters[i]}</div>`);
-      l0Parts.push(`<div class="l0-watermark" style="left:${lx + 20}px;top:24px;">${wm[i % wm.length]}</div>`);
-      l0Parts.push(`<div class="l0-axis-y" style="left:${lx + 340}px;"><span>+Y</span><span>0</span><span>-Y</span></div>`);
+    if (isRadial) {
+      l0.innerHTML = [
+        `<img class="l0-bg-wash" src="${st.bgSrc}" alt="" decoding="async" onerror="this.hidden=true">`,
+        `<div class="l0-grid"></div>`,
+        `<div class="l0-big-letter" style="left:64px;top:38px;">${letters[0]}</div>`,
+        `<div class="l0-big-letter" style="right:64px;bottom:34px;">${letters[1]}</div>`,
+        `<div class="l0-watermark" style="left:590px;top:14px;transform:translateX(-50%);">${wm[0]} // RING ORBIT</div>`,
+        `<div class="l0-axis-y" style="left:590px;"><span>+Y</span><span>0</span><span>-Y</span></div>`,
+      ].join("");
+    } else {
+      const l0Parts = [
+        `<img class="l0-bg-wash" src="${st.bgSrc}" alt="" decoding="async" onerror="this.hidden=true">`,
+        `<img class="l0-mat-strip is-left" src="sema-atlas/mat-horizon-crowd.jpg" alt="" decoding="async" onerror="this.hidden=true">`,
+        `<img class="l0-mat-strip is-mid" src="sema-atlas/mat-map-panorama.jpg" alt="" decoding="async" onerror="this.hidden=true">`,
+        `<img class="l0-mat-strip is-right" src="sema-atlas/mat-telemetry-grid.jpg" alt="" decoding="async" onerror="this.hidden=true">`,
+        `<div class="l0-grid"></div>`,
+        `<div class="l0-infinity-tag" style="left:78px;"><span>&gt; ∞</span><i class="inf-slash"></i></div>`
+      ];
+      for (let i = 0; i < 4; i++) {
+        const lx = Math.round(140 + i * (canvasWidth * 0.24));
+        l0Parts.push(`<div class="l0-big-letter" style="left:${lx}px;top:${i % 2 === 0 ? 42 : 234}px;">${letters[i]}</div>`);
+        l0Parts.push(`<div class="l0-watermark" style="left:${lx + 20}px;top:24px;">${wm[i % wm.length]}</div>`);
+        l0Parts.push(`<div class="l0-axis-y" style="left:${lx + 340}px;"><span>+Y</span><span>0</span><span>-Y</span></div>`);
+      }
+      l0.innerHTML = l0Parts.join("");
     }
-    l0.innerHTML = l0Parts.join("");
 
-    // 2. 构建各学科专属的 L1 地标与视觉表现模式：
-    // - horizon (6145/6111/6123): 亮雾白制图长卷 (01:02 MT-1..10)，移除黑色底块，保持通透明亮
-    // - arena (6101): 交错运用视频 01:20 MT-EX 剧场回廊与深红电钴对比阵面
-    // - matrix (5110): 交错运用视频 01:30 MT-S 圣所像素羽翼对称阵面
-    const variant = cfg.mapVariant || "horizon";
+    // 2. 构建 L1 地标 / 围绕中心主视觉阵面：
+    // - horizon (6145/6111/6123): 亮雾白滑块长卷 (01:02)，保持人物立绘与地标
+    // - arena (6101) / matrix (5110): 居中圆形展开阵面 (01:20 剧场回廊 / 01:30 像素羽翼)，无正面碰撞人物立绘
     const landmarkX = Math.round(canvasWidth * 0.42 - 390);
-    const centerStageX = Math.round(canvasWidth * 0.45 - 320);
-    let motifHtml = "";
-    if (variant === "arena") {
-      motifHtml = `
-        <div class="l1-block l1-mat-stage is-arena" data-x="${centerStageX}" style="left:${centerStageX}px;">
-          <img src="sema-atlas/mat-audience-rotunda.jpg" alt="" decoding="async" onerror="this.hidden=true">
+    if (isRadial) {
+      const stageImg = variant === "arena" ? "sema-atlas/mat-audience-rotunda.jpg" : "sema-atlas/mat-angel-wings.jpg";
+      const stageCls = variant === "arena" ? "is-arena" : "is-matrix";
+      l1.innerHTML = `
+        <div class="l1-block l1-mat-stage ${stageCls} is-revealed is-radial-center" data-x="590">
+          <img src="${stageImg}" alt="" decoding="async" onerror="this.hidden=true">
         </div>`;
-    } else if (variant === "matrix") {
-      motifHtml = `
-        <div class="l1-block l1-mat-stage is-matrix" data-x="${centerStageX}" style="left:${centerStageX}px;">
-          <img src="sema-atlas/mat-angel-wings.jpg" alt="" decoding="async" onerror="this.hidden=true">
+    } else {
+      const companionHtml = `
+        <div class="l1-block l1-companion-wrap is-revealed" data-x="72" style="left:72px;">
+          <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
+          <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
+        </div>
+        <div class="l1-block l1-companion-wrap" data-x="${landmarkX + 470}" style="left:${landmarkX + 470}px;">
+          <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
+          <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
+        </div>
+        <div class="l1-block l1-mat-motif is-shrine" data-x="${canvasWidth - 780}" style="left:${canvasWidth - 780}px;">
+          <img src="sema-atlas/mat-shrine-mirror.jpg" alt="" decoding="async" onerror="this.hidden=true">
         </div>`;
+      l1.innerHTML = buildCourseSilhouettes(cfg, landmarkX) + companionHtml;
     }
-    const companionHtml = `
-      <div class="l1-block l1-companion-wrap is-revealed" data-x="72" style="left:72px;">
-        <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
-        <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
-      </div>
-      ${motifHtml}
-      <div class="l1-block l1-companion-wrap" data-x="${landmarkX + 470}" style="left:${landmarkX + 470}px;">
-        <img class="l1-companion-echo" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
-        <img class="l1-companion-main" src="${st.attireSrc}" alt="" decoding="async" onerror="this.hidden=true">
-      </div>
-      <div class="l1-block l1-mat-motif is-shrine" data-x="${canvasWidth - 780}" style="left:${canvasWidth - 780}px;">
-        <img src="sema-atlas/mat-shrine-mirror.jpg" alt="" decoding="async" onerror="this.hidden=true">
-      </div>`;
-    l1.innerHTML = buildCourseSilhouettes(cfg, landmarkX) + companionHtml;
     syncMapAtelier();
 
     // 3. 构建 L2 随地图向右拖动依次展开的「众生行记 2D 建筑/星轨/观测塔图窗」画框
@@ -339,105 +371,131 @@
       ],
     };
     const gallery = ARCH_GALLERY[cfg.theme] || ARCH_GALLERY.observatory;
-    const winPositions = chs.map((ch, idx) => {
-      const p = nodePositions[ch.id];
-      const item = gallery[idx % gallery.length];
-      const nodeIsUpper = p.y < 240;
-      // 放在当前章节节点的垂直对侧（+Y/-Y 交替空区）并微调横向错落
-      const top = nodeIsUpper ? (316 + (idx % 2) * 18) : (26 + (idx % 2) * 20);
-      const w = idx % 3 === 1 ? 236 : 208;
-      const h = idx % 2 === 0 ? 114 : 102;
-      const left = Math.max(210, p.x - Math.round(w * 0.42) + (idx % 2 === 0 ? 18 : -14));
-      return { left, top, w, h, img: item.img, pos: item.pos, tag: `${item.label} · ${ch.code}`, altDir: idx % 2 === 0 ? "top" : "bot" };
-    });
-    const exGalleryItem = gallery[chs.length % gallery.length];
-    winPositions.push({
-      left: Math.min(canvasWidth - 280, startX + chs.length * spacing - 90),
-      top: 30,
-      w: 232,
-      h: 112,
-      img: exGalleryItem.img,
-      pos: exGalleryItem.pos,
-      tag: `${exGalleryItem.label}`,
-      altDir: "top",
-    });
+    if (isRadial) {
+      l2.innerHTML = "";
+      l3.setAttribute("viewBox", `0 0 ${canvasWidth} 480`);
+      l3.style.width = canvasWidth + "px";
 
-    extraLinks.forEach((ext, tIdx) => {
-      const tx = exX + (tIdx + 1) * tailGap;
-      const item = gallery[(chs.length + 1 + tIdx) % gallery.length];
-      const upperNode = tIdx % 2 === 0;
-      const top = upperNode ? 316 : 28;
-      winPositions.push({
-        left: Math.max(210, tx - 94),
-        top,
-        w: 204,
-        h: 102,
-        img: item.img,
-        pos: item.pos,
-        tag: `${item.label} · ARC-0${tIdx + 1}`,
-        altDir: upperNode ? "bot" : "top",
+      const accent = getComputedStyle(document.body).getPropertyValue("--mp-cobalt").trim() || "#1E3A8A";
+      const ringColor = variant === "arena" ? "#8B2635" : accent;
+      const cx = 590;
+      const cy = 240;
+      const ringPoints = [
+        ...chs.map((c) => `${nodePositions[c.id].x},${nodePositions[c.id].y}`),
+        ...radialTailCoords.map((t) => `${t.x},${t.y}`),
+      ].join(" ");
+      const svgParts = [
+        `<ellipse cx="${cx}" cy="${cy}" rx="468" ry="192" fill="none" stroke="${ringColor}" stroke-width="1.3" stroke-dasharray="6 5" opacity="0.45"/>`,
+        `<ellipse cx="${cx}" cy="${cy}" rx="205" ry="96" fill="none" stroke="${accent}" stroke-width="1.1" opacity="0.34"/>`,
+        `<polygon points="${ringPoints}" fill="none" stroke="${variant === "arena" ? "#1E293B" : accent}" stroke-width="1.5" opacity="0.42"/>`,
+        `<line x1="${cx - 520}" y1="${cy}" x2="${cx + 520}" y2="${cy}" stroke="#1E293B" stroke-width="0.9" stroke-dasharray="4 7" opacity="0.24"/>`,
+      ];
+      [...chs.map((c) => ({ ...nodePositions[c.id], stroke: accent })), ...radialTailCoords.map((t) => ({ ...t, stroke: t.kind === "ex" ? "#8B2635" : "#5C7496" }))].forEach((pt) => {
+        const ix = Math.round(cx + 185 * Math.cos(pt.angle));
+        const iy = Math.round(cy + 86 * Math.sin(pt.angle));
+        svgParts.push(`<line class="l3-branch-line is-revealed" x1="${ix}" y1="${iy}" x2="${pt.x}" y2="${pt.y}" stroke="${pt.stroke}" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.58"/>`);
+        svgParts.push(`<circle cx="${ix}" cy="${iy}" r="3" fill="${pt.stroke}" opacity="0.78"/>`);
       });
-    });
+      l3.innerHTML = svgParts.join("");
+    } else {
+      const winPositions = chs.map((ch, idx) => {
+        const p = nodePositions[ch.id];
+        const item = gallery[idx % gallery.length];
+        const nodeIsUpper = p.y < 240;
+        const top = nodeIsUpper ? (316 + (idx % 2) * 18) : (26 + (idx % 2) * 20);
+        const w = idx % 3 === 1 ? 236 : 208;
+        const h = idx % 2 === 0 ? 114 : 102;
+        const left = Math.max(210, p.x - Math.round(w * 0.42) + (idx % 2 === 0 ? 18 : -14));
+        return { left, top, w, h, img: item.img, pos: item.pos, tag: `${item.label} · ${ch.code}`, altDir: idx % 2 === 0 ? "top" : "bot" };
+      });
+      const exGalleryItem = gallery[chs.length % gallery.length];
+      winPositions.push({
+        left: Math.min(canvasWidth - 280, startX + chs.length * spacing - 90),
+        top: 30,
+        w: 232,
+        h: 112,
+        img: exGalleryItem.img,
+        pos: exGalleryItem.pos,
+        tag: `${exGalleryItem.label}`,
+        altDir: "top",
+      });
 
-    const l2Html = winPositions.map((w, idx) => `
-      <div class="l2-window l2-dir-${w.altDir}" data-x="${w.left}" style="left:${w.left}px;top:${w.top}px;width:${w.w}px;height:${w.h}px;--l2-p:1;">
-        <div class="l2-cel-fill is-tone-${idx % 4}" aria-hidden="true"></div>
-        <img src="${w.img}" alt="" decoding="async" style="object-position:${w.pos};" onerror="this.hidden=true">
-        <span class="l2-crosshair" aria-hidden="true"></span>
-        <span class="l2-win-tag">${w.tag}</span>
-      </div>
-      <div class="l2-shard" data-x="${w.left - 24}" style="left:${w.left - 24}px;top:${w.top + 14}px;width:16px;height:16px;--l2-p:1;"></div>
-    `).join("");
-    l2.innerHTML = l2Html;
+      extraLinks.forEach((ext, tIdx) => {
+        const tx = exX + (tIdx + 1) * tailGap;
+        const item = gallery[(chs.length + 1 + tIdx) % gallery.length];
+        const upperNode = tIdx % 2 === 0;
+        const top = upperNode ? 316 : 28;
+        winPositions.push({
+          left: Math.max(210, tx - 94),
+          top,
+          w: 204,
+          h: 102,
+          img: item.img,
+          pos: item.pos,
+          tag: `${item.label} · ARC-0${tIdx + 1}`,
+          altDir: upperNode ? "bot" : "top",
+        });
+      });
 
-    // 4. 构建各学科独有拓扑的 L3 SVG 轨线与 45° 引线（延长覆盖所有章节 + MT-EX + 后置资料节点）
-    const railY = 240;
-    const railEndX = tailEndX + 110;
-    l3.setAttribute("viewBox", `0 0 ${canvasWidth} 480`);
-    l3.style.width = canvasWidth + "px";
+      const l2Html = winPositions.map((w, idx) => `
+        <div class="l2-window l2-dir-${w.altDir}" data-x="${w.left}" style="left:${w.left}px;top:${w.top}px;width:${w.w}px;height:${w.h}px;--l2-p:1;">
+          <div class="l2-cel-fill is-tone-${idx % 4}" aria-hidden="true"></div>
+          <img src="${w.img}" alt="" decoding="async" style="object-position:${w.pos};" onerror="this.hidden=true">
+          <span class="l2-crosshair" aria-hidden="true"></span>
+          <span class="l2-win-tag">${w.tag}</span>
+        </div>
+        <div class="l2-shard" data-x="${w.left - 24}" style="left:${w.left - 24}px;top:${w.top + 14}px;width:16px;height:16px;--l2-p:1;"></div>
+      `).join("");
+      l2.innerHTML = l2Html;
 
-    const accent = getComputedStyle(document.body).getPropertyValue("--mp-cobalt").trim() || "#2548A8";
-    let mainRailSvg = `<line x1="90" y1="${railY}" x2="${railEndX}" y2="${railY}" stroke="#1E293B" stroke-width="1.8" opacity="0.48"/>`;
-    if (cfg.railMode === "pulse") {
-      const mid = Math.round(canvasWidth * 0.44);
-      mainRailSvg = `<polyline points="90,${railY} ${mid - 160},${railY} ${mid - 135},${railY - 14} ${mid - 110},${railY} ${mid - 86},${railY + 18} ${mid - 64},${railY - 128} ${mid - 42},${railY + 92} ${mid - 20},${railY} ${mid + 20},${railY - 22} ${mid + 56},${railY} ${railEndX},${railY}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.62"/>`;
-    } else if (cfg.railMode === "serpentine") {
-      const segs = [];
-      for (let x = 90; x < railEndX - 50; x += 240) {
-        segs.push(`Q ${x + 60},${railY - 28} ${x + 120},${railY} T ${x + 240},${railY}`);
+      const railY = 240;
+      const railEndX = tailEndX + 110;
+      l3.setAttribute("viewBox", `0 0 ${canvasWidth} 480`);
+      l3.style.width = canvasWidth + "px";
+
+      const accent = getComputedStyle(document.body).getPropertyValue("--mp-cobalt").trim() || "#2548A8";
+      let mainRailSvg = `<line x1="90" y1="${railY}" x2="${railEndX}" y2="${railY}" stroke="#1E293B" stroke-width="1.8" opacity="0.48"/>`;
+      if (cfg.railMode === "pulse") {
+        const mid = Math.round(canvasWidth * 0.44);
+        mainRailSvg = `<polyline points="90,${railY} ${mid - 160},${railY} ${mid - 135},${railY - 14} ${mid - 110},${railY} ${mid - 86},${railY + 18} ${mid - 64},${railY - 128} ${mid - 42},${railY + 92} ${mid - 20},${railY} ${mid + 20},${railY - 22} ${mid + 56},${railY} ${railEndX},${railY}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.62"/>`;
+      } else if (cfg.railMode === "serpentine") {
+        const segs = [];
+        for (let x = 90; x < railEndX - 50; x += 240) {
+          segs.push(`Q ${x + 60},${railY - 28} ${x + 120},${railY} T ${x + 240},${railY}`);
+        }
+        mainRailSvg = `<path d="M 90,${railY} ${segs.join(" ")}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.52"/>`;
+      } else if (cfg.railMode === "vee") {
+        const midX = Math.round(startX + ((chs.length - 1) * spacing) / 2);
+        mainRailSvg += `<polyline points="${startX},${railY} ${midX},366 ${startX + (chs.length - 1) * spacing},${railY}" fill="none" stroke="${accent}" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.42"/>`;
       }
-      mainRailSvg = `<path d="M 90,${railY} ${segs.join(" ")}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.52"/>`;
-    } else if (cfg.railMode === "vee") {
-      const midX = Math.round(startX + ((chs.length - 1) * spacing) / 2);
-      mainRailSvg += `<polyline points="${startX},${railY} ${midX},366 ${startX + (chs.length - 1) * spacing},${railY}" fill="none" stroke="${accent}" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.42"/>`;
+
+      const svgParts = [
+        mainRailSvg,
+        `<line x1="90" y1="${railY - 5}" x2="${railEndX}" y2="${railY - 5}" stroke="${accent}" stroke-width="0.9" stroke-dasharray="5 8" opacity="0.3"/>`,
+        `<circle cx="90" cy="${railY}" r="4.5" fill="#1E293B"/>`,
+      ];
+
+      for (const c of chs) {
+        const p = nodePositions[c.id];
+        const dy = p.y < railY ? -1 : 1;
+        const elbowY = railY + dy * 38;
+        svgParts.push(`<polyline class="l3-branch-line" data-x="${p.x}" points="${p.x - 28},${railY} ${p.x},${elbowY} ${p.x},${p.y}" fill="none" stroke="${accent}" stroke-width="1.7" opacity="0.74"/>`);
+        svgParts.push(`<circle cx="${p.x - 28}" cy="${railY}" r="3.5" fill="${accent}"/>`);
+      }
+
+      svgParts.push(`<polyline class="l3-branch-line" data-x="${exX}" points="${exX - 55},${railY} ${exX},${railY + 45} ${exX},335" fill="none" stroke="#8B2635" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.82"/>`);
+      svgParts.push(`<circle cx="${exX - 55}" cy="${railY}" r="4" fill="#8B2635"/>`);
+
+      extraLinks.forEach((_, tIdx) => {
+        const tx = exX + (tIdx + 1) * tailGap;
+        const upperNode = tIdx % 2 === 0;
+        const ty = upperNode ? 138 : 336;
+        const elbowY = railY + (upperNode ? -38 : 38);
+        svgParts.push(`<polyline class="l3-branch-line" data-x="${tx}" points="${tx - 26},${railY} ${tx},${elbowY} ${tx},${ty}" fill="none" stroke="#5C7496" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.78"/>`);
+        svgParts.push(`<circle cx="${tx - 26}" cy="${railY}" r="3.5" fill="#B9A372" stroke="#1E293B" stroke-width="0.8"/>`);
+      });
+      l3.innerHTML = svgParts.join("");
     }
-
-    const svgParts = [
-      mainRailSvg,
-      `<line x1="90" y1="${railY - 5}" x2="${railEndX}" y2="${railY - 5}" stroke="${accent}" stroke-width="0.9" stroke-dasharray="5 8" opacity="0.3"/>`,
-      `<circle cx="90" cy="${railY}" r="4.5" fill="#1E293B"/>`,
-    ];
-
-    for (const c of chs) {
-      const p = nodePositions[c.id];
-      const dy = p.y < railY ? -1 : 1;
-      const elbowY = railY + dy * 38;
-      svgParts.push(`<polyline class="l3-branch-line" data-x="${p.x}" points="${p.x - 28},${railY} ${p.x},${elbowY} ${p.x},${p.y}" fill="none" stroke="${accent}" stroke-width="1.7" opacity="0.74"/>`);
-      svgParts.push(`<circle cx="${p.x - 28}" cy="${railY}" r="3.5" fill="${accent}"/>`);
-    }
-
-    svgParts.push(`<polyline class="l3-branch-line" data-x="${exX}" points="${exX - 55},${railY} ${exX},${railY + 45} ${exX},335" fill="none" stroke="#8B2635" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.82"/>`);
-    svgParts.push(`<circle cx="${exX - 55}" cy="${railY}" r="4" fill="#8B2635"/>`);
-
-    extraLinks.forEach((_, tIdx) => {
-      const tx = exX + (tIdx + 1) * tailGap;
-      const upperNode = tIdx % 2 === 0;
-      const ty = upperNode ? 138 : 336;
-      const elbowY = railY + (upperNode ? -38 : 38);
-      svgParts.push(`<polyline class="l3-branch-line" data-x="${tx}" points="${tx - 26},${railY} ${tx},${elbowY} ${tx},${ty}" fill="none" stroke="#5C7496" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.78"/>`);
-      svgParts.push(`<circle cx="${tx - 26}" cy="${railY}" r="3.5" fill="#B9A372" stroke="#1E293B" stroke-width="0.8"/>`);
-    });
-    l3.innerHTML = svgParts.join("");
 
     // 5. 构建 L4 真实章节节点 + EX 节点
     l4.replaceChildren();
@@ -498,12 +556,13 @@
     }
 
     tailNodes = [];
+    const exCoord = isRadial ? radialTailCoords[0] : { x: exX, y: 335 };
     const ex = document.createElement("a");
     ex.className = "map-node is-branch-ex";
     ex.href = cfg.exNode.href;
     ex.dataset.tailId = "tail-ex";
-    ex.style.left = exX + "px";
-    ex.style.top = "335px";
+    ex.style.left = exCoord.x + "px";
+    ex.style.top = exCoord.y + "px";
     ex.setAttribute("role", "listitem");
     ex.innerHTML = `
       <span class="node-pin-wrap" aria-hidden="true"><span class="node-dot"></span></span>
@@ -512,20 +571,20 @@
         <span class="node-body"><span class="node-name">${cfg.exNode.title} →</span></span>
       </span>`;
     l4.append(ex);
-    tailNodes.push({ id: "tail-ex", code: cfg.exNode.code, title: cfg.exNode.title, tag: cfg.exNode.tag, kind: "ex", x: exX, el: ex });
+    tailNodes.push({ id: "tail-ex", code: cfg.exNode.code, title: cfg.exNode.title, tag: cfg.exNode.tag, kind: "ex", x: exCoord.x, el: ex });
 
     extraLinks.forEach((ext, tIdx) => {
-      const tx = exX + (tIdx + 1) * tailGap;
-      const upperNode = tIdx % 2 === 0;
-      const ty = upperNode ? 138 : 336;
+      const coord = isRadial
+        ? radialTailCoords[tIdx + 1]
+        : { x: exX + (tIdx + 1) * tailGap, y: tIdx % 2 === 0 ? 138 : 336 };
       const resCode = `ARC-0${tIdx + 1}`;
       const tailId = `tail-arc-${tIdx + 1}`;
       const res = document.createElement("a");
       res.className = "map-node is-branch-res";
       res.href = ext.href;
       res.dataset.tailId = tailId;
-      res.style.left = tx + "px";
-      res.style.top = ty + "px";
+      res.style.left = coord.x + "px";
+      res.style.top = coord.y + "px";
       res.setAttribute("role", "listitem");
       res.innerHTML = `
         <span class="node-pin-wrap" aria-hidden="true"><span class="node-dot"></span></span>
@@ -534,7 +593,7 @@
           <span class="node-body"><span class="node-name">${ext.label} →</span></span>
         </span>`;
       l4.append(res);
-      tailNodes.push({ id: tailId, code: resCode, title: ext.label, tag: "配套资料", kind: "res", x: tx, el: res });
+      tailNodes.push({ id: tailId, code: resCode, title: ext.label, tag: "配套资料", kind: "res", x: coord.x, el: res });
     });
 
     buildLocateDropdownMenu();
@@ -608,8 +667,12 @@
     const a1 = document.createElement("a");
     a1.className = "ins-btn ins-btn-primary";
     a1.href = ch.href;
-    a1.textContent = "打开本章精讲 →";
+    a1.textContent = `打开 ${ch.code} 本章精讲 →`;
     actions.append(a1);
+    const sep = document.createElement("span");
+    sep.className = "list-actions-divider";
+    sep.textContent = "全课通用：";
+    actions.append(sep);
     const a3 = document.createElement("a");
     a3.className = "ins-btn";
     a3.href = cfg.exNode.href;
