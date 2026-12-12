@@ -34,6 +34,7 @@
   if (!window.SEMA) return;
 
   const motionBtn = document.getElementById("motion-toggle");
+  let lobbyLive2D = null;
   function syncMotionBtn() {
     const reduced = window.SEMA.isReducedMotion();
     if (!motionBtn) return;
@@ -45,6 +46,7 @@
       const next = window.SEMA.isReducedMotion() ? "full" : "reduce";
       window.SEMA.setMotionPreference(next);
       syncMotionBtn();
+      if (lobbyLive2D) lobbyLive2D.setEnabled(currentAttire === "indigo");
     });
     syncMotionBtn();
   }
@@ -85,9 +87,32 @@
       "掌中的黄铜星盘与圣所共振了——把难点拆开逐个击破，搞定之后有的是余裕。"
     ],
     indigo: [
-      "信赖态 · 单肩圣袍与星盘长杖都校准好了，今晚把重点题刷完再休息。",
-      "圣所长廊的风比平时凉一点……正好让人保持清醒，先把 6145 CH04 和 6101 核对完。",
-      "五门课的考前清单与逐页讲义都在终端同步中，随时点右上「进入活动」出发。"
+      "信赖态 · 单肩圣袍与丝带随风松开了不少，既然过来了，就别离得太远。",
+      "圣所长廊的风比平时缠绵……先靠过来帮我理一下胸前的银链，还是你想先看清哪里？",
+      "夜还很长，题刷不完也没关系——先把注意力交给我吧。"
+    ],
+  };
+
+  const stage3ZoneLines = {
+    head: [
+      "别只顾着盯着我看……再凑近一点，颈环上的十字架都要贴上你指尖的温度了。",
+      "……稍微偏头迎过去而已，呼吸怎么突然变重了？再近一点也无妨。",
+    ],
+    chest: [
+      "心跳隔着胸口的圣链传过来了？把指尖再贴近一分，我让你听清些。",
+      "圣袍系得这么松，稍微深呼吸一下金链就会滑落……别趁机只顾着看胸膛。",
+    ],
+    waist: [
+      "腰间的丝带被风吹散了……抓紧我的胯骨也行，别光站着不动。",
+      "腰腹可一点防备都没有。真要顺着丝带缠上来，我可不会轻易放开。",
+    ],
+    thighs: [
+      "腿环勒得有点紧……既然你这么想看清圣袍底下藏着什么，帮我松开一点如何？",
+      "双腿已经为你迈开些了——指尖别只在大腿边缘试探，想看就靠近些。",
+    ],
+    ankles: [
+      "脚踝的丝带缠得这么紧，可不是为了让你站在原地远观的……过来牵住链尾吧。",
+      "风把圣袍下摆掀起来了。别只低着头盯脚踝，顺着小腿上来。",
     ],
   };
 
@@ -189,6 +214,13 @@
         ? "SCHOLAR // STAGE III · SANCTUARY ROBE"
         : "SCHOLAR // STAGE II · STRAPPED";
     }
+    if (!lobbyLive2D && talkBtn && window.SEMA?.Live2D) {
+      lobbyLive2D = window.SEMA.Live2D.mount({
+        container: talkBtn,
+        fallbackImg: charRig ? charRig.querySelector(".char-torso") : null,
+      });
+    }
+    if (lobbyLive2D) lobbyLive2D.setEnabled(currentAttire === "indigo");
   }
 
   function applyBackground() {
@@ -376,32 +408,42 @@
     if (charBackdrop) charBackdrop.classList.toggle("is-resonating", Boolean(resonate));
   }
 
-  function runPatrolSequence(showDialogue) {
+  function runPatrolSequence(showDialogue, zoneOverride) {
     if (choreoBusy) clearChoreo();
     choreoBusy = true;
 
-    setPose("resonate", "SEMA // SANCTUARY RESONANCE", true);
-    if (showDialogue) triggerDialogueLine();
+    let label = "SEMA // SANCTUARY RESONANCE";
+    if (currentAttire === "indigo" && lobbyLive2D && showDialogue) {
+      const zCycle = ["thighs", "waist", "chest", "head", "ankles"];
+      const zone = zoneOverride?.zone || zCycle[lineIdx % zCycle.length];
+      const meta = lobbyLive2D.triggerZone(zone, zoneOverride?.rx, zoneOverride?.ry);
+      if (meta?.hud) label = meta.hud;
+    }
+
+    setPose("resonate", label, true);
+    if (showDialogue) triggerDialogueLine(zoneOverride?.zone);
 
     choreoTimers.push(setTimeout(() => {
       setPose("contemplate", "SEMA // OBSERVING HORIZON", false);
-    }, 3200));
+    }, 3600));
     choreoTimers.push(setTimeout(() => {
       setPose("idle", "SEMA // SANCTUARY IDLE", false);
       choreoBusy = false;
-    }, 6400));
+    }, 6800));
   }
 
-  function triggerDialogueLine() {
+  function triggerDialogueLine(zone) {
     if (!talkBox || !talkText) return;
-    const pool = linesByAttire[currentAttire] || linesByAttire.strap;
+    const pool = (currentAttire === "indigo" && zone && stage3ZoneLines[zone])
+      ? stage3ZoneLines[zone]
+      : (linesByAttire[currentAttire] || linesByAttire.strap);
     const msg = pool[lineIdx % pool.length];
     lineIdx++;
     talkText.textContent = msg;
     if (talkLive) talkLive.textContent = msg;
     talkBox.hidden = false;
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => { talkBox.hidden = true; }, 4200);
+    hideTimer = setTimeout(() => { talkBox.hidden = true; }, 4400);
   }
 
   applyBackground();
@@ -411,8 +453,25 @@
   syncAtelierUi();
 
   if (talkBtn) {
-    talkBtn.addEventListener("click", () => {
-      runPatrolSequence(true);
+    talkBtn.addEventListener("pointermove", (e) => {
+      if (!lobbyLive2D || currentAttire !== "indigo") return;
+      const r = talkBtn.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      lobbyLive2D.setPointer(nx, ny, true);
+    }, { passive: true });
+
+    talkBtn.addEventListener("click", (e) => {
+      if (currentAttire === "indigo" && lobbyLive2D && e.clientX > 0 && e.clientY > 0) {
+        const r = talkBtn.getBoundingClientRect();
+        const rx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+        const ry = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+        const zone = lobbyLive2D.classifyBodyZone(rx, ry);
+        runPatrolSequence(true, { zone, rx, ry });
+      } else {
+        runPatrolSequence(true);
+      }
     });
   }
 

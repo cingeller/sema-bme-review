@@ -12,6 +12,7 @@
   };
 
   const motionBtn = document.getElementById("motion-toggle");
+  let evLive2D = null;
   function syncMotionBtn() {
     if (!motionBtn) return;
     const reduced = window.SEMA.isReducedMotion();
@@ -22,6 +23,9 @@
     motionBtn.addEventListener("click", () => {
       window.SEMA.setMotionPreference(window.SEMA.isReducedMotion() ? "full" : "reduce");
       syncMotionBtn();
+      if (evLive2D && window.SEMA.getAtelierState) {
+        evLive2D.setEnabled(window.SEMA.getAtelierState().attire === "indigo");
+      }
     });
     syncMotionBtn();
   }
@@ -78,6 +82,43 @@
     }
     attireBtns.forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.evAttire === st.attire));
+    });
+    const heroStack = document.querySelector(".event-hero-stack");
+    if (!evLive2D && heroStack && window.SEMA?.Live2D) {
+      evLive2D = window.SEMA.Live2D.mount({
+        container: heroStack,
+        fallbackImg: heroMain,
+        extraClass: "event-live2d-canvas",
+      });
+    }
+    if (evLive2D) evLive2D.setEnabled(st.attire === "indigo");
+  }
+
+  const evStage = document.querySelector(".event-stage");
+  if (evStage) {
+    evStage.addEventListener("pointermove", (e) => {
+      if (!evLive2D || window.SEMA.getAtelierState?.().attire !== "indigo") return;
+      const heroStack = document.querySelector(".event-hero-stack");
+      if (!heroStack) return;
+      const r = heroStack.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        evLive2D.setPointer(nx, ny, true);
+      }
+    }, { passive: true });
+
+    evStage.addEventListener("click", (e) => {
+      if (!evLive2D || window.SEMA.getAtelierState?.().attire !== "indigo") return;
+      if (e.target.closest(".ark-medallion, .event-hud, .event-ep-pill, .mobile-course-panel, a, button")) return;
+      const heroStack = document.querySelector(".event-hero-stack");
+      if (!heroStack) return;
+      const r = heroStack.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+        const rx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+        const ry = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+        evLive2D.triggerZone(evLive2D.classifyBodyZone(rx, ry), rx, ry);
+      }
     });
   }
 

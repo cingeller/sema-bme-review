@@ -613,7 +613,23 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
   z-index: 2;
   clip-path: none !important;
   transform-origin: 50% 96%;
-  transition: filter 0.5s ease;
+  transition: filter 0.5s ease, opacity 0.22s ease;
+}
+
+.sema-live2d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 24px 34px rgba(4, 8, 16, 0.58));
+}
+
+.is-live2d-replaced {
+  opacity: 0 !important;
 }
 
 .char-rig[data-attire="formal"] .char-hourglass-flare {
