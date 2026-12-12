@@ -9,16 +9,16 @@
 
   const SCRIPT_ROOT = (() => {
     try {
-      const cs = document.currentScript || document.querySelector('script[src*="sema-atlas.js"]');
+      const cs = document.currentScript || document.querySelector('script[src*="sema-atlas.js?v=15"]');
       if (cs && cs.src) return new URL('./', cs.src).href;
     } catch {}
     return '../';
   })();
 
   const ATTIRE_MAP = {
-    formal: { key: 'formal', label: 'I 正装', tag: 'STAGE I · 正装', rel: 'sema-atlas/home-scholar-e2.png?v=7' },
-    strap: { key: 'strap', label: 'II 礼装', tag: 'STAGE II · 藏蓝鎏金', rel: 'sema-atlas/home-scholar-ark.png?v=5' },
-    indigo: { key: 'indigo', label: 'III 圣袍', tag: 'STAGE III · 圣袍', rel: 'sema-atlas/home-scholar-stage3.png?v=3' },
+    formal: { key: 'formal', label: 'I 正装', tag: 'STAGE I · 正装', rel: 'sema-atlas/home-scholar-e2.png?v=8' },
+    strap: { key: 'strap', label: 'II 礼装', tag: 'STAGE II · 藏蓝鎏金', rel: 'sema-atlas/home-scholar-ark.png?v=6' },
+    indigo: { key: 'indigo', label: 'III 圣袍', tag: 'STAGE III · 圣袍', rel: 'sema-atlas/home-scholar-stage3.png?v=5' },
   };
 
   const BG_MAP = {

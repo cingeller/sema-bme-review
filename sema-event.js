@@ -50,13 +50,13 @@
 
   const EV_STAGE_BG = {
     formal: "sema-atlas/home-vignette-stage1.png?v=2",
-    strap: "sema-atlas/home-vignette-stage2.png?v=1",
+    strap: "sema-atlas/home-vignette-stage2.png?v=2",
     indigo: "sema-atlas/home-vignette-stage3.png?v=1",
   };
   const EV_HALF_SIL = {
-    formal: "sema-atlas/home-sil-e2.png?v=3",
-    strap: "sema-atlas/home-sil-ark.png?v=2",
-    indigo: "sema-atlas/home-sil-stage3.png?v=2",
+    formal: "sema-atlas/home-sil-e2.png?v=4",
+    strap: "sema-atlas/home-sil-ark.png?v=3",
+    indigo: "sema-atlas/home-sil-stage3.png?v=4",
   };
 
   function syncEventAtelier() {

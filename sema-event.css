@@ -258,7 +258,7 @@ button, a { min-height: 44px; }
   left: clamp(2%, 6.5vw, 9%);
   bottom: 0;
   height: 92%;
-  aspect-ratio: 864 / 1152;
+  aspect-ratio: 960 / 1360;
   max-width: 48vw;
 }
 
