@@ -21,41 +21,41 @@
   const ZONE_META = {
     head: {
       hud: "SEMA // FLUSH · 潮红垂眸",
-      duration: 4.2,
-      holdEnd: 0.64,
+      duration: 4.5,
+      holdEnd: 0.66,
       tint: "rgba(255, 146, 152, 0.30)",
       glowPos: [446, 232],
       glowR: 135,
     },
     chest: {
-      hud: "SEMA // QUIVER · 触手勒紧胸震",
-      duration: 4.5,
-      holdEnd: 0.66,
+      hud: "SEMA // SLIME · 胶质勒出胸肌起伏",
+      duration: 4.8,
+      holdEnd: 0.68,
       tint: "rgba(255, 168, 148, 0.30)",
-      glowPos: [512, 378],
-      glowR: 185,
+      glowPos: [522, 372],
+      glowR: 190,
     },
     waist: {
-      hud: "SEMA // COIL · 渊触缠腰束缚",
-      duration: 4.4,
-      holdEnd: 0.64,
-      tint: "rgba(56, 212, 224, 0.28)",
-      glowPos: [506, 535],
+      hud: "SEMA // COIL · 透明凝胶束腰滑落",
+      duration: 4.6,
+      holdEnd: 0.66,
+      tint: "rgba(86, 224, 240, 0.28)",
+      glowPos: [506, 525],
       glowR: 195,
     },
     thighs: {
-      hud: "SEMA // BIND · 腿环触手紧缚",
-      duration: 4.5,
+      hud: "SEMA // BIND · 液膜贴合大腿内侧",
+      duration: 4.6,
       holdEnd: 0.68,
       tint: "rgba(255, 150, 170, 0.30)",
       glowPos: [505, 765],
       glowR: 215,
     },
     ankles: {
-      hud: "SEMA // TIDE · 纱浪翻涌",
-      duration: 4.0,
-      holdEnd: 0.60,
-      tint: "rgba(84, 198, 235, 0.26)",
+      hud: "SEMA // TIDE · 纱浪微湿反光",
+      duration: 4.2,
+      holdEnd: 0.62,
+      tint: "rgba(96, 212, 242, 0.26)",
       glowPos: [490, 1120],
       glowR: 190,
     },
@@ -125,9 +125,9 @@
       res.forEach(([k, img]) => {
         map[k] = img;
       });
-      // Calibrated on 960x1360 open Stage III torso
-      map.pecL = buildFeatheredPatch(map.body, 464, 376, 46, 42);
-      map.pecR = buildFeatheredPatch(map.body, 554, 368, 46, 42);
+      // Exact pixel-calibrated on 960x1360 open Stage III torso
+      map.pecL = buildFeatheredPatch(map.body, 466, 376, 48, 42);
+      map.pecR = buildFeatheredPatch(map.body, 580, 358, 44, 40);
       return map;
     });
   }
@@ -283,12 +283,9 @@
     };
   }
 
-  // Draw smooth 2D cel-shaded translucent sea-cyan anime tentacle curve (`media_1797098192005_03cf9679` turquoise style!)
-  function drawAnimeTentacle(ctx, pts, rStart, rEnd, opacity, ringCount) {
-    if (pts.length < 3) return;
-    // Sample quadratic Catmull-like curve into dense spine points
-    const steps = 28;
-    const samples = [];
+  // Draw glossy, body-hugging transparent viscous sea-slime with wet caustic & specular layers
+  function sampleSpline(pts, steps) {
+    const out = [];
     for (let i = 0; i <= steps; i++) {
       const u = i / steps;
       const idxF = u * (pts.length - 1);
@@ -298,7 +295,6 @@
       const p0 = pts[idx0];
       const p1 = pts[idx0 + 1];
       const pNext = pts[Math.min(pts.length - 1, idx0 + 2)];
-      // Catmull-Rom smooth spline
       const f2 = f * f;
       const f3 = f2 * f;
       const x =
@@ -313,9 +309,23 @@
           (-pPrev[1] + p1[1]) * f +
           (2 * pPrev[1] - 5 * p0[1] + 4 * p1[1] - pNext[1]) * f2 +
           (-pPrev[1] + 3 * p0[1] - 3 * p1[1] + pNext[1]) * f3);
-      const r = rStart + (rEnd - rStart) * Math.pow(u, 1.1);
-      samples.push({ x, y, r, u });
+      out.push({ x, y, u });
     }
+    return out;
+  }
+
+  function drawViscousSlime(ctx, pts, rStart, rEnd, opacity, revealU, timeSec, seed) {
+    if (pts.length < 3 || opacity <= 0.02 || revealU <= 0.04) return;
+    const rawSamples = sampleSpline(pts, 36);
+    const maxIdx = Math.max(2, Math.floor(revealU * (rawSamples.length - 1)));
+    const samples = rawSamples.slice(0, maxIdx + 1).map((s, idx) => {
+      const localU = idx / Math.max(1, maxIdx);
+      const pinchHead = smoothstep(0.0, 0.09, localU);
+      const taperTip = 1 - 0.55 * smoothstep(0.76, 1.0, localU);
+      const gelWave = 1 + 0.16 * Math.sin(s.u * 14 - timeSec * 1.9 + seed) + 0.09 * Math.cos(s.u * 8 + timeSec * 1.25);
+      const baseR = rStart + (rEnd - rStart) * Math.pow(s.u, 0.95);
+      return { ...s, r: Math.max(2.2, baseR * pinchHead * taperTip * gelWave) };
+    });
 
     const leftPts = [];
     const rightPts = [];
@@ -331,52 +341,116 @@
       const ny = tx / len;
       leftPts.push([cur.x + nx * cur.r, cur.y + ny * cur.r]);
       rightPts.push([cur.x - nx * cur.r, cur.y - ny * cur.r]);
-      hiPts.push([cur.x + nx * cur.r * 0.34, cur.y + ny * cur.r * 0.34]);
+      hiPts.push([cur.x + nx * cur.r * 0.36, cur.y + ny * cur.r * 0.36]);
     }
+
+    const traceGelPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(leftPts[0][0], leftPts[0][1]);
+      for (let i = 1; i < leftPts.length; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
+      const tip = samples[samples.length - 1];
+      ctx.quadraticCurveTo(tip.x + 2, tip.y + 2, rightPts[rightPts.length - 1][0], rightPts[rightPts.length - 1][1]);
+      for (let i = rightPts.length - 2; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
+      ctx.closePath();
+    };
 
     ctx.save();
     ctx.globalAlpha = opacity;
-    ctx.beginPath();
-    ctx.moveTo(leftPts[0][0], leftPts[0][1]);
-    for (let i = 1; i < leftPts.length; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
-    for (let i = rightPts.length - 1; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
-    ctx.closePath();
 
-    // Sea-aqua translucent anime shading + dark teal ink line
-    const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length - 1][0], pts[pts.length - 1][1]);
-    g.addColorStop(0, "rgba(24, 134, 152, 0.90)");
-    g.addColorStop(0.45, "rgba(56, 198, 214, 0.86)");
-    g.addColorStop(0.85, "rgba(92, 224, 232, 0.82)");
-    g.addColorStop(1, "rgba(162, 246, 250, 0.78)");
-    ctx.fillStyle = g;
+    // 1) Soft skin-contact indent shadow underneath gel so it tightly contours muscles
+    ctx.save();
+    ctx.translate(0, 3.2);
+    traceGelPath();
+    ctx.fillStyle = "rgba(26, 68, 86, 0.24)";
+    ctx.fill();
+    ctx.restore();
+
+    // 2) Clear translucent aqua slime body (skin shows clearly through!)
+    traceGelPath();
+    const first = samples[0];
+    const last = samples[samples.length - 1];
+    const gelGrad = ctx.createLinearGradient(first.x, first.y, last.x, last.y);
+    gelGrad.addColorStop(0, "rgba(74, 212, 232, 0.28)");
+    gelGrad.addColorStop(0.5, "rgba(126, 238, 248, 0.34)");
+    gelGrad.addColorStop(1, "rgba(178, 250, 255, 0.24)");
+    ctx.fillStyle = gelGrad;
     ctx.fill();
 
-    ctx.lineWidth = 2.1;
+    // Soft refractive meniscus rim (NO heavy dark cartoon outline)
+    ctx.lineWidth = 1.65;
     ctx.lineJoin = "round";
-    ctx.strokeStyle = "rgba(14, 72, 86, 0.92)";
+    ctx.strokeStyle = "rgba(42, 168, 192, 0.46)";
     ctx.stroke();
 
-    // Glossy translucent aqua highlight ribbon along curve ridge
-    ctx.beginPath();
-    ctx.moveTo(hiPts[1][0], hiPts[1][1]);
-    for (let i = 2; i < hiPts.length - 1; i++) ctx.lineTo(hiPts[i][0], hiPts[i][1]);
-    ctx.strokeStyle = "rgba(218, 252, 255, 0.72)";
-    ctx.lineWidth = Math.max(2.0, rStart * 0.24);
-    ctx.lineCap = "round";
-    ctx.stroke();
+    // 3) Inner caustic gel sheen
+    ctx.globalCompositeOperation = "screen";
+    traceGelPath();
+    ctx.fillStyle = "rgba(148, 244, 255, 0.16)";
+    ctx.fill();
 
-    // Subtle organic tentacle segmentation rings / suction accents
-    if (ringCount > 0) {
-      ctx.strokeStyle = "rgba(16, 98, 114, 0.38)";
-      ctx.lineWidth = 1.4;
-      for (let k = 1; k <= ringCount; k++) {
-        const si = Math.floor((k / (ringCount + 1)) * (samples.length - 2)) + 1;
-        ctx.beginPath();
-        ctx.moveTo(leftPts[si][0], leftPts[si][1]);
-        ctx.quadraticCurveTo(samples[si].x + 2, samples[si].y + 3, rightPts[si][0], rightPts[si][1]);
-        ctx.stroke();
+    // 4) Crisp glossy specular highlights gliding over curved liquid membrane
+    if (hiPts.length > 5) {
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.86)";
+      ctx.lineWidth = Math.max(1.8, rStart * 0.22);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(hiPts[1][0], hiPts[1][1]);
+      for (let i = 2; i < hiPts.length - 1; i++) {
+        ctx.lineTo(hiPts[i][0], hiPts[i][1]);
       }
+      ctx.stroke();
     }
+    ctx.restore();
+  }
+
+  function drawSlimeDroplet(ctx, x, y, dropLen, r, alpha) {
+    if (alpha <= 0.02 || dropLen < 4) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.moveTo(x - r * 0.45, y);
+    ctx.quadraticCurveTo(x - r * 0.2, y + dropLen * 0.55, x - r, y + dropLen);
+    ctx.arc(x, y + dropLen, r, Math.PI, 0, true);
+    ctx.quadraticCurveTo(x + r * 0.2, y + dropLen * 0.55, x + r * 0.45, y);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(132, 242, 252, 0.36)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(56, 178, 200, 0.44)";
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+    ctx.beginPath();
+    ctx.arc(x - r * 0.3, y + dropLen - r * 0.25, Math.max(1.2, r * 0.28), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawNippleStud(ctx, cx, cy, dy, sy) {
+    ctx.save();
+    ctx.translate(cx, cy + dy);
+    ctx.scale(1, sy);
+    // Subtle dark-rose skin crease beneath barbell
+    ctx.fillStyle = "rgba(110, 58, 48, 0.32)";
+    ctx.beginPath();
+    ctx.ellipse(0, 0.8, 5.2, 2.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Tiny champagne-gold barbell ring + glinting studs
+    ctx.strokeStyle = "rgba(218, 192, 128, 0.92)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 1.5, 3.6, 0.12 * Math.PI, 0.88 * Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "#E8D39B";
+    [-3.7, 3.7].forEach((bx) => {
+      ctx.beginPath();
+      ctx.arc(bx, 0, 1.85, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.beginPath();
+      ctx.arc(bx - 0.5, -0.5, 0.75, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#E8D39B";
+    });
     ctx.restore();
   }
 
@@ -408,9 +482,12 @@
     let hoverEnergy = 0;
     let activeZone = null;
     let actionElapsed = 0;
-    let actionDuration = 4.4;
+    let actionDuration = 4.6;
     let quiverBoost = 0;
     let blinkTimer = 2.4;
+    let slimeAppear = 0.06;
+    let slimeTarget = 0.06;
+    let slimeCreep = 0.2;
 
     const springs = createSpringBank({
       scale: 1,
@@ -495,7 +572,9 @@
       activeZone = z;
       actionElapsed = 0;
       actionDuration = ZONE_META[z].duration;
-      quiverBoost = z === "chest" ? 1.0 : z === "waist" || z === "thighs" ? 0.78 : 0.55;
+      quiverBoost = z === "chest" ? 1.0 : z === "waist" || z === "thighs" ? 0.8 : 0.58;
+      // Clicking makes translucent slime visibly creep & tighten slowly around pecs/body!
+      slimeTarget = 1.0;
       const gp = ZONE_META[z].glowPos;
       const bx = typeof clientRelX === "number" ? clientRelX * CANVAS_W : gp[0];
       const by = typeof clientRelY === "number" ? clientRelY * CANVAS_H : gp[1];
@@ -603,12 +682,12 @@
 
       springs.step(dt, 34, 9.6);
 
-      // Pectoral muscle quiver ("胸肌抖动"): damped crisp 18 rad/s contraction bounce + slow heavy breathing!
+      // Pectoral gentle breathing & quiver ("胸肌微微起伏") synced to slime squeeze
       const qb = quiverBoost;
-      const pecJiggleL = qb > 0.02 ? Math.sin(t * 21.0) * (qb * 4.2) + Math.sin(t * 11.5) * (qb * 2.0) : 0;
-      const pecJiggleR = qb > 0.02 ? Math.sin(t * 21.0 + 0.55) * (qb * 4.0) + Math.sin(t * 11.5 + 0.4) * (qb * 1.9) : 0;
-      const pecBreathDy = -slowBreath * 1.8 - springs.get("breathExtra") * 45;
-      const pecScaleY = 1 + slowBreath * 0.025 + qb * 0.045 * Math.cos(t * 21.0);
+      const pecJiggleL = qb > 0.02 ? Math.sin(t * 14.5) * (qb * 3.6) + Math.sin(t * 7.5) * (qb * 1.6) : 0;
+      const pecJiggleR = qb > 0.02 ? Math.sin(t * 14.5 + 0.45) * (qb * 3.4) + Math.sin(t * 7.5 + 0.35) * (qb * 1.5) : 0;
+      const pecBreathDy = -slowBreath * 2.4 - springs.get("breathExtra") * 52;
+      const pecScaleY = 1 + slowBreath * 0.032 + qb * 0.042 * Math.cos(t * 14.5);
 
       return {
         breath: slowBreath,
@@ -735,145 +814,161 @@
     }
 
     function drawTentaclesBack(p) {
+      if (slimeAppear <= 0.05) return;
       const sq = p.squeeze;
-      const wr = Math.sin(t * 2.2) * (5 + sq * 8);
-      const wr2 = Math.cos(t * 1.9 + 1.1) * (5 + sq * 9);
-
-      // Back segment emerging behind right bicep & curling up beside cheek
-      drawAnimeTentacle(
+      const wr = Math.sin(t * 1.7) * (2.5 + sq * 4);
+      const rev = smoothstep(0.06, 0.85, slimeAppear);
+      // Soft viscous trail emerging softly around lifted upper arm edge
+      drawViscousSlime(
         ctx,
         [
           [322, 326],
-          [272, 304 + wr * 0.5],
-          [246, 255 + wr],
-          [282, 208 + wr2],
+          [272, 304 + wr * 0.4],
+          [258, 278 + wr * 0.6],
         ],
-        15,
-        5,
-        0.92,
-        4
+        10,
+        4.5,
+        slimeAppear * 0.82,
+        rev,
+        t,
+        0.5
       );
-      // Back segment wrapping behind left ribs -> waist
-      drawAnimeTentacle(
+      // Left rib trailing gel behind silk
+      drawViscousSlime(
         ctx,
         [
           [402, 412],
-          [372, 424 + wr * 0.4],
-          [385, 468],
-          [406, 498],
+          [378, 428 + wr * 0.3],
+          [388, 472],
+          [408, 498],
         ],
-        16,
-        14,
-        0.88,
-        3
-      );
-      // Back loop behind parted left thigh & curling tip between parted thighs
-      drawAnimeTentacle(
-        ctx,
-        [
-          [408, 768],
-          [385, 785 + wr * 0.35],
-          [420, 818],
-          [488, 796 + wr2 * 0.7],
-        ],
-        16,
-        6,
-        0.9,
-        4
-      );
-      // Back loop behind gartered right thigh & curling upward beside hip
-      drawAnimeTentacle(
-        ctx,
-        [
-          [622, 745],
-          [654, 725 + wr2 * 0.5],
-          [644, 655],
-          [612, 608 + wr * 0.6],
-        ],
-        15,
-        6,
-        0.88,
-        4
+        11,
+        7,
+        slimeAppear * 0.78,
+        rev,
+        t,
+        1.7
       );
     }
 
     function drawTentaclesFront(p) {
+      if (slimeAppear <= 0.04) return;
       const sq = p.squeeze;
-      const pinchY = -sq * 6.5; // pulls upward slightly under pectorals as it tightens!
-      const wr = Math.sin(t * 2.35) * (4 + sq * 7);
-      const wr2 = Math.cos(t * 2.0 + 0.8) * (4 + sq * 8);
+      const pinchY = -sq * 5.2 + p.pecL_dy * 0.45;
+      const wr = Math.sin(t * 1.9) * (2.2 + sq * 3.8);
+      const revChest = smoothstep(0.04, 0.75, slimeAppear);
+      const revLower = smoothstep(0.22, 1.0, slimeAppear);
 
-      // 1) Under-Pec Squeeze Tentacle (wraps tight under pecs cleanly & tapers neatly behind right rib)
-      drawAnimeTentacle(
+      // 1) Contour-hugging Under-Pec Slime ("点击缓慢出现勒出胸肌") cupping under both pecs cleanly without blocking studs
+      drawViscousSlime(
         ctx,
         [
-          [396, 410 + pinchY * 0.6],
-          [464, 424 + pinchY],
-          [534, 416 + pinchY],
-          [588, 396 + pinchY * 0.7],
-          [608, 418 + wr * 0.45],
+          [408, 404 + pinchY * 0.5],
+          [452, 415 + pinchY],
+          [492, 412 + pinchY],
+          [526, 402 + pinchY * 0.6],
+          [562, 401 + pinchY * 0.8],
+          [594, 384 + pinchY * 0.5],
+          [608, 366 + wr * 0.3],
         ],
-        15,
+        12.5,
+        6.5,
+        slimeAppear * 0.96,
+        revChest,
+        t,
+        2.1
+      );
+      // Upper pectoral bridge hugging top pec curve (frames chest bulge clearly!)
+      drawViscousSlime(
+        ctx,
+        [
+          [424, 350 + pinchY * 0.3],
+          [470, 353 + pinchY * 0.4],
+          [532, 344 + pinchY * 0.3],
+          [582, 336 + pinchY * 0.2],
+          [602, 346],
+        ],
+        9.5,
         5,
-        0.92,
-        6
+        slimeAppear * 0.88,
+        revChest,
+        t,
+        3.4
       );
+      // Slow-stretching clear droplets from bottom pectoral gel
+      if (revChest > 0.55) {
+        const drip1 = 10 + 9 * (0.5 + 0.5 * Math.sin(t * 1.4));
+        const drip2 = 8 + 7 * (0.5 + 0.5 * Math.cos(t * 1.15 + 1.1));
+        drawSlimeDroplet(ctx, 466, 416 + pinchY, drip1, 4.2, slimeAppear * 0.82);
+        drawSlimeDroplet(ctx, 566, 402 + pinchY * 0.7, drip2, 3.6, slimeAppear * 0.78);
+      }
 
-      // 2) Raised Upper Arm Wrap (coils over bicep (275,315))
-      drawAnimeTentacle(
+      // 2) Raised Upper Arm Wet Slime Wrap
+      drawViscousSlime(
         ctx,
         [
-          [268, 326 + wr * 0.25],
+          [268, 326 + wr * 0.2],
           [295, 314],
-          [326, 338 + wr * 0.2],
+          [326, 338 + wr * 0.15],
         ],
-        14,
-        9,
-        0.92,
-        2
+        10.5,
+        6,
+        slimeAppear * 0.85,
+        revChest,
+        t,
+        4.2
       );
 
-      // 3) Waist & Oblique Bind Spiral (tapers cleanly behind right hip with curling tip!)
-      drawAnimeTentacle(
+      // 3) Waist & Oblique Contour Gel (strictly waist/obliques only — zero groin coverage!)
+      drawViscousSlime(
         ctx,
         [
-          [406, 496 - sq * 2],
-          [492, 514 + pinchY * 0.3],
-          [568, 502],
-          [604, 490],
-          [628, 532 + wr2 * 0.6],
+          [408, 494 - sq * 1.8],
+          [492, 512 + pinchY * 0.25],
+          [566, 502],
+          [602, 488],
         ],
-        14,
-        4,
-        0.92,
-        5
+        11.5,
+        5.5,
+        slimeAppear * 0.90,
+        revLower,
+        t,
+        5.0
       );
 
-      // 4) Parted Thigh Coils (smoothly tapered tips hugging both parted thighs!)
-      drawAnimeTentacle(
+      // 4) Inner/Outer Parted Thigh Contour Gel (smooth wet bands cupping thigh curves only)
+      drawViscousSlime(
         ctx,
         [
           [402, 766],
-          [436, 784 - sq * 3],
-          [480, 796 + wr * 0.3],
+          [436, 782 - sq * 2.5],
+          [478, 792 + wr * 0.2],
         ],
-        14,
-        5,
-        0.92,
-        3
+        11.5,
+        5.0,
+        slimeAppear * 0.88,
+        revLower,
+        t,
+        6.3
       );
-      drawAnimeTentacle(
+      drawViscousSlime(
         ctx,
         [
-          [522, 764 + wr2 * 0.25],
-          [568, 772 - sq * 3],
-          [616, 750],
+          [524, 764 + wr * 0.2],
+          [568, 772 - sq * 2.5],
+          [614, 750],
         ],
-        13,
-        6,
-        0.92,
-        3
+        10.5,
+        5.0,
+        slimeAppear * 0.88,
+        revLower,
+        t,
+        7.1
       );
+      if (revLower > 0.65) {
+        const drip3 = 9 + 8 * (0.5 + 0.5 * Math.sin(t * 1.25 + 2.0));
+        drawSlimeDroplet(ctx, 444, 786, drip3, 3.8, slimeAppear * 0.78);
+      }
     }
 
     function drawSensualEffects(dt, p) {
@@ -958,7 +1053,8 @@
       smoothPx += (pointerX - smoothPx) * Math.min(1, dt * 4.5);
       smoothPy += (pointerY - smoothPy) * Math.min(1, dt * 4.5);
       hoverEnergy = Math.max(0, hoverEnergy - dt * 0.38);
-
+      // Smooth gradual slime creep on click (~1.4s ease in)
+      slimeAppear += (slimeTarget - slimeAppear) * Math.min(1, dt * 1.45);
       if (activeZone) {
         actionElapsed += dt;
         if (actionElapsed >= actionDuration) {
@@ -987,7 +1083,7 @@
       // 3) Completely Unbroken Open-Legged Body + Train
       ctx.drawImage(layers.body, 0, 0);
 
-      // 4) Localized Pectoral Muscle Quiver ("胸肌抖动" via soft feathered radial overlays)
+      // 4) Localized Pectoral Muscle Quiver + Synced Nipple Barbells ("胸肌微微起伏还有乳钉")
       const drawPecQuiver = (pec, dy, sy) => {
         ctx.save();
         ctx.translate(pec.cx, pec.cy + dy);
@@ -997,11 +1093,13 @@
       };
       drawPecQuiver(layers.pecL, p.pecL_dy, p.pecScaleY);
       drawPecQuiver(layers.pecR, p.pecR_dy, p.pecScaleY);
+      drawNippleStud(ctx, 466, 376, p.pecL_dy, p.pecScaleY);
+      drawNippleStud(ctx, 580, 358, p.pecR_dy, p.pecScaleY);
 
       // 5) Cheek/Collarbone Blush ("脸色潮红") & Anime Eyelids / Blinking
       drawBlushAndEyes(p);
 
-      // 6) Coiling Translucent Sea-Aqua Tentacles Wrapping Chest, Waist, Arm & Open Thighs
+      // 6) Slow-Creeping Translucent Viscous Slime Contouring Pecs, Waist & Thighs
       drawTentaclesFront(p);
 
       // 7) Glows, Starlights & Floating Particles
