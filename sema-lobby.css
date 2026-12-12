@@ -834,9 +834,9 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
 }
 .activity-rear-peek {
   position: absolute;
-  inset: -6px -10px 6px 10px;
+  inset: -10px -14px 8px 14px;
   background: linear-gradient(135deg, #18327A 0%, #2548A8 100%);
-  border: 1px solid rgba(147, 197, 253, 0.45);
+  border: 1px solid rgba(147, 197, 253, 0.55);
   border-right: 5px solid var(--sema-gold);
   display: flex;
   align-items: flex-start;

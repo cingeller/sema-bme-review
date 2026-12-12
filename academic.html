@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAFBFC">
   <title>SEMA · CHRONICLE // 学术工作台 / ACADEMIC</title>
-  <link rel="stylesheet" href="sema-deck.css?v=15">
+  <link rel="stylesheet" href="sema-deck.css?v=16">
   <script src="sema-data.js?v=20" defer></script>
 </head>
 <body class="deck-page is-plan-chronicle is-academic-chronicle">
@@ -53,12 +53,12 @@
     </div>
   </header>
 
-  <!-- 三栏 100svh 众生行记研究工作区 -->
+  <!-- 三栏 100svh 众生行记研究工作区（无滑块分页切换） -->
   <main class="plan-chronicle-grid">
-    <!-- 左栏：PRTS 黑金专注终端 + 6 个页内科研模块 -->
+    <!-- 左栏：PRTS 黑金专注终端 + 6 个页内科研模块切换矩阵 -->
     <section class="pc-panel" aria-labelledby="focus-heading">
       <div class="acad-col-kicker"><span>01 // FOCUS &amp; DESK</span><em>PRTS-RES</em></div>
-      <div class="pc-cal-hero" style="margin-bottom:0.42rem;">
+      <div class="pc-cal-hero" style="margin-bottom:0.36rem;">
         <div class="pc-month-block">
           <div class="pc-month-title"><strong>FOCUS</strong><span> / 25m</span></div>
           <div class="pc-month-sub" id="focus-heading">科研专注与论文工具箱</div>
@@ -86,18 +86,18 @@
           <button class="deck-btn" type="button" id="focus-work">专注 25m</button>
           <button class="deck-btn" type="button" id="focus-rest">休息 5m</button>
         </div>
-        <p id="focus-status" class="acad-timer-status" role="status">就绪 · 可直接开启本轮科研专注</p>
+        <p id="focus-status" class="acad-timer-status" role="status">就绪 · 点击下方工具矩阵即刻切换中央面板</p>
       </div>
 
       <div class="acad-desk-heading">
         <span id="desk-heading">页内科研工具矩阵</span>
-        <span class="dk-badge is-blue">LOCAL SYNC</span>
+        <span class="dk-badge is-blue">6 MODULES</span>
       </div>
       <div class="acad-tool-grid" role="group" aria-label="科研工具切换">
         <button type="button" class="acad-tool-card" data-acad-tool="sources" aria-pressed="true">
           <span class="acad-tool-idx">01 // FEEDS</span>
           <strong>前沿资讯</strong>
-          <small>7 个学术来源集中浏览</small>
+          <small>7 个学术来源分页浏览</small>
         </button>
         <button type="button" class="acad-tool-card" data-acad-tool="pdf" aria-pressed="false">
           <span class="acad-tool-idx">02 // MARKDOWN</span>
@@ -117,107 +117,177 @@
         <button type="button" class="acad-tool-card" data-acad-tool="journal" aria-pressed="false">
           <span class="acad-tool-idx">05 // LOG</span>
           <strong>研究日志</strong>
-          <small>笔记关联右侧论文卡</small>
+          <small>集中查阅全部已存简记</small>
         </button>
         <button type="button" class="acad-tool-card" data-acad-tool="timer" aria-pressed="false">
           <span class="acad-tool-idx">06 // CLOCK</span>
           <strong>专注模式</strong>
-          <small>立即进入 25m 计时</small>
+          <small>科研计时控制台与目标</small>
         </button>
       </div>
     </section>
 
-    <!-- 中栏：7 个前沿学术来源 / PDF摘要与原文精读标签页 -->
+    <!-- 中栏：6 个独立非滑块工作面板，由左侧工具按钮/顶部切换栏实时驱动 -->
     <section class="pc-panel is-center" aria-labelledby="sources-heading">
-      <div class="acad-col-kicker"><span>02 // LITERATURE &amp; READING</span><em>7 SOURCES</em></div>
-      <div class="pc-cal-controls" style="margin-bottom:0.62rem;">
-        <div class="plan-seg-group" role="group" aria-label="研究内容切换">
-          <button type="button" class="plan-seg-btn" id="tab-btn-sources" aria-pressed="true">七大前沿期刊</button>
-          <button type="button" class="plan-seg-btn" id="tab-btn-desk" aria-pressed="false">PDF 转写与原文精读</button>
+      <div class="acad-col-kicker"><span>02 // WORKSPACE STAGE</span><em id="acad-center-code">01 · FEEDS</em></div>
+      <div class="acad-center-bar">
+        <div class="plan-seg-group" role="group" aria-label="研究面板切换">
+          <button type="button" class="plan-seg-btn" data-acad-tab="sources" aria-pressed="true">前沿资讯</button>
+          <button type="button" class="plan-seg-btn" data-acad-tab="pdf" aria-pressed="false">PDF 转写</button>
+          <button type="button" class="plan-seg-btn" data-acad-tab="summary" aria-pressed="false">摘要卡片</button>
+          <button type="button" class="plan-seg-btn" data-acad-tab="reading" aria-pressed="false">原文精读</button>
+          <button type="button" class="plan-seg-btn" data-acad-tab="journal" aria-pressed="false">研究日志</button>
+          <button type="button" class="plan-seg-btn" data-acad-tab="timer" aria-pressed="false">专注</button>
         </div>
         <span class="dk-badge is-gold" id="acad-center-tag">SEMA // 7 FEEDS</span>
       </div>
 
-      <div id="sources-heading" class="acad-col-scroll">
-        <ul class="dk-row-list" id="acad-sources-list" style="list-style:none;padding:0;margin:0;">
-          <li class="acad-source-item">
-            <div class="acad-source-head">
-              <span class="dk-badge is-blue">Nature Biomedical Engineering</span>
-              <button type="button" class="acad-cite-btn" data-cite-title="用于超声引导手术的声学涂料" data-cite-url="https://www.nature.com/articles/s41551-026-01840-2">写入简记 ↘</button>
+      <div class="acad-view-stage">
+        <!-- 视图 01：七大前沿期刊分页视图（每页 4 条，无滑块） -->
+        <div id="sources-heading" class="acad-view-pane" data-acad-view="sources">
+          <ul class="acad-paged-list" id="acad-sources-list"></ul>
+          <div class="acad-pager-bar">
+            <span class="acad-pager-meta" id="sources-page-meta">PAGE 1 / 2 · 7 SOURCES</span>
+            <div class="acad-pager-btns">
+              <button type="button" class="deck-btn" id="sources-prev">‹ 上一页</button>
+              <button type="button" class="deck-btn" id="sources-next">下一页 ›</button>
             </div>
-            <a class="acad-source-link" href="https://www.nature.com/articles/s41551-026-01840-2" target="_blank" rel="noopener">用于超声引导手术的声学涂料 →</a>
-          </li>
-          <li class="acad-source-item">
-            <div class="acad-source-head">
-              <span class="dk-badge">Nature 最新</span>
-              <button type="button" class="acad-cite-btn" data-cite-title="作者更正：赝直接带隙半导体中的延迟电子–空穴复合" data-cite-url="https://www.nature.com/articles/s41586-026-11503-6">写入简记 ↘</button>
-            </div>
-            <a class="acad-source-link" href="https://www.nature.com/articles/s41586-026-11503-6" target="_blank" rel="noopener">作者更正：赝直接带隙半导体中的延迟电子–空穴复合 →</a>
-          </li>
-          <li class="acad-source-item">
-            <div class="acad-source-head">
-              <span class="dk-badge">Science 最新</span>
-              <button type="button" class="acad-cite-btn" data-cite-title="科学界不应把公众视为被动接受者" data-cite-url="https://www.science.org/doi/abs/10.1126/science.aem2610?af=R">写入简记 ↘</button>
-            </div>
-            <a class="acad-source-link" href="https://www.science.org/doi/abs/10.1126/science.aem2610?af=R" target="_blank" rel="noopener">科学界不应把公众视为被动接受者 →</a>
-          </li>
-          <li class="acad-source-item">
-            <div class="acad-source-head">
-              <span class="dk-badge">Cell 最新</span>
-              <button type="button" class="acad-cite-btn" data-cite-title="蛋白质如何选择性进入大脑" data-cite-url="https://www.cell.com/cell/fulltext/S0092-8674(26)01127-X?rss=yes">写入简记 ↘</button>
-            </div>
-            <a class="acad-source-link" href="https://www.cell.com/cell/fulltext/S0092-8674(26)01127-X?rss=yes" target="_blank" rel="noopener">蛋白质如何选择性进入大脑 →</a>
-          </li>
-          <li class="acad-source-item">
-            <div class="acad-source-head">
-              <span class="dk-badge">Nature Communications</span>
-              <button type="button" class="acad-cite-btn" data-cite-title="用于多维感知的超表面偏振激光雷达" data-cite-url="https://www.nature.com/articles/s41467-026-79950-3">写入简记 ↘</button>
-            </div>
-            <a class="acad-source-link" href="https://www.nature.com/articles/s41467-026-79950-3" target="_blank" rel="noopener">用于多维感知的超表面偏振激光雷达 →</a>
-          </li>
-          <li class="acad-source-item">
-            <div class="acad-source-head">
-              <span class="dk-badge is-gold">bioRxiv · 生物工程</span>
-              <button type="button" class="acad-cite-btn" data-cite-title="基于 DNA 折纸的电驱动等离激元开关" data-cite-url="https://www.biorxiv.org/content/10.64898/2026.12.03.770992v1">写入简记 ↘</button>
-            </div>
-            <a class="acad-source-link" href="https://www.biorxiv.org/content/10.64898/2026.12.03.770992v1" target="_blank" rel="noopener">基于 DNA 折纸的电驱动等离激元开关（预印本） →</a>
-          </li>
-          <li class="acad-source-item">
-            <div class="acad-source-head">
-              <span class="dk-badge">medRxiv 最新</span>
-              <button type="button" class="acad-cite-btn" data-cite-title="荷兰多中心老年癌症队列对 CARG 化疗毒性评估工具的验证" data-cite-url="https://www.medrxiv.org/content/10.64898/2026.12.02.26369469v1">写入简记 ↘</button>
-            </div>
-            <a class="acad-source-link" href="https://www.medrxiv.org/content/10.64898/2026.12.02.26369469v1" target="_blank" rel="noopener">荷兰多中心老年癌症队列对 CARG 化疗毒性评估工具的验证 →</a>
-          </li>
-        </ul>
-      </div>
+          </div>
+        </div>
 
-      <div id="acad-desk-panel" class="acad-col-scroll" hidden>
-        <div class="acad-desk-editor">
-          <div class="acad-field-box" id="box-pdf">
-            <label for="desk-pdf-md">01 // PDF MARKDOWN TRANSCRIPT</label>
-            <textarea id="desk-pdf-md" rows="4" placeholder="## p.12 实验方法与对照参数&#10;- ..."></textarea>
+        <!-- 视图 02：PDF 转写工作区 -->
+        <div class="acad-view-pane" data-acad-view="pdf" hidden>
+          <div class="acad-pane-banner">
+            <strong>PDF 结构化 Markdown 转写区</strong>
+            <span>AUTO-SAVE // LOCALSTORAGE</span>
           </div>
-          <div class="acad-field-box" id="box-summary">
-            <label for="desk-summary-card">02 // ONE-LINE THESIS CARD</label>
-            <input id="desk-summary-card" placeholder="如：声学造影涂层提升手术针尖信噪比 #超声 #BME">
+          <div class="acad-snippet-bar" aria-label="快捷 Markdown 模板">
+            <button type="button" class="acad-chip-btn" data-pdf-insert="## p.12 方法与实验参数&#10;- 对照组 / 处理组：">+ ## 章节</button>
+            <button type="button" class="acad-chip-btn" data-pdf-insert="- 关键结论：">+ 实验结论</button>
+            <button type="button" class="acad-chip-btn" data-pdf-insert="> 原文定位 (p.__, Fig.__)：">+ 页码引文</button>
+            <button type="button" class="acad-chip-btn" id="pdf-copy-btn">复制全文</button>
           </div>
-          <div class="acad-field-box" id="box-reading">
-            <label for="desk-bilingual">03 // BILINGUAL READING EXCERPT</label>
-            <textarea id="desk-bilingual" rows="5" placeholder="[EN] Original passage...&#10;[ZH] 核心机理与课程知识点关联..."></textarea>
+          <div class="acad-field-box" style="flex:1 1 auto;display:flex;flex-direction:column;">
+            <label for="desk-pdf-md">02 // PDF MARKDOWN TRANSCRIPT</label>
+            <textarea id="desk-pdf-md" style="flex:1 1 auto;min-height:210px;" placeholder="## p.12 实验方法与对照参数&#10;- 样本数 / 频率 / 信噪比对比&#10;> 可点击上方按钮快速插入章节、实验结论与页码标记"></textarea>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-            <span id="desk-save-status" style="font-size:0.74rem;color:#2548A8;">已自动本地保存</span>
-            <button type="button" class="deck-btn deck-btn-primary" id="desk-push-journal">同步至右侧论文简记 →</button>
+          <div class="acad-pane-foot">
+            <span id="pdf-save-status" style="font-size:0.74rem;color:#2548A8;">已自动本地保存</span>
+            <button type="button" class="deck-btn deck-btn-primary" data-push-from="pdf">同步至右侧简记 →</button>
+          </div>
+        </div>
+
+        <!-- 视图 03：摘要卡片生成器 -->
+        <div class="acad-view-pane" data-acad-view="summary" hidden>
+          <div class="acad-pane-banner">
+            <strong>论文一句话结论与领域标签卡片</strong>
+            <span>THESIS CARD BUILDER</span>
+          </div>
+          <div class="acad-field-box">
+            <label for="desk-summary-card">一句话核心结论（将作为简记标题）</label>
+            <input id="desk-summary-card" placeholder="如：声学造影涂层显着提升超声引导穿刺信噪比">
+          </div>
+          <div class="acad-snippet-bar" aria-label="领域标签">
+            <button type="button" class="acad-chip-btn" data-tag-pick="#超声引导">+ #超声引导</button>
+            <button type="button" class="acad-chip-btn" data-tag-pick="#生物传感">+ #生物传感</button>
+            <button type="button" class="acad-chip-btn" data-tag-pick="#医学影像">+ #医学影像</button>
+            <button type="button" class="acad-chip-btn" data-tag-pick="#神经工程">+ #神经工程</button>
+            <button type="button" class="acad-chip-btn" data-tag-pick="#类器官">+ #类器官</button>
+          </div>
+          <div class="acad-field-box">
+            <label for="desk-summary-points">分点关键论据（问题 · 方法 · 结果）</label>
+            <textarea id="desk-summary-points" rows="4" placeholder="1. 痛点：&#10;2. 方案：&#10;3. 课程对应模块："></textarea>
+          </div>
+          <div class="acad-summary-preview" id="summary-live-preview">
+            <strong>CARD PREVIEW // </strong>填写上方核心结论后实时预览卡片内容…
+          </div>
+          <div class="acad-pane-foot">
+            <span id="summary-save-status" style="font-size:0.74rem;color:#2548A8;">草稿实时同步</span>
+            <button type="button" class="deck-btn deck-btn-primary" data-push-from="summary">同步至右侧简记 →</button>
+          </div>
+        </div>
+
+        <!-- 视图 04：原文精读双栏对照 -->
+        <div class="acad-view-pane" data-acad-view="reading" hidden>
+          <div class="acad-pane-banner">
+            <strong>EN / ZH 原文精读双语对照台</strong>
+            <span>BILINGUAL EXCERPT</span>
+          </div>
+          <div class="acad-snippet-bar">
+            <button type="button" class="acad-chip-btn" id="reading-sample-btn">填入精读示例</button>
+            <button type="button" class="acad-chip-btn" id="reading-clear-btn">清空对照区</button>
+          </div>
+          <div class="acad-bilingual-split" style="flex:1 1 auto;">
+            <div class="acad-field-box" style="display:flex;flex-direction:column;">
+              <label for="desk-bi-en">[EN] ORIGINAL PASSAGE</label>
+              <textarea id="desk-bi-en" style="flex:1 1 auto;min-height:190px;" placeholder="Paste key English sentences, equation assumptions, or figure captions here..."></textarea>
+            </div>
+            <div class="acad-field-box" style="display:flex;flex-direction:column;">
+              <label for="desk-bi-zh">[ZH] 精读译解与 BME 关联</label>
+              <textarea id="desk-bi-zh" style="flex:1 1 auto;min-height:190px;" placeholder="写下中文核心释义、公式物理意义、局限性与 BME 课程知识点关联..."></textarea>
+            </div>
+          </div>
+          <div class="acad-pane-foot">
+            <span id="reading-save-status" style="font-size:0.74rem;color:#2548A8;">原文与译解已本地持久化</span>
+            <button type="button" class="deck-btn deck-btn-primary" data-push-from="reading">写入右侧简记 →</button>
+          </div>
+        </div>
+
+        <!-- 视图 05：研究日志集中分页馆 -->
+        <div class="acad-view-pane" data-acad-view="journal" hidden>
+          <div class="acad-pane-banner">
+            <strong>研究日志总览（非滑块分页馆）</strong>
+            <span id="journal-gallery-count">0 ENTRIES</span>
+          </div>
+          <div style="display:flex;gap:0.4rem;align-items:center;">
+            <input id="journal-search" type="search" placeholder="按标题或关键词筛选简记..." style="flex:1;min-height:32px;padding:0.28rem 0.56rem;border:1px solid rgba(37,72,168,0.24);background:#FAFCFF;font:inherit;font-size:0.8rem;">
+            <button type="button" class="acad-chip-btn" id="journal-seed-btn">+ 示例文献卡</button>
+          </div>
+          <ul class="acad-paged-list" id="journal-center-list" style="flex:1 1 auto;align-content:start;"></ul>
+          <div class="acad-pager-bar">
+            <span class="acad-pager-meta" id="journal-page-meta">PAGE 1 / 1</span>
+            <div class="acad-pager-btns">
+              <button type="button" class="deck-btn" id="journal-prev">‹ 上一页</button>
+              <button type="button" class="deck-btn" id="journal-next">下一页 ›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 视图 06：专注模式中央控制台 -->
+        <div class="acad-view-pane" data-acad-view="timer" hidden>
+          <div class="acad-center-focus-hero">
+            <div>
+              <div class="acad-timer-eyebrow">PRTS // DEEP FOCUS COCKPIT</div>
+              <div class="acad-center-focus-clock" id="center-focus-time">25:00</div>
+              <p class="acad-timer-status" id="center-focus-status" style="margin-top:0.35rem;">选择研究时长并绑定本轮文献目标</p>
+            </div>
+            <div style="text-align:right;display:grid;gap:0.3rem;">
+              <span class="acad-timer-mode-pill" id="center-focus-mode-badge">25 MIN FOCUS</span>
+              <span style="font-size:0.74rem;color:#CBD5E1;">今日已完成 <strong id="focus-rounds-count" style="color:#FDE68A;">0</strong> 轮</span>
+            </div>
+          </div>
+          <div class="acad-snippet-bar">
+            <button type="button" class="acad-chip-btn" data-focus-preset="25">25m 标准精读</button>
+            <button type="button" class="acad-chip-btn" data-focus-preset="45">45m 深度写作</button>
+            <button type="button" class="acad-chip-btn" data-focus-preset="5">5m 间歇休息</button>
+            <button type="button" class="acad-chip-btn" id="center-focus-reset">重置当前计时</button>
+          </div>
+          <div class="acad-field-box">
+            <label for="focus-goal-input">本轮专注攻克目标（LOCAL TARGET）</label>
+            <input id="focus-goal-input" placeholder="如：读完 Nature BME 超声导引声学涂层 Method 与 Fig.2">
+          </div>
+          <div class="acad-pane-foot">
+            <span style="font-size:0.74rem;color:#475569;">左栏微型终端与本面板实时同步计时状态</span>
+            <button type="button" class="deck-btn deck-btn-primary" id="center-focus-toggle">开始本轮专注 ▶</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 右栏：科研简记 -->
+    <!-- 右栏：科研简记快速录入 + 最近 2 条置顶（无滚动条） -->
     <section class="pc-panel is-journal" aria-labelledby="journal-heading">
       <div class="acad-col-kicker"><span>03 // RESEARCH JOURNAL</span><em>LOCAL SYNC</em></div>
-      <div class="pc-cal-hero" style="margin-bottom:0.45rem;">
+      <div class="pc-cal-hero" style="margin-bottom:0.34rem;">
         <div class="pc-month-block">
           <div class="pc-month-title"><strong>JOURNAL</strong><span> / 论文简记</span></div>
           <div class="pc-month-sub" id="journal-heading">随读随记 · 本地持久化</div>
@@ -232,14 +302,18 @@
           <input id="paper-link" type="url" maxlength="1700" placeholder="https://...">
         </label>
         <label>我的想法 / 核心结论
-          <textarea id="paper-note" required rows="3" maxlength="8000" placeholder="记录实验结论、创新点或与课程关联..."></textarea>
+          <textarea id="paper-note" required rows="2" maxlength="8000" placeholder="记录实验结论、创新点或与课程关联..."></textarea>
         </label>
         <button class="acad-journal-submit" type="submit"><span>保存简记至浏览器</span><span aria-hidden="true">→</span></button>
-        <span id="journal-status" role="status" style="font-size:0.74rem;color:var(--dk-cobalt-deep);"></span>
+        <span id="journal-status" role="status" style="font-size:0.72rem;color:var(--dk-cobalt-deep);min-height:1em;"></span>
       </form>
 
-      <div class="acad-col-scroll">
-        <ul id="journal-entries" style="list-style:none;padding:0;margin:0;"></ul>
+      <div class="acad-recent-wrap">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.32rem;">
+          <span style="font-size:0.72rem;font-weight:800;color:#16254D;" id="recent-log-label">最新简记 (0 条)</span>
+          <button type="button" class="acad-chip-btn" id="open-full-journal-btn">查看日志总览 ↗</button>
+        </div>
+        <ul id="journal-entries" style="list-style:none;padding:0;margin:0;display:grid;gap:0.36rem;flex:1 1 auto;align-content:start;"></ul>
       </div>
     </section>
   </main>
@@ -254,12 +328,23 @@
 
   <script>
   (() => {
-    const key = "sema.research.local.focus.v1";
+    const focusKey = "sema.research.local.focus.v1";
     const journalKey = "sema.research.local.journal.v1";
-    const deskKey = "sema.research.local.desk.v1";
+    const deskKey = "sema.research.local.desk.v2";
+    const roundsKey = "sema.research.local.rounds.v1";
     const get = (name, fallback) => { try { return JSON.parse(localStorage.getItem(name)) ?? fallback; } catch { return fallback; } };
     const write = (name, v) => { try { localStorage.setItem(name, JSON.stringify(v)); return true; } catch { return false; } };
     const el = (id) => document.getElementById(id);
+
+    const FEEDS = [
+      { journal: "Nature Biomedical Engineering", cls: "is-blue", title: "用于超声引导手术的声学涂料", url: "https://www.nature.com/articles/s41551-026-01840-2" },
+      { journal: "Nature 最新", cls: "", title: "作者更正：赝直接带隙半导体中的延迟电子–空穴复合", url: "https://www.nature.com/articles/s41586-026-11503-6" },
+      { journal: "Science 最新", cls: "", title: "科学界不应把公众视为被动接受者", url: "https://www.science.org/doi/abs/10.1126/science.aem2610?af=R" },
+      { journal: "Cell 最新", cls: "", title: "蛋白质如何选择性进入大脑", url: "https://www.cell.com/cell/fulltext/S0092-8674(26)01127-X?rss=yes" },
+      { journal: "Nature Communications", cls: "", title: "用于多维感知的超表面偏振激光雷达", url: "https://www.nature.com/articles/s41467-026-79950-3" },
+      { journal: "bioRxiv · 生物工程", cls: "is-gold", title: "基于 DNA 折纸的电驱动等离激元开关（预印本）", url: "https://www.biorxiv.org/content/10.64898/2026.12.03.770992v1" },
+      { journal: "medRxiv 最新", cls: "", title: "荷兰多中心老年癌症队列对 CARG 化疗毒性评估工具的验证", url: "https://www.medrxiv.org/content/10.64898/2026.12.02.26369469v1" },
+    ];
 
     function syncAvatar() {
       const av = el("acad-avatar-img");
@@ -274,202 +359,366 @@
       motionBtn.setAttribute("aria-pressed", String(r));
       motionBtn.textContent = r ? "动效：已减弱" : "动效：标准";
     };
-    window.addEventListener("DOMContentLoaded", () => {
-      syncAvatar();
+    window.addEventListener("DOMContentLoaded", () => { syncAvatar(); syncM(); });
+    window.addEventListener("storage", syncAvatar);
+    motionBtn?.addEventListener("click", () => {
+      if (!window.SEMA) return;
+      window.SEMA.setMotionPreference(window.SEMA.isReducedMotion() ? "full" : "reduce");
       syncM();
     });
-    window.addEventListener("storage", syncAvatar);
-    if (motionBtn) {
-      motionBtn.addEventListener("click", () => {
-        if (!window.SEMA) return;
-        window.SEMA.setMotionPreference(window.SEMA.isReducedMotion() ? "full" : "reduce");
-        syncM();
-      });
+
+    // 1) 中央 6 模块无滑块切换系统（左侧工具矩阵 + 中栏分页标签双向联动）
+    const VIEW_META = {
+      sources: { code: "01 · FEEDS", tag: "SEMA // 7 FEEDS" },
+      pdf: { code: "02 · MARKDOWN", tag: "PDF TRANSCRIPT" },
+      summary: { code: "03 · THESIS", tag: "THESIS CARD" },
+      reading: { code: "04 · EXCERPT", tag: "EN / ZH READING" },
+      journal: { code: "05 · LOG", tag: "RESEARCH LOG" },
+      timer: { code: "06 · CLOCK", tag: "FOCUS COCKPIT" },
+    };
+    const viewPanes = [...document.querySelectorAll("[data-acad-view]")];
+    const toolCards = [...document.querySelectorAll("[data-acad-tool]")];
+    const centerTabs = [...document.querySelectorAll("[data-acad-tab]")];
+
+    function switchView(viewName) {
+      if (!VIEW_META[viewName]) viewName = "sources";
+      viewPanes.forEach((p) => { p.hidden = p.dataset.acadView !== viewName; });
+      toolCards.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.acadTool === viewName)));
+      centerTabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.acadTab === viewName)));
+      el("acad-center-code").textContent = VIEW_META[viewName].code;
+      el("acad-center-tag").textContent = VIEW_META[viewName].tag;
+      if (viewName === "journal") renderCenterJournal();
+      if (viewName === "pdf") el("desk-pdf-md")?.focus();
+      if (viewName === "summary") el("desk-summary-card")?.focus();
+      if (viewName === "reading") el("desk-bi-en")?.focus();
     }
 
-    // 番茄专注计时器 + SVG 圆环进度同步
-    const modes = { 25: 25 * 60000, 5: 5 * 60000 };
-    let timer = get(key, { end: 0, left: modes[25], mode: 25 });
+    toolCards.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.acadTool;
+        switchView(t);
+        if (t === "timer" && !timer.end) {
+          timer.left = remaining() || modes[timer.mode] || modes[25];
+          timer.end = Date.now() + timer.left;
+          saveFocus(); drawFocus();
+          el("focus-status").textContent = "专注模式已启动…";
+        }
+      });
+    });
+    centerTabs.forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.acadTab));
+    });
+    el("open-full-journal-btn")?.addEventListener("click", () => switchView("journal"));
+
+    // 2) 七大期刊无滑块分页（每页 4 条）
+    let sourcesPage = 0;
+    const SOURCES_PER_PAGE = 4;
+    function renderSources() {
+      const totalPages = Math.ceil(FEEDS.length / SOURCES_PER_PAGE);
+      sourcesPage = Math.max(0, Math.min(totalPages - 1, sourcesPage));
+      const slice = FEEDS.slice(sourcesPage * SOURCES_PER_PAGE, (sourcesPage + 1) * SOURCES_PER_PAGE);
+      const ul = el("acad-sources-list");
+      ul.replaceChildren();
+      slice.forEach((it) => {
+        const li = document.createElement("li");
+        li.className = "acad-source-item";
+        li.innerHTML = `<div class="acad-source-head"><span class="dk-badge ${it.cls}">${it.journal}</span><button type="button" class="acad-cite-btn">写入简记 ↘</button></div><a class="acad-source-link" href="${it.url}" target="_blank" rel="noopener">${it.title} →</a>`;
+        li.querySelector(".acad-cite-btn").addEventListener("click", () => {
+          el("paper-title").value = it.title;
+          el("paper-link").value = it.url;
+          el("paper-note").focus();
+          el("journal-status").textContent = "✓ 已导入文献标题与链接，补充核心结论即可保存";
+        });
+        ul.appendChild(li);
+      });
+      el("sources-page-meta").textContent = `PAGE ${sourcesPage + 1} / ${totalPages} · ${FEEDS.length} SOURCES`;
+      el("sources-prev").disabled = sourcesPage === 0;
+      el("sources-next").disabled = sourcesPage >= totalPages - 1;
+    }
+    el("sources-prev")?.addEventListener("click", () => { sourcesPage--; renderSources(); });
+    el("sources-next")?.addEventListener("click", () => { sourcesPage++; renderSources(); });
+    renderSources();
+
+    // 3) 双向同步专注计时器（左栏微卡 + 06 号中央专注控制台）
+    const modes = { 25: 25 * 60000, 45: 45 * 60000, 5: 5 * 60000 };
+    let timer = get(focusKey, { end: 0, left: modes[25], mode: 25 });
+    let rounds = Number(get(roundsKey, 0)) || 0;
     const remaining = () => (timer.end ? Math.max(0, timer.end - Date.now()) : timer.left);
     const fmt = (ms) => {
       const secs = Math.ceil(ms / 1000);
       return String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0");
     };
-    const save = () => write(key, timer);
+    const saveFocus = () => write(focusKey, timer);
     const ringEl = el("focus-ring-fill");
-    const modeBadgeEl = el("focus-mode-badge");
     const RING_CIRC = 113.1;
 
-    function draw() {
+    function drawFocus() {
       const left = remaining();
       if (timer.end && left === 0) {
-        timer.end = 0; timer.left = 0; save();
+        timer.end = 0; timer.left = 0;
+        if (timer.mode >= 25) { rounds += 1; write(roundsKey, rounds); }
+        saveFocus();
         el("focus-status").textContent = "本轮专注完成，建议休息 5 分钟。";
+        el("center-focus-status").textContent = "✓ 本轮专注完成！";
       }
-      el("focus-time").textContent = fmt(left);
+      const txt = fmt(left);
+      el("focus-time").textContent = txt;
+      el("center-focus-time").textContent = txt;
       el("focus-start").textContent = timer.end ? "暂停计时" : left === 0 ? "再次开始" : "开始计时";
+      el("center-focus-toggle").textContent = timer.end ? "暂停本轮专注 ⏸" : left === 0 ? "重新开启专注 ▶" : "开始本轮专注 ▶";
+      const label = timer.mode === 5 ? "5 MIN REST" : `${timer.mode} MIN FOCUS`;
+      el("focus-mode-badge").textContent = label;
+      el("center-focus-mode-badge").textContent = label;
+      el("focus-rounds-count").textContent = String(rounds);
       if (ringEl) {
         const total = modes[timer.mode] || modes[25];
         const ratio = Math.max(0, Math.min(1, left / total));
         ringEl.style.strokeDashoffset = String((RING_CIRC * (1 - ratio)).toFixed(2));
       }
-      if (modeBadgeEl) {
-        modeBadgeEl.textContent = timer.mode === 5 ? "5 MIN REST" : "25 MIN FOCUS";
+    }
+    function toggleTimer() {
+      if (timer.end) {
+        timer.left = remaining(); timer.end = 0;
+        el("focus-status").textContent = "已暂停";
+        el("center-focus-status").textContent = "计时已暂停，随时继续";
+      } else {
+        timer.left = remaining() || modes[timer.mode] || modes[25];
+        timer.end = Date.now() + timer.left;
+        el("focus-status").textContent = "计时进行中…";
+        el("center-focus-status").textContent = `${timer.mode}m 计时进行中…`;
       }
+      saveFocus(); drawFocus();
     }
-    el("focus-start").addEventListener("click", () => {
-      if (timer.end) { timer.left = remaining(); timer.end = 0; el("focus-status").textContent = "已暂停"; }
-      else { timer.left = remaining() || modes[timer.mode]; timer.end = Date.now() + timer.left; el("focus-status").textContent = "计时进行中…"; }
-      save(); draw();
+    function setFocusPreset(min) {
+      timer = { end: 0, left: modes[min], mode: min };
+      saveFocus(); drawFocus();
+      const msg = min === 5 ? "已切换：休息 5 分钟" : `已切换：专注 ${min} 分钟`;
+      el("focus-status").textContent = msg;
+      el("center-focus-status").textContent = msg;
+    }
+    el("focus-start")?.addEventListener("click", toggleTimer);
+    el("center-focus-toggle")?.addEventListener("click", toggleTimer);
+    el("focus-work")?.addEventListener("click", () => setFocusPreset(25));
+    el("focus-rest")?.addEventListener("click", () => setFocusPreset(5));
+    document.querySelectorAll("[data-focus-preset]").forEach((b) => {
+      b.addEventListener("click", () => setFocusPreset(Number(b.dataset.focusPreset) || 25));
     });
-    for (const id of ["focus-work", "focus-rest"]) {
-      el(id).addEventListener("click", () => {
-        const mode = id === "focus-work" ? 25 : 5;
-        timer = { end: 0, left: modes[mode], mode };
-        save(); draw(); el("focus-status").textContent = mode === 25 ? "已切换：专注 25 分钟" : "已切换：休息 5 分钟";
-      });
-    }
-    addEventListener("pageshow", draw);
-    document.addEventListener("visibilitychange", draw);
-    setInterval(draw, 250); draw();
+    el("center-focus-reset")?.addEventListener("click", () => setFocusPreset(timer.mode || 25));
+    addEventListener("pageshow", drawFocus);
+    document.addEventListener("visibilitychange", drawFocus);
+    setInterval(drawFocus, 250); drawFocus();
 
-    const srcPanel = el("sources-heading");
-    const deskPanel = el("acad-desk-panel");
-    const tabSrcBtn = el("tab-btn-sources");
-    const tabDeskBtn = el("tab-btn-desk");
-    const centerTag = el("acad-center-tag");
-    const toolCards = [...document.querySelectorAll("[data-acad-tool]")];
-
-    function setCenterTab(mode) {
-      const isDesk = mode === "desk";
-      srcPanel.hidden = isDesk;
-      deskPanel.hidden = !isDesk;
-      tabSrcBtn.setAttribute("aria-pressed", String(!isDesk));
-      tabDeskBtn.setAttribute("aria-pressed", String(isDesk));
-      if (centerTag) centerTag.textContent = isDesk ? "SEMA // PDF + READING" : "SEMA // 7 FEEDS";
-    }
-    tabSrcBtn.addEventListener("click", () => setCenterTab("sources"));
-    tabDeskBtn.addEventListener("click", () => setCenterTab("desk"));
-
-    toolCards.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const t = btn.dataset.acadTool;
-        toolCards.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        if (t === "sources") {
-          setCenterTab("sources");
-        } else if (t === "pdf" || t === "summary" || t === "reading") {
-          setCenterTab("desk");
-          const targetId = t === "pdf" ? "desk-pdf-md" : t === "summary" ? "desk-summary-card" : "desk-bilingual";
-          el(targetId)?.focus();
-        } else if (t === "journal") {
-          el("paper-title")?.focus();
-        } else if (t === "timer") {
-          if (!timer.end) {
-            timer.left = remaining() || modes[25];
-            timer.end = Date.now() + timer.left;
-            save(); draw();
-            el("focus-status").textContent = "专注模式已启动…";
-          }
-        }
-      });
-    });
-
+    // 4) 本地论文草稿箱（PDF / 摘要卡片 / 原文精读 / 专注目标）
     const pdfInput = el("desk-pdf-md");
     const sumInput = el("desk-summary-card");
-    const biInput = el("desk-bilingual");
-    const deskSaved = get(deskKey, { pdf: "", summary: "", bi: "" });
-    if (pdfInput) pdfInput.value = deskSaved.pdf || "";
-    if (sumInput) sumInput.value = deskSaved.summary || "";
-    if (biInput) biInput.value = deskSaved.bi || "";
+    const sumPtsInput = el("desk-summary-points");
+    const biEnInput = el("desk-bi-en");
+    const biZhInput = el("desk-bi-zh");
+    const goalInput = el("focus-goal-input");
+    const saved = get(deskKey, { pdf: "", summary: "", points: "", en: "", zh: "", goal: "" });
+    if (pdfInput) pdfInput.value = saved.pdf || "";
+    if (sumInput) sumInput.value = saved.summary || "";
+    if (sumPtsInput) sumPtsInput.value = saved.points || "";
+    if (biEnInput) biEnInput.value = saved.en || "";
+    if (biZhInput) biZhInput.value = saved.zh || "";
+    if (goalInput) goalInput.value = saved.goal || "";
 
-    function persistDesk() {
-      write(deskKey, {
-        pdf: pdfInput ? pdfInput.value : "",
-        summary: sumInput ? sumInput.value : "",
-        bi: biInput ? biInput.value : "",
-      });
-      const stEl = el("desk-save-status");
-      if (stEl) stEl.textContent = "✓ 草稿已保存至浏览器";
+    function updateSummaryPreview() {
+      const box = el("summary-live-preview");
+      if (!box) return;
+      const t = sumInput?.value.trim();
+      const p = sumPtsInput?.value.trim();
+      box.innerHTML = t || p
+        ? `<strong>${t || "未命名结论卡片"}</strong><div style="margin-top:0.2rem;white-space:pre-line;color:#475569;">${p || "可补充 1-3 条关键论据"}</div>`
+        : "<strong>CARD PREVIEW // </strong>填写上方核心结论后实时预览卡片内容…";
     }
-    [pdfInput, sumInput, biInput].forEach((inp) => inp?.addEventListener("input", persistDesk));
+    updateSummaryPreview();
 
-    el("desk-push-journal")?.addEventListener("click", () => {
-      const s = sumInput?.value.trim() || "PDF 精读摘要笔记";
-      const body = [pdfInput?.value.trim(), biInput?.value.trim()].filter(Boolean).join("\n\n");
-      if (!body && !sumInput?.value.trim()) {
-        el("desk-save-status").textContent = "请先填写任意摘要或精读内容";
-        return;
+    function persistDesk(which) {
+      write(deskKey, {
+        pdf: pdfInput?.value || "",
+        summary: sumInput?.value || "",
+        points: sumPtsInput?.value || "",
+        en: biEnInput?.value || "",
+        zh: biZhInput?.value || "",
+        goal: goalInput?.value || "",
+      });
+      updateSummaryPreview();
+      const statusMap = { pdf: "pdf-save-status", summary: "summary-save-status", reading: "reading-save-status" };
+      if (statusMap[which] && el(statusMap[which])) el(statusMap[which]).textContent = "✓ 草稿已本地保存";
+    }
+    pdfInput?.addEventListener("input", () => persistDesk("pdf"));
+    [sumInput, sumPtsInput].forEach((i) => i?.addEventListener("input", () => persistDesk("summary")));
+    [biEnInput, biZhInput].forEach((i) => i?.addEventListener("input", () => persistDesk("reading")));
+    goalInput?.addEventListener("input", () => persistDesk("goal"));
+
+    document.querySelectorAll("[data-pdf-insert]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!pdfInput) return;
+        const snippet = btn.dataset.pdfInsert || "";
+        pdfInput.value = (pdfInput.value ? pdfInput.value.trimEnd() + "\n" : "") + snippet;
+        persistDesk("pdf");
+        pdfInput.focus();
+      });
+    });
+    el("pdf-copy-btn")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pdfInput?.value || "");
+        el("pdf-save-status").textContent = "✓ Markdown 已复制到剪贴板";
+      } catch {
+        el("pdf-save-status").textContent = "请手动全选复制文本框内容";
       }
-      el("paper-title").value = s.slice(0, 120);
-      el("paper-note").value = body || s;
-      el("paper-note").focus();
-      el("desk-save-status").textContent = "✓ 已填入右侧科研简记草稿";
+    });
+    document.querySelectorAll("[data-tag-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!sumInput) return;
+        const tag = btn.dataset.tagPick || "";
+        if (!sumInput.value.includes(tag)) {
+          sumInput.value = (sumInput.value.trim() + " " + tag).trim();
+          persistDesk("summary");
+        }
+      });
+    });
+    el("reading-sample-btn")?.addEventListener("click", () => {
+      if (biEnInput && !biEnInput.value.trim()) biEnInput.value = "Hydrogel acoustic matching coating reduces air-gap attenuation at high-frequency catheter tips (SNR +11.4 dB).";
+      if (biZhInput && !biZhInput.value.trim()) biZhInput.value = "水凝胶声阻抗匹配涂层可显着降低高频导管探头的气隙衰减（信噪比提升 11.4 dB），对应 BME6145 超声声阻抗匹配章节。";
+      persistDesk("reading");
+    });
+    el("reading-clear-btn")?.addEventListener("click", () => {
+      if (biEnInput) biEnInput.value = "";
+      if (biZhInput) biZhInput.value = "";
+      persistDesk("reading");
     });
 
-    document.querySelectorAll("[data-cite-title]").forEach((btn) => {
+    document.querySelectorAll("[data-push-from]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        el("paper-title").value = btn.dataset.citeTitle || "";
-        el("paper-link").value = btn.dataset.citeUrl || "";
-        el("paper-note").focus();
+        const src = btn.dataset.pushFrom;
+        if (src === "pdf") {
+          el("paper-title").value = sumInput?.value.trim() || "PDF 转写笔记";
+          el("paper-note").value = pdfInput?.value.trim() || "";
+        } else if (src === "summary") {
+          el("paper-title").value = sumInput?.value.trim() || "摘要结论卡片";
+          el("paper-note").value = sumPtsInput?.value.trim() || sumInput?.value.trim() || "";
+        } else if (src === "reading") {
+          el("paper-title").value = sumInput?.value.trim() || "双语精读笔记";
+          el("paper-note").value = [biEnInput?.value.trim(), biZhInput?.value.trim()].filter(Boolean).join("\n\n");
+        }
+        el("paper-note")?.focus();
+        el("journal-status").textContent = "✓ 已同步至右侧表单，点击保存即可入库";
       });
     });
 
+    // 5) 论文简记存储、右栏最近 2 条显示 + 05 号日志总览分页显示（无滑块）
     let entries = get(journalKey, []);
-    const list = el("journal-entries");
+    let journalPage = 0;
+    const recentListEl = el("journal-entries");
+    const centerListEl = el("journal-center-list");
     const countEl = el("acad-note-count");
 
-    function renderEntries() {
-      list.replaceChildren();
+    function createEntryNode(item, realIdx, compact) {
+      const li = document.createElement("li");
+      li.className = "acad-entry-item";
+      const head = document.createElement("div");
+      head.className = "acad-entry-head";
+      const title = document.createElement("strong");
+      title.style.fontSize = "0.82rem";
+      title.textContent = item.title;
+      const rightMeta = document.createElement("div");
+      rightMeta.style.cssText = "display:inline-flex;align-items:center;gap:0.28rem;";
+      const time = document.createElement("time");
+      time.className = "dk-badge";
+      time.dateTime = item.date;
+      time.textContent = new Intl.DateTimeFormat("zh-CN", { dateStyle: "short" }).format(new Date(item.date));
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "acad-entry-del";
+      delBtn.title = "删除该条简记";
+      delBtn.textContent = "×";
+      delBtn.addEventListener("click", () => {
+        entries.splice(realIdx, 1);
+        write(journalKey, entries);
+        renderAllJournals();
+      });
+      rightMeta.append(time, delBtn);
+      head.append(title, rightMeta);
+      const note = document.createElement("p");
+      note.style.cssText = "margin:0.16rem 0 0;font-size:0.78rem;color:#334155;white-space:pre-wrap;";
+      const raw = item.note || "";
+      note.textContent = compact && raw.length > 74 ? raw.slice(0, 74) + "…" : raw;
+      li.append(head, note);
+      if (item.link && !compact) {
+        const link = document.createElement("a");
+        link.href = item.link; link.rel = "noopener"; link.target = "_blank";
+        link.className = "dk-badge is-blue";
+        link.style.cssText = "margin-top:0.2rem;width:fit-content;";
+        link.textContent = "打开原文 →";
+        li.append(link);
+      }
+      return li;
+    }
+
+    function renderRecentJournal() {
+      recentListEl.replaceChildren();
       if (countEl) countEl.textContent = String(entries.length);
-      [...entries].reverse().forEach((item, revIdx) => {
-        const realIdx = entries.length - 1 - revIdx;
-        const li = document.createElement("li");
-        li.className = "acad-entry-item";
-        const head = document.createElement("div");
-        head.className = "acad-entry-head";
-        const title = document.createElement("strong");
-        title.style.fontSize = "0.84rem";
-        title.textContent = item.title;
-        const rightMeta = document.createElement("div");
-        rightMeta.style.display = "inline-flex";
-        rightMeta.style.alignItems = "center";
-        rightMeta.style.gap = "0.28rem";
-        const time = document.createElement("time");
-        time.className = "dk-badge";
-        time.dateTime = item.date;
-        time.textContent = new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium" }).format(new Date(item.date));
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "acad-entry-del";
-        delBtn.title = "删除该条简记";
-        delBtn.textContent = "×";
-        delBtn.addEventListener("click", () => {
-          entries.splice(realIdx, 1);
-          write(journalKey, entries);
-          renderEntries();
-        });
-        rightMeta.append(time, delBtn);
-        head.append(title, rightMeta);
-        const note = document.createElement("p");
-        note.style.margin = "0.18rem 0 0";
-        note.style.fontSize = "0.8rem";
-        note.style.color = "#334155";
-        note.style.whiteSpace = "pre-wrap";
-        note.textContent = item.note;
-        li.append(head, note);
-        if (item.link) {
-          const link = document.createElement("a");
-          link.href = item.link; link.rel = "noopener"; link.target = "_blank";
-          link.className = "dk-badge is-blue";
-          link.style.marginTop = "0.22rem";
-          link.style.width = "fit-content";
-          link.textContent = "打开原文 →";
-          li.append(link);
-        }
-        list.append(li);
+      if (el("recent-log-label")) el("recent-log-label").textContent = `最新简记 (共 ${entries.length} 条 · 展示近 2 条)`;
+      if (!entries.length) {
+        const empty = document.createElement("li");
+        empty.className = "acad-entry-item";
+        empty.innerHTML = `<span style="font-size:0.76rem;color:#64748B;">暂无科研简记，可在中栏「前沿资讯」点“写入简记 ↘”或在上方直接记录。</span>`;
+        recentListEl.append(empty);
+        return;
+      }
+      const recent = entries.slice(-2).reverse();
+      recent.forEach((it, idx) => {
+        const realIdx = entries.length - 1 - idx;
+        recentListEl.append(createEntryNode(it, realIdx, true));
       });
     }
-    renderEntries();
+
+    function renderCenterJournal() {
+      if (!centerListEl) return;
+      const q = (el("journal-search")?.value || "").trim().toLowerCase();
+      const paired = entries.map((item, idx) => ({ item, idx })).reverse()
+        .filter(({ item }) => !q || item.title.toLowerCase().includes(q) || (item.note || "").toLowerCase().includes(q));
+      const perPage = 3;
+      const totalPages = Math.max(1, Math.ceil(paired.length / perPage));
+      journalPage = Math.max(0, Math.min(totalPages - 1, journalPage));
+      const slice = paired.slice(journalPage * perPage, (journalPage + 1) * perPage);
+      centerListEl.replaceChildren();
+      if (!slice.length) {
+        const empty = document.createElement("li");
+        empty.className = "acad-entry-item";
+        empty.innerHTML = `<span style="font-size:0.8rem;color:#64748B;">暂无匹配的科研简记。点击上方“+ 示例文献卡”或使用右栏快速录入。</span>`;
+        centerListEl.append(empty);
+      } else {
+        slice.forEach(({ item, idx }) => centerListEl.append(createEntryNode(item, idx, false)));
+      }
+      el("journal-gallery-count").textContent = `${paired.length} ENTRIES`;
+      el("journal-page-meta").textContent = `PAGE ${journalPage + 1} / ${totalPages}`;
+      el("journal-prev").disabled = journalPage === 0;
+      el("journal-next").disabled = journalPage >= totalPages - 1;
+    }
+
+    function renderAllJournals() {
+      renderRecentJournal();
+      renderCenterJournal();
+    }
+    renderAllJournals();
+
+    el("journal-search")?.addEventListener("input", () => { journalPage = 0; renderCenterJournal(); });
+    el("journal-prev")?.addEventListener("click", () => { journalPage--; renderCenterJournal(); });
+    el("journal-next")?.addEventListener("click", () => { journalPage++; renderCenterJournal(); });
+    el("journal-seed-btn")?.addEventListener("click", () => {
+      entries = [...entries, {
+        title: "用于超声引导手术的声学涂料（示例）",
+        url: "",
+        link: "https://www.nature.com/articles/s41551-026-01840-2",
+        note: "利用微气泡散射与高分子匹配层改善强倾角穿刺针显影，关联 BME6145 超声换能器匹配层章节。",
+        date: new Date().toISOString(),
+      }];
+      write(journalKey, entries);
+      renderAllJournals();
+    });
 
     el("journal-form").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -482,18 +731,21 @@
       const next = [...entries, item];
       if (!write(journalKey, next)) { el("journal-status").textContent = "浏览器无法保存，请先复制笔记。"; return; }
       entries = next;
-      renderEntries();
+      journalPage = 0;
+      renderAllJournals();
       e.target.reset();
       el("journal-status").textContent = "✓ 已保存到当前浏览器。";
     });
 
     el("acad-export-md")?.addEventListener("click", () => {
       const mdLines = ["# SEMA CHRONICLE · 科研简记与精读导出", ""];
-      if (sumInput?.value.trim() || pdfInput?.value.trim() || biInput?.value.trim()) {
+      if (sumInput?.value.trim() || pdfInput?.value.trim() || biEnInput?.value.trim() || biZhInput?.value.trim()) {
         mdLines.push("## PDF 转写与原文精读草稿", "");
         if (sumInput?.value.trim()) mdLines.push(`- 结论卡片：${sumInput.value.trim()}`);
+        if (sumPtsInput?.value.trim()) mdLines.push(sumPtsInput.value.trim());
         if (pdfInput?.value.trim()) mdLines.push("", pdfInput.value.trim());
-        if (biInput?.value.trim()) mdLines.push("", biInput.value.trim());
+        if (biEnInput?.value.trim()) mdLines.push("", "[EN] " + biEnInput.value.trim());
+        if (biZhInput?.value.trim()) mdLines.push("[ZH] " + biZhInput.value.trim());
         mdLines.push("");
       }
       mdLines.push(`## 论文简记 (${entries.length} 篇)`, "");

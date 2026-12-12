@@ -435,33 +435,57 @@
     }
   }, 16000);
 
-  // 叠卡背面「学术研究工作台」鼠标滑过或点击即 3D 翻转（点击可锁定背面便于点选进入学术工作台）
+  // 叠卡背面「学术研究工作台」鼠标滑过卡片主区/右缘即自动 3D 翻转，移开平滑翻回
   const flipStage = document.getElementById("activity-flip-stage");
   const flipPeek = document.getElementById("wb-flip-peek");
   const flipHoverBtn = document.getElementById("wb-flip-hover");
   const flipBackBtn = document.getElementById("wb-flip-back");
   if (flipStage) {
-    let flipCooldownUntil = 0;
     let flipPinned = false;
+    let suppressAutoUntilLeave = false;
     const showBack = () => {
-      if (Date.now() < flipCooldownUntil) return;
       flipStage.classList.add("is-flipped");
     };
     const showFront = () => {
+      suppressAutoUntilLeave = false;
       if (flipPinned) return;
-      flipCooldownUntil = Date.now() + 680;
       flipStage.classList.remove("is-flipped");
     };
+    const handleAutoFlipMove = (e) => {
+      if (suppressAutoUntilLeave || flipStage.classList.contains("is-flipped")) return;
+      if (e.target.closest("#wb-flip-peek, #wb-flip-hover, .activity-top-row")) {
+        showBack();
+        return;
+      }
+      if (e.target.closest(".lobby-activity-entry")) return;
+      const rect = flipStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const rx = (e.clientX - rect.left) / rect.width;
+      const ry = (e.clientY - rect.top) / rect.height;
+      // 左下角留给 ENTER 按钮点击，其余上区及右侧整体区域鼠标滑过即自动翻转
+      if (rx >= 0.36 || ry <= 0.44) {
+        showBack();
+      }
+    };
+    flipStage.addEventListener("pointerenter", handleAutoFlipMove);
+    flipStage.addEventListener("pointermove", handleAutoFlipMove);
+    flipStage.addEventListener("mouseleave", showFront);
     if (flipPeek) {
-      flipPeek.addEventListener("mouseenter", showBack);
+      flipPeek.addEventListener("mouseenter", () => {
+        suppressAutoUntilLeave = false;
+        showBack();
+      });
       flipPeek.addEventListener("click", () => {
         window.location.href = "academic.html";
       });
     }
     if (flipHoverBtn) {
-      flipHoverBtn.addEventListener("mouseenter", showBack);
+      flipHoverBtn.addEventListener("mouseenter", () => {
+        suppressAutoUntilLeave = false;
+        showBack();
+      });
       flipHoverBtn.addEventListener("click", () => {
-        flipCooldownUntil = 0;
+        suppressAutoUntilLeave = false;
         flipPinned = true;
         showBack();
       });
@@ -469,11 +493,10 @@
     if (flipBackBtn) {
       flipBackBtn.addEventListener("click", () => {
         flipPinned = false;
-        flipCooldownUntil = Date.now() + 680;
+        suppressAutoUntilLeave = true;
         flipStage.classList.remove("is-flipped");
       });
     }
-    flipStage.addEventListener("mouseleave", showFront);
   }
   try {
     const journal = JSON.parse(localStorage.getItem("sema.research.local.journal.v1") || "[]");
