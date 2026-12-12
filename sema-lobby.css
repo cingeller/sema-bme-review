@@ -487,15 +487,15 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
   padding-bottom: 0.35rem;
 }
 
-/* 角色自然人体微动（双足锚定于石台，大比例全高构图填满纵向空间）：idle / contemplate / resonate */
+/* 角色自然人体微动（双足稳固锚定，大比例长腿构图填满纵向空间，锁定比例不忽大忽小）：idle / contemplate / resonate */
 .char-rig {
   position: relative;
-  height: clamp(500px, 90vh, 920px);
-  aspect-ratio: 864 / 1152;
+  height: clamp(520px, 85vh, 920px);
+  aspect-ratio: 864 / 1200;
   max-width: 100%;
   margin-left: clamp(-1rem, -1.5vw, 0rem);
-  transform: translate3d(calc(var(--px) * 12px), calc(var(--py) * 6px), 0) scale(1.05);
-  transform-origin: 48% 78%;
+  transform: translate3d(calc(var(--px) * 12px), calc(var(--py) * 6px), 0) scale(1.04);
+  transform-origin: 48% 68%;
   transition: transform 0.35s ease-out;
 }
 
@@ -526,11 +526,11 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
 }
 
 .char-rig[data-pose="contemplate"] .char-interactive-hit {
-  transform: scale(1.018);
+  transform: translateY(-2px);
 }
 
 .char-rig[data-pose="resonate"] .char-interactive-hit {
-  transform: scale(1.03);
+  transform: translateY(-3px);
 }
 
 .char-layer {
@@ -1123,18 +1123,18 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
   }
   @keyframes aura-rotate { to { transform: rotate(360deg); } }
   @keyframes vignette-float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-  /* 以双足站立点为锚的轻柔全身呼吸律动与轻微侧偏，完全杜绝中间切缝 */
+  /* 保持人物大小完全稳定不忽大忽小，仅作柔和悬停呼吸与极轻微风动偏转 */
   @keyframes torso-sway {
-    0%, 100% { transform: scaleY(1) rotate(0deg); }
-    50% { transform: scaleY(1.006) scaleX(0.998) rotate(0.28deg); }
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-2px) rotate(0.16deg); }
   }
   @keyframes torso-contemplate {
-    0%, 100% { transform: scaleY(1.002) rotate(0deg); }
-    50% { transform: scaleY(1.009) rotate(0.45deg); }
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(0.24deg); }
   }
   @keyframes torso-resonate {
-    0%, 100% { transform: scaleY(1.004) rotate(-0.22deg); }
-    50% { transform: scaleY(1.011) rotate(0.38deg); }
+    0%, 100% { transform: translateY(-1px) rotate(-0.14deg); }
+    50% { transform: translateY(-4px) rotate(0.22deg); }
   }
   /* 手持黄铜星盘与卷轴前臂自然微抬 */
   @keyframes arm-astrolabe-lift {
@@ -1164,9 +1164,9 @@ html[data-motion="reduce"] * {
 }
 
 @media (max-width: 1120px) and (min-width: 744px) {
-  .lobby-main { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: 0.85rem; }
-  .char-vignette-img { height: clamp(460px, 86vh, 780px); }
-  .char-rig { height: clamp(460px, 86vh, 780px); margin-left: 0; }
+  .lobby-main { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 0.85rem; }
+  .char-vignette-img { height: clamp(490px, 84vh, 800px); }
+  .char-rig { height: clamp(500px, 84vh, 820px); margin-left: 0; }
   .lobby-scene-controls { flex-wrap: wrap; }
   .lobby-modules { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.34rem; }
   .module-tile { padding: 0.85rem 0.15rem 0.48rem; }

@@ -18,8 +18,8 @@
 
   const ATELIER_CONFIG = {
     attires: {
-      formal: { key: "formal", label: "I 正装", shortLabel: "I 正装", tag: "STAGE I · 正装", rel: "sema-atlas/home-scholar-e2.png" },
-      strap: { key: "strap", label: "II 礼装", shortLabel: "II 礼装", tag: "STAGE II · 藏蓝鎏金", rel: "sema-atlas/home-scholar-ark.png" },
+      formal: { key: "formal", label: "I 正装", shortLabel: "I 正装", tag: "STAGE I · 正装", rel: "sema-atlas/home-scholar-e2.png?v=2" },
+      strap: { key: "strap", label: "II 礼装", shortLabel: "II 礼装", tag: "STAGE II · 藏蓝鎏金", rel: "sema-atlas/home-scholar-ark.png?v=2" },
       indigo: { key: "indigo", label: "III 靛金祭礼", shortLabel: "III 靛金", tag: "STAGE III · 靛金", rel: "sema-atlas/navigator_idle.png" },
     },
     backgrounds: {
