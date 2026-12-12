@@ -100,8 +100,8 @@
   const bgImgEl = document.querySelector(".lobby-bg-img");
 
   const ATTIRE_SRC = {
-    formal: "sema-atlas/home-scholar-e2.png?v=2",
-    strap: "sema-atlas/home-scholar-ark.png?v=2",
+    formal: "sema-atlas/home-scholar-e2.png?v=3",
+    strap: "sema-atlas/home-scholar-ark.png?v=3",
     indigo: "sema-atlas/navigator_idle.png",
   };
   const BG_SRC = {

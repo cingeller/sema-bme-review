@@ -452,25 +452,120 @@ body[data-map-variant="matrix"] .viewport-scrubber {
 }
 .map-canvas.is-radial-canvas {
   margin-inline: auto;
+  overflow: visible;
 }
 .map-canvas.is-radial-canvas .l1-mat-stage.is-radial-center {
   left: 590px !important;
-  top: 240px !important;
-  width: 520px;
-  height: 410px;
-  transform: translate(-50%, -50%) !important;
-  opacity: 0.72;
-  mask-image: radial-gradient(ellipse 68% 72% at center, #000 50%, rgba(0, 0, 0, 0.55) 76%, transparent 98%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 72% at center, #000 50%, rgba(0, 0, 0, 0.55) 76%, transparent 98%);
+  top: 238px !important;
+  width: 840px;
+  height: 466px;
+  transform: translate(-50%, -50%) scale(calc(0.72 + 0.28 * var(--radial-open, 1))) !important;
+  opacity: calc(0.14 + 0.76 * var(--radial-open, 1));
+  mask-image: radial-gradient(ellipse 72% 76% at center, #000 56%, rgba(0, 0, 0, 0.62) 78%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at center, #000 56%, rgba(0, 0, 0, 0.62) 78%, transparent 98%);
+}
+.map-canvas.is-radial-canvas .l0-bg-wash {
+  opacity: 0.16;
 }
 .map-canvas.is-radial-canvas .map-node .node-plate {
-  min-width: 152px;
-  max-width: 170px;
-  padding: 0.3rem 0.65rem 0.32rem 1.08rem;
+  min-width: 146px;
+  max-width: 164px;
+  padding: 0.3rem 0.62rem 0.32rem 1.04rem;
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
 }
 .map-canvas.is-radial-canvas .map-node .node-name {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
+}
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom {
+  z-index: 16;
+}
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom .node-pin-wrap {
+  box-shadow: 0 0 0 5px rgba(185, 163, 114, 0.38), 0 8px 20px rgba(37, 72, 168, 0.32);
+}
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom .node-plate {
+  border-color: var(--mp-gold, #B9A372);
+  box-shadow: 0 12px 28px rgba(30, 58, 138, 0.32);
+}
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom.is-branch-ex .node-plate {
+  background: linear-gradient(95deg, #6B1726 0%, var(--mp-crimson) 100%);
+  border-color: var(--mp-gold, #B9A372);
+}
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom.is-branch-res .node-plate {
+  background: linear-gradient(95deg, #1E3A8A 0%, #3B5998 100%);
+  border-color: var(--mp-gold, #B9A372);
+}
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom.is-branch-ex .node-name,
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom.is-branch-res .node-name {
+  color: #FFFFFF;
+}
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom.is-branch-ex .node-code,
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom.is-branch-ex .node-range,
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom.is-branch-res .node-code,
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom.is-branch-res .node-range {
+  color: #E2E8F0;
+}
+.map-canvas.is-radial-canvas .map-node.is-radial-bottom .node-plate::after {
+  content: "已就位 · 再次点击打开 →";
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FDE68A;
+}
+.map-canvas.is-radial-canvas .map-node[data-state="selected"]:not(.is-radial-bottom) .node-plate {
+  opacity: 0.92;
+}
+.radial-dock-reticle {
+  position: absolute;
+  left: 590px;
+  top: 418px;
+  width: 212px;
+  height: 76px;
+  transform: translate(-50%, -50%) scale(calc(0.84 + 0.16 * var(--radial-open, 1)));
+  opacity: var(--radial-open, 1);
+  border: 1.5px dashed rgba(37, 72, 168, 0.45);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.42), transparent 72%);
+  pointer-events: none;
+  z-index: 6;
+}
+.radial-dock-reticle::before,
+.radial-dock-reticle::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--mp-gold, #B9A372);
+}
+.radial-dock-reticle::before {
+  left: -3px;
+  top: -3px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.radial-dock-reticle::after {
+  right: -3px;
+  bottom: -3px;
+  border-left: 0;
+  border-top: 0;
+}
+.radial-dock-label {
+  position: absolute;
+  left: 50%;
+  bottom: -21px;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  background: #141923;
+  color: #FDE68A;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.ins-btn.is-docking {
+  opacity: 0.62;
+  cursor: wait;
 }
 .list-actions-divider {
   display: inline-flex;

@@ -16,8 +16,8 @@
   })();
 
   const ATTIRE_MAP = {
-    formal: { key: 'formal', label: 'I 正装', tag: 'STAGE I · 正装', rel: 'sema-atlas/home-scholar-e2.png?v=2' },
-    strap: { key: 'strap', label: 'II 礼装', tag: 'STAGE II · 藏蓝鎏金', rel: 'sema-atlas/home-scholar-ark.png?v=2' },
+    formal: { key: 'formal', label: 'I 正装', tag: 'STAGE I · 正装', rel: 'sema-atlas/home-scholar-e2.png?v=3' },
+    strap: { key: 'strap', label: 'II 礼装', tag: 'STAGE II · 藏蓝鎏金', rel: 'sema-atlas/home-scholar-ark.png?v=3' },
     indigo: { key: 'indigo', label: 'III 靛金祭礼', tag: 'STAGE III · 靛金', rel: 'sema-atlas/navigator_idle.png' },
   };
 

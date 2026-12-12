@@ -31,6 +31,18 @@
   let canvasWidth = 3000;
   let nodePositions = {};
   let tailNodes = [];
+  const RADIAL_GEOM = { cx: 590, cy: 238, rx: 432, ry: 180, innerRx: 196, innerRy: 86 };
+  const radialState = {
+    active: false,
+    items: [],
+    activeId: "",
+    rotation: 0,
+    targetRotation: 0,
+    openProgress: 1,
+    settled: true,
+    rafId: 0,
+    polyEl: null,
+  };
 
   function getCourseCfg() {
     return window.SEMA.COURSE_MAPS[activeCourse] || window.SEMA.COURSE_MAPS.BME6145;
@@ -105,7 +117,9 @@
   }
 
   function setViewMode(mode) {
-    currentView = mode === "list" ? "list" : "map";
+    const nextMode = mode === "list" ? "list" : "map";
+    const returningToMap = currentView === "list" && nextMode === "map";
+    currentView = nextMode;
     const isList = currentView === "list";
     mapWorkspace.hidden = isList;
     listWorkspace.hidden = !isList;
@@ -113,6 +127,9 @@
     modeListBtn.setAttribute("aria-pressed", String(isList));
     syncUrl();
     renderInspectorAndList();
+    if (returningToMap && radialState.active) {
+      playRadialOpenAnimation();
+    }
   }
 
   modeMapBtn.addEventListener("click", () => setViewMode("map"));
@@ -190,7 +207,188 @@
     `;
   }
 
+  function cancelRadialAnim() {
+    if (radialState.rafId) {
+      cancelAnimationFrame(radialState.rafId);
+      radialState.rafId = 0;
+    }
+  }
+
+  function updateRadialLockUI() {
+    if (!radialState.active) return;
+    radialState.items.forEach((it) => {
+      const isBottom = radialState.settled && it.id === radialState.activeId;
+      it.el?.classList.toggle("is-radial-bottom", isBottom);
+    });
+    const openBtn = document.getElementById("ins-open-chapter");
+    if (!openBtn) return;
+    const activeItem = radialState.items.find((it) => it.id === radialState.activeId);
+    if (!radialState.settled) {
+      openBtn.classList.add("is-docking");
+      openBtn.setAttribute("aria-disabled", "true");
+      openBtn.textContent = "转位至底部槽位中…";
+    } else {
+      openBtn.classList.remove("is-docking");
+      openBtn.removeAttribute("aria-disabled");
+      if (activeItem?.kind === "ex") openBtn.textContent = `已就位 · 打开 ${activeItem.code} 专题 →`;
+      else if (activeItem?.kind === "res") openBtn.textContent = `已就位 · 打开 ${activeItem.code} 资料 →`;
+      else openBtn.textContent = "已就位 · 进入本章精讲 →";
+    }
+  }
+
+  function applyRadialFrame() {
+    if (!radialState.active) return;
+    const { cx, cy, rx, ry, innerRx, innerRy } = RADIAL_GEOM;
+    const open = radialState.openProgress;
+    canvas.style.setProperty("--radial-open", open.toFixed(3));
+    const polyPts = [];
+    radialState.items.forEach((it) => {
+      const a = it.baseAngle + radialState.rotation;
+      const cos = Math.cos(a);
+      const sin = Math.sin(a);
+      const x = cx + rx * open * cos;
+      const y = cy + ry * open * sin;
+      const ix = cx + innerRx * open * cos;
+      const iy = cy + innerRy * open * sin;
+      if (it.el) {
+        it.el.style.left = x.toFixed(1) + "px";
+        it.el.style.top = y.toFixed(1) + "px";
+        if (open < 0.999) {
+          it.el.style.opacity = (0.2 + 0.8 * open).toFixed(3);
+          it.el.style.transform = `translate(-50%, -50%) scale(${(0.74 + 0.26 * open).toFixed(3)})`;
+        } else {
+          it.el.style.opacity = "";
+          it.el.style.transform = "";
+        }
+      }
+      if (it.lineEl) {
+        it.lineEl.setAttribute("x1", ix.toFixed(1));
+        it.lineEl.setAttribute("y1", iy.toFixed(1));
+        it.lineEl.setAttribute("x2", x.toFixed(1));
+        it.lineEl.setAttribute("y2", y.toFixed(1));
+      }
+      if (it.dotEl) {
+        it.dotEl.setAttribute("cx", ix.toFixed(1));
+        it.dotEl.setAttribute("cy", iy.toFixed(1));
+      }
+      polyPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      nodePositions[it.id] = { x, y, angle: a };
+    });
+    if (radialState.polyEl) {
+      radialState.polyEl.setAttribute("points", polyPts.join(" "));
+    }
+    const maxScroll = Math.max(0, canvasWidth - viewport.clientWidth);
+    if (maxScroll > 0) {
+      viewport.scrollLeft = Math.round(maxScroll * 0.5);
+    }
+  }
+
+  function playRadialOpenAnimation() {
+    if (!radialState.active) return;
+    cancelRadialAnim();
+    const targetItem = radialState.items.find((it) => it.id === radialState.activeId) || radialState.items[0];
+    const desired = targetItem ? Math.PI * 0.5 - targetItem.baseAngle : 0;
+    radialState.targetRotation = desired;
+    if (window.SEMA.isReducedMotion()) {
+      radialState.openProgress = 1;
+      radialState.rotation = desired;
+      radialState.settled = true;
+      applyRadialFrame();
+      updateRadialLockUI();
+      return;
+    }
+    const startRot = desired - 0.58;
+    const startTime = performance.now();
+    const duration = 680;
+    radialState.settled = false;
+    radialState.openProgress = 0.08;
+    radialState.rotation = startRot;
+    applyRadialFrame();
+    updateRadialLockUI();
+
+    const step = (now) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      radialState.openProgress = 0.08 + 0.92 * ease;
+      radialState.rotation = startRot + (desired - startRot) * ease;
+      applyRadialFrame();
+      if (t < 1) {
+        radialState.rafId = requestAnimationFrame(step);
+      } else {
+        radialState.rafId = 0;
+        radialState.openProgress = 1;
+        radialState.rotation = desired;
+        radialState.settled = true;
+        applyRadialFrame();
+        updateRadialLockUI();
+      }
+    };
+    radialState.rafId = requestAnimationFrame(step);
+  }
+
+  function rotateRadialTo(itemId, animate = true, pingAfter = false) {
+    if (!radialState.active) return;
+    const targetItem = radialState.items.find((it) => it.id === itemId) || radialState.items[0];
+    if (!targetItem) return;
+    cancelRadialAnim();
+
+    radialState.activeId = targetItem.id;
+    if (targetItem.kind === "ch") {
+      selectedId = targetItem.id;
+      syncUrl();
+      window.SEMA.saveLastRoute({
+        label: `${getCourseCfg().code} · ${targetItem.code}`,
+        href: targetItem.href,
+        course: getCourseCfg().code,
+        chapterId: targetItem.id,
+      });
+    }
+    updateNodeStates();
+    renderInspectorAndList();
+    syncLocateDropdownUI();
+
+    const desired = Math.PI * 0.5 - targetItem.baseAngle;
+    const delta = Math.atan2(Math.sin(desired - radialState.rotation), Math.cos(desired - radialState.rotation));
+    radialState.targetRotation = radialState.rotation + delta;
+    radialState.openProgress = 1;
+
+    if (!animate || window.SEMA.isReducedMotion() || Math.abs(delta) < 0.008) {
+      radialState.rotation = radialState.targetRotation;
+      radialState.settled = true;
+      applyRadialFrame();
+      updateRadialLockUI();
+      if (pingAfter) pulseNodePing(targetItem.id);
+      return;
+    }
+
+    const startRot = radialState.rotation;
+    const endRot = radialState.targetRotation;
+    const startTime = performance.now();
+    const duration = Math.min(640, Math.max(380, Math.round(320 + Math.abs(delta) * 140)));
+    radialState.settled = false;
+    updateRadialLockUI();
+
+    const step = (now) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      radialState.rotation = startRot + (endRot - startRot) * ease;
+      applyRadialFrame();
+      if (t < 1) {
+        radialState.rafId = requestAnimationFrame(step);
+      } else {
+        radialState.rafId = 0;
+        radialState.rotation = endRot;
+        radialState.settled = true;
+        applyRadialFrame();
+        updateRadialLockUI();
+        if (pingAfter) pulseNodePing(targetItem.id);
+      }
+    };
+    radialState.rafId = requestAnimationFrame(step);
+  }
+
   function buildCourseMap() {
+    cancelRadialAnim();
     const cfg = getCourseCfg();
     const chs = cfg.chapters;
     if (!chs.some((c) => c.id === selectedId)) {
@@ -220,29 +418,74 @@
     canvasWidth = isRadial ? 1180 : Math.max(3360, tailEndX + 360);
     canvas.classList.toggle("is-radial-canvas", isRadial);
     canvas.style.setProperty("--canvas-w", canvasWidth + "px");
+    if (!isRadial) {
+      canvas.style.removeProperty("--radial-open");
+    }
 
     nodePositions = {};
-    const radialTailCoords = [];
+    radialState.active = isRadial;
+    radialState.items = [];
+    radialState.polyEl = null;
+
     if (isRadial) {
-      const cx = 590;
-      const cy = 240;
-      const rx = 468;
-      const ry = 192;
-      const totalRing = chs.length + 1 + extraLinks.length;
-      const angleAt = (i) => -Math.PI * 0.84 + (i / totalRing) * Math.PI * 2;
-      chs.forEach((c, idx) => {
-        const a = angleAt(idx);
-        nodePositions[c.id] = {
+      const { cx, cy, rx, ry } = RADIAL_GEOM;
+      const rawItems = [
+        ...chs.map((c) => ({
+          id: c.id,
+          kind: "ch",
+          code: c.code,
+          title: c.title,
+          shortTitle: c.shortTitle,
+          bookRange: c.bookRange,
+          slides: c.slides,
+          hw: c.hw,
+          note: c.note,
+          href: c.href,
+          isPriority: c.isPriority,
+        })),
+        {
+          id: "tail-ex",
+          kind: "ex",
+          code: cfg.exNode.code,
+          title: `${cfg.exNode.code}｜${cfg.exNode.title}`,
+          shortTitle: cfg.exNode.title,
+          bookRange: cfg.exNode.tag,
+          slides: [cfg.exNode.tag],
+          hw: [],
+          note: "末端专题分支已转入底部主槽，再次点击节点或下方按钮即可进入。",
+          href: cfg.exNode.href,
+        },
+        ...extraLinks.map((ext, tIdx) => ({
+          id: `tail-arc-${tIdx + 1}`,
+          kind: "res",
+          code: `ARC-0${tIdx + 1}`,
+          title: `ARC-0${tIdx + 1}｜${ext.label}`,
+          shortTitle: ext.label,
+          bookRange: "配套资料",
+          slides: ["配套资料"],
+          hw: [],
+          note: "配套资料已转入底部主槽，再次点击节点或下方按钮即可开启。",
+          href: ext.href,
+        })),
+      ];
+      const totalRing = rawItems.length;
+      const startActive = rawItems.find((it) => it.id === selectedId) || rawItems[0];
+      radialState.activeId = startActive.id;
+      const activeIdx = Math.max(0, rawItems.findIndex((it) => it.id === radialState.activeId));
+      const activeBaseAngle = (activeIdx / totalRing) * Math.PI * 2;
+      radialState.rotation = Math.PI * 0.5 - activeBaseAngle;
+      radialState.targetRotation = radialState.rotation;
+
+      radialState.items = rawItems.map((it, idx) => {
+        const baseAngle = (idx / totalRing) * Math.PI * 2;
+        const a = baseAngle + radialState.rotation;
+        const pos = {
           x: Math.round(cx + rx * Math.cos(a)),
           y: Math.round(cy + ry * Math.sin(a)),
           angle: a,
         };
-      });
-      const exA = angleAt(chs.length);
-      radialTailCoords.push({ kind: "ex", x: Math.round(cx + rx * Math.cos(exA)), y: Math.round(cy + ry * Math.sin(exA)), angle: exA });
-      extraLinks.forEach((_, tIdx) => {
-        const a = angleAt(chs.length + 1 + tIdx);
-        radialTailCoords.push({ kind: "res", x: Math.round(cx + rx * Math.cos(a)), y: Math.round(cy + ry * Math.sin(a)), angle: a });
+        nodePositions[it.id] = pos;
+        return { ...it, baseAngle, el: null, lineEl: null, dotEl: null };
       });
     } else {
       const yPattern = cfg.nodeY || [];
@@ -295,6 +538,9 @@
       l1.innerHTML = `
         <div class="l1-block l1-mat-stage ${stageCls} is-revealed is-radial-center" data-x="590">
           <img src="${stageImg}" alt="" decoding="async" onerror="this.hidden=true">
+        </div>
+        <div class="radial-dock-reticle" aria-hidden="true">
+          <span class="radial-dock-label">ACTIVE DOCK // 转至底部打开</span>
         </div>`;
     } else {
       const companionHtml = `
@@ -378,25 +624,28 @@
 
       const accent = getComputedStyle(document.body).getPropertyValue("--mp-cobalt").trim() || "#1E3A8A";
       const ringColor = variant === "arena" ? "#8B2635" : accent;
-      const cx = 590;
-      const cy = 240;
-      const ringPoints = [
-        ...chs.map((c) => `${nodePositions[c.id].x},${nodePositions[c.id].y}`),
-        ...radialTailCoords.map((t) => `${t.x},${t.y}`),
-      ].join(" ");
+      const { cx, cy, rx, ry, innerRx, innerRy } = RADIAL_GEOM;
+      const ringPoints = radialState.items.map((it) => `${nodePositions[it.id].x},${nodePositions[it.id].y}`).join(" ");
       const svgParts = [
-        `<ellipse cx="${cx}" cy="${cy}" rx="468" ry="192" fill="none" stroke="${ringColor}" stroke-width="1.3" stroke-dasharray="6 5" opacity="0.45"/>`,
-        `<ellipse cx="${cx}" cy="${cy}" rx="205" ry="96" fill="none" stroke="${accent}" stroke-width="1.1" opacity="0.34"/>`,
-        `<polygon points="${ringPoints}" fill="none" stroke="${variant === "arena" ? "#1E293B" : accent}" stroke-width="1.5" opacity="0.42"/>`,
-        `<line x1="${cx - 520}" y1="${cy}" x2="${cx + 520}" y2="${cy}" stroke="#1E293B" stroke-width="0.9" stroke-dasharray="4 7" opacity="0.24"/>`,
+        `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${ringColor}" stroke-width="1.3" stroke-dasharray="6 5" opacity="0.48"/>`,
+        `<ellipse cx="${cx}" cy="${cy}" rx="${innerRx}" ry="${innerRy}" fill="none" stroke="${accent}" stroke-width="1.15" opacity="0.38"/>`,
+        `<polygon class="radial-ring-poly" points="${ringPoints}" fill="none" stroke="${variant === "arena" ? "#1E293B" : accent}" stroke-width="1.5" opacity="0.42"/>`,
+        `<line x1="${cx - 500}" y1="${cy}" x2="${cx + 500}" y2="${cy}" stroke="#1E293B" stroke-width="0.9" stroke-dasharray="4 7" opacity="0.24"/>`,
       ];
-      [...chs.map((c) => ({ ...nodePositions[c.id], stroke: accent })), ...radialTailCoords.map((t) => ({ ...t, stroke: t.kind === "ex" ? "#8B2635" : "#5C7496" }))].forEach((pt) => {
-        const ix = Math.round(cx + 185 * Math.cos(pt.angle));
-        const iy = Math.round(cy + 86 * Math.sin(pt.angle));
-        svgParts.push(`<line class="l3-branch-line is-revealed" x1="${ix}" y1="${iy}" x2="${pt.x}" y2="${pt.y}" stroke="${pt.stroke}" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.58"/>`);
-        svgParts.push(`<circle cx="${ix}" cy="${iy}" r="3" fill="${pt.stroke}" opacity="0.78"/>`);
+      radialState.items.forEach((it) => {
+        const pt = nodePositions[it.id];
+        const stroke = it.kind === "ex" ? "#8B2635" : it.kind === "res" ? "#5C7496" : accent;
+        const ix = Math.round(cx + innerRx * Math.cos(pt.angle));
+        const iy = Math.round(cy + innerRy * Math.sin(pt.angle));
+        svgParts.push(`<line class="l3-branch-line is-revealed" data-radial-spoke="${it.id}" x1="${ix}" y1="${iy}" x2="${pt.x}" y2="${pt.y}" stroke="${stroke}" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.58"/>`);
+        svgParts.push(`<circle data-radial-dot="${it.id}" cx="${ix}" cy="${iy}" r="3" fill="${stroke}" opacity="0.78"/>`);
       });
       l3.innerHTML = svgParts.join("");
+      radialState.polyEl = l3.querySelector(".radial-ring-poly");
+      radialState.items.forEach((it) => {
+        it.lineEl = l3.querySelector(`[data-radial-spoke="${it.id}"]`);
+        it.dotEl = l3.querySelector(`[data-radial-dot="${it.id}"]`);
+      });
     } else {
       const winPositions = chs.map((ch, idx) => {
         const p = nodePositions[ch.id];
@@ -540,6 +789,15 @@
       btn.append(pin, plate);
 
       btn.addEventListener("click", () => {
+        if (isRadial) {
+          const canOpen = radialState.settled && radialState.activeId === ch.id;
+          if (!canOpen) {
+            rotateRadialTo(ch.id, true, false);
+          } else {
+            location.href = ch.href;
+          }
+          return;
+        }
         selectedId = ch.id;
         syncUrl();
         updateNodeStates();
@@ -552,11 +810,15 @@
           chapterId: ch.id,
         });
       });
+      if (isRadial) {
+        const rItem = radialState.items.find((it) => it.id === ch.id);
+        if (rItem) rItem.el = btn;
+      }
       l4.append(btn);
     }
 
     tailNodes = [];
-    const exCoord = isRadial ? radialTailCoords[0] : { x: exX, y: 335 };
+    const exCoord = isRadial ? nodePositions["tail-ex"] : { x: exX, y: 335 };
     const ex = document.createElement("a");
     ex.className = "map-node is-branch-ex";
     ex.href = cfg.exNode.href;
@@ -570,15 +832,27 @@
         <span class="node-head"><span class="node-code">${cfg.exNode.code}</span><span class="node-range">${cfg.exNode.tag}</span></span>
         <span class="node-body"><span class="node-name">${cfg.exNode.title} →</span></span>
       </span>`;
+    ex.addEventListener("click", (e) => {
+      if (!isRadial) return;
+      const canOpen = radialState.settled && radialState.activeId === "tail-ex";
+      if (!canOpen) {
+        e.preventDefault();
+        rotateRadialTo("tail-ex", true, false);
+      }
+    });
+    if (isRadial) {
+      const rEx = radialState.items.find((it) => it.id === "tail-ex");
+      if (rEx) rEx.el = ex;
+    }
     l4.append(ex);
     tailNodes.push({ id: "tail-ex", code: cfg.exNode.code, title: cfg.exNode.title, tag: cfg.exNode.tag, kind: "ex", x: exCoord.x, el: ex });
 
     extraLinks.forEach((ext, tIdx) => {
-      const coord = isRadial
-        ? radialTailCoords[tIdx + 1]
-        : { x: exX + (tIdx + 1) * tailGap, y: tIdx % 2 === 0 ? 138 : 336 };
       const resCode = `ARC-0${tIdx + 1}`;
       const tailId = `tail-arc-${tIdx + 1}`;
+      const coord = isRadial
+        ? nodePositions[tailId]
+        : { x: exX + (tIdx + 1) * tailGap, y: tIdx % 2 === 0 ? 138 : 336 };
       const res = document.createElement("a");
       res.className = "map-node is-branch-res";
       res.href = ext.href;
@@ -592,6 +866,18 @@
           <span class="node-head"><span class="node-code">${resCode}</span><span class="node-range">配套资料</span></span>
           <span class="node-body"><span class="node-name">${ext.label} →</span></span>
         </span>`;
+      res.addEventListener("click", (e) => {
+        if (!isRadial) return;
+        const canOpen = radialState.settled && radialState.activeId === tailId;
+        if (!canOpen) {
+          e.preventDefault();
+          rotateRadialTo(tailId, true, false);
+        }
+      });
+      if (isRadial) {
+        const rRes = radialState.items.find((it) => it.id === tailId);
+        if (rRes) rRes.el = res;
+      }
       l4.append(res);
       tailNodes.push({ id: tailId, code: resCode, title: ext.label, tag: "配套资料", kind: "res", x: coord.x, el: res });
     });
@@ -601,8 +887,12 @@
   }
 
   function updateNodeStates() {
+    const activeId = radialState.active ? radialState.activeId : selectedId;
     l4.querySelectorAll(".map-node[data-ch]").forEach((btn) => {
-      btn.dataset.state = btn.dataset.ch === selectedId ? "selected" : "normal";
+      btn.dataset.state = btn.dataset.ch === activeId ? "selected" : "normal";
+    });
+    l4.querySelectorAll(".map-node[data-tail-id]").forEach((node) => {
+      node.dataset.state = node.dataset.tailId === activeId ? "selected" : "normal";
     });
   }
 
@@ -614,20 +904,34 @@
   function renderInspectorAndList() {
     const cfg = getCourseCfg();
     const ch = cfg.chapters.find((c) => c.id === selectedId) || cfg.chapters[0];
-    const tSet = getTopicRange(ch.id);
-    const bookText = tSet?.book ? `教材 p${tSet.book[0]}–${tSet.book[1]}` : ch.bookRange;
-    const slidesText = tSet?.slides?.length
+    const radialItem = radialState.active ? radialState.items.find((it) => it.id === radialState.activeId) : null;
+    const isTailFocus = Boolean(radialItem && radialItem.kind !== "ch");
+    const tSet = !isTailFocus ? getTopicRange(ch.id) : null;
+    const bookText = isTailFocus
+      ? radialItem.bookRange
+      : tSet?.book ? `教材 p${tSet.book[0]}–${tSet.book[1]}` : ch.bookRange;
+    const slidesText = isTailFocus
+      ? radialItem.slides.join(" · ")
+      : tSet?.slides?.length
       ? tSet.slides.map((s) => `${s[0]} (p${s[1]}–${s[2]})`).join(" · ")
       : ch.slides.join(" · ");
     const hwText = (tSet?.hw?.length ? tSet.hw : ch.hw).join(", ") || "本章无独立 HW";
 
-    document.getElementById("ins-code").textContent = ch.code;
+    document.getElementById("ins-code").textContent = isTailFocus ? radialItem.code : ch.code;
     document.getElementById("ins-range").textContent = bookText;
     document.getElementById("ins-slides").textContent = slidesText;
-    document.getElementById("ins-title").textContent = ch.title;
-    document.getElementById("ins-note").textContent = ch.note;
+    document.getElementById("ins-title").textContent = isTailFocus ? radialItem.title : ch.title;
+    document.getElementById("ins-note").textContent = isTailFocus ? radialItem.note : ch.note;
 
-    document.getElementById("ins-open-chapter").href = ch.href;
+    const openChapterBtn = document.getElementById("ins-open-chapter");
+    openChapterBtn.href = isTailFocus ? radialItem.href : ch.href;
+    if (!radialState.active) {
+      openChapterBtn.classList.remove("is-docking");
+      openChapterBtn.removeAttribute("aria-disabled");
+      openChapterBtn.textContent = "进入本章精讲 →";
+    } else {
+      updateRadialLockUI();
+    }
     const openSample = document.getElementById("ins-open-sample");
     if (openSample) openSample.hidden = true;
     const extraWrap = document.getElementById("ins-extra-links");
@@ -779,7 +1083,21 @@
     }
   }, { passive: false });
 
+  document.getElementById("ins-open-chapter")?.addEventListener("click", (e) => {
+    if (radialState.active && !radialState.settled) {
+      e.preventDefault();
+    }
+  });
+
   viewport.addEventListener("keydown", (e) => {
+    if (radialState.active && radialState.items.length && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+      e.preventDefault();
+      const idx = radialState.items.findIndex((it) => it.id === radialState.activeId);
+      const step = e.key === "ArrowRight" ? 1 : -1;
+      const next = radialState.items[(idx + step + radialState.items.length) % radialState.items.length];
+      if (next) rotateRadialTo(next.id, true, true);
+      return;
+    }
     if (e.key === "ArrowRight") {
       viewport.scrollBy({ left: 260, behavior: window.SEMA.isReducedMotion() ? "auto" : "smooth" });
     } else if (e.key === "ArrowLeft") {
@@ -812,13 +1130,18 @@
 
   function syncLocateDropdownUI() {
     const cfg = getCourseCfg();
-    const cur = cfg.chapters.find((c) => c.id === selectedId) || cfg.chapters[0];
+    const cur = radialState.active
+      ? (radialState.items.find((it) => it.id === radialState.activeId) || cfg.chapters[0])
+      : (cfg.chapters.find((c) => c.id === selectedId) || cfg.chapters[0]);
     if (locateBtnText && cur) {
       locateBtnText.textContent = `章节定位 · ${cur.code} ${cur.shortTitle}`;
     }
     if (locateMenu) {
       locateMenu.querySelectorAll(".locate-menu-item[data-ch-id]").forEach((btn) => {
         btn.setAttribute("aria-current", String(btn.dataset.chId === cur?.id));
+      });
+      locateMenu.querySelectorAll(".locate-menu-item[data-tail-id]").forEach((btn) => {
+        btn.setAttribute("aria-current", String(btn.dataset.tailId === cur?.id));
       });
     }
   }
@@ -827,6 +1150,10 @@
     if (!tailItem) return;
     setLocateOpen(false);
     if (currentView === "list") setViewMode("map");
+    if (radialState.active) {
+      rotateRadialTo(tailItem.id, true, true);
+      return;
+    }
     const targetLeft = Math.max(0, tailItem.x - viewport.clientWidth * 0.52);
     viewport.scrollTo({
       left: targetLeft,
@@ -893,6 +1220,11 @@
   function scrollToChapter(chId, smooth = true, ping = false) {
     const cfg = getCourseCfg();
     const ch = cfg.chapters.find((c) => c.id === chId) || cfg.chapters[0];
+    if (radialState.active) {
+      if (currentView === "list") setViewMode("map");
+      rotateRadialTo(ch.id, smooth, ping);
+      return;
+    }
     const pos = nodePositions[ch.id];
     if (!ch || !pos) return;
     selectedId = ch.id;
@@ -951,7 +1283,11 @@
       buildCourseMap();
       setViewMode(currentView);
       requestAnimationFrame(() => {
-        scrollToChapter(selectedId, false);
+        if (radialState.active) {
+          playRadialOpenAnimation();
+        } else {
+          scrollToChapter(selectedId, false);
+        }
         updateParallaxAndReveal();
       });
     });
@@ -960,7 +1296,11 @@
   buildCourseMap();
   setViewMode(currentView);
   requestAnimationFrame(() => {
-    scrollToChapter(selectedId, false);
+    if (radialState.active) {
+      playRadialOpenAnimation();
+    } else {
+      scrollToChapter(selectedId, false);
+    }
     updateParallaxAndReveal();
   });
 

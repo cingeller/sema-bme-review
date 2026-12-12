@@ -58,18 +58,25 @@
   let recallQueue = [];
   let selectedDay = "";
   let selectedTaskId = "";
-  let courseFilter = "";
+  let viewYear = 2026;
+  let viewMonth = 12;
 
   const WEEKDAYS_EN = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
   const WEEKDAYS_ZH = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  const MONTH_CODES = ["", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const MONTH_ZH = ["", "一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"];
 
+  const monthCodeEl = document.getElementById("pc-month-code");
+  const monthYearEl = document.getElementById("pc-month-year");
+  const monthSubEl = document.getElementById("pc-month-sub");
+  const monthPicker = document.getElementById("pc-month-picker");
+  const dayEventCountEl = document.getElementById("pc-day-event-count");
   const heroDayNum = document.getElementById("pc-hero-daynum");
   const heroWeekday = document.getElementById("pc-hero-weekday");
   const budgetInput = document.getElementById("plan-budget-min");
   const gapSummary = document.getElementById("plan-gap-summary");
   const calViewEl = document.getElementById("plan-calendar-view");
   const calSwitchBtns = [...document.querySelectorAll("#plan-view-switch [data-cal-view]")];
-  const courseSelect = document.getElementById("plan-course-select");
   const timelineListEl = document.getElementById("plan-timeline-list");
   const retestListEl = document.getElementById("plan-retest-list");
   const timelineDateEl = document.getElementById("plan-timeline-date");
@@ -77,6 +84,7 @@
   const rescheduleBtn = document.getElementById("plan-reschedule-btn");
   const undoBtn = document.getElementById("plan-undo-btn");
   const statusEl = document.getElementById("plan-reschedule-status");
+  const eventBackdrop = document.getElementById("pc-event-backdrop");
   const quickAddForm = document.getElementById("pc-quick-add-form");
   const startNextLink = document.getElementById("pc-start-next-link");
 
@@ -118,13 +126,6 @@
     });
   }
 
-  if (courseSelect) {
-    courseSelect.addEventListener("change", () => {
-      courseFilter = courseSelect.value || "";
-      render();
-    });
-  }
-
   calSwitchBtns.forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.calView === prefs.calView));
     btn.addEventListener("click", () => {
@@ -135,43 +136,73 @@
     });
   });
 
-  const openQuickAdd = () => {
-    if (!quickAddForm) return;
-    quickAddForm.hidden = false;
-    const topicIn = document.getElementById("pc-add-topic");
-    if (topicIn) topicIn.focus();
+  function syncViewYMFromISO(iso) {
+    const parts = (iso || "").split("-");
+    if (parts.length === 3) {
+      viewYear = Number(parts[0]) || 2026;
+      viewMonth = Number(parts[1]) || 12;
+    }
+  }
+
+  const openQuickAdd = (presetDate = "") => {
+    if (!quickAddForm || !eventBackdrop) return;
+    const dateInput = document.getElementById("pc-add-date");
+    const timeInput = document.getElementById("pc-add-time");
+    if (dateInput) dateInput.value = presetDate || selectedDay || "2026-12-12";
+    if (timeInput && !timeInput.value) timeInput.value = "09:00";
+    eventBackdrop.hidden = false;
+    document.getElementById("pc-add-topic")?.focus();
   };
-  document.getElementById("pc-add-task-btn")?.addEventListener("click", openQuickAdd);
-  document.getElementById("pc-foot-add")?.addEventListener("click", openQuickAdd);
-  document.getElementById("pc-add-cancel")?.addEventListener("click", () => {
-    if (quickAddForm) quickAddForm.hidden = true;
+  const closeQuickAdd = () => {
+    if (eventBackdrop) eventBackdrop.hidden = true;
+  };
+  document.getElementById("pc-add-task-btn")?.addEventListener("click", () => openQuickAdd());
+  document.getElementById("pc-foot-add")?.addEventListener("click", () => openQuickAdd());
+  document.getElementById("pc-add-cancel")?.addEventListener("click", closeQuickAdd);
+  document.getElementById("pc-add-cancel-foot")?.addEventListener("click", closeQuickAdd);
+  eventBackdrop?.addEventListener("pointerdown", (e) => {
+    if (e.target === eventBackdrop) closeQuickAdd();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && eventBackdrop && !eventBackdrop.hidden) closeQuickAdd();
   });
 
   if (quickAddForm) {
     quickAddForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const course = document.getElementById("pc-add-course")?.value || "BME6145";
+      const course = document.getElementById("pc-add-course")?.value || "重要日程";
       const topic = (document.getElementById("pc-add-topic")?.value || "").trim();
-      const minutes = Math.max(15, Math.min(180, Number(document.getElementById("pc-add-mins")?.value) || 30));
-      if (!topic) return;
+      const eventDate = document.getElementById("pc-add-date")?.value || selectedDay || "2026-12-12";
+      const startTime = document.getElementById("pc-add-time")?.value || "09:00";
+      const minutes = Math.max(15, Math.min(480, Number(document.getElementById("pc-add-mins")?.value) || 45));
+      const kind = quickAddForm.querySelector('input[name="pcEvtKind"]:checked')?.value || "重要节点";
+      const noteText = (document.getElementById("pc-add-note")?.value || "").trim();
+      if (!topic || !eventDate) return;
+
       snapshotUndo();
       const id = `custom-${Date.now()}`;
+      const isCourse = /^BME\d{4}$/.test(course);
       const newTask = {
         id,
         course,
-        day: selectedDay,
+        day: eventDate,
+        startTime,
         minutes,
-        kind: "新增任务",
+        kind,
         topic,
-        action: `自主补充复习：${topic}，结束后复述重点并在右侧保存完成。`,
-        url: `map-6145.html?course=${course}`,
+        action: noteText || (isCourse ? `${course} 重点日程：${topic}。` : `日历重要事件：${topic}。`),
+        url: isCourse ? `map-6145.html?course=${course}` : "",
       };
       customTasks.push(newTask);
       saveJson(CUSTOM_KEY, customTasks);
+      selectedDay = eventDate;
+      syncViewYMFromISO(eventDate);
       selectedTaskId = id;
       quickAddForm.reset();
-      quickAddForm.hidden = true;
-      if (statusEl) statusEl.textContent = `已加入「${topic}」到 ${selectedDay.slice(5)}`;
+      const defaultRadio = quickAddForm.querySelector('input[name="pcEvtKind"][value="重要节点"]');
+      if (defaultRadio) defaultRadio.checked = true;
+      closeQuickAdd();
+      if (statusEl) statusEl.textContent = `已添加「${topic}」到 ${eventDate}`;
       render();
     });
   }
@@ -182,27 +213,61 @@
     dt.setUTCDate(dt.getUTCDate() + delta);
     return dt.toISOString().slice(0, 10);
   }
+  function shiftMonth(year, month, deltaMonths) {
+    const total = year * 12 + (month - 1) + deltaMonths;
+    const nextY = Math.floor(total / 12);
+    const nextM = ((total % 12) + 12) % 12 + 1;
+    return { year: nextY, month: nextM };
+  }
+  function clampDayToMonth(year, month, dayNum) {
+    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const d = Math.min(Math.max(1, dayNum), lastDay);
+    return `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  }
+
+  document.getElementById("pc-prev-month")?.addEventListener("click", () => {
+    const next = shiftMonth(viewYear, viewMonth, -1);
+    viewYear = next.year;
+    viewMonth = next.month;
+    selectedDay = clampDayToMonth(viewYear, viewMonth, Number((selectedDay || "2026-12-12").slice(8)));
+    selectedTaskId = "";
+    render();
+  });
+  document.getElementById("pc-next-month")?.addEventListener("click", () => {
+    const next = shiftMonth(viewYear, viewMonth, 1);
+    viewYear = next.year;
+    viewMonth = next.month;
+    selectedDay = clampDayToMonth(viewYear, viewMonth, Number((selectedDay || "2026-12-12").slice(8)));
+    selectedTaskId = "";
+    render();
+  });
+  monthPicker?.addEventListener("change", () => {
+    const val = monthPicker.value;
+    if (!/^\d{4}-\d{2}$/.test(val)) return;
+    const [y, m] = val.split("-").map(Number);
+    viewYear = y;
+    viewMonth = m;
+    selectedDay = clampDayToMonth(viewYear, viewMonth, Number((selectedDay || "2026-12-12").slice(8)));
+    selectedTaskId = "";
+    render();
+  });
   document.getElementById("pc-prev-day")?.addEventListener("click", () => {
     if (!selectedDay) return;
-    const next = shiftDayISO(selectedDay, -1);
-    if (next >= "2026-11-30" && next <= "2027-01-03") {
-      selectedDay = next;
-      selectedTaskId = "";
-      render();
-    }
+    selectedDay = shiftDayISO(selectedDay, -1);
+    syncViewYMFromISO(selectedDay);
+    selectedTaskId = "";
+    render();
   });
   document.getElementById("pc-next-day")?.addEventListener("click", () => {
     if (!selectedDay) return;
-    const next = shiftDayISO(selectedDay, 1);
-    if (next >= "2026-11-30" && next <= "2027-01-03") {
-      selectedDay = next;
-      selectedTaskId = "";
-      render();
-    }
+    selectedDay = shiftDayISO(selectedDay, 1);
+    syncViewYMFromISO(selectedDay);
+    selectedTaskId = "";
+    render();
   });
   document.getElementById("pc-today-btn")?.addEventListener("click", () => {
-    const todayISO = window.SEMA.getShanghaiDateISO();
-    selectedDay = todayISO >= "2026-12-01" && todayISO <= "2026-12-31" ? todayISO : "2026-12-12";
+    selectedDay = window.SEMA.getShanghaiDateISO();
+    syncViewYMFromISO(selectedDay);
     selectedTaskId = "";
     render();
   });
@@ -280,13 +345,32 @@
     return `${hh}:${mm}`;
   }
 
-  function buildDecMonthDates() {
-    // 2026-12-01 是星期二，因此 Mon..Sun 网格从 2026-11-30 开始共 35 格到 2027-01-03
+  function parseTimeToMins(tStr) {
+    if (!tStr || !/^\d{2}:\d{2}$/.test(tStr)) return null;
+    const [hh, mm] = tStr.split(":").map(Number);
+    return hh * 60 + mm;
+  }
+
+  function buildMonthGridDates(year, month) {
+    const first = new Date(Date.UTC(year, month - 1, 1, 12, 0, 0));
+    const lastDay = new Date(Date.UTC(year, month, 0, 12, 0, 0)).getUTCDate();
+    const mondayIdx = (first.getUTCDay() + 6) % 7;
+    const totalCells = mondayIdx + lastDay > 35 ? 42 : 35;
+    const startISO = shiftDayISO(`${year}-${String(month).padStart(2, "0")}-01`, -mondayIdx);
     const dates = [];
-    for (let i = 0; i < 35; i++) {
-      dates.push(shiftDayISO("2026-11-30", i));
+    for (let i = 0; i < totalCells; i++) {
+      dates.push(shiftDayISO(startISO, i));
     }
     return dates;
+  }
+
+  function buildWeekDates(iso) {
+    const dt = new Date(`${iso}T12:00:00Z`);
+    const mondayOffset = (dt.getUTCDay() + 6) % 7;
+    const startISO = shiftDayISO(iso, -mondayOffset);
+    const out = [];
+    for (let i = 0; i < 7; i++) out.push(shiftDayISO(startISO, i));
+    return out;
   }
 
   function renderCalendar(allDays, allTasks, mem) {
@@ -298,9 +382,31 @@
     });
 
     if (prefs.calView === "list") {
-      // 考试视图：按五科考试优先顺序排列
       const wrap = document.createElement("div");
       wrap.className = "pc-exam-view-list";
+
+      const keyEvents = allTasks
+        .filter((t) => t.kind === "重要节点" || t.kind === "截止/考试")
+        .sort((a, b) => a.effDay.localeCompare(b.effDay));
+
+      if (keyEvents.length) {
+        keyEvents.forEach((ev) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pc-exam-row" + (selectedDay === ev.effDay && selectedTaskId === ev.id ? " is-selected" : "");
+          btn.innerHTML =
+            `<div><strong>${ev.kind === "重要节点" ? "○" : "▲"} ${ev.topic}</strong><small>${ev.effDay} ${ev.startTime || ""} · ${ev.course}</small></div>` +
+            `<span class="dk-badge ${ev.kind === "重要节点" ? "is-gold" : "is-blue"}">${ev.kind}</span>`;
+          btn.addEventListener("click", () => {
+            selectedDay = ev.effDay;
+            syncViewYMFromISO(ev.effDay);
+            selectedTaskId = ev.id;
+            render();
+          });
+          wrap.append(btn);
+        });
+      }
+
       window.SEMA.COURSES.forEach((c) => {
         const courseTasks = allTasks.filter((t) => t.course === c.code);
         const done = courseTasks.filter((t) => mem.done[t.id]).length;
@@ -312,6 +418,7 @@
           `<span class="dk-badge ${c.statusKind === "active" ? "is-blue" : "is-gold"}">${done}/${courseTasks.length}</span>`;
         btn.addEventListener("click", () => {
           selectedDay = c.examDate;
+          syncViewYMFromISO(c.examDate);
           selectedTaskId = "";
           render();
         });
@@ -322,29 +429,28 @@
     }
 
     if (prefs.calView === "week") {
-      const monthDates = buildDecMonthDates();
-      const idx = Math.max(0, monthDates.indexOf(selectedDay));
-      const weekStart = Math.floor(idx / 7) * 7;
-      const slice = monthDates.slice(weekStart, weekStart + 7);
+      const slice = buildWeekDates(selectedDay || "2026-12-12");
       const head = document.createElement("div");
       head.className = "pc-cal-weekdays";
       head.innerHTML = "<span><em>MON</em>一</span><span><em>TUE</em>二</span><span><em>WED</em>三</span><span><em>THU</em>四</span><span><em>FRI</em>五</span><span><em>SAT</em>六</span><span><em>SUN</em>日</span>";
       const grid = document.createElement("div");
       grid.className = "pc-week-rows";
       slice.forEach((iso) => {
-        const list = allTasks.filter((t) => t.effDay === iso && (!courseFilter || t.course === courseFilter));
+        const list = allTasks.filter((t) => t.effDay === iso);
         const exam = examByDay[iso];
         const mins = list.reduce((s, t) => s + (t.minutes || 45), 0);
         const row = document.createElement("button");
         row.type = "button";
         row.className = "pc-week-card" + (iso === selectedDay ? " is-selected" : "");
         const dayNum = Number(iso.slice(8));
+        const hasImp = list.some((t) => t.kind === "重要节点");
         row.innerHTML =
           `<div class="pc-wk-left"><strong>${iso.slice(5, 7)}/${dayNum}</strong><span>${WEEKDAYS_ZH[new Date(iso + "T12:00:00Z").getUTCDay()]}</span></div>` +
-          `<div class="pc-wk-mid">${list.length ? `${list.length} 项任务 · ${mins} min` : (exam ? `${exam.shortCode} 考试日` : "空闲缓冲时段")}</div>` +
-          (exam ? `<span class="dk-badge is-gold">${exam.shortCode} 考</span>` : "");
+          `<div class="pc-wk-mid">${list.length ? `${list.length} 项日程 · ${mins} min` : (exam ? `${exam.shortCode} 考试日` : "空闲可添加事件")}</div>` +
+          (hasImp ? '<span class="dk-badge is-gold">重要</span>' : exam ? `<span class="dk-badge is-gold">${exam.shortCode} 考</span>` : "");
         row.addEventListener("click", () => {
           selectedDay = iso;
+          syncViewYMFromISO(iso);
           selectedTaskId = "";
           render();
         });
@@ -354,39 +460,64 @@
       return;
     }
 
-    // 默认月视图：2026 年 12 月 7×5 网格（含 11/30 及 1/1–1/3 边界与三角/圆点标注）
     const head = document.createElement("div");
     head.className = "pc-cal-weekdays";
     head.innerHTML = "<span><em>MON</em>一</span><span><em>TUE</em>二</span><span><em>WED</em>三</span><span><em>THU</em>四</span><span><em>FRI</em>五</span><span><em>SAT</em>六</span><span><em>SUN</em>日</span>";
     const grid = document.createElement("div");
     grid.className = "pc-month-matrix";
 
-    buildDecMonthDates().forEach((iso) => {
-      const list = allTasks.filter((t) => t.effDay === iso && (!courseFilter || t.course === courseFilter));
+    const ymPrefix = `${viewYear}-${String(viewMonth).padStart(2, "0")}-`;
+    buildMonthGridDates(viewYear, viewMonth).forEach((iso) => {
+      const list = allTasks.filter((t) => t.effDay === iso);
       const exam = examByDay[iso];
-      const inDec = iso.startsWith("2026-12-");
-      const dayText = inDec ? String(Number(iso.slice(8))) : `${Number(iso.slice(5, 7))}/${Number(iso.slice(8))}`;
+      const inCurrentMonth = iso.startsWith(ymPrefix);
+      const dayText = inCurrentMonth ? String(Number(iso.slice(8))) : `${Number(iso.slice(5, 7))}/${Number(iso.slice(8))}`;
       const isSelected = iso === selectedDay;
+      const hasStudy = list.some((t) => t.kind !== "重要节点" && t.kind !== "截止/考试");
+      const hasDeadline = Boolean(exam) || list.some((t) => t.kind === "截止/考试");
+      const hasImportant = list.some((t) => t.kind === "重要节点");
 
       let microLabel = "";
       if (exam) microLabel = `${exam.shortCode} 考`;
       else if (list.length) {
-        const first = list[0];
-        microLabel = `${first.course.replace("BME", "")} ${first.kind === "闭卷自检" ? "自测" : first.kind === "隔日复测" ? "复测" : "复习"}`;
+        const imp = list.find((t) => t.kind === "重要节点" || t.kind === "截止/考试") || list[0];
+        if (imp.isCustom) {
+          microLabel = imp.topic.slice(0, 7);
+        } else {
+          microLabel = `${imp.course.replace("BME", "")} ${imp.kind === "闭卷自检" ? "自测" : imp.kind === "隔日复测" ? "复测" : "复习"}`;
+        }
       }
 
       const cell = document.createElement("button");
       cell.type = "button";
-      cell.className = "pc-day-cell" + (isSelected ? " is-selected" : "") + (!inDec ? " is-out" : "") + (exam ? " has-exam" : "");
+      cell.className =
+        "pc-day-cell" +
+        (isSelected ? " is-selected" : "") +
+        (!inCurrentMonth ? " is-out" : "") +
+        (exam ? " has-exam" : "") +
+        (hasImportant ? " has-important" : "");
       cell.setAttribute("aria-pressed", String(isSelected));
       cell.innerHTML =
         `<span class="pc-day-num">${dayText}</span>` +
-        `<span class="pc-day-marks">${list.length ? '<i class="mk-dot"></i>' : ""}${exam ? '<i class="mk-tri"></i>' : ""}</span>` +
-        (microLabel ? `<span class="pc-day-note">${microLabel}</span>` : "");
-      cell.addEventListener("click", () => {
+        `<span class="pc-day-marks">${hasStudy ? '<i class="mk-dot"></i>' : ""}${hasDeadline ? '<i class="mk-tri"></i>' : ""}${hasImportant ? '<i class="mk-ring"></i>' : ""}</span>` +
+        (microLabel ? `<span class="pc-day-note">${microLabel}</span>` : "") +
+        (isSelected ? '<span class="pc-day-add-mini" role="button" tabindex="-1" title="在该日新增事件">+</span>' : "");
+
+      cell.addEventListener("click", (e) => {
+        if (e.target.closest(".pc-day-add-mini")) {
+          e.stopPropagation();
+          openQuickAdd(iso);
+          return;
+        }
         selectedDay = iso;
+        syncViewYMFromISO(iso);
         selectedTaskId = "";
         render();
+      });
+      cell.addEventListener("dblclick", () => {
+        selectedDay = iso;
+        syncViewYMFromISO(iso);
+        openQuickAdd(iso);
       });
       grid.append(cell);
     });
@@ -432,12 +563,16 @@
       specGrid.append(row);
     };
 
-    const srcAnchor = document.createElement("a");
-    srcAnchor.className = "pc-source-link";
-    srcAnchor.href = active.url || `map-6145.html?course=${active.course}`;
-    srcAnchor.textContent = `${active.course} 对应讲义 / 题解 (${examDate.slice(5)} 考) ↗`;
-    srcAnchor.addEventListener("click", () => window.SEMA.saveLastRoute({ label: `${active.course} · ${active.topic}`, href: srcAnchor.href, course: active.course }));
-    addRow("资料来源", srcAnchor);
+    const srcAnchor = document.createElement(active.url ? "a" : "span");
+    srcAnchor.className = active.url ? "pc-source-link" : "pc-source-static";
+    if (active.url) {
+      srcAnchor.href = active.url;
+      srcAnchor.textContent = `${active.course} 对应讲义 / 题解 (${examDate.slice(5)} 考) ↗`;
+      srcAnchor.addEventListener("click", () => window.SEMA.saveLastRoute({ label: `${active.course} · ${active.topic}`, href: srcAnchor.href, course: active.course }));
+    } else {
+      srcAnchor.textContent = `日历自建日程 · ${active.kind || "重要节点"}`;
+    }
+    addRow("来源分类", srcAnchor);
 
     const goalP = document.createElement("p");
     goalP.className = "pc-goal-text";
@@ -500,18 +635,22 @@
     });
     addRow("任务状态", statusBtn);
 
-    const daySelect = document.createElement("select");
-    daySelect.className = "pc-day-select";
-    daySelect.setAttribute("aria-label", "时间安排日期");
-    const dayOpts = new Set([...allDays, ...buildDecMonthDates().slice(1, 31)]);
-    [...dayOpts].sort().forEach((d) => {
-      const opt = document.createElement("option");
-      opt.value = d;
-      opt.textContent = d;
-      opt.selected = d === active.effDay;
-      daySelect.append(opt);
-    });
-    addRow("时间安排", daySelect);
+    const dayInput = document.createElement("input");
+    dayInput.type = "date";
+    dayInput.className = "pc-day-select";
+    dayInput.value = active.effDay;
+    dayInput.setAttribute("aria-label", "日期安排（支持过去与将来）");
+    addRow("日期安排", dayInput);
+
+    let timeEditInput = null;
+    if (active.isCustom) {
+      timeEditInput = document.createElement("input");
+      timeEditInput.type = "time";
+      timeEditInput.className = "pc-day-select";
+      timeEditInput.value = active.startTime || "09:00";
+      timeEditInput.setAttribute("aria-label", "开始时间");
+      addRow("开始时间", timeEditInput);
+    }
 
     detailBodyEl.append(specGrid);
 
@@ -594,20 +733,50 @@
     saveBtn.innerHTML = '<span>保存安排</span><span lang="en">/ SAVE</span>';
     saveBtn.addEventListener("click", () => {
       snapshotUndo();
-      const targetDay = daySelect.value || active.effDay;
-      const newMin = Math.max(15, Math.min(240, Number(durInput.value) || 45));
+      const targetDay = dayInput.value || active.effDay;
+      const newMin = Math.max(15, Math.min(480, Number(durInput.value) || 45));
+      if (active.isCustom) {
+        const targetCustom = customTasks.find((c) => c.id === active.id);
+        if (targetCustom) {
+          targetCustom.day = targetDay;
+          targetCustom.minutes = newMin;
+          if (timeEditInput) targetCustom.startTime = timeEditInput.value || "09:00";
+          saveJson(CUSTOM_KEY, customTasks);
+        }
+      }
       if (targetDay !== active.effDay) {
         overrides[active.id] = targetDay;
         saveJson(OVERRIDE_KEY, overrides);
         window.SEMA.setTaskStatus(active.id, "postponed", `调整至 ${targetDay}`);
         selectedDay = targetDay;
+        syncViewYMFromISO(targetDay);
       }
       taskEdits[active.id] = { ...(taskEdits[active.id] || {}), minutes: newMin };
       saveJson(EDITS_KEY, taskEdits);
-      if (statusEl) statusEl.textContent = `已保存：${targetDay.slice(5)} · ${newMin} min`;
+      if (statusEl) statusEl.textContent = `已保存：${targetDay} · ${newMin} min`;
       render();
     });
     detailBodyEl.append(saveBtn);
+
+    if (active.isCustom) {
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "pc-delete-cta";
+      delBtn.textContent = "删除此自定义日程 / 事件";
+      delBtn.addEventListener("click", () => {
+        snapshotUndo();
+        customTasks = customTasks.filter((c) => c.id !== active.id);
+        delete overrides[active.id];
+        delete taskEdits[active.id];
+        saveJson(CUSTOM_KEY, customTasks);
+        saveJson(OVERRIDE_KEY, overrides);
+        saveJson(EDITS_KEY, taskEdits);
+        selectedTaskId = "";
+        if (statusEl) statusEl.textContent = `已移除事件「${active.topic}」`;
+        render();
+      });
+      detailBodyEl.append(delBtn);
+    }
   }
 
   function render() {
@@ -618,8 +787,14 @@
 
     if (!selectedDay) {
       const todayISO = window.SEMA.getShanghaiDateISO();
-      selectedDay = allDays.find((d) => d >= todayISO) || allDays[0] || "2026-12-12";
+      selectedDay = allDays.find((d) => d >= todayISO) || allDays[0] || todayISO || "2026-12-12";
+      syncViewYMFromISO(selectedDay);
     }
+
+    if (monthCodeEl) monthCodeEl.textContent = MONTH_CODES[viewMonth] || "DEC";
+    if (monthYearEl) monthYearEl.textContent = ` / ${viewYear}`;
+    if (monthSubEl) monthSubEl.textContent = `${MONTH_ZH[viewMonth] || ""} · 全周期学习与事件日历`;
+    if (monthPicker) monthPicker.value = `${viewYear}-${String(viewMonth).padStart(2, "0")}`;
 
     if (heroDayNum) heroDayNum.textContent = String(Number(selectedDay.slice(8)));
     if (heroWeekday) {
@@ -637,16 +812,18 @@
         ? `待学 ${totalPending} 项 · 今日余量 ${gapDelta}m`
         : `待学 ${totalPending} 项 · 超出预算 ${Math.abs(gapDelta)}m`;
     }
+    if (dayEventCountEl) {
+      dayEventCountEl.textContent = `当日 ${dayTasksAll.length} 项日程`;
+    }
 
     renderCalendar(allDays, allTasks, mem);
 
-    const visible = dayTasksAll.filter((t) => !courseFilter || t.course === courseFilter);
+    const visible = dayTasksAll;
     if (timelineDateEl) timelineDateEl.textContent = selectedDay;
     if (!visible.some((t) => t.id === selectedTaskId)) {
       selectedTaskId = visible[0]?.id || "";
     }
 
-    // 渲染时间轴条目（附左侧整点刻度柱与可用时间槽）
     timelineListEl.replaceChildren();
     let cursorMin = 9 * 60;
 
@@ -656,19 +833,22 @@
       freeSlot.innerHTML =
         `<span class="pc-tl-hour">09:00</span>` +
         `<span class="pc-tl-axis"><i class="tl-circle"></i></span>` +
-        `<button type="button" class="pc-tl-card is-free-slot"><span>可用时间 (${Math.round(budget / 60)} h)</span><strong>+ 新增或安排任务</strong></button>`;
-      freeSlot.querySelector("button").addEventListener("click", openQuickAdd);
+        `<button type="button" class="pc-tl-card is-free-slot"><span>可用时间 (${Math.round(budget / 60)} h)</span><strong>+ 新增事件或重要节点</strong></button>`;
+      freeSlot.querySelector("button").addEventListener("click", () => openQuickAdd(selectedDay));
       timelineListEl.append(freeSlot);
     } else {
       visible.forEach((t, idx) => {
         const dur = Number(t.minutes || 45);
-        const startLabel = formatHourMin(cursorMin);
-        const endLabel = formatHourMin(cursorMin + dur);
-        cursorMin += dur;
+        const explicitStart = parseTimeToMins(t.startTime);
+        const startMin = explicitStart !== null ? explicitStart : cursorMin;
+        const startLabel = formatHourMin(startMin);
+        const endLabel = formatHourMin(startMin + dur);
+        cursorMin = Math.max(cursorMin, startMin + dur);
 
         const isDone = Boolean(mem.done[t.id]);
         const isLocked = Boolean(prefs.locks[t.id]);
         const isSelected = t.id === selectedTaskId;
+        const kindBadge = t.kind === "重要节点" ? "★ 重要 · " : t.kind === "截止/考试" ? "▲ 截止 · " : "";
 
         const row = document.createElement("div");
         row.className = "pc-tl-row";
@@ -695,7 +875,7 @@
         card.innerHTML =
           `<div class="pc-tl-card-main">` +
             `<span class="pc-tl-time">${startLabel}–${endLabel} <em>(${dur} min)</em></span>` +
-            `<strong class="pc-tl-title">${t.course} · ${t.topic}</strong>` +
+            `<strong class="pc-tl-title">${kindBadge}${t.course} · ${t.topic}</strong>` +
           `</div>` +
           `<div class="pc-tl-card-ctrl">` +
             (isLocked ? '<span class="pc-lock-pip" title="已锁定">🔒</span>' : "") +
@@ -729,13 +909,12 @@
         freeSlot.innerHTML =
           `<span class="pc-tl-hour">${formatHourMin(cursorMin)}</span>` +
           `<span class="pc-tl-axis"><i class="tl-circle"></i></span>` +
-          `<button type="button" class="pc-tl-card is-free-slot"><span>可用余量 (${gapDelta} min)</span><strong>+ 安排任务</strong></button>`;
-        freeSlot.querySelector("button").addEventListener("click", openQuickAdd);
+          `<button type="button" class="pc-tl-card is-free-slot"><span>可用余量 (${gapDelta} min)</span><strong>+ 安排日程 / 重要事件</strong></button>`;
+        freeSlot.querySelector("button").addEventListener("click", () => openQuickAdd(selectedDay));
         timelineListEl.append(freeSlot);
       }
     }
 
-    // 底部 20:00 到期复测提示槽（直达 RECALL）
     const recallPending = recallQueue.filter((q) => !mem.done[q.id]);
     if (recallPending.length) {
       const revRow = document.createElement("div");
@@ -747,11 +926,10 @@
       timelineListEl.append(revRow);
     }
 
-    // 未安排任务队列：把非当日但未完成的任务列在下方（点一下加入今日）
     if (retestListEl) {
       retestListEl.replaceChildren();
       const unscheduled = allTasks
-        .filter((t) => !mem.done[t.id] && t.effDay !== selectedDay && (!courseFilter || t.course === courseFilter))
+        .filter((t) => !mem.done[t.id] && t.effDay !== selectedDay)
         .slice(0, 4);
       if (!unscheduled.length) {
         retestListEl.innerHTML = '<div class="pc-unsch-empty">当前未安排待办已清空，或可切换日期浏览。</div>';

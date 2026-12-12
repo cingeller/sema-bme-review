@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAFBFC">
   <title>SEMA · CHRONICLE // 学习计划 / PLAN</title>
-  <link rel="stylesheet" href="sema-deck.css?v=11">
-  <script src="sema-data.js?v=8" defer></script>
-  <script src="sema-plan.js?v=4" defer></script>
+  <link rel="stylesheet" href="sema-deck.css?v=12">
+  <script src="sema-data.js?v=13" defer></script>
+  <script src="sema-plan.js?v=5" defer></script>
 </head>
 <body class="deck-page is-plan-chronicle">
   <!-- 众生行记编年顶栏（左上角线稿立绘头像 + 衬线标题 + 斜切工作台导航） -->
@@ -41,12 +41,12 @@
 
   <!-- 三栏严格 100svh 编年体工作区（日历 + 时间轴 + 任务详情） -->
   <main class="plan-chronicle-grid">
-    <!-- 左栏：DEC / 2026 日历与视图 -->
+    <!-- 左栏：多月多周期全历与视图 -->
     <section class="pc-panel pc-col-calendar" aria-label="学习日历与视图切换">
       <div class="pc-cal-hero">
         <div class="pc-month-block">
-          <div class="pc-month-title"><strong id="pc-month-code">DEC</strong><span> / 2026</span></div>
-          <div class="pc-month-sub">十二月 · 学习日历</div>
+          <div class="pc-month-title"><strong id="pc-month-code">DEC</strong><span id="pc-month-year"> / 2026</span></div>
+          <div class="pc-month-sub" id="pc-month-sub">十二月 · 全周期学习日历</div>
         </div>
         <div class="pc-day-hero">
           <span class="pc-day-big" id="pc-hero-daynum">12</span>
@@ -58,12 +58,15 @@
         <div class="plan-seg-group" id="plan-view-switch" role="group" aria-label="日历视图切换">
           <button type="button" class="plan-seg-btn" data-cal-view="month" aria-pressed="true">月视图</button>
           <button type="button" class="plan-seg-btn" data-cal-view="week" aria-pressed="false">周视图</button>
-          <button type="button" class="plan-seg-btn" data-cal-view="list" aria-pressed="false">考试视图</button>
+          <button type="button" class="plan-seg-btn" data-cal-view="list" aria-pressed="false">重要与考试</button>
         </div>
         <div class="pc-month-pager">
-          <button type="button" id="pc-prev-day" aria-label="前一天">‹ 上日</button>
+          <button type="button" id="pc-prev-month" aria-label="上个月" title="上个月">« 月</button>
+          <button type="button" id="pc-prev-day" aria-label="前一天" title="前一天">‹</button>
           <button type="button" id="pc-today-btn">本日</button>
-          <button type="button" id="pc-next-day" aria-label="后一天">下日 ›</button>
+          <button type="button" id="pc-next-day" aria-label="后一天" title="后一天">›</button>
+          <button type="button" id="pc-next-month" aria-label="下个月" title="下个月">月 »</button>
+          <input type="month" id="pc-month-picker" class="pc-month-picker" value="2026-12" aria-label="跳转过去或未来年月">
         </div>
       </div>
 
@@ -92,37 +95,76 @@
 
       <div class="pc-schedule-toolbar">
         <label class="pc-inline-ctrl">
-          <span>课程筛选</span>
-          <select id="plan-course-select" aria-label="按课程筛选">
-            <option value="">全部课程</option>
-            <option value="BME6145">BME6145 · 应用人工智能</option>
-            <option value="BME6111">BME6111 · 生物医学仪器</option>
-            <option value="BME6101">BME6101 · 医疗器械制造</option>
-            <option value="BME5110">BME5110 · 生医工程设计</option>
-            <option value="BME6123">BME6123 · 柔性电子</option>
-          </select>
-        </label>
-        <label class="pc-inline-ctrl">
           <span>可用时间</span>
           <input id="plan-budget-min" type="number" min="60" max="720" step="30" value="240" aria-label="每日可用时间（分钟）">
           <em>m</em>
         </label>
-        <button type="button" class="pc-add-btn" id="pc-add-task-btn">+ 新增任务</button>
+        <span class="pc-cal-hint-chip" id="pc-day-event-count">今日 0 项日程</span>
+        <button type="button" class="pc-add-btn" id="pc-add-task-btn">+ 新增事件 / 任务</button>
       </div>
 
-      <form class="pc-quick-add" id="pc-quick-add-form" hidden>
-        <select id="pc-add-course" aria-label="选择课程">
-          <option value="BME6145">BME6145</option>
-          <option value="BME6111">BME6111</option>
-          <option value="BME6101">BME6101</option>
-          <option value="BME5110">BME5110</option>
-          <option value="BME6123">BME6123</option>
-        </select>
-        <input id="pc-add-topic" type="text" placeholder="输入新增复习任务名称…" required>
-        <input id="pc-add-mins" type="number" min="15" max="180" step="15" value="30" style="width:64px;" aria-label="分钟">
-        <button type="submit" class="deck-btn deck-btn-primary">确认加入</button>
-        <button type="button" class="deck-btn" id="pc-add-cancel">取消</button>
-      </form>
+      <div class="pc-event-backdrop" id="pc-event-backdrop" hidden>
+        <form class="pc-event-modal" id="pc-quick-add-form" aria-label="新增日历事件与学习任务">
+          <div class="pc-event-modal-head">
+            <div>
+              <span class="pc-event-kicker" lang="en">CALENDAR PLUGIN // NEW EVENT</span>
+              <h3>添加重要事件 / 日程任务</h3>
+            </div>
+            <button type="button" class="pc-modal-close" id="pc-add-cancel" aria-label="关闭窗口">✕</button>
+          </div>
+          <div class="pc-event-type-row" role="radiogroup" aria-label="事件类型">
+            <label class="pc-evt-pill">
+              <input type="radio" name="pcEvtKind" value="重要节点" checked>
+              <span><i class="mk-ring"></i>重要事件</span>
+            </label>
+            <label class="pc-evt-pill">
+              <input type="radio" name="pcEvtKind" value="截止/考试">
+              <span><i class="mk-tri"></i>截止 / 考试</span>
+            </label>
+            <label class="pc-evt-pill">
+              <input type="radio" name="pcEvtKind" value="学习任务">
+              <span><i class="mk-dot"></i>学习任务</span>
+            </label>
+          </div>
+          <div class="pc-event-fields">
+            <label class="pc-evt-field is-full">
+              <span>事件 / 任务标题</span>
+              <input id="pc-add-topic" type="text" placeholder="例如：提交论文初稿、期末口试、核心公式复盘…" required>
+            </label>
+            <label class="pc-evt-field">
+              <span>日期（支持过去与将来）</span>
+              <input id="pc-add-date" type="date" required>
+            </label>
+            <label class="pc-evt-field">
+              <span>开始时间</span>
+              <input id="pc-add-time" type="time" value="09:00" required>
+            </label>
+            <label class="pc-evt-field">
+              <span>持续时长 (分钟)</span>
+              <input id="pc-add-mins" type="number" min="15" max="480" step="15" value="45">
+            </label>
+            <label class="pc-evt-field">
+              <span>关联科目（可选）</span>
+              <select id="pc-add-course" aria-label="关联科目">
+                <option value="重要日程">通用 / 重要日程</option>
+                <option value="BME6145">BME6145 · 应用人工智能</option>
+                <option value="BME6111">BME6111 · 生物医学仪器</option>
+                <option value="BME6101">BME6101 · 医疗器械制造</option>
+                <option value="BME5110">BME5110 · 生医工程设计</option>
+                <option value="BME6123">BME6123 · 柔性电子</option>
+              </select>
+            </label>
+            <label class="pc-evt-field is-full">
+              <span>备注说明（可选）</span>
+              <input id="pc-add-note" type="text" placeholder="地点、携带材料、关键提醒…">
+            </label>
+          </div>
+          <div class="pc-event-modal-foot">
+            <button type="button" class="deck-btn" id="pc-add-cancel-foot">取消</button>
+            <button type="submit" class="deck-btn deck-btn-primary">写入日历并同步时间轴</button>
+          </div>
+        </form>
+      </div>
 
       <div class="pc-timeline-scroll">
         <div class="pc-timeline-rows" id="plan-timeline-list"></div>
@@ -158,7 +200,7 @@
   <footer class="plan-chronicle-foot">
     <span class="pc-foot-brand" lang="en">工作台 / WORKBENCH // SEMA STUDY SYSTEM</span>
     <div class="pc-foot-actions">
-      <button type="button" class="pc-foot-btn" id="pc-foot-add">+ 新增任务</button>
+      <button type="button" class="pc-foot-btn" id="pc-foot-add">+ 新增事件</button>
       <button type="button" class="pc-foot-btn" id="plan-reschedule-btn">⇄ 重排未锁定</button>
       <button type="button" class="pc-foot-btn" id="plan-undo-btn" disabled>↶ 撤销</button>
       <a class="pc-foot-btn" id="pc-start-next-link" href="today.html">▶ 开始下一项</a>

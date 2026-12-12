@@ -490,11 +490,11 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
 /* 角色自然人体微动（双足稳固锚定，大比例长腿构图填满纵向空间，锁定比例不忽大忽小）：idle / contemplate / resonate */
 .char-rig {
   position: relative;
-  height: clamp(520px, 85vh, 920px);
-  aspect-ratio: 864 / 1200;
+  height: clamp(530px, 86.5vh, 940px);
+  aspect-ratio: 864 / 1260;
   max-width: 100%;
   margin-left: clamp(-1rem, -1.5vw, 0rem);
-  transform: translate3d(calc(var(--px) * 12px), calc(var(--py) * 6px), 0) scale(1.04);
+  transform: translate3d(calc(var(--px) * 12px), calc(var(--py) * 6px), 0) scale(1.03);
   transform-origin: 48% 68%;
   transition: transform 0.35s ease-out;
 }
@@ -635,14 +635,14 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
 
 .char-dialogue {
   position: absolute;
-  left: 2%;
-  bottom: 18%;
-  max-width: 310px;
+  left: 1.5%;
+  bottom: 9.5%;
+  max-width: 280px;
   background: var(--sema-hud-strong);
   color: #F8FAFC;
   border: 1px solid rgba(79, 124, 255, 0.55);
   border-left: 5px solid var(--sema-cobalt-bright);
-  padding: 0.65rem 0.95rem 0.7rem;
+  padding: 0.55rem 0.85rem 0.6rem;
   box-shadow: 0 18px 36px rgba(4, 8, 16, 0.65);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
   z-index: 8;
@@ -1166,7 +1166,7 @@ html[data-motion="reduce"] * {
 @media (max-width: 1120px) and (min-width: 744px) {
   .lobby-main { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 0.85rem; }
   .char-vignette-img { height: clamp(490px, 84vh, 800px); }
-  .char-rig { height: clamp(500px, 84vh, 820px); margin-left: 0; }
+  .char-rig { height: clamp(510px, 85vh, 840px); margin-left: 0; }
   .lobby-scene-controls { flex-wrap: wrap; }
   .lobby-modules { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.34rem; }
   .module-tile { padding: 0.85rem 0.15rem 0.48rem; }
