@@ -21,12 +21,13 @@ Generate a short, seamless, high-quality 2D anime interactive video clip for Tho
 | **Stage III Sanctuary Vignette BG** | `sema-atlas/home-vignette-stage3.png` | Stage III sanctuary background behind Thorns |
 | **Lobby Editorial Flat BG** | `sema-atlas/home-flat-bg.jpg` | `众生行记` mist-white / cobalt-blue paper base |
 
-## 4. Drop-In Output Contract (Already Wired in `sema-live2d.js?v=22`)
-Place the rendered video at either (or both) of these paths — **zero frontend code changes required**:
-1. **Preferred (transparent alpha VP9 WebM)**: `sema-atlas/stage3-waist-tease.webm`
-2. **Standard H.264 MP4 fallback**: `sema-atlas/stage3-waist-tease.mp4`
+## 4. Drop-In Output Contract (Already Wired in `sema-live2d.js?v=23`)
+- **MUST BE TRANSPARENT ALPHA BACKGROUND** (`VP9 yuva420p` `.webm` with real alpha channel, ZERO background baked in — ONLY Thorns himself at exact `960 × 1360` scale & feet baseline `y ≈ 1315`).
+- Place the rendered video at:
+  1. **Required (transparent alpha VP9 WebM)**: `sema-atlas/stage3-waist-tease.webm`
+  2. Optional H.264 MP4 fallback: `sema-atlas/stage3-waist-tease.mp4`
 
-### Wired Hotspot & Behavior in `sema-live2d.js?v=22`
+### Wired Hotspot & 1:1 Swap Behavior in `sema-live2d.js?v=23`
 - **Trigger Hotspot** (normalized to `#char-talk-btn` / Stage III canvas): `rx ∈ [0.41, 0.65]`, `ry ∈ [0.46, 0.63]` (directly over the pearl-and-blue-silk waist string).
-- When clicked on `index.html` or `event.html`, `sema-live2d.js` automatically fades in `<video class="sema-live2d-video">`, plays the clip once (`playsinline`, `muted`), suppresses the slime overlay during playback, and smoothly fades back to the live interactive Canvas on `ended`.
-- If the video file is not present yet, it gracefully falls back to the normal `waist` Live2D reaction with zero console errors.
+- When clicked on `index.html` or `event.html`, `sema-live2d.js` automatically plays `<video class="sema-live2d-video">` **1:1 over the exact character box** AND **hides the underlying Live2D `<canvas>` (`is-video-hidden`, `opacity: 0`)** so the idle sprite NEVER bleeds through behind Thorns' moving arms/body!
+- On `ended`, the video hides and the Live2D `<canvas>` seamlessly reappears (so Frame 0 and the Last Frame of the video MUST match `sema-atlas/home-scholar-stage3.png` 1:1).

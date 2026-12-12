@@ -626,6 +626,11 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
   pointer-events: none;
   z-index: 3;
   filter: drop-shadow(0 24px 34px rgba(4, 8, 16, 0.58));
+  transition: opacity 0.14s ease;
+}
+
+.sema-live2d-canvas.is-video-hidden {
+  opacity: 0 !important;
 }
 
 .sema-live2d-video {

@@ -854,6 +854,7 @@
     function stopWaistVideo() {
       if (!videoPlaying && videoEl.hidden) return;
       videoPlaying = false;
+      canvas.classList.remove("is-video-hidden");
       videoEl.classList.remove("is-playing");
       try {
         videoEl.pause();
@@ -861,7 +862,7 @@
       } catch {}
       setTimeout(() => {
         if (!videoPlaying) videoEl.hidden = true;
-      }, 240);
+      }, 180);
     }
 
     videoEl.addEventListener("ended", stopWaistVideo);
@@ -895,11 +896,12 @@
           .then(() => {
             videoAvailable = true;
             videoPlaying = true;
-            // Clear slime while custom video plays so transition is spotless
+            // Clear slime and hide underlying Live2D canvas 1:1 so idle sprite NEVER bleeds through transparent video!
             slimePopTarget = 0;
             slimeTarget = 0;
             slimeIdleRemaining = 0;
             videoEl.classList.add("is-playing");
+            canvas.classList.add("is-video-hidden");
           })
           .catch(() => {
             if (videoEl.dataset.fallbackTried !== "1" && videoEl.src.includes(".webm")) {
@@ -912,6 +914,7 @@
                 slimeTarget = 0;
                 slimeIdleRemaining = 0;
                 videoEl.classList.add("is-playing");
+                canvas.classList.add("is-video-hidden");
               }).catch(() => {
                 videoAvailable = false;
                 stopWaistVideo();
