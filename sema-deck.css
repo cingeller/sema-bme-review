@@ -2391,33 +2391,155 @@ html[data-motion="reduce"] .recall-card-inner {
 .pc-foot-btn:not(:disabled):hover { background: #1E40AF; color: #fff; border-color: #1E40AF; }
 
 /* =====================================================================
-   ACADEMIC CHRONICLE (学术工作台 · 众生行记风格统一版)
+   ACADEMIC CHRONICLE (学术工作台 · 众生行记高定双色编年版)
    ===================================================================== */
-.deck-page.is-academic-chronicle .pc-panel {
-  background: rgba(255, 255, 255, 0.92);
+.deck-page.is-academic-chronicle {
+  position: relative;
+  background-color: #F4F7FC;
+  background-image:
+    radial-gradient(54% 62% at 50% 42%, rgba(37, 72, 168, 0.06), transparent 72%),
+    linear-gradient(to right, rgba(37, 72, 168, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 72, 168, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
 }
+.acad-ambient-layer {
+  position: fixed;
+  inset: 56px 0 36px 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.acad-ambient-girl {
+  position: absolute;
+  right: 2%;
+  bottom: -2%;
+  height: 82%;
+  width: auto;
+  opacity: 0.13;
+  mix-blend-mode: multiply;
+  filter: saturate(0.82) contrast(1.06);
+  mask-image: radial-gradient(ellipse 72% 76% at 54% 52%, #000 32%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 54% 52%, #000 32%, transparent 94%);
+}
+.acad-ambient-orbit {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(920px, 84vw);
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0.34;
+}
+.deck-page.is-academic-chronicle .plan-chronicle-header,
+.deck-page.is-academic-chronicle .plan-chronicle-grid,
+.deck-page.is-academic-chronicle .plan-chronicle-foot {
+  position: relative;
+  z-index: 1;
+}
+.deck-page.is-academic-chronicle .plan-chronicle-header {
+  flex-wrap: nowrap;
+  border-bottom: 2px solid var(--dk-cobalt);
+}
+.deck-page.is-academic-chronicle .pc-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(37, 72, 168, 0.2);
+  border-top: 3px solid #16254D;
+  box-shadow: 6px 6px 0 rgba(30, 64, 175, 0.06);
+}
+.deck-page.is-academic-chronicle .pc-panel.is-center {
+  border-top-color: var(--dk-cobalt);
+}
+.deck-page.is-academic-chronicle .pc-panel.is-journal {
+  border-top-color: var(--dk-gold);
+}
+.acad-col-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #5C7496;
+  margin-bottom: 0.42rem;
+  padding-bottom: 0.28rem;
+  border-bottom: 1px dashed rgba(92, 116, 150, 0.28);
+}
+.acad-col-kicker em {
+  font-style: normal;
+  color: var(--dk-gold);
+}
+/* 左侧黑金 PRTS 专注终端卡（致敬明日方舟主界面视觉锚点） */
 .acad-timer-card {
-  padding: 0.85rem 0.95rem;
-  background: linear-gradient(135deg, #F6F9FE 0%, #FFFFFF 100%);
-  border: 1px solid rgba(37, 72, 168, 0.22);
-  border-left: 5px solid var(--dk-cobalt);
+  position: relative;
+  overflow: hidden;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(135deg, #121B2E 0%, #1B2947 100%);
+  color: #F8FAFC;
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  border-left: 5px solid var(--dk-gold);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
   margin-bottom: 0.72rem;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.acad-timer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 .acad-timer-eyebrow {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
-  color: var(--dk-cobalt);
+  letter-spacing: 0.15em;
+  color: #93C5FD;
+}
+.acad-timer-mode-pill {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid rgba(200, 175, 118, 0.5);
+  color: #FDE68A;
+  letter-spacing: 0.1em;
+}
+.acad-timer-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.35rem 0 0.55rem;
 }
 .acad-timer-display {
-  margin: 0.2rem 0 0.55rem;
+  margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 2.55rem;
+  font-size: 2.6rem;
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: #141923;
+  color: #FFFFFF;
+  letter-spacing: 0.03em;
+}
+.acad-timer-ring {
+  width: 50px;
+  height: 50px;
+  flex: none;
+}
+.acad-timer-ring circle.ring-track {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.22);
+  stroke-width: 3.5;
+}
+.acad-timer-ring circle.ring-fill {
+  fill: none;
+  stroke: #C8AF76;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.3s ease;
 }
 .acad-timer-actions {
   display: flex;
@@ -2425,46 +2547,70 @@ html[data-motion="reduce"] .recall-card-inner {
   gap: 0.36rem;
 }
 .acad-timer-actions .deck-btn {
-  min-height: 32px !important;
-  padding: 0.25rem 0.72rem;
-  font-size: 0.78rem;
+  min-height: 30px !important;
+  padding: 0.22rem 0.74rem;
+  font-size: 0.76rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #E2E8F0;
+  border-color: rgba(148, 163, 184, 0.34);
+}
+.acad-timer-actions .deck-btn:hover {
+  background: rgba(59, 130, 246, 0.35);
+  color: #FFFFFF;
+  border-color: #93C5FD;
+}
+.acad-timer-actions .deck-btn.deck-btn-primary {
+  background: linear-gradient(90deg, #F8FAFC 0%, #DBEAFE 100%);
+  color: #0F172A;
+  border-color: #FFFFFF;
+  font-weight: 800;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  padding-right: 0.95rem;
 }
 .acad-timer-status {
-  margin: 0.42rem 0 0;
-  font-size: 0.76rem;
-  color: #5C7496;
+  margin: 0.45rem 0 0;
+  font-size: 0.74rem;
+  color: #CBD5E1;
   min-height: 1.1em;
 }
 .acad-desk-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0.15rem 0 0.45rem;
-  font-size: 0.78rem;
+  margin: 0.1rem 0 0.42rem;
+  font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #1E3A8A;
+  color: #16254D;
 }
 .acad-tool-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.42rem;
+  gap: 0.44rem;
   overflow-y: auto;
   min-height: 0;
 }
 .acad-tool-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   text-align: left;
-  min-height: 62px !important;
-  padding: 0.48rem 0.62rem;
-  background: #F8FAFC;
-  border: 1px solid rgba(92, 116, 150, 0.24);
-  border-left: 3px solid transparent;
+  min-height: 64px !important;
+  padding: 0.46rem 0.62rem;
+  background: #F8FAFE;
+  border: 1px solid rgba(37, 72, 168, 0.18);
+  border-left: 3px solid rgba(37, 72, 168, 0.36);
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+.acad-tool-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #9A7D3B;
 }
 .acad-tool-card strong {
   font-size: 0.84rem;
@@ -2472,15 +2618,16 @@ html[data-motion="reduce"] .recall-card-inner {
   line-height: 1.25;
 }
 .acad-tool-card small {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: #64748B;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 .acad-tool-card:hover,
 .acad-tool-card[aria-pressed="true"] {
   background: #FFFFFF;
-  border-color: rgba(37, 72, 168, 0.45);
-  border-left-color: var(--dk-cobalt);
+  border-color: var(--dk-cobalt);
+  border-left-width: 4px;
+  box-shadow: 3px 3px 0 rgba(37, 72, 168, 0.1);
 }
 .acad-tool-card[aria-pressed="true"] strong {
   color: var(--dk-cobalt);
@@ -2489,16 +2636,22 @@ html[data-motion="reduce"] .recall-card-inner {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 0.15rem;
+  padding-right: 0.2rem;
 }
 .acad-source-item {
   display: grid;
-  gap: 0.28rem;
-  padding: 0.56rem 0.68rem;
-  background: rgba(248, 250, 252, 0.88);
-  border: 1px solid rgba(92, 116, 150, 0.2);
-  border-left: 3px solid rgba(37, 72, 168, 0.45);
-  margin-bottom: 0.46rem;
+  gap: 0.3rem;
+  padding: 0.58rem 0.72rem;
+  background: rgba(248, 250, 254, 0.94);
+  border: 1px solid rgba(37, 72, 168, 0.18);
+  border-left: 4px solid var(--dk-cobalt);
+  margin-bottom: 0.48rem;
+  transition: border-color 0.14s ease, transform 0.14s ease, background-color 0.14s ease;
+}
+.acad-source-item:hover {
+  background: #FFFFFF;
+  border-color: var(--dk-cobalt);
+  transform: translateX(2px);
 }
 .acad-source-head {
   display: flex;
@@ -2508,23 +2661,25 @@ html[data-motion="reduce"] .recall-card-inner {
 }
 .acad-cite-btn {
   min-height: 24px !important;
-  padding: 0.1rem 0.48rem;
+  padding: 0.12rem 0.52rem;
   font-size: 0.68rem;
-  font-weight: 700;
-  background: #FFFFFF;
-  border: 1px solid rgba(37, 72, 168, 0.35);
-  color: #1E40AF;
+  font-weight: 750;
+  background: #16254D;
+  border: 1px solid #16254D;
+  color: #FFFFFF;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  padding-inline: 0.72rem;
   cursor: pointer;
 }
 .acad-cite-btn:hover {
-  background: #1E40AF;
-  color: #FFFFFF;
+  background: var(--dk-cobalt);
+  border-color: var(--dk-cobalt);
 }
 .acad-source-link {
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.86rem;
+  font-weight: 750;
   color: #141923;
-  line-height: 1.38;
+  line-height: 1.4;
   min-height: 0 !important;
 }
 .acad-source-link:hover {
@@ -2532,25 +2687,28 @@ html[data-motion="reduce"] .recall-card-inner {
 }
 .acad-desk-editor {
   display: grid;
-  gap: 0.62rem;
+  gap: 0.6rem;
 }
 .acad-field-box {
   display: grid;
-  gap: 0.25rem;
-  padding: 0.55rem 0.68rem;
-  background: #F8FAFC;
-  border: 1px solid rgba(92, 116, 150, 0.22);
+  gap: 0.26rem;
+  padding: 0.58rem 0.72rem;
+  background: #F8FAFE;
+  border: 1px solid rgba(37, 72, 168, 0.2);
+  border-left: 3px solid var(--dk-gold);
 }
 .acad-field-box label {
-  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.7rem;
   font-weight: 800;
-  color: #1E3A8A;
+  letter-spacing: 0.08em;
+  color: #18327A;
 }
 .acad-field-box textarea,
 .acad-field-box input {
   width: 100%;
   min-height: 34px;
-  padding: 0.38rem 0.52rem;
+  padding: 0.38rem 0.54rem;
   border: 1px solid rgba(92, 116, 150, 0.28);
   background: #FFFFFF;
   font: inherit;
@@ -2559,13 +2717,13 @@ html[data-motion="reduce"] .recall-card-inner {
 }
 .acad-journal-form {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.44rem;
   margin-bottom: 0.55rem;
 }
 .acad-journal-form label {
   display: grid;
   gap: 0.16rem;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 750;
   color: #334155;
 }
@@ -2573,18 +2731,37 @@ html[data-motion="reduce"] .recall-card-inner {
 .acad-journal-form textarea {
   width: 100%;
   min-height: 34px;
-  padding: 0.32rem 0.5rem;
-  border: 1px solid rgba(92, 116, 150, 0.28);
+  padding: 0.34rem 0.52rem;
+  border: 1px solid rgba(37, 72, 168, 0.22);
   background: #FAFCFF;
   font: inherit;
   font-size: 0.82rem;
 }
+.acad-journal-submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px !important;
+  padding: 0.42rem 0.95rem;
+  background: linear-gradient(95deg, #16254D 0%, #2548A8 100%);
+  color: #FFFFFF;
+  border: 0;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  cursor: pointer;
+}
+.acad-journal-submit:hover {
+  filter: brightness(1.08);
+}
 .acad-entry-item {
   display: grid;
   gap: 0.24rem;
-  padding: 0.52rem 0.62rem;
-  background: #F8FAFC;
-  border: 1px solid rgba(92, 116, 150, 0.2);
+  padding: 0.54rem 0.66rem;
+  background: #F8FAFE;
+  border: 1px solid rgba(37, 72, 168, 0.18);
   border-left: 3px solid var(--dk-gold);
   margin-bottom: 0.42rem;
 }
@@ -2596,7 +2773,7 @@ html[data-motion="reduce"] .recall-card-inner {
 }
 .acad-entry-del {
   min-height: 22px !important;
-  padding: 0 0.38rem;
+  padding: 0 0.4rem;
   border: 1px solid rgba(148, 163, 184, 0.4);
   background: #FFFFFF;
   color: #64748B;

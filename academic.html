@@ -5,11 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAFBFC">
   <title>SEMA · CHRONICLE // 学术工作台 / ACADEMIC</title>
-  <link rel="stylesheet" href="sema-deck.css?v=14">
+  <link rel="stylesheet" href="sema-deck.css?v=15">
   <script src="sema-data.js?v=20" defer></script>
 </head>
 <body class="deck-page is-plan-chronicle is-academic-chronicle">
-  <!-- 众生行记编年顶栏（与学习计划/今日任务保持统一） -->
+  <!-- 《众生行记》学术背景氛围层（淡化圣徒少女剪影 + 拉特兰星轨准星） -->
+  <div class="acad-ambient-layer" aria-hidden="true">
+    <svg class="acad-ambient-orbit" viewBox="0 0 900 540" fill="none">
+      <circle cx="450" cy="270" r="236" stroke="rgba(37,72,168,0.22)" stroke-width="1" stroke-dasharray="6 8"/>
+      <circle cx="450" cy="270" r="168" stroke="rgba(184,160,109,0.28)" stroke-width="1"/>
+      <line x1="80" y1="270" x2="820" y2="270" stroke="rgba(37,72,168,0.12)" stroke-width="1"/>
+      <line x1="450" y1="24" x2="450" y2="516" stroke="rgba(37,72,168,0.12)" stroke-width="1"/>
+      <polygon points="450,42 678,270 450,498 222,270" stroke="rgba(184,160,109,0.22)" stroke-width="1"/>
+    </svg>
+    <img class="acad-ambient-girl" src="sema-atlas/mat-saints-blue-girl.png" alt="" decoding="async" onerror="this.hidden=true">
+  </div>
+
+  <!-- 众生行记单行编年顶栏（仅保留 HOME 返回与学术自身模式，不混入复习模块入口） -->
   <header class="plan-chronicle-header">
     <div class="pc-brand-cluster">
       <a class="pc-avatar-frame" href="index.html" title="返回 SEMA 大厅" aria-label="返回 SEMA 大厅">
@@ -22,23 +34,19 @@
       </div>
       <div class="pc-page-title">
         <h1 id="academic-heading">学术工作台 <span>/ ACADEMIC</span></h1>
-        <p>专注计时 · 七大前沿期刊 · 摘要精读 · 论文简记</p>
+        <p>专注计时 · 七大前沿期刊 · PDF 精读 · 论文简记</p>
       </div>
     </div>
 
     <div class="pc-top-nav">
-      <nav class="pc-nav-links" aria-label="工作台切换">
+      <nav class="pc-nav-links" aria-label="学术工作台导航">
         <a class="pc-nav-link is-home" href="index.html" aria-label="返回 SEMA 大厅" title="返回 HOME 大厅">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>
           </svg>
           <span>HOME</span>
         </a>
-        <a class="pc-nav-link" href="today.html">今日任务</a>
-        <a class="pc-nav-link" href="plan.html">学习计划</a>
-        <a class="pc-nav-link" href="archive.html">档案</a>
-        <a class="pc-nav-link" href="event.html">五科活动</a>
-        <a class="pc-nav-link is-active" href="academic.html" aria-current="page">学术工作台</a>
+        <a class="pc-nav-link is-active" href="academic.html" aria-current="page">学术研究终端</a>
       </nav>
       <span class="pc-term-badge" lang="en">RESEARCH DESK</span>
       <button type="button" class="deck-btn pc-motion-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
@@ -47,9 +55,10 @@
 
   <!-- 三栏 100svh 众生行记研究工作区 -->
   <main class="plan-chronicle-grid">
-    <!-- 左栏：番茄专注计时 + 6 个页内科研模块切换 -->
+    <!-- 左栏：PRTS 黑金专注终端 + 6 个页内科研模块 -->
     <section class="pc-panel" aria-labelledby="focus-heading">
-      <div class="pc-cal-hero" style="margin-bottom:0.45rem;">
+      <div class="acad-col-kicker"><span>01 // FOCUS &amp; DESK</span><em>PRTS-RES</em></div>
+      <div class="pc-cal-hero" style="margin-bottom:0.42rem;">
         <div class="pc-month-block">
           <div class="pc-month-title"><strong>FOCUS</strong><span> / 25m</span></div>
           <div class="pc-month-sub" id="focus-heading">科研专注与论文工具箱</div>
@@ -61,42 +70,57 @@
       </div>
 
       <div class="acad-timer-card">
-        <div class="acad-timer-eyebrow">POMODORO // RESEARCH TIMER</div>
-        <p id="focus-time" class="acad-timer-display" role="timer">25:00</p>
-        <div class="acad-timer-actions">
-          <button class="deck-btn deck-btn-primary" type="button" id="focus-start">开始</button>
-          <button class="deck-btn" type="button" id="focus-work">专注 25 分钟</button>
-          <button class="deck-btn" type="button" id="focus-rest">休息 5 分钟</button>
+        <div class="acad-timer-top">
+          <span class="acad-timer-eyebrow">POMODORO // RESEARCH TIMER</span>
+          <span class="acad-timer-mode-pill" id="focus-mode-badge">25 MIN FOCUS</span>
         </div>
-        <p id="focus-status" class="acad-timer-status" role="status">就绪 · 可直接开始科研专注计时</p>
+        <div class="acad-timer-body">
+          <p id="focus-time" class="acad-timer-display" role="timer">25:00</p>
+          <svg class="acad-timer-ring" viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="ring-track" cx="22" cy="22" r="18"/>
+            <circle class="ring-fill" id="focus-ring-fill" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"/>
+          </svg>
+        </div>
+        <div class="acad-timer-actions">
+          <button class="deck-btn deck-btn-primary" type="button" id="focus-start">开始计时</button>
+          <button class="deck-btn" type="button" id="focus-work">专注 25m</button>
+          <button class="deck-btn" type="button" id="focus-rest">休息 5m</button>
+        </div>
+        <p id="focus-status" class="acad-timer-status" role="status">就绪 · 可直接开启本轮科研专注</p>
       </div>
 
       <div class="acad-desk-heading">
-        <span id="desk-heading">科研工具面板（全页内可用）</span>
-        <span class="dk-badge is-blue">ONLINE READY</span>
+        <span id="desk-heading">页内科研工具矩阵</span>
+        <span class="dk-badge is-blue">LOCAL SYNC</span>
       </div>
       <div class="acad-tool-grid" role="group" aria-label="科研工具切换">
         <button type="button" class="acad-tool-card" data-acad-tool="sources" aria-pressed="true">
+          <span class="acad-tool-idx">01 // FEEDS</span>
           <strong>前沿资讯</strong>
           <small>7 个学术来源集中浏览</small>
         </button>
         <button type="button" class="acad-tool-card" data-acad-tool="pdf" aria-pressed="false">
+          <span class="acad-tool-idx">02 // MARKDOWN</span>
           <strong>PDF 转写</strong>
           <small>整理带页码 Markdown</small>
         </button>
         <button type="button" class="acad-tool-card" data-acad-tool="summary" aria-pressed="false">
+          <span class="acad-tool-idx">03 // THESIS</span>
           <strong>摘要卡片</strong>
           <small>一句话结论与分点标签</small>
         </button>
         <button type="button" class="acad-tool-card" data-acad-tool="reading" aria-pressed="false">
+          <span class="acad-tool-idx">04 // EXCERPT</span>
           <strong>原文精读</strong>
           <small>译文、原文与解读对照</small>
         </button>
         <button type="button" class="acad-tool-card" data-acad-tool="journal" aria-pressed="false">
+          <span class="acad-tool-idx">05 // LOG</span>
           <strong>研究日志</strong>
           <small>笔记关联右侧论文卡</small>
         </button>
         <button type="button" class="acad-tool-card" data-acad-tool="timer" aria-pressed="false">
+          <span class="acad-tool-idx">06 // CLOCK</span>
           <strong>专注模式</strong>
           <small>立即进入 25m 计时</small>
         </button>
@@ -104,8 +128,9 @@
     </section>
 
     <!-- 中栏：7 个前沿学术来源 / PDF摘要与原文精读标签页 -->
-    <section class="pc-panel" aria-labelledby="sources-heading">
-      <div class="pc-cal-controls" style="margin-bottom:0.65rem;">
+    <section class="pc-panel is-center" aria-labelledby="sources-heading">
+      <div class="acad-col-kicker"><span>02 // LITERATURE &amp; READING</span><em>7 SOURCES</em></div>
+      <div class="pc-cal-controls" style="margin-bottom:0.62rem;">
         <div class="plan-seg-group" role="group" aria-label="研究内容切换">
           <button type="button" class="plan-seg-btn" id="tab-btn-sources" aria-pressed="true">七大前沿期刊</button>
           <button type="button" class="plan-seg-btn" id="tab-btn-desk" aria-pressed="false">PDF 转写与原文精读</button>
@@ -170,15 +195,15 @@
       <div id="acad-desk-panel" class="acad-col-scroll" hidden>
         <div class="acad-desk-editor">
           <div class="acad-field-box" id="box-pdf">
-            <label for="desk-pdf-md">PDF 转写与带页码 Markdown 草稿</label>
+            <label for="desk-pdf-md">01 // PDF MARKDOWN TRANSCRIPT</label>
             <textarea id="desk-pdf-md" rows="4" placeholder="## p.12 实验方法与对照参数&#10;- ..."></textarea>
           </div>
           <div class="acad-field-box" id="box-summary">
-            <label for="desk-summary-card">一句话结论 / 摘要卡片与标签</label>
+            <label for="desk-summary-card">02 // ONE-LINE THESIS CARD</label>
             <input id="desk-summary-card" placeholder="如：声学造影涂层提升手术针尖信噪比 #超声 #BME">
           </div>
           <div class="acad-field-box" id="box-reading">
-            <label for="desk-bilingual">原文精读与双语解读对照</label>
+            <label for="desk-bilingual">03 // BILINGUAL READING EXCERPT</label>
             <textarea id="desk-bilingual" rows="5" placeholder="[EN] Original passage...&#10;[ZH] 核心机理与课程知识点关联..."></textarea>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
@@ -190,7 +215,8 @@
     </section>
 
     <!-- 右栏：科研简记 -->
-    <section class="pc-panel" aria-labelledby="journal-heading">
+    <section class="pc-panel is-journal" aria-labelledby="journal-heading">
+      <div class="acad-col-kicker"><span>03 // RESEARCH JOURNAL</span><em>LOCAL SYNC</em></div>
       <div class="pc-cal-hero" style="margin-bottom:0.45rem;">
         <div class="pc-month-block">
           <div class="pc-month-title"><strong>JOURNAL</strong><span> / 论文简记</span></div>
@@ -208,7 +234,7 @@
         <label>我的想法 / 核心结论
           <textarea id="paper-note" required rows="3" maxlength="8000" placeholder="记录实验结论、创新点或与课程关联..."></textarea>
         </label>
-        <button class="dk-cta-bar" type="submit"><span>保存简记至浏览器</span><span aria-hidden="true">→</span></button>
+        <button class="acad-journal-submit" type="submit"><span>保存简记至浏览器</span><span aria-hidden="true">→</span></button>
         <span id="journal-status" role="status" style="font-size:0.74rem;color:var(--dk-cobalt-deep);"></span>
       </form>
 
@@ -219,16 +245,11 @@
   </main>
 
   <footer class="plan-chronicle-foot">
-    <span class="pc-foot-brand">SEMA CHRONICLE // RESEARCH DESK · <a href="https://github.com/wujing855/academic-workbench" target="_blank" rel="noopener">academic-workbench (MIT)</a></span>
-    <nav class="pc-foot-actions" aria-label="工坊页面切换">
-      <a class="pc-foot-btn" href="index.html">HOME</a>
-      <a class="pc-foot-btn" href="today.html">TODAY</a>
-      <a class="pc-foot-btn" href="plan.html">PLAN</a>
-      <a class="pc-foot-btn" href="recall.html">RECALL</a>
-      <a class="pc-foot-btn" href="archive.html">ARCHIVE</a>
-      <a class="pc-foot-btn" href="records.html">RECORDS</a>
-      <a class="pc-foot-btn" href="academic.html" aria-current="page">ACADEMIC</a>
-    </nav>
+    <span class="pc-foot-brand">SEMA CHRONICLE // ACADEMIC RESEARCH WORKBENCH · <a href="https://github.com/wujing855/academic-workbench" target="_blank" rel="noopener">academic-workbench (MIT)</a></span>
+    <div class="pc-foot-actions">
+      <button type="button" class="pc-foot-btn" id="acad-export-md">导出简记 (.md)</button>
+      <a class="pc-foot-btn" href="index.html">‹ 返回大厅 HOME</a>
+    </div>
   </footer>
 
   <script>
@@ -240,12 +261,10 @@
     const write = (name, v) => { try { localStorage.setItem(name, JSON.stringify(v)); return true; } catch { return false; } };
     const el = (id) => document.getElementById(id);
 
-    // 同步首页立绘头像与动效状态
     function syncAvatar() {
       const av = el("acad-avatar-img");
       if (av && window.SEMA?.getAtelierState) {
-        const st = window.SEMA.getAtelierState();
-        av.src = st.attireSrc;
+        av.src = window.SEMA.getAtelierState().attireSrc;
       }
     }
     const motionBtn = el("motion-toggle");
@@ -268,7 +287,7 @@
       });
     }
 
-    // 番茄专注计时器
+    // 番茄专注计时器 + SVG 圆环进度同步
     const modes = { 25: 25 * 60000, 5: 5 * 60000 };
     let timer = get(key, { end: 0, left: modes[25], mode: 25 });
     const remaining = () => (timer.end ? Math.max(0, timer.end - Date.now()) : timer.left);
@@ -277,6 +296,10 @@
       return String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0");
     };
     const save = () => write(key, timer);
+    const ringEl = el("focus-ring-fill");
+    const modeBadgeEl = el("focus-mode-badge");
+    const RING_CIRC = 113.1;
+
     function draw() {
       const left = remaining();
       if (timer.end && left === 0) {
@@ -284,7 +307,15 @@
         el("focus-status").textContent = "本轮专注完成，建议休息 5 分钟。";
       }
       el("focus-time").textContent = fmt(left);
-      el("focus-start").textContent = timer.end ? "暂停" : left === 0 ? "再次开始" : "开始";
+      el("focus-start").textContent = timer.end ? "暂停计时" : left === 0 ? "再次开始" : "开始计时";
+      if (ringEl) {
+        const total = modes[timer.mode] || modes[25];
+        const ratio = Math.max(0, Math.min(1, left / total));
+        ringEl.style.strokeDashoffset = String((RING_CIRC * (1 - ratio)).toFixed(2));
+      }
+      if (modeBadgeEl) {
+        modeBadgeEl.textContent = timer.mode === 5 ? "5 MIN REST" : "25 MIN FOCUS";
+      }
     }
     el("focus-start").addEventListener("click", () => {
       if (timer.end) { timer.left = remaining(); timer.end = 0; el("focus-status").textContent = "已暂停"; }
@@ -302,7 +333,6 @@
     document.addEventListener("visibilitychange", draw);
     setInterval(draw, 250); draw();
 
-    // 中栏切换（七大前沿期刊 <-> PDF转写与原文精读）
     const srcPanel = el("sources-heading");
     const deskPanel = el("acad-desk-panel");
     const tabSrcBtn = el("tab-btn-sources");
@@ -344,7 +374,6 @@
       });
     });
 
-    // 页内 PDF 转写 / 摘要卡片 / 双语精读持久化
     const pdfInput = el("desk-pdf-md");
     const sumInput = el("desk-summary-card");
     const biInput = el("desk-bilingual");
@@ -385,7 +414,6 @@
       });
     });
 
-    // 科研简记渲染与持久化
     let entries = get(journalKey, []);
     const list = el("journal-entries");
     const countEl = el("acad-note-count");
@@ -457,6 +485,30 @@
       renderEntries();
       e.target.reset();
       el("journal-status").textContent = "✓ 已保存到当前浏览器。";
+    });
+
+    el("acad-export-md")?.addEventListener("click", () => {
+      const mdLines = ["# SEMA CHRONICLE · 科研简记与精读导出", ""];
+      if (sumInput?.value.trim() || pdfInput?.value.trim() || biInput?.value.trim()) {
+        mdLines.push("## PDF 转写与原文精读草稿", "");
+        if (sumInput?.value.trim()) mdLines.push(`- 结论卡片：${sumInput.value.trim()}`);
+        if (pdfInput?.value.trim()) mdLines.push("", pdfInput.value.trim());
+        if (biInput?.value.trim()) mdLines.push("", biInput.value.trim());
+        mdLines.push("");
+      }
+      mdLines.push(`## 论文简记 (${entries.length} 篇)`, "");
+      entries.forEach((it, i) => {
+        mdLines.push(`### ${i + 1}. ${it.title} (${it.date.slice(0, 10)})`);
+        if (it.link) mdLines.push(`- 链接: ${it.link}`);
+        mdLines.push("", it.note, "");
+      });
+      const blob = new Blob([mdLines.join("\n")], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sema-academic-notes-${new Date().toISOString().slice(0, 10)}.md`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
   })();
   </script>
