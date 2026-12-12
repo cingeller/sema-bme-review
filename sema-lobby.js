@@ -432,18 +432,49 @@
     }, 6800));
   }
 
+  const zoneDeckState = {};
+
+  function pickNonRepeatingLine(poolKey, sourceArr) {
+    if (!Array.isArray(sourceArr) || !sourceArr.length) return "";
+    let st = zoneDeckState[poolKey];
+    if (!st || st.idx >= st.order.length) {
+      const order = sourceArr.map((_, i) => i);
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      st = { order, idx: 0 };
+      zoneDeckState[poolKey] = st;
+    }
+    const line = sourceArr[st.order[st.idx]];
+    st.idx++;
+    return line;
+  }
+
   function triggerDialogueLine(zone) {
     if (!talkBox || !talkText) return;
-    const pool = (currentAttire === "indigo" && zone && stage3ZoneLines[zone])
-      ? stage3ZoneLines[zone]
-      : (linesByAttire[currentAttire] || linesByAttire.strap);
-    const msg = pool[lineIdx % pool.length];
-    lineIdx++;
+    let msg = "";
+    if (currentAttire === "indigo") {
+      const bank = window.SEMA?.STAGE3_LINES;
+      if (zone && bank?.zones?.[zone]?.length) {
+        msg = pickNonRepeatingLine(`s3_${zone}`, [...bank.zones[zone], ...(stage3ZoneLines[zone] || [])]);
+      } else if (bank?.indigo?.length) {
+        const allZones = Object.values(bank.zones || {}).flat();
+        msg = pickNonRepeatingLine("s3_all", [...bank.indigo, ...linesByAttire.indigo, ...allZones]);
+      } else {
+        const fallback = (zone && stage3ZoneLines[zone]) ? stage3ZoneLines[zone] : linesByAttire.indigo;
+        msg = pickNonRepeatingLine(`s3_fb_${zone || "g"}`, fallback);
+      }
+    } else {
+      const pool = linesByAttire[currentAttire] || linesByAttire.strap;
+      msg = pool[lineIdx % pool.length];
+      lineIdx++;
+    }
     talkText.textContent = msg;
     if (talkLive) talkLive.textContent = msg;
     talkBox.hidden = false;
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => { talkBox.hidden = true; }, 4400);
+    hideTimer = setTimeout(() => { talkBox.hidden = true; }, 4800);
   }
 
   applyBackground();
