@@ -97,7 +97,7 @@
         course: s.course,
         type: "cheatsheet",
         title: s.label,
-        href: `exam-sheets/index.html?course=${s.course}&lang=${s.lang}`,
+        href: `exam-sheets/${s.course.toLowerCase()}.html?lang=${s.lang}`,
         meta: "同源 PDF 在线预览与直接下载",
         status: "已公开 · 速查表 PDF",
       });

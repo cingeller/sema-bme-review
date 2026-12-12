@@ -461,12 +461,12 @@ body[data-map-variant="matrix"] .map-viewport {
 .map-canvas.is-radial-canvas .l1-mat-stage.is-radial-center {
   left: 590px !important;
   top: 238px !important;
-  width: 840px;
-  height: 466px;
-  transform: translate(-50%, -50%) scale(calc(0.72 + 0.28 * var(--radial-open, 1))) !important;
-  opacity: calc(0.14 + 0.76 * var(--radial-open, 1));
-  mask-image: radial-gradient(ellipse 72% 76% at center, #000 56%, rgba(0, 0, 0, 0.62) 78%, transparent 98%);
-  -webkit-mask-image: radial-gradient(ellipse 72% 76% at center, #000 56%, rgba(0, 0, 0, 0.62) 78%, transparent 98%);
+  width: 1120px;
+  height: 480px;
+  transform: translate(-50%, -50%) scale(calc(0.76 + 0.24 * var(--radial-open, 1))) !important;
+  opacity: calc(0.18 + 0.78 * var(--radial-open, 1));
+  mask-image: radial-gradient(ellipse 78% 82% at center, #000 66%, rgba(0, 0, 0, 0.74) 86%, transparent 99%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at center, #000 66%, rgba(0, 0, 0, 0.74) 86%, transparent 99%);
 }
 .map-canvas.is-radial-canvas .l0-bg-wash {
   opacity: 0.16;

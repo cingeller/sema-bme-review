@@ -9,41 +9,37 @@
 
   const SCRIPT_ROOT = (() => {
     try {
-      const cs = document.currentScript || document.querySelector('script[src*="sema-atlas.js"]');
+      const cs = document.currentScript || document.querySelector('script[src*="sema-atlas.js?v=16"]');
       if (cs && cs.src) return new URL('./', cs.src).href;
     } catch {}
     return '../';
   })();
 
   const ATTIRE_MAP = {
-    formal: { key: 'formal', label: 'I 正装', tag: 'STAGE I · 正装', rel: 'sema-atlas/home-scholar-e2.png?v=3' },
-    strap: { key: 'strap', label: 'II 礼装', tag: 'STAGE II · 藏蓝鎏金', rel: 'sema-atlas/home-scholar-ark.png?v=3' },
-    indigo: { key: 'indigo', label: 'III 圣袍', tag: 'STAGE III · 圣袍', rel: 'sema-atlas/home-scholar-stage3.png?v=1' },
+    formal: { key: 'formal', label: 'I 溯海长袍', tag: 'STAGE I · 溯海长袍', rel: 'sema-atlas/home-scholar-e2.png?v=9' },
+    strap: { key: 'strap', label: 'II 碎影潮服', tag: 'STAGE II · 碎影潮服', rel: 'sema-atlas/home-scholar-ark.png?v=6' },
+    indigo: { key: 'indigo', label: 'III 栖渊圣咏', tag: 'STAGE III · 栖渊圣咏', rel: 'sema-atlas/home-scholar-stage3.png?v=8' },
   };
 
   const BG_MAP = {
     'flat-editorial': { key: 'flat-editorial', label: '圣堂雾白纸基', rel: 'sema-atlas/home-flat-bg.jpg' },
-    'storm-pier': { key: 'storm-pier', label: '海岸栈桥', rel: 'sema-atlas/home-ark-bg.jpg' },
-    'daylight-arch': { key: 'daylight-arch', label: '白昼拱廊', rel: 'sema-atlas/home-coastal-arch.jpg' },
-    'draft-mist': { key: 'draft-mist', label: '雾白制图稿', rel: 'sema-atlas/home-ark-bg.jpg' },
   };
 
   function readAtelier() {
     let attire = 'strap';
-    let bg = 'flat-editorial';
+    const bg = 'flat-editorial';
     let poseMode = 'standard';
     try {
       const legacy = localStorage.getItem(ATTIRE_KEY);
       if (ATTIRE_MAP[legacy]) attire = legacy;
       const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || 'null');
       if (raw && typeof raw === 'object') {
-        if (BG_MAP[raw.bg]) bg = raw.bg;
         if (ATTIRE_MAP[raw.attire]) attire = raw.attire;
         if (['standard', 'resonate', 'reduce'].includes(raw.poseMode)) poseMode = raw.poseMode;
       }
     } catch {}
     const aCfg = ATTIRE_MAP[attire] || ATTIRE_MAP.strap;
-    const bCfg = BG_MAP[bg] || BG_MAP['flat-editorial'];
+    const bCfg = BG_MAP['flat-editorial'];
     return {
       attire: aCfg.key,
       attireLabel: aCfg.label,
@@ -118,10 +114,11 @@
     }
   }
 
-  /* Rewrite remaining legacy back-links ("从这里开始.html", "三份资料对照精讲.html", "5110课件逐页详解.html") to unified map */
+  /* Rewrite ALL course directory/back links cleanly to the unified course chapter map + split exam-sheets links */
   const unifiedCourseMapHref = `${SCRIPT_ROOT}map-6145.html?course=${currentCourse}`;
+  const courseNumShort = currentCourse.replace('BME', '');
   document.querySelectorAll(
-    'header.atlas-title-frame > a, .exam-triage-index a, .sema-mobile-nav a, .chapter-back a, header.atlas-title-frame nav a'
+    '#atlas-side-navigation a, header.atlas-title-frame a, .exam-triage-index a, .sema-mobile-nav a, .chapter-back a, main > p > a, main > nav a, article > nav a, article > p > a'
   ).forEach((a) => {
     const rawHref = a.getAttribute('href') || '';
     let decodedHref = rawHref;
@@ -129,23 +126,48 @@
       decodedHref = decodeURIComponent(rawHref);
     } catch {}
     const txt = a.textContent.trim();
-    if (/^(全部讲次|本课入口|返回本课入口|返回课程总览|返回.+目录|回.+目录|返回.+逐页复习|←?\s*八章目录|←?\s*逐页导航|课件逐页导航)$/.test(txt)) {
+    if (/^(全部讲次|本课入口|返回本课入口|返回课程总览|返回.+目录|回.+目录|返回.+逐页复习|←?\s*八章目录|←?\s*逐页导航|课件逐页导航|回全课程|回课程目录|←?\s*BME\d+\s*目录)$/.test(txt)) {
       a.href = unifiedCourseMapHref;
-      a.textContent = `‹ ${currentCourse.replace('BME', '')} 章节地图`;
+      a.textContent = `‹ ${courseNumShort} 章节地图`;
+      return;
+    }
+    if (decodedHref.includes('exam-sheets')) {
+      const targetCourse = decodedHref.includes('6101') ? 'bme6101.html' : (decodedHref.includes('6111') ? 'bme6111.html' : (currentCourse === 'BME6101' ? 'bme6101.html' : 'bme6111.html'));
+      a.href = `${SCRIPT_ROOT}exam-sheets/${targetCourse}`;
       return;
     }
     if (
       (decodedHref.includes('从这里开始.html') && !decodedHref.includes('#numerics')) ||
+      decodedHref.includes('5110期末复习.html') ||
       decodedHref.includes('三份资料对照精讲.html') ||
       decodedHref.includes('5110课件逐页详解.html')
     ) {
       a.href = unifiedCourseMapHref;
       if (decodedHref.includes('#exam-triage')) {
-        a.textContent = `‹ ${currentCourse.replace('BME', '')} 章节地图 / 速览`;
+        a.textContent = `‹ ${courseNumShort} 章节地图 / 速览`;
+      } else if (/目录|入口|全课程|复习/.test(txt)) {
+        a.textContent = `‹ ${courseNumShort} 章节地图`;
       }
     }
     if (a.closest('.study-jump-links') && txt.startsWith('✍')) {
       a.textContent = txt.replace(/^✍\s*/, '');
+    }
+  });
+
+  /* Ensure every course subpage header always exposes a crisp primary button back to its course chapter map */
+  document.querySelectorAll('header.atlas-title-frame').forEach((hdr) => {
+    const homeRevLink = [...hdr.querySelectorAll('a')].find((x) => /SEMA\s*(复习)?首页/.test(x.textContent));
+    if (homeRevLink && !hdr.querySelector('a[href*="map-6145.html"]')) {
+      homeRevLink.href = unifiedCourseMapHref;
+      homeRevLink.textContent = `‹ ${courseNumShort} 章节地图`;
+    } else if (!hdr.querySelector('a[href*="map-6145.html"]')) {
+      const backNav = hdr.querySelector('nav');
+      if (backNav) {
+        const mapLink = document.createElement('a');
+        mapLink.href = unifiedCourseMapHref;
+        mapLink.textContent = `‹ ${courseNumShort} 章节地图`;
+        backNav.insertBefore(mapLink, backNav.firstChild);
+      }
     }
   });
 
@@ -202,16 +224,17 @@
     });
   }
 
-  /* Mount Fixed Backdrop + Navbar Switcher + Header/Chapter Companion Frame */
+  /* Mount Fixed Saints' Travels Blue-Outlined Backdrop + Compact Navbar Avatar/Attire Switcher (no full standing character cards on chapter pages) */
   let navAttireBtns = [];
   if (nav) {
     const sw = document.createElement('div');
     sw.className = 'atlas-nav-attire';
     sw.setAttribute('role', 'group');
-    sw.setAttribute('aria-label', '立绘服装快速切换');
+    sw.setAttribute('aria-label', '全局服饰状态切换');
     sw.innerHTML =
-      '<button type="button" data-atlas-attire="formal">I 正装</button>' +
-      '<button type="button" data-atlas-attire="strap">II 礼装</button>';
+      '<button type="button" data-atlas-attire="formal">I 溯海长袍</button>' +
+      '<button type="button" data-atlas-attire="strap">II 碎影潮服</button>' +
+      '<button type="button" data-atlas-attire="indigo">III 栖渊圣咏</button>';
     const railLinks = nav.querySelector('.atlas-rail-links');
     if (railLinks) nav.insertBefore(sw, railLinks);
     else nav.appendChild(sw);
@@ -221,62 +244,16 @@
     });
   }
 
-  /* Full-page fixed background & margin portrait stage */
   let stageBackdrop = null;
   if (document.body) {
     stageBackdrop = document.createElement('div');
     stageBackdrop.className = 'atlas-stage-backdrop';
     stageBackdrop.setAttribute('aria-hidden', 'true');
-    stageBackdrop.innerHTML =
-      '<img class="atlas-stage-bg" alt="" decoding="async">' +
-      '<div class="atlas-stage-portrait-wrap">' +
-        '<img class="atlas-stage-portrait-echo" alt="" decoding="async">' +
-        '<img class="atlas-stage-portrait" alt="" decoding="async">' +
-      '</div>';
+    stageBackdrop.innerHTML = `<img class="atlas-stage-bg is-saints-girl" src="${SCRIPT_ROOT}sema-atlas/mat-saints-blue-girl.png" alt="" decoding="async">`;
     document.body.insertBefore(stageBackdrop, document.body.firstChild);
   }
 
-  /* Inline Hero Companion inside <header.atlas-title-frame> OR Chapter <article> */
-  let bannerAttireBtns = [];
   const headerFrame = document.querySelector('header.atlas-title-frame');
-  if (headerFrame) {
-    headerFrame.classList.add('has-atelier-companion');
-    const comp = document.createElement('div');
-    comp.className = 'atlas-header-companion';
-    comp.setAttribute('aria-hidden', 'true');
-    comp.innerHTML =
-      '<img class="atlas-companion-bg" alt="" decoding="async">' +
-      '<img class="atlas-companion-sprite" alt="" decoding="async">' +
-      '<span class="atlas-companion-tag"></span>';
-    headerFrame.appendChild(comp);
-  } else {
-    const firstArticle = document.body.querySelector(':scope > article');
-    const h2 = firstArticle ? firstArticle.querySelector(':scope > h2') : null;
-    if (firstArticle && h2) {
-      const banner = document.createElement('aside');
-      banner.className = 'atlas-chapter-banner';
-      banner.setAttribute('aria-label', '章节伴读立绘与场景同步');
-      banner.innerHTML =
-        '<div class="atlas-banner-info">' +
-          '<div class="atlas-banner-eyebrow">SEMA // LATERANO COMPANION ARCHIVE</div>' +
-          '<p class="atlas-banner-meta">当前同步：<strong data-banner-status></strong></p>' +
-          '<div class="atlas-banner-controls" role="group" aria-label="章节内服装切换">' +
-            '<button type="button" data-atlas-attire="formal">I 正装</button>' +
-            '<button type="button" data-atlas-attire="strap">II 礼装 · 藏蓝鎏金</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="atlas-banner-stage" aria-hidden="true">' +
-          '<img class="atlas-companion-bg" alt="" decoding="async">' +
-          '<img class="atlas-companion-sprite" alt="" decoding="async">' +
-          '<span class="atlas-companion-tag"></span>' +
-        '</div>';
-      h2.insertAdjacentElement('afterend', banner);
-      bannerAttireBtns = [...banner.querySelectorAll('[data-atlas-attire]')];
-      bannerAttireBtns.forEach((btn) => {
-        btn.addEventListener('click', () => writeAttire(btn.dataset.atlasAttire));
-      });
-    }
-  }
 
   function syncCourseAtelier() {
     const st = readAtelier();
@@ -288,19 +265,10 @@
       document.body.dataset.attire = st.attire;
       document.body.dataset.bgTheme = st.bg;
     }
-    document.querySelectorAll('.atlas-stage-bg, .atlas-companion-bg').forEach((img) => {
-      if (img.getAttribute('src') !== st.bgSrc) img.src = st.bgSrc;
-    });
-    document.querySelectorAll('.atlas-stage-portrait, .atlas-stage-portrait-echo, .atlas-companion-sprite, .atlas-nav-avatar').forEach((img) => {
+    document.querySelectorAll('.atlas-nav-avatar').forEach((img) => {
       if (img.getAttribute('src') !== st.attireSrc) img.src = st.attireSrc;
     });
-    document.querySelectorAll('.atlas-companion-tag').forEach((el) => {
-      el.textContent = st.attireTag;
-    });
-    document.querySelectorAll('[data-banner-status]').forEach((el) => {
-      el.textContent = `${st.attireLabel} · ${st.bgLabel}`;
-    });
-    [...navAttireBtns, ...bannerAttireBtns].forEach((b) => {
+    navAttireBtns.forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.atlasAttire === st.attire));
     });
   }

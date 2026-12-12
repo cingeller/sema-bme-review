@@ -17,37 +17,54 @@
   })();
 
   const ATELIER_CONFIG = {
+    characters: {
+      thorns: { key: "thorns", label: "棘刺 · THORNS", name: "棘刺", skins: ["formal", "strap", "indigo"] },
+    },
     attires: {
-      formal: { key: "formal", label: "I 正装", shortLabel: "I 正装", tag: "STAGE I · 正装", rel: "sema-atlas/home-scholar-e2.png?v=3" },
-      strap: { key: "strap", label: "II 礼装", shortLabel: "II 礼装", tag: "STAGE II · 藏蓝鎏金", rel: "sema-atlas/home-scholar-ark.png?v=3" },
-      indigo: { key: "indigo", label: "III 圣袍", shortLabel: "III 圣袍", tag: "STAGE III · 圣袍", rel: "sema-atlas/home-scholar-stage3.png?v=1" },
+      formal: { key: "formal", character: "thorns", label: "I 溯海长袍", shortLabel: "I 溯海长袍", tag: "STAGE I · 溯海长袍", rel: "sema-atlas/home-scholar-e2.png?v=9" },
+      strap: { key: "strap", character: "thorns", label: "II 碎影潮服", shortLabel: "II 碎影潮服", tag: "STAGE II · 碎影潮服", rel: "sema-atlas/home-scholar-ark.png?v=6" },
+      indigo: { key: "indigo", character: "thorns", label: "III 栖渊圣咏", shortLabel: "III 栖渊圣咏", tag: "STAGE III · 栖渊圣咏", rel: "sema-atlas/home-scholar-stage3.png?v=8" },
+    },
+    siteThemes: {
+      "saints-travels": { key: "saints-travels", label: "众生行记" },
     },
     backgrounds: {
       "flat-editorial": { key: "flat-editorial", label: "圣堂雾白纸基", rel: "sema-atlas/home-flat-bg.jpg" },
-      "storm-pier": { key: "storm-pier", label: "海岸栈桥", rel: "sema-atlas/home-ark-bg.jpg" },
-      "daylight-arch": { key: "daylight-arch", label: "白昼拱廊", rel: "sema-atlas/home-coastal-arch.jpg" },
-      "draft-mist": { key: "draft-mist", label: "雾白制图稿", rel: "sema-atlas/home-ark-bg.jpg" },
     },
   };
 
   function getAtelierState() {
+    const siteTheme = "saints-travels";
+    let character = "thorns";
     let attire = "strap";
-    let bg = "flat-editorial";
+    let stageBg = "strap";
+    const bg = "flat-editorial";
     let poseMode = "standard";
     try {
       const legacy = localStorage.getItem(ATTIRE_KEY);
-      if (ATELIER_CONFIG.attires[legacy]) attire = legacy;
+      if (ATELIER_CONFIG.attires[legacy]) {
+        attire = legacy;
+        stageBg = legacy;
+      }
       const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || "null");
       if (raw && typeof raw === "object") {
-        if (ATELIER_CONFIG.backgrounds[raw.bg]) bg = raw.bg;
+        if (ATELIER_CONFIG.characters[raw.character]) character = raw.character;
         if (ATELIER_CONFIG.attires[raw.attire]) attire = raw.attire;
+        stageBg = ATELIER_CONFIG.attires[raw.stageBg] ? raw.stageBg : attire;
         if (["standard", "resonate", "reduce"].includes(raw.poseMode)) poseMode = raw.poseMode;
       }
     } catch {}
+    const charCfg = ATELIER_CONFIG.characters[character] || ATELIER_CONFIG.characters.thorns;
     const attCfg = ATELIER_CONFIG.attires[attire] || ATELIER_CONFIG.attires.strap;
-    const bgCfg = ATELIER_CONFIG.backgrounds[bg] || ATELIER_CONFIG.backgrounds["flat-editorial"];
+    const bgCfg = ATELIER_CONFIG.backgrounds["flat-editorial"];
     return {
+      siteTheme,
+      siteThemeLabel: ATELIER_CONFIG.siteThemes[siteTheme].label,
+      character: charCfg.key,
+      characterName: charCfg.name,
+      characterLabel: charCfg.label,
       attire: attCfg.key,
+      stageBg,
       attireLabel: attCfg.label,
       attireShort: attCfg.shortLabel,
       attireTag: attCfg.tag,
@@ -63,15 +80,24 @@
 
   function setAtelierState(patch) {
     const cur = getAtelierState();
+    const nextCharacter = patch && ATELIER_CONFIG.characters[patch.character] ? patch.character : cur.character;
+    const nextAttire = patch && ATELIER_CONFIG.attires[patch.attire] ? patch.attire : cur.attire;
+    const nextStageBg = patch && ATELIER_CONFIG.attires[patch.stageBg]
+      ? patch.stageBg
+      : (patch && patch.attire && !patch.stageBg ? nextAttire : cur.stageBg);
     const next = {
-      bg: patch && ATELIER_CONFIG.backgrounds[patch.bg] ? patch.bg : cur.bg,
-      attire: patch && ATELIER_CONFIG.attires[patch.attire] ? patch.attire : cur.attire,
+      siteTheme: "saints-travels",
+      character: nextCharacter,
+      bg: "flat-editorial",
+      attire: nextAttire,
+      stageBg: nextStageBg,
       poseMode: patch && ["standard", "resonate", "reduce"].includes(patch.poseMode) ? patch.poseMode : cur.poseMode,
     };
     try {
       localStorage.setItem(ATTIRE_KEY, next.attire);
       localStorage.setItem(ATELIER_KEY, JSON.stringify(next));
       if (document.documentElement) {
+        document.documentElement.dataset.siteTheme = next.siteTheme;
         document.documentElement.dataset.attire = next.attire;
         document.documentElement.dataset.bgTheme = next.bg;
       }
@@ -103,7 +129,7 @@
       statusKind: "upcoming",
       entryHref: "map-6145.html?course=BME6111",
       legacyHref: "map-6145.html?course=BME6111",
-      cheatSheetHref: "exam-sheets/index.html?course=BME6111&lang=en",
+      cheatSheetHref: "exam-sheets/bme6111.html",
       landmarkTheme: "测量仪器 · 信号塔 · 波形刻度",
     },
     {
@@ -116,7 +142,7 @@
       statusKind: "upcoming",
       entryHref: "map-6145.html?course=BME6101",
       legacyHref: "map-6145.html?course=BME6101",
-      cheatSheetHref: "exam-sheets/index.html?course=BME6101&lang=en",
+      cheatSheetHref: "exam-sheets/bme6101.html",
       landmarkTheme: "工业遗迹 · 材料剖面 · 装配轴",
     },
     {
@@ -275,7 +301,7 @@
       locateLabel: "定位 Note 07 · 电桥",
       exNode: { code: "MT-EX", tag: "自测", title: "选择与判断自测", href: "BME6111_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E9%80%89%E6%8B%A9%E4%B8%8E%E5%88%A4%E6%96%AD%E8%87%AA%E6%B5%8B.html" },
       extraLinks: [
-        { label: "考前两面速查 PDF", href: "exam-sheets/index.html?course=BME6111&lang=en" },
+        { label: "考前两面速查 PDF", href: "exam-sheets/bme6111.html" },
         { label: "Tutorial 与综合题", href: "BME6111_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/Tutorial%E4%B8%8E%E8%AF%BE%E4%BB%B6%E7%BB%BC%E5%90%88%E9%A2%98.html" },
       ],
       chapters: [
@@ -305,7 +331,7 @@
       locateLabel: "定位 L09III · CT 重建",
       exNode: { code: "MT-EX", tag: "综合", title: "综合题中英详解", href: "BME6101_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E7%BB%BC%E5%90%88%E9%A2%98%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html" },
       extraLinks: [
-        { label: "考前两面速查 PDF", href: "exam-sheets/index.html?course=BME6101&lang=en" },
+        { label: "考前两面速查 PDF", href: "exam-sheets/bme6101.html" },
         { label: "作业 1/2/3 与补充", href: "BME6101_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E4%BD%9C%E4%B8%9A123%E4%B8%8E%E8%80%81%E5%B8%88%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99.html" },
       ],
       chapters: [
@@ -367,23 +393,23 @@
       nodeY: [118, 178, 286, 352, 366, 352, 286, 178, 122, 198],
       defaultId: "l1",
       locateLabel: "定位 L01 · 设计控制",
-      exNode: { code: "MT-EX", tag: "习题", title: "32 道复习题", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#practice" },
+      exNode: { code: "MT-EX", tag: "习题", title: "32 道复习题", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E5%A4%8D%E4%B9%A032%E9%A2%98.html" },
       extraLinks: [
-        { label: "跨专业导读起点", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#sema5110-start" },
-        { label: "必背简答题", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html" },
+        { label: "最新作业 25 题详解", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%80%E6%96%B0%E4%BD%9C%E4%B8%9A%E9%80%90%E9%A2%98%E8%AE%B2%E8%A7%A3.html" },
+        { label: "必背简答题 28 题", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html" },
         { label: "期中真题与答案", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/6_BME5110_8122_26_Mid_term_ans.pdf" },
       ],
       chapters: [
-        { id: "l1", code: "L01", bookRange: "设计控制", shortTitle: "设计与验证确认", title: "Lecture 1 · 生物医学工程设计与设计控制", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l1", slides: ["L1"], hw: [], isPriority: true, note: "FDA 瀑布模型：设计输入、输出、验证 (Verification) 与确认 (Validation)。" },
-        { id: "l2", code: "L02", bookRange: "生理", shortTitle: "心血管与 ECG", title: "Lecture 2 · 心血管、流体公式与 ECG", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l2", slides: ["L2"], hw: [], note: "Poiseuille 定律、心输出量与血压调节。" },
-        { id: "l3", code: "L03", bookRange: "生理", shortTitle: "肾脏、肾单位与血压", title: "Lecture 3 · 肾脏、肾单位与血压", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l3", slides: ["L3"], hw: [], note: "GFR、肾小球滤过与 RAAS 调节。" },
-        { id: "l4", code: "L04", bookRange: "免疫", shortTitle: "免疫与免疫干预", title: "Lecture 4 · 免疫与免疫干预", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l4", slides: ["L4"], hw: [], note: "先天与适应性免疫、生物相容性异物反应。" },
-        { id: "l5", code: "L05", bookRange: "分子", shortTitle: "细胞与基因表达", title: "Lecture 5 · 细胞、分子和基因表达", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l5", slides: ["L5"], hw: [], note: "中心法则、PCR 与分子诊断靶点。" },
-        { id: "l7", code: "L07", bookRange: "诊断", shortTitle: "样本信号与性能", title: "Lecture 7 · 医疗诊断：样本、信号和性能", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l7", slides: ["L7"], hw: [], note: "敏感度、特异度、PPV/NPV 与 ROC 曲线。" },
-        { id: "l8", code: "L08", bookRange: "影像", shortTitle: "显微、X射线与 CT", title: "Lecture 8 · 显微、X 射线、超声与 CT", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l8", slides: ["L8"], hw: [], note: "射线衰减、CT 亨氏单位与超声声阻抗。" },
-        { id: "l9", code: "L09", bookRange: "影像", shortTitle: "MRI 与核医学", title: "Lecture 9 · MRI、核医学与功能成像", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l9", slides: ["L9"], hw: [], note: "T1/T2 加权成像、PET 与 SPECT。" },
-        { id: "l10", code: "L10", bookRange: "质控", shortTitle: "对比剂与质量保证", title: "Lecture 10 · 对比剂、定量图像、质量保证", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l10", slides: ["L10"], hw: [], note: "SNR/CNR、造影剂机制与图像质量保证。" },
-        { id: "l11", code: "L11", bookRange: "法规", shortTitle: "监管、风险与质量", title: "Lecture 11 · 监管、风险、质量系统", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l11", slides: ["L11"], hw: [], note: "ISO 14971 风险矩阵、FMEA、FDA Class I/II/III。" },
+        { id: "l1", code: "L01", bookRange: "设计控制", shortTitle: "设计与验证确认", title: "Lecture 1 · 生物医学工程设计与设计控制", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L01.html", slides: ["L1"], hw: [], isPriority: true, note: "FDA 瀑布模型：设计输入、输出、验证 (Verification) 与确认 (Validation)。" },
+        { id: "l2", code: "L02", bookRange: "生理", shortTitle: "心血管与 ECG", title: "Lecture 2 · 心血管、流体公式与 ECG", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L02.html", slides: ["L2"], hw: [], note: "Poiseuille 定律、心输出量与血压调节。" },
+        { id: "l3", code: "L03", bookRange: "生理", shortTitle: "肾脏、肾单位与血压", title: "Lecture 3 · 肾脏、肾单位与血压", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L03.html", slides: ["L3"], hw: [], note: "GFR、肾小球滤过与 RAAS 调节。" },
+        { id: "l4", code: "L04", bookRange: "免疫", shortTitle: "免疫与免疫干预", title: "Lecture 4 · 免疫与免疫干预", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L04.html", slides: ["L4"], hw: [], note: "先天与适应性免疫、生物相容性异物反应。" },
+        { id: "l5", code: "L05", bookRange: "分子", shortTitle: "细胞与基因表达", title: "Lecture 5 · 细胞、分子和基因表达", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L05.html", slides: ["L5"], hw: [], note: "中心法则、PCR 与分子诊断靶点。" },
+        { id: "l7", code: "L07", bookRange: "诊断", shortTitle: "样本信号与性能", title: "Lecture 7 · 医疗诊断：样本、信号和性能", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L07.html", slides: ["L7"], hw: [], note: "敏感度、特异度、PPV/NPV 与 ROC 曲线。" },
+        { id: "l8", code: "L08", bookRange: "影像", shortTitle: "显微、X射线与 CT", title: "Lecture 8 · 显微、X 射线、超声与 CT", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L08.html", slides: ["L8"], hw: [], note: "射线衰减、CT 亨氏单位与超声声阻抗。" },
+        { id: "l9", code: "L09", bookRange: "影像", shortTitle: "MRI 与核医学", title: "Lecture 9 · MRI、核医学与功能成像", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L09.html", slides: ["L9"], hw: [], note: "T1/T2 加权成像、PET 与 SPECT。" },
+        { id: "l10", code: "L10", bookRange: "质控", shortTitle: "对比剂与质量保证", title: "Lecture 10 · 对比剂、定量图像、质量保证", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L10.html", slides: ["L10"], hw: [], note: "SNR/CNR、造影剂机制与图像质量保证。" },
+        { id: "l11", code: "L11", bookRange: "法规", shortTitle: "监管、风险与质量", title: "Lecture 11 · 监管、风险、质量系统", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E9%80%90%E9%A1%B5/L11.html", slides: ["L11"], hw: [], note: "ISO 14971 风险矩阵、FMEA、FDA Class I/II/III。" },
       ],
     },
   };
@@ -782,6 +808,18 @@
   }
 
   initRouteTransitions();
+
+  function syncGlobalChronicleHeader() {
+    const st = getAtelierState();
+    const prefix = /\/exam-sheets\//i.test(location.pathname) ? "../" : "";
+    const resolvedSrc = /^(https?:|\/|\.\.)/.test(st.attireSrc) ? st.attireSrc : prefix + st.attireSrc;
+    document.querySelectorAll(".pc-avatar-frame img").forEach((img) => {
+      if (img.getAttribute("src") !== resolvedSrc) img.src = resolvedSrc;
+    });
+  }
+  window.addEventListener("DOMContentLoaded", syncGlobalChronicleHeader);
+  window.addEventListener("storage", syncGlobalChronicleHeader);
+  window.addEventListener("sema:atelier-change", syncGlobalChronicleHeader);
 
   window.SEMA = {
     COURSES,

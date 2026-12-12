@@ -613,9 +613,21 @@ html body.atlas-course .atlas-lecture-card:hover .atlas-card-go {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.20;
+  opacity: 0.22;
   filter: saturate(0.86) contrast(1.03);
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.48) 70%, rgba(0, 0, 0, 0.2) 100%);
+}
+.atlas-stage-bg.is-saints-girl {
+  inset: auto 0 0 auto;
+  width: min(58vw, 820px);
+  height: min(92vh, 760px);
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0.36;
+  mix-blend-mode: multiply;
+  filter: saturate(1.04) contrast(1.02);
+  mask-image: radial-gradient(ellipse 84% 88% at 62% 58%, #000 54%, rgba(0, 0, 0, 0.48) 82%, transparent 99%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 62% 58%, #000 54%, rgba(0, 0, 0, 0.48) 82%, transparent 99%);
 }
 
 .atlas-stage-portrait-wrap {

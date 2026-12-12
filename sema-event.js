@@ -2,16 +2,17 @@
   "use strict";
   if (!window.SEMA) return;
 
-  // 放在右侧留白与天体轨道上的五科徽章坐标
+  // 放在右侧星轨弧线上的五科徽章坐标（错落纵横分布，互不重叠且避开右上标题与右下简报卡）
   const HOTSPOT_COORDS = {
-    BME6145: { x: "68%", y: "34%" },
-    BME6111: { x: "83%", y: "24%" },
-    BME6101: { x: "62%", y: "58%" },
-    BME5110: { x: "82%", y: "48%" },
-    BME6123: { x: "75%", y: "72%" },
+    BME6145: { x: "56%", y: "23%" },
+    BME6111: { x: "78%", y: "37%" },
+    BME6101: { x: "47%", y: "45%" },
+    BME5110: { x: "75%", y: "58%" },
+    BME6123: { x: "54%", y: "69%" },
   };
 
   const motionBtn = document.getElementById("motion-toggle");
+  let evLive2D = null;
   function syncMotionBtn() {
     if (!motionBtn) return;
     const reduced = window.SEMA.isReducedMotion();
@@ -22,6 +23,9 @@
     motionBtn.addEventListener("click", () => {
       window.SEMA.setMotionPreference(window.SEMA.isReducedMotion() ? "full" : "reduce");
       syncMotionBtn();
+      if (evLive2D && window.SEMA.getAtelierState) {
+        evLive2D.setEnabled(window.SEMA.getAtelierState().attire === "indigo");
+      }
     });
     syncMotionBtn();
   }
@@ -35,9 +39,9 @@
     sw.setAttribute("role", "group");
     sw.setAttribute("aria-label", "服饰同步切换");
     sw.innerHTML =
-      '<button type="button" class="event-attire-btn" data-ev-attire="formal">I 正装</button>' +
-      '<button type="button" class="event-attire-btn" data-ev-attire="strap">II 礼装</button>' +
-      '<button type="button" class="event-attire-btn" data-ev-attire="indigo">III 圣袍</button>';
+      '<button type="button" class="event-attire-btn" data-ev-attire="formal">I 溯海长袍</button>' +
+      '<button type="button" class="event-attire-btn" data-ev-attire="strap">II 碎影潮服</button>' +
+      '<button type="button" class="event-attire-btn" data-ev-attire="indigo">III 栖渊圣咏</button>';
     navRight.insertBefore(sw, navRight.firstChild);
     attireBtns = [...sw.querySelectorAll("[data-ev-attire]")];
     attireBtns.forEach((btn) => {
@@ -48,21 +52,73 @@
     });
   }
 
+  const EV_STAGE_BG = {
+    formal: "sema-atlas/home-vignette-stage1.png?v=2",
+    strap: "sema-atlas/home-vignette-stage2.png?v=2",
+    indigo: "sema-atlas/home-vignette-stage3.png?v=1",
+  };
+  const EV_HALF_SIL = {
+    formal: "sema-atlas/home-sil-e2.png?v=4",
+    strap: "sema-atlas/home-sil-ark.png?v=3",
+    indigo: "sema-atlas/home-sil-stage3.png?v=5",
+  };
+
   function syncEventAtelier() {
     if (!window.SEMA.getAtelierState) return;
     const st = window.SEMA.getAtelierState();
     document.body.dataset.attire = st.attire;
     document.body.dataset.bgTheme = st.bg;
-    const heroEcho = document.querySelector(".event-hero-echo");
     const heroMain = document.querySelector(".event-hero-main");
     const evAvatar = document.getElementById("ev-avatar-img");
     const bgPhoto = document.querySelector(".event-bg-photo");
-    if (heroEcho) { heroEcho.hidden = false; heroEcho.src = st.attireSrc; }
+    const stageBackdrop = document.querySelector(".event-irene-backdrop");
     if (heroMain) { heroMain.hidden = false; heroMain.src = st.attireSrc; }
     if (evAvatar) { evAvatar.src = st.attireSrc; }
     if (bgPhoto) { bgPhoto.hidden = false; bgPhoto.src = st.bgSrc; }
+    const bgStageKey = st.stageBg || st.attire;
+    if (stageBackdrop && EV_STAGE_BG[bgStageKey]) {
+      stageBackdrop.hidden = false;
+      stageBackdrop.src = EV_STAGE_BG[bgStageKey];
+    }
     attireBtns.forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.evAttire === st.attire));
+    });
+    const heroStack = document.querySelector(".event-hero-stack");
+    if (!evLive2D && heroStack && window.SEMA?.Live2D) {
+      evLive2D = window.SEMA.Live2D.mount({
+        container: heroStack,
+        fallbackImg: heroMain,
+        extraClass: "event-live2d-canvas",
+      });
+    }
+    if (evLive2D) evLive2D.setEnabled(st.attire === "indigo");
+  }
+
+  const evStage = document.querySelector(".event-stage");
+  if (evStage) {
+    evStage.addEventListener("pointermove", (e) => {
+      if (!evLive2D || window.SEMA.getAtelierState?.().attire !== "indigo") return;
+      const heroStack = document.querySelector(".event-hero-stack");
+      if (!heroStack) return;
+      const r = heroStack.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        evLive2D.setPointer(nx, ny, true);
+      }
+    }, { passive: true });
+
+    evStage.addEventListener("click", (e) => {
+      if (!evLive2D || window.SEMA.getAtelierState?.().attire !== "indigo") return;
+      if (e.target.closest(".ark-medallion, .event-hud, .event-ep-pill, .mobile-course-panel, a, button")) return;
+      const heroStack = document.querySelector(".event-hero-stack");
+      if (!heroStack) return;
+      const r = heroStack.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+        const rx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+        const ry = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+        evLive2D.triggerZone(evLive2D.classifyBodyZone(rx, ry), rx, ry);
+      }
     });
   }
 
@@ -79,23 +135,36 @@
 
   function updateHud(course, doneCount, totalCount) {
     if (!hudTitle || !hudMeta || !hudActions) return;
+    const mapCfg = window.SEMA.COURSE_MAPS?.[course.code];
+    const modeEl = document.getElementById("hud-map-mode");
+    const examBadge = document.getElementById("hud-exam-badge");
+    const progBar = document.getElementById("hud-progress-bar");
+    const isRadial = mapCfg?.mapVariant === "radial";
+    if (modeEl) modeEl.textContent = isRadial ? "MAP // 圆形环绕转盘模式" : "MAP // 横向拖曳滑卷模式";
+    const examLabel = course.examDate ? `${Number(course.examDate.slice(5, 7))}月${Number(course.examDate.slice(8, 10))}日考试` : "SEMESTER A";
+    if (examBadge) examBadge.textContent = `${course.status} · ${examLabel}`;
+    if (progBar) {
+      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+      progBar.style.width = `${pct}%`;
+    }
+
     hudTitle.textContent = `${course.code} · ${course.name}`;
-    const progressStr = totalCount ? `任务进度 ${doneCount}/${totalCount}` : "真实课程索引";
-    const examLabel = course.examDate ? `${Number(course.examDate.slice(5, 7))}月${Number(course.examDate.slice(8, 10))}日` : "";
-    hudMeta.textContent = `${course.status} · ${examLabel} · ${progressStr} · ${course.landmarkTheme}`;
+    const chCount = mapCfg?.chapters?.length || 0;
+    const progressStr = totalCount ? `已完成 ${doneCount}/${totalCount}` : `${chCount} 讲/章`;
+    hudMeta.textContent = `${progressStr} · ${course.landmarkTheme}`;
 
     hudActions.replaceChildren();
     const enter = document.createElement("a");
     enter.className = "hud-btn hud-btn-primary";
     enter.href = course.entryHref;
-    enter.textContent = course.code === "BME6145" ? "进入 6145 地图 →" : `进入 ${course.shortCode} 课程 →`;
+    enter.textContent = `进入 ${course.shortCode} 章节地图 →`;
     hudActions.append(enter);
 
     if (course.cheatSheetHref) {
       const sheet = document.createElement("a");
       sheet.className = "hud-btn";
       sheet.href = course.cheatSheetHref;
-      sheet.textContent = "考前速查表 PDF";
+      sheet.textContent = `${course.shortCode} 考前速查页`;
       hudActions.append(sheet);
     }
   }

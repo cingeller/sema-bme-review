@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SEMA · 大厅 / HOME</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23182850'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23C8AF76' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FAFBFC'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="sema-lobby.css?v=8">
-  <script src="sema-data.js?v=14" defer></script>
-  <script src="sema-lobby.js?v=8" defer></script>
+  <link rel="stylesheet" href="sema-lobby.css?v=25">
+  <script src="sema-data.js?v=24" defer></script>
+  <script src="sema-stage3-lines.js?v=1" defer></script>
+  <script src="sema-live2d.js?v=22" defer></script>
+  <script src="sema-lobby.js?v=22" defer></script>
 </head>
 <body id="sema-top" class="lobby">
   <!-- 第 1 层：首页独立远景背景（《圣徒行记》雾白平面网格纸基 + 克莱因蓝鎏金双拼圣堂玫瑰拱窗） -->
@@ -68,10 +70,21 @@
     <div class="char-vignette-stage">
       <img
         class="char-vignette-img"
-        src="sema-atlas/home-char-vignette.png"
+        id="char-vignette-img"
+        src="sema-atlas/home-vignette-stage2.png?v=2"
         alt=""
         width="864"
         height="1152"
+        decoding="async"
+        onerror="this.hidden=true"
+      >
+      <img
+        class="char-half-silhouette"
+        id="char-half-silhouette"
+        src="sema-atlas/home-sil-ark.png?v=3"
+        alt=""
+        width="720"
+        height="560"
         decoding="async"
         onerror="this.hidden=true"
       >
@@ -106,44 +119,47 @@
       </div>
     </header>
 
-    <!-- ATELIER 工坊：背景主题 + 立绘衣装 + 待场动作 预览/应用/撤销面板（Master Plan V5 Page 29） -->
+    <!-- ATELIER 主题中心：全站整体主题（众生行记） + 独立人物立绘（CHARACTER） + 独立三套背景自由切换 -->
     <aside class="atelier-drawer" id="atelier-drawer" hidden aria-labelledby="atelier-heading">
       <div class="atelier-head">
         <div>
-          <span class="atelier-eyebrow" lang="en">ATELIER // VISUAL PRESETS</span>
-          <h2 id="atelier-heading">大厅主题 · 立绘着装 · 动作模式</h2>
+          <span class="atelier-eyebrow" lang="en">THEME // CHARACTER // BACKDROP</span>
+          <h2 id="atelier-heading">网站主题 · 角色立绘 · 舞台背景</h2>
         </div>
-        <button type="button" class="atelier-close" id="atelier-close-btn" aria-label="关闭工坊面板">✕</button>
+        <button type="button" class="atelier-close" id="atelier-close-btn" aria-label="关闭主题面板">✕</button>
       </div>
       <div class="atelier-body">
         <fieldset class="atelier-group">
-          <legend>背景主题（第 1 层远景）</legend>
+          <legend>全站主题 / SITE THEME</legend>
           <div class="atelier-opts">
-            <button type="button" class="atelier-opt" data-bg-opt="flat-editorial">平面设计 · 藏蓝金框</button>
-            <button type="button" class="atelier-opt" data-bg-opt="draft-mist">雾白圣堂蓝图</button>
-            <button type="button" class="atelier-opt" data-bg-opt="storm-pier">暴雨圣所长堤</button>
-            <button type="button" class="atelier-opt" data-bg-opt="daylight-arch">白昼海湾拱廊</button>
+            <button type="button" class="atelier-opt" data-site-theme-opt="saints-travels" aria-pressed="true">众生行记 · 全局主题</button>
           </div>
         </fieldset>
         <fieldset class="atelier-group">
-          <legend>立绘服饰阶段（同一人物三形态）</legend>
+          <legend>人物立绘 / CHARACTER（先选人物，再于下方换皮肤）</legend>
           <div class="atelier-opts">
-            <button type="button" class="atelier-opt" data-attire-opt="formal">I 正装</button>
-            <button type="button" class="atelier-opt" data-attire-opt="strap">II 礼装 · 解构</button>
-            <button type="button" class="atelier-opt" data-attire-opt="indigo">III 圣袍 · 单肩</button>
+            <button type="button" class="atelier-opt" data-character-opt="thorns" aria-pressed="true">棘刺 · THORNS</button>
+          </div>
+          <div class="atelier-subgroup">
+            <span class="atelier-sublabel" id="atelier-skin-label">棘刺皮肤 / OUTFITS</span>
+            <div class="atelier-opts" id="atelier-skin-opts">
+              <button type="button" class="atelier-opt" data-attire-opt="formal">I 溯海长袍</button>
+              <button type="button" class="atelier-opt" data-attire-opt="strap">II 碎影潮服</button>
+              <button type="button" class="atelier-opt" data-attire-opt="indigo">III 栖渊圣咏</button>
+            </div>
           </div>
         </fieldset>
         <fieldset class="atelier-group">
-          <legend>待场动作演艺</legend>
+          <legend>舞台背景 / BACKDROP（自由选搭）</legend>
           <div class="atelier-opts">
-            <button type="button" class="atelier-opt" data-pose-opt="standard">自然呼吸与风动</button>
-            <button type="button" class="atelier-opt" data-pose-opt="resonate">圣所星轨共鸣驻留</button>
-            <button type="button" class="atelier-opt" data-pose-opt="reduce">静态展示（低动效）</button>
+            <button type="button" class="atelier-opt" data-stagebg-opt="formal">背景 I · 愚人号风暴匣</button>
+            <button type="button" class="atelier-opt" data-stagebg-opt="strap">背景 II · 飞羽海港舞台</button>
+            <button type="button" class="atelier-opt" data-stagebg-opt="indigo">背景 III · 圣殿龙翼废墟</button>
           </div>
         </fieldset>
       </div>
       <div class="atelier-foot">
-        <span class="atelier-note" id="atelier-status-note">已实时预览，点击「应用保存」固化至本地配置</span>
+        <span class="atelier-note" id="atelier-status-note">当前全站主题：众生行记（后续可扩展更多主题）；角色与背景可独立自由搭配</span>
         <div class="atelier-actions">
           <button type="button" class="atelier-btn" id="atelier-revert-btn">撤销恢复</button>
           <button type="button" class="atelier-btn atelier-btn-primary" id="atelier-apply-btn">应用保存</button>
@@ -163,7 +179,7 @@
             <img
               class="char-layer char-cloak-left"
               data-attire-img
-              src="sema-atlas/home-scholar-ark.png?v=3"
+              src="sema-atlas/home-scholar-ark.png?v=6"
               alt=""
               aria-hidden="true"
               width="864"
@@ -175,7 +191,7 @@
             <img
               class="char-layer char-cloak-right"
               data-attire-img
-              src="sema-atlas/home-scholar-ark.png?v=3"
+              src="sema-atlas/home-scholar-ark.png?v=6"
               alt=""
               aria-hidden="true"
               width="864"
@@ -188,7 +204,7 @@
             <img
               class="char-layer char-legs"
               data-attire-img
-              src="sema-atlas/home-scholar-ark.png?v=3"
+              src="sema-atlas/home-scholar-ark.png?v=6"
               alt=""
               aria-hidden="true"
               width="864"
@@ -202,7 +218,7 @@
               <img
                 class="char-layer char-torso"
                 data-attire-img
-                src="sema-atlas/home-scholar-ark.png?v=3"
+                src="sema-atlas/home-scholar-ark.png?v=6"
                 alt="SEMA 远征学者立绘"
                 width="864"
                 height="1260"
@@ -213,7 +229,7 @@
               <img
                 class="char-layer char-arm-astrolabe"
                 data-attire-img
-                src="sema-atlas/home-scholar-ark.png?v=3"
+                src="sema-atlas/home-scholar-ark.png?v=6"
                 alt=""
                 aria-hidden="true"
                 width="864"
@@ -242,9 +258,9 @@
           </div>
           <div class="attire-switch" role="group" aria-label="三套主服饰切换">
             <span class="bond-badge" id="bond-level-label">TRUST · LV.1</span>
-            <button type="button" class="attire-btn" data-attire-btn="formal" aria-pressed="false" title="阶段 I：正装礼服">I 正装</button>
-            <button type="button" class="attire-btn" data-attire-btn="strap" aria-pressed="true" title="阶段 II：高开衩解构礼装">II 礼装</button>
-            <button type="button" class="attire-btn" data-attire-btn="indigo" aria-pressed="false" title="阶段 III：单肩垂坠圣袍">III 圣袍</button>
+            <button type="button" class="attire-btn" data-attire-btn="formal" aria-pressed="false" title="阶段 I：溯海秘药长袍">I 溯海长袍</button>
+            <button type="button" class="attire-btn" data-attire-btn="strap" aria-pressed="true" title="阶段 II：碎影丹宁潮服">II 碎影潮服</button>
+            <button type="button" class="attire-btn" data-attire-btn="indigo" aria-pressed="false" title="阶段 III：栖渊白纱触手装">III 栖渊圣咏</button>
           </div>
           <button type="button" class="scene-action-pill" id="scene-patrol-btn" title="触发圣所天体仪共鸣与待场互动">
             <span class="cross-pip" aria-hidden="true">✛</span>
@@ -311,6 +327,12 @@
             </section>
 
             <section class="lobby-activity activity-face-back" aria-labelledby="academic-wb-heading">
+              <div class="activity-prism-wash" aria-hidden="true"></div>
+              <svg class="activity-sacred-crest" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <circle cx="110" cy="110" r="88" stroke="rgba(37,72,168,0.22)" stroke-width="1" stroke-dasharray="5 6"/>
+                <circle cx="110" cy="110" r="56" stroke="rgba(200,175,118,0.4)" stroke-width="1"/>
+                <path d="M110 20v180M20 110h180" stroke="rgba(37,72,168,0.16)" stroke-width="1"/>
+              </svg>
               <div class="activity-hazard" aria-hidden="true"></div>
               <span class="hud-corner c-tl" aria-hidden="true"></span>
               <span class="hud-corner c-br" aria-hidden="true"></span>

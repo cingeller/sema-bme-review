@@ -80,9 +80,9 @@
     grp.setAttribute("role", "group");
     grp.setAttribute("aria-label", "随行立绘服饰切换");
     grp.innerHTML =
-      '<button type="button" class="hud-attire-btn" data-map-attire="formal">I 正装</button>' +
-      '<button type="button" class="hud-attire-btn" data-map-attire="strap">II 礼装</button>' +
-      '<button type="button" class="hud-attire-btn" data-map-attire="indigo">III 圣袍</button>';
+      '<button type="button" class="hud-attire-btn" data-map-attire="formal">I 溯海长袍</button>' +
+      '<button type="button" class="hud-attire-btn" data-map-attire="strap">II 碎影潮服</button>' +
+      '<button type="button" class="hud-attire-btn" data-map-attire="indigo">III 栖渊圣咏</button>';
     hudRight.insertBefore(grp, hudRight.firstChild);
     mapAttireBtns = [...grp.querySelectorAll("[data-map-attire]")];
     mapAttireBtns.forEach((btn) => {
@@ -499,7 +499,7 @@
     }
 
     // 1. 构建 L0 众生行记项目书全景底纹
-    const st = window.SEMA.getAtelierState ? window.SEMA.getAtelierState() : { bgSrc: "sema-atlas/home-flat-bg.jpg", attireSrc: "sema-atlas/home-scholar-ark.png" };
+    const st = window.SEMA.getAtelierState ? window.SEMA.getAtelierState() : { bgSrc: "sema-atlas/home-flat-bg.jpg", attireSrc: "sema-atlas/home-scholar-ark.png?v=6" };
     const wm = cfg.watermarks || ["OBSERVATORY", "GLANCE // AI", "SHRINE +Y/-Y", "SWARM NET"];
     const letters = cfg.letters || ["R", "A", "S", "E"];
     if (isRadial) {
@@ -810,6 +810,11 @@
           course: cfg.code,
           chapterId: ch.id,
         });
+        if (window.__semaPlayRouteCurtain) {
+          window.__semaPlayRouteCurtain(ch.href, `${cfg.code} · ${ch.code}`);
+        } else {
+          location.href = ch.href;
+        }
       });
       if (isRadial) {
         const rItem = radialState.items.find((it) => it.id === ch.id);
