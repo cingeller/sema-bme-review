@@ -578,14 +578,22 @@
     ctx.fill();
     ctx.restore();
 
-    // Translucent glossy blue glue-jelly tentacle body
+    // Translucent glossy soft-edged blue glue-jelly tentacle body with supple rounded tip
+    ctx.save();
+    ctx.shadowColor = "rgba(86, 206, 255, 0.45)";
+    ctx.shadowBlur = 7;
     trace();
     const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length - 1][0], pts[pts.length - 1][1]);
-    g.addColorStop(0, "rgba(62, 184, 248, 0.32)");
-    g.addColorStop(0.55, "rgba(104, 218, 255, 0.30)");
-    g.addColorStop(1, "rgba(168, 244, 255, 0.26)");
+    g.addColorStop(0, "rgba(68, 188, 250, 0.34)");
+    g.addColorStop(0.55, "rgba(108, 222, 255, 0.32)");
+    g.addColorStop(1, "rgba(176, 246, 255, 0.28)");
     ctx.fillStyle = g;
     ctx.fill();
+    const tip = samples[samples.length - 1];
+    ctx.beginPath();
+    ctx.arc(tip.x, tip.y, tip.r * 1.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
 
     // Flowing internal bioluminescent pulse + crisp double wet specular ridge!
     ctx.save();
@@ -1473,63 +1481,27 @@
           t + 1.5
         );
 
-        // 4 Slender translucent bioluminescent slime tentacles coiling across left thigh toward inner thigh!
-        const w1 = Math.sin(t * 2.0) * 5 * pThigh;
-        const w2 = Math.cos(t * 1.7 + 1.0) * 5 * pThigh;
+        // Single ultra-supple, softly undulating translucent bioluminescent slime tentacle coiling across left thigh toward inner thigh!
+        const s0 = Math.sin(t * 2.15) * 4.5 * pThigh;
+        const s1 = Math.sin(t * 2.15 - 1.05) * 7.5 * pThigh;
+        const s2 = Math.sin(t * 2.15 - 2.1) * 9.5 * pThigh;
+        const s3 = Math.sin(t * 2.15 - 3.15) * 8.5 * pThigh;
+        const s4 = Math.sin(t * 2.15 - 4.2) * 7.0 * pThigh;
         drawBiolumTentacle(
           ctx,
           [
-            [432, 712],
-            [458, 722 + w1 * 0.4],
-            [486, 704 + w2 * 0.5],
-            [506, 686 + w1 * 0.6],
+            [426, 756],
+            [442, 766 + s0],
+            [460, 754 + s1],
+            [474, 738 + s2],
+            [488, 722 + s3],
+            [502, 708 + s4],
           ],
-          6.8 * pThigh,
-          2.0 * pThigh,
+          7.6 * pThigh,
+          1.7 * pThigh,
           slimeAppear * 0.94,
           t,
-          0.1
-        );
-        drawBiolumTentacle(
-          ctx,
-          [
-            [416, 766],
-            [448, 774 + w2 * 0.5],
-            [478, 756 + w1 * 0.5],
-            [502, 738 + w2 * 0.6],
-          ],
-          6.4 * pThigh,
-          1.9 * pThigh,
-          slimeAppear * 0.94,
-          t,
-          0.42
-        );
-        drawBiolumTentacle(
-          ctx,
-          [
-            [408, 816],
-            [442, 822 + w1 * 0.5],
-            [468, 804 + w2 * 0.5],
-            [490, 784 + w1 * 0.5],
-          ],
-          5.8 * pThigh,
-          1.8 * pThigh,
-          slimeAppear * 0.92,
-          t,
-          0.74
-        );
-        drawBiolumTentacle(
-          ctx,
-          [
-            [420, 856],
-            [448, 846 + w2 * 0.4],
-            [470, 830 + w1 * 0.4],
-          ],
-          5.0 * pThigh,
-          1.6 * pThigh,
-          slimeAppear * 0.88,
-          t,
-          0.95
+          0.25
         );
 
         // Skin-edge transition strands & swollen hanging glue beads on left thigh
