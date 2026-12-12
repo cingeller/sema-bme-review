@@ -1,8 +1,82 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEMA · 考试速查表</title><style>*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#18303d;font:16px/1.5 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:16px}header,.toolbar,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:24px}a{color:#165780}nav{margin:10px 0}button,a.download{font:inherit;background:#fff;border:1px solid #b6c6cf;padding:9px 14px;border-radius:6px;color:#18303d;text-decoration:none;cursor:pointer}button[aria-pressed=true]{background:#18303d;color:white}a.download{background:#165780;color:#fff}.toolbar{padding:12px 0}.sheet{overflow:auto;background:white;border:1px solid #bbc8d0;margin:12px 0}.sheet canvas,.sheet img{display:block;width:100%;height:auto;max-width:none}.sheet p{padding:6px;margin:0;color:#546471;font-size:13px}small{color:#546471}input{width:120px}iframe{width:100%;height:80vh;border:1px solid #bbc8d0;background:white}footer{padding:16px 0}</style></head><body><main><header><a href="../index.html">← SEMA</a><small>A4 横向 · 双面</small></header><h1>考试 Cheat Sheet</h1><nav aria-label="课程"><button data-c="BME6111">BME6111</button><button data-c="BME6101">BME6101</button></nav><nav aria-label="语言"><button data-l="en">英文考试版</button><button data-l="zh">中文理解版</button></nav><div class="toolbar"><a class="download" id="download" href="files/BME6111-en.pdf" download>下载 PDF</a><a id="native" href="files/BME6111-en.pdf" target="_blank" rel="noopener">直接打开 PDF</a><label>缩放 <input id="zoom" type="range" min="100" max="300" step="25" value="100"><span id="zoomlabel">100%</span></label></div><div id="viewer" aria-label="双面 PDF 预览"><iframe title="BME6111 英文 PDF" src="files/BME6111-en.pdf"></iframe></div><footer><small>本版两面均可直接阅读和下载。原课件全面视觉审核尚未结束。</small></footer></main><script>
-(()=>{const $=id=>document.getElementById(id),viewer=$("viewer"),download=$("download"),native=$("native"),zoom=$("zoom"),zl=$("zoomlabel");let c="BME6111",l="en",seq=0;const q=new URLSearchParams(location.search);if(["BME6111","BME6101"].includes(q.get("course")))c=q.get("course");if(["en","zh"].includes(q.get("lang")))l=q.get("lang");let lib;
-function applyZoom(){zl.textContent=zoom.value+"%";viewer.querySelectorAll("canvas,img").forEach(i=>i.style.width=zoom.value+"%");}
-async function show(){const current=++seq,n=c+"-"+l,url="files/"+n+".pdf";document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===c)));document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));download.href=native.href=url;download.download=n+".pdf";history.replaceState(null,"","?course="+c+"&lang="+l);const frame=document.createElement("iframe");frame.title=n+" PDF";frame.src=url;viewer.replaceChildren(frame);
-try{const pages=await Promise.all([1,2].map(async i=>{const u="files/"+n+"-p"+i+".jpg";const r=await fetch(u,{method:"HEAD"});return r.ok?u:null}));if(current!==seq)return;if(pages.every(Boolean)){const nodes=pages.map((u,i)=>{const d=document.createElement("section");d.className="sheet";const t=document.createElement("p");t.textContent="第 "+(i+1)+" 面";const im=new Image();im.alt=n+" 第 "+(i+1)+" 面";im.src=u;d.append(t,im);return d});viewer.replaceChildren(...nodes);applyZoom();return;}
-lib=lib||import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";return m}).catch(e=>{lib=null;throw e});const pdfjs=await lib;const pdf=await pdfjs.getDocument(url).promise;const out=[];for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),v=p.getViewport({scale:2.6}),canvas=document.createElement("canvas");canvas.width=v.width;canvas.height=v.height;await p.render({canvasContext:canvas.getContext("2d"),viewport:v}).promise;const sheet=document.createElement("section");sheet.className="sheet";const cap=document.createElement("p");cap.textContent="第 "+i+" 面";sheet.append(cap,canvas);out.push(sheet)}if(current===seq){viewer.replaceChildren(...out);applyZoom();}}catch{ /* Native PDF stays visible; downloads never depend on JS or a CDN. */ }}
-document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{c=b.dataset.c;show()});document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{l=b.dataset.l;show()});zoom.oninput=applyZoom;show();})();
-</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · CHRONICLE // 考前速查表分科入口</title>
+  <link rel="stylesheet" href="../sema-deck.css?v=17">
+  <script src="../sema-data.js?v=21" defer></script>
+  <script>
+  (() => {
+    const q = new URLSearchParams(location.search);
+    const c = (q.get("course") || "").toUpperCase();
+    const lang = q.get("lang") === "zh" ? "?lang=zh" : "";
+    if (c === "BME6101") location.replace("bme6101.html" + lang);
+    else if (c === "BME6111") location.replace("bme6111.html" + lang);
+  })();
+  </script>
+</head>
+<body class="deck-page is-plan-chronicle is-cheatsheet-chronicle">
+  <div class="acad-ambient-layer" aria-hidden="true">
+    <svg class="acad-ambient-orbit" viewBox="0 0 900 540" fill="none">
+      <circle cx="450" cy="270" r="236" stroke="rgba(37,72,168,0.22)" stroke-width="1" stroke-dasharray="6 8"/>
+      <circle cx="450" cy="270" r="168" stroke="rgba(184,160,109,0.28)" stroke-width="1"/>
+    </svg>
+    <img class="acad-ambient-girl" src="../sema-atlas/mat-saints-blue-girl.png" alt="" decoding="async" onerror="this.hidden=true">
+  </div>
+
+  <header class="plan-chronicle-header">
+    <div class="pc-brand-cluster">
+      <a class="pc-avatar-frame" href="../index.html" title="返回 SEMA 大厅">
+        <img src="../sema-atlas/home-scholar-ark.png?v=4" alt="" decoding="async">
+        <span class="pc-avatar-grid" aria-hidden="true"></span>
+      </a>
+      <div class="pc-masthead">
+        <a class="pc-brand-title" href="../index.html"><strong>SEMA</strong><span> / <em>CHRONICLE</em></span></a>
+        <div class="pc-brand-sub" lang="en">EXAM SHEETS // PORTAL</div>
+      </div>
+      <div class="pc-page-title">
+        <h1>考前速查表分科入口 <span>/ CHEAT SHEETS</span></h1>
+        <p>BME6111 与 BME6101 已各自拆分为独立速查表专页</p>
+      </div>
+    </div>
+    <div class="pc-top-nav">
+      <nav class="pc-nav-links" aria-label="速查表总导航">
+        <a class="pc-nav-link is-active" href="../event.html">‹ EVENT 五科总览</a>
+        <a class="pc-nav-link is-home" href="../index.html"><span>HOME</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="cs-workspace">
+    <section class="cs-hub-grid" aria-label="选择分科速查表">
+      <article class="pc-panel">
+        <div class="acad-col-kicker"><span>01 // TELEMETRY</span><em>BME6111</em></div>
+        <h2 style="margin:0.2rem 0 0.4rem;color:#16254D;">BME6111 · 生物医学仪器 Cheat Sheet</h2>
+        <p style="margin:0 0 0.85rem;color:#475569;font-size:0.88rem;">测量特性、ECG/EEG 导联、CMRR 与 DRL 电路、采样量化、Wheatstone 电桥与超声多普勒双面速查表。</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+          <a class="deck-btn deck-btn-primary" href="bme6111.html">进入 6111 独立速查页 →</a>
+          <a class="deck-btn" href="../map-6145.html?course=BME6111">‹ 6111 章节地图</a>
+        </div>
+      </article>
+      <article class="pc-panel is-journal">
+        <div class="acad-col-kicker"><span>02 // RELICS</span><em>BME6101</em></div>
+        <h2 style="margin:0.2rem 0 0.4rem;color:#16254D;">BME6101 · 医疗器械制造 Cheat Sheet</h2>
+        <p style="margin:0 0 0.85rem;color:#475569;font-size:0.88rem;">应力应变、Ashby 选材、金属与高分子成形、Fourier/CT/MRI k-space 编码、CNC 与支架设计双面速查表。</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+          <a class="deck-btn deck-btn-primary" href="bme6101.html">进入 6101 独立速查页 →</a>
+          <a class="deck-btn" href="../map-6145.html?course=BME6101">‹ 6101 章节地图</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="plan-chronicle-foot">
+    <span class="pc-foot-brand">SEMA CHRONICLE // SPLIT CHEAT SHEETS ARCHIVE</span>
+    <div class="pc-foot-actions">
+      <a class="pc-foot-btn" href="../index.html">‹ 返回大厅 HOME</a>
+    </div>
+  </footer>
+</body>
+</html>

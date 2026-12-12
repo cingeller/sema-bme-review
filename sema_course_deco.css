@@ -765,3 +765,83 @@ html body.atlas-course :is(input:not([type="checkbox"]):not([type="radio"]):not(
     position: static !important;
   }
 }
+
+/* =====================================================================
+   LEGACY INLINE GREEN / TEAL / BEIGE OVERRIDES (众生行记纯白蓝金统一化)
+   ===================================================================== */
+html body.atlas-course .notes,
+html body.atlas-course .note,
+html body.atlas-course .en,
+html body.atlas-course .answer,
+html body.atlas-course .photo-review,
+html body.atlas-course .study-card,
+html body.atlas-course .exercise,
+html body.atlas-course .deep-answer,
+html body.atlas-course .study-diagram,
+html body.atlas-course .question-original,
+html body.atlas-course .parallel div,
+html body.atlas-course .evidence > div,
+html body.atlas-course .breaks div {
+  background: #F8FAFE !important;
+  color: var(--sema-ink) !important;
+  border: 1px solid rgba(30, 64, 175, 0.16) !important;
+  border-left: 3px solid var(--sema-cobalt) !important;
+  border-radius: 3px !important;
+}
+html body.atlas-course .study-wrong,
+html body.atlas-course .tag {
+  background: #FEF9EC !important;
+  border-color: rgba(200, 160, 74, 0.45) !important;
+  border-left-color: var(--sema-gold) !important;
+  color: #1E293B !important;
+}
+html body.atlas-course .answer,
+html body.atlas-course .study-exam,
+html body.atlas-course .exercise details {
+  background: #F1F6FF !important;
+  border-left-color: #16254D !important;
+}
+html body.atlas-course .exercise button {
+  background: #FFFFFF !important;
+  color: #16254D !important;
+  border: 1px solid rgba(30, 64, 175, 0.28) !important;
+  border-radius: 2px !important;
+  font-weight: 700;
+}
+html body.atlas-course .exercise button:hover,
+html body.atlas-course .exercise button[aria-pressed="true"] {
+  background: var(--sema-cobalt) !important;
+  color: #FFFFFF !important;
+}
+html body.atlas-course form:has(#jump),
+html body.atlas-course main > form {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(30, 64, 175, 0.24) !important;
+  border-left: 4px solid var(--sema-cobalt) !important;
+  border-radius: 3px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+}
+html body.atlas-course header.atlas-title-frame,
+html body.atlas-course header.atlas-header-card {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: var(--sema-ink) !important;
+  border-top: 4px solid var(--sema-cobalt) !important;
+}
+html body.atlas-course header.atlas-title-frame a,
+html body.atlas-course header.atlas-header-card a {
+  color: var(--sema-cobalt) !important;
+}
+html body.atlas-course pre {
+  background: #F4F7FC !important;
+  border: 1px solid rgba(30, 64, 175, 0.16) !important;
+  border-left: 3px solid var(--sema-gold) !important;
+  color: #0F172A !important;
+}
+html body.atlas-course details {
+  background: #F8FAFE !important;
+  border: 1px solid rgba(30, 64, 175, 0.16) !important;
+  border-radius: 3px !important;
+}
+html body.atlas-course summary {
+  color: #16254D !important;
+}

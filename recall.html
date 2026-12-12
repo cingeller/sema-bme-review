@@ -4,22 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAFBFC">
-  <title>SEMA · RECALL / 闭卷自测</title>
-  <link rel="stylesheet" href="sema-deck.css?v=13">
-  <script src="sema-data.js?v=20" defer></script>
+  <title>SEMA · CHRONICLE // 闭卷自测 / RECALL</title>
+  <link rel="stylesheet" href="sema-deck.css?v=17">
+  <script src="sema-data.js?v=21" defer></script>
   <script src="sema-recall.js?v=2" defer></script>
 </head>
 <body class="deck-page">
-  <header class="deck-topbar">
-    <div class="deck-nav-left">
-      <a class="deck-btn deck-btn-dark" href="index.html">‹ HOME / SEMA</a>
-      <div class="deck-title-block">
-        <h1>RECALL / 闭卷自测</h1>
-        <p>可翻转答案卡 · 先在正面闭卷作答，提交后翻转至背面核对解析</p>
+  <div class="acad-ambient-layer" aria-hidden="true">
+    <svg class="acad-ambient-orbit" viewBox="0 0 900 540" fill="none">
+      <circle cx="450" cy="270" r="236" stroke="rgba(37,72,168,0.2)" stroke-width="1" stroke-dasharray="6 8"/>
+      <circle cx="450" cy="270" r="168" stroke="rgba(184,160,109,0.25)" stroke-width="1"/>
+    </svg>
+    <img class="acad-ambient-girl" src="sema-atlas/mat-saints-blue-girl.png" alt="" decoding="async" onerror="this.hidden=true">
+  </div>
+
+  <header class="plan-chronicle-header">
+    <div class="pc-brand-cluster">
+      <a class="pc-avatar-frame" href="index.html" title="返回 SEMA 大厅" aria-label="返回 SEMA 大厅">
+        <img src="sema-atlas/home-scholar-ark.png?v=4" alt="" decoding="async">
+        <span class="pc-avatar-grid" aria-hidden="true"></span>
+      </a>
+      <div class="pc-masthead">
+        <a class="pc-brand-title" href="index.html"><strong>SEMA</strong><span> / <em>CHRONICLE</em></span></a>
+        <div class="pc-brand-sub" lang="en">SEMA WORK // RECALL CARDS</div>
+      </div>
+      <div class="pc-page-title">
+        <h1>闭卷自测答案卡 <span>/ RECALL</span></h1>
+        <p>正面作答 · 提交后 3D 翻转背面答案卡核对推导</p>
       </div>
     </div>
-    <div class="deck-nav-right">
-      <select id="recall-course-filter" class="deck-btn" aria-label="按科目抽题">
+
+    <div class="pc-top-nav">
+      <nav class="pc-nav-links" aria-label="自测导航">
+        <a class="pc-nav-link is-home" href="index.html" aria-label="返回 SEMA 大厅">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>
+          </svg>
+          <span>HOME</span>
+        </a>
+        <a class="pc-nav-link" href="records.html">学习观测</a>
+        <a class="pc-nav-link" href="event.html">五科活动</a>
+      </nav>
+      <select id="recall-course-filter" class="deck-btn" aria-label="按科目抽题" style="min-height:34px;padding:0.2rem 0.5rem;">
         <option value="">全部科目自测题</option>
         <option value="BME6145">BME6145 · 应用人工智能</option>
         <option value="BME6111">BME6111 · 生物医学仪器</option>
@@ -27,8 +53,7 @@
         <option value="BME5110">BME5110 · 生医工程设计</option>
         <option value="BME6123">BME6123 · 柔性电子</option>
       </select>
-      <a class="deck-btn" href="records.html">RECORDS 查看观测</a>
-      <button type="button" class="deck-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
+      <button type="button" class="deck-btn pc-motion-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
     </div>
   </header>
 
@@ -118,8 +143,8 @@
     </section>
   </main>
 
-  <footer class="dk-footbar">
-    <span>返回 · HOME / 真实数据驱动 · 闭卷状态防误触揭示</span>
+  <footer class="plan-chronicle-foot">
+    <span class="pc-foot-brand">SEMA CHRONICLE // RECALL · 翻卡对照机制</span>
     <nav class="dk-foot-links" aria-label="工坊页面切换">
       <a href="today.html">TODAY</a>
       <a href="plan.html">PLAN</a>

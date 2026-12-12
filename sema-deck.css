@@ -40,6 +40,14 @@ button, a, input, select { min-height: 44px; }
     linear-gradient(to bottom, rgba(37, 72, 168, 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
 }
+.deck-page > .plan-chronicle-header,
+.deck-page > .deck-grid,
+.deck-page > .dk-panel-grid,
+.deck-page > .plan-chronicle-foot,
+.deck-page > .dk-footbar {
+  position: relative;
+  z-index: 1;
+}
 
 /* 顶部固定栏 */
 .deck-topbar {
@@ -1235,18 +1243,42 @@ html[data-motion="reduce"] .recall-card-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
-  flex-wrap: wrap;
-  padding: 0 1.25rem 0 0;
+  gap: 0.65rem;
+  flex-wrap: nowrap;
+  padding: 0 1rem 0 0;
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1.5px solid rgba(79, 106, 144, 0.25);
-  min-height: 56px;
+  min-height: 58px;
 }
 
 .pc-brand-cluster {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.pc-page-title {
+  min-width: 0;
+}
+.pc-page-title p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 310px;
+}
+
+.pc-nav-link {
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .plan-chronicle-header {
+    flex-wrap: wrap;
+  }
+  .pc-page-title p {
+    max-width: none;
+  }
 }
 
 .pc-avatar-frame {
@@ -1280,6 +1312,8 @@ html[data-motion="reduce"] .recall-card-inner {
 }
 
 .pc-masthead {
+  white-space: nowrap;
+  flex: none;
   display: flex;
   flex-direction: column;
   padding-right: 1rem;
@@ -1330,24 +1364,27 @@ html[data-motion="reduce"] .recall-card-inner {
 .pc-top-nav {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
+  gap: 0.45rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .pc-nav-links {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.28rem;
+  flex-wrap: nowrap;
 }
 
 .pc-nav-link {
   display: inline-flex;
   align-items: center;
   min-height: 32px !important;
-  padding: 0.22rem 0.9rem;
-  font-size: 0.84rem;
+  padding: 0.22rem 0.62rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #334155;
+  white-space: nowrap;
 }
 
 .pc-nav-link:hover {
@@ -2918,6 +2955,117 @@ html[data-motion="reduce"] .recall-card-inner {
   cursor: pointer;
 }
 .acad-entry-del:hover { border-color: #9E3040; color: #9E3040; }
+
+/* =====================================================================
+   CHEAT SHEET CHRONICLE (BME6111 / BME6101 独立考前速查表专页)
+   ===================================================================== */
+.deck-page.is-cheatsheet-chronicle {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  min-height: 100svh;
+}
+.deck-page.is-cheatsheet-chronicle .plan-chronicle-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-wrap: nowrap;
+  border-bottom: 2px solid var(--dk-cobalt);
+}
+.cs-workspace {
+  position: relative;
+  z-index: 1;
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 0.9rem clamp(0.85rem, 2.2vw, 1.8rem) 2rem;
+  display: grid;
+  gap: 0.85rem;
+}
+.cs-toolbar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.95rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(37, 72, 168, 0.2);
+  border-left: 5px solid var(--dk-cobalt);
+  box-shadow: 5px 5px 0 rgba(30, 64, 175, 0.07);
+}
+.cs-seg-wrap,
+.cs-actions-wrap,
+.cs-zoom-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.cs-zoom-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #16254D;
+}
+.cs-zoom-label input[type="range"] {
+  width: 110px;
+  min-height: 24px !important;
+  accent-color: var(--dk-cobalt);
+}
+.cs-zoom-step {
+  min-height: 30px !important;
+  min-width: 30px;
+  padding: 0.1rem 0.5rem;
+}
+.cs-viewer-stage {
+  display: grid;
+  gap: 0.95rem;
+}
+.cs-viewer-stage iframe {
+  width: 100%;
+  height: 76vh;
+  border: 1px solid rgba(37, 72, 168, 0.24);
+  background: #FFFFFF;
+}
+.cs-sheet-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(37, 72, 168, 0.22);
+  border-top: 3px solid #16254D;
+  box-shadow: 6px 6px 0 rgba(30, 64, 175, 0.07);
+  overflow: hidden;
+}
+.cs-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.52rem 0.85rem;
+  background: #F4F7FC;
+  border-bottom: 1px solid rgba(37, 72, 168, 0.16);
+  font-size: 0.84rem;
+  color: #16254D;
+}
+.cs-sheet-scroll {
+  overflow: auto;
+  background: #FFFFFF;
+}
+.cs-sheet-scroll canvas,
+.cs-sheet-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+.cs-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 800px) {
+  .cs-hub-grid { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 960px) {
   .deck-page.is-plan-chronicle {

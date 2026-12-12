@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFC">
+  <title>SEMA · CHRONICLE // BME6101 考试速查表 Cheat Sheet</title>
+  <link rel="stylesheet" href="../sema-deck.css?v=17">
+  <script src="../sema-data.js?v=21" defer></script>
+</head>
+<body class="deck-page is-plan-chronicle is-cheatsheet-chronicle">
+  <div class="acad-ambient-layer" aria-hidden="true">
+    <svg class="acad-ambient-orbit" viewBox="0 0 900 540" fill="none">
+      <circle cx="450" cy="270" r="236" stroke="rgba(37,72,168,0.22)" stroke-width="1" stroke-dasharray="6 8"/>
+      <circle cx="450" cy="270" r="168" stroke="rgba(184,160,109,0.28)" stroke-width="1"/>
+      <line x1="80" y1="270" x2="820" y2="270" stroke="rgba(37,72,168,0.12)" stroke-width="1"/>
+      <line x1="450" y1="24" x2="450" y2="516" stroke="rgba(37,72,168,0.12)" stroke-width="1"/>
+    </svg>
+    <img class="acad-ambient-girl" src="../sema-atlas/mat-saints-blue-girl.png" alt="" decoding="async" onerror="this.hidden=true">
+  </div>
+
+  <header class="plan-chronicle-header">
+    <div class="pc-brand-cluster">
+      <a class="pc-avatar-frame" href="../index.html" title="返回 SEMA 大厅" aria-label="返回 SEMA 大厅">
+        <img id="cs-avatar-img" src="../sema-atlas/home-scholar-ark.png?v=4" alt="" decoding="async">
+        <span class="pc-avatar-grid" aria-hidden="true"></span>
+      </a>
+      <div class="pc-masthead">
+        <a class="pc-brand-title" href="../index.html"><strong>SEMA</strong><span> / <em>CHRONICLE</em></span></a>
+        <div class="pc-brand-sub" lang="en">BME6101 // RELICS CHEAT SHEET</div>
+      </div>
+      <div class="pc-page-title">
+        <h1>BME6101 考试 Cheat Sheet <span>/ 医疗器械制造</span></h1>
+        <p>A4 横向双面速查表 · 中/英双版本独立预览与 PDF 原件下载</p>
+      </div>
+    </div>
+
+    <div class="pc-top-nav">
+      <nav class="pc-nav-links" aria-label="6101 速查表导航">
+        <a class="pc-nav-link is-active" href="../map-6145.html?course=BME6101">‹ 返回 6101 章节地图</a>
+        <a class="pc-nav-link is-home" href="../index.html" aria-label="返回 SEMA 大厅">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>
+          </svg>
+          <span>HOME</span>
+        </a>
+        <a class="pc-nav-link" href="../archive.html">ARCHIVE 档案</a>
+      </nav>
+      <button type="button" class="deck-btn pc-motion-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
+    </div>
+  </header>
+
+  <main class="cs-workspace">
+    <section class="cs-toolbar-bar" aria-label="6101 速查表控制台">
+      <div class="cs-seg-wrap">
+        <div class="plan-seg-group" role="group" aria-label="语言版本切换">
+          <button type="button" class="plan-seg-btn" data-lang="en" aria-pressed="true">英文考试版 (EN)</button>
+          <button type="button" class="plan-seg-btn" data-lang="zh" aria-pressed="false">中文理解版 (ZH)</button>
+        </div>
+        <div class="cs-zoom-group">
+          <button type="button" class="deck-btn cs-zoom-step" id="zoom-out" title="缩小">−</button>
+          <label class="cs-zoom-label">缩放 <input id="zoom" type="range" min="100" max="250" step="25" value="100"><span id="zoomlabel">100%</span></label>
+          <button type="button" class="deck-btn cs-zoom-step" id="zoom-in" title="放大">+</button>
+        </div>
+      </div>
+
+      <div class="cs-actions-wrap">
+        <span class="dk-badge is-blue" id="cs-page-badge">A4 横向 · 双面 2 PAGES</span>
+        <a class="deck-btn" id="native" href="files/BME6101-en.pdf" target="_blank" rel="noopener">↗ 新标签打开 PDF</a>
+        <a class="deck-btn deck-btn-primary" id="download" href="files/BME6101-en.pdf" download="BME6101-en.pdf">↓ 下载原版 PDF</a>
+      </div>
+    </section>
+
+    <section class="cs-viewer-stage" id="viewer" aria-label="BME6101 双面预览区">
+      <iframe title="BME6101 英文考试版 PDF" src="files/BME6101-en.pdf"></iframe>
+    </section>
+  </main>
+
+  <footer class="plan-chronicle-foot">
+    <span class="pc-foot-brand">SEMA CHRONICLE // BME6101 EXAM CHEAT SHEET · 独立专页</span>
+    <div class="pc-foot-actions">
+      <a class="pc-foot-btn" href="bme6111.html">切换 BME6111 速查表 →</a>
+      <a class="pc-foot-btn" href="../map-6145.html?course=BME6101">‹ 返回 6101 章节地图</a>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const COURSE = "BME6101";
+    const el = (id) => document.getElementById(id);
+    const viewer = el("viewer"), download = el("download"), native = el("native"), zoom = el("zoom"), zl = el("zoomlabel");
+    let lang = new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en";
+    let seq = 0, lib = null;
+
+    function syncHeader() {
+      const av = el("cs-avatar-img");
+      if (av && window.SEMA?.getAtelierState) {
+        const src = window.SEMA.getAtelierState().attireSrc;
+        av.src = /^(\.\.|\/|http)/.test(src) ? src : "../" + src;
+      }
+      const mb = el("motion-toggle");
+      if (mb && window.SEMA) {
+        const r = window.SEMA.isReducedMotion();
+        mb.setAttribute("aria-pressed", String(r));
+        mb.textContent = r ? "动效：已减弱" : "动效：标准";
+      }
+    }
+    window.addEventListener("DOMContentLoaded", syncHeader);
+    window.addEventListener("storage", syncHeader);
+    el("motion-toggle")?.addEventListener("click", () => {
+      if (!window.SEMA) return;
+      window.SEMA.setMotionPreference(window.SEMA.isReducedMotion() ? "full" : "reduce");
+      syncHeader();
+    });
+
+    function applyZoom() {
+      zl.textContent = zoom.value + "%";
+      viewer.querySelectorAll("canvas, img").forEach((n) => {
+        n.style.width = zoom.value + "%";
+      });
+    }
+    el("zoom-out")?.addEventListener("click", () => {
+      zoom.value = String(Math.max(100, Number(zoom.value) - 25));
+      applyZoom();
+    });
+    el("zoom-in")?.addEventListener("click", () => {
+      zoom.value = String(Math.min(250, Number(zoom.value) + 25));
+      applyZoom();
+    });
+    zoom?.addEventListener("input", applyZoom);
+
+    async function show() {
+      const current = ++seq;
+      const name = `${COURSE}-${lang}`;
+      const url = `files/${name}.pdf`;
+      document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+      download.href = native.href = url;
+      download.download = `${name}.pdf`;
+      history.replaceState(null, "", `?lang=${lang}`);
+
+      const frame = document.createElement("iframe");
+      frame.title = `${name} PDF`;
+      frame.src = url;
+      viewer.replaceChildren(frame);
+
+      try {
+        lib = lib || import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs").then((m) => {
+          m.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+          return m;
+        }).catch((e) => { lib = null; throw e; });
+        const pdfjs = await lib;
+        const pdf = await pdfjs.getDocument(url).promise;
+        const out = [];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const p = await pdf.getPage(i);
+          const v = p.getViewport({ scale: 2.4 });
+          const canvas = document.createElement("canvas");
+          canvas.width = v.width; canvas.height = v.height;
+          await p.render({ canvasContext: canvas.getContext("2d"), viewport: v }).promise;
+          const sec = document.createElement("article");
+          sec.className = "cs-sheet-card";
+          const head = document.createElement("header");
+          head.className = "cs-sheet-head";
+          head.innerHTML = `<span class="dk-badge ${lang === "zh" ? "is-gold" : "is-blue"}">${COURSE} // SHEET ${i}</span><strong>第 ${i} 面（${lang === "zh" ? "中文理解版" : "英文考试版"}）</strong>`;
+          const box = document.createElement("div");
+          box.className = "cs-sheet-scroll";
+          box.append(canvas);
+          sec.append(head, box);
+          out.push(sec);
+        }
+        if (current === seq) {
+          viewer.replaceChildren(...out);
+          applyZoom();
+        }
+      } catch {}
+    }
+
+    document.querySelectorAll("[data-lang]").forEach((b) => {
+      b.addEventListener("click", () => {
+        lang = b.dataset.lang;
+        show();
+      });
+    });
+    show();
+  })();
+  </script>
+</body>
+</html>

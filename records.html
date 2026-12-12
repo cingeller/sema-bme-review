@@ -4,22 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAFBFC">
-  <title>SEMA · RECORDS / 个人记录与学习观测</title>
-  <link rel="stylesheet" href="sema-deck.css?v=13">
-  <script src="sema-data.js?v=20" defer></script>
+  <title>SEMA · CHRONICLE // 学习观测 / RECORDS</title>
+  <link rel="stylesheet" href="sema-deck.css?v=17">
+  <script src="sema-data.js?v=21" defer></script>
   <script src="sema-records.js?v=1" defer></script>
 </head>
 <body class="deck-page">
-  <header class="deck-topbar">
-    <div class="deck-nav-left">
-      <a class="deck-btn deck-btn-dark" href="index.html">‹ HOME / SEMA</a>
-      <div class="deck-title-block">
-        <h1>RECORDS / 学习观测</h1>
-        <p>仅展示真实统计（分子=已完成项 / 分母=已发布项）· 无记录标未知</p>
+  <div class="acad-ambient-layer" aria-hidden="true">
+    <svg class="acad-ambient-orbit" viewBox="0 0 900 540" fill="none">
+      <circle cx="450" cy="270" r="236" stroke="rgba(37,72,168,0.2)" stroke-width="1" stroke-dasharray="6 8"/>
+      <circle cx="450" cy="270" r="168" stroke="rgba(184,160,109,0.25)" stroke-width="1"/>
+    </svg>
+    <img class="acad-ambient-girl" src="sema-atlas/mat-saints-blue-girl.png" alt="" decoding="async" onerror="this.hidden=true">
+  </div>
+
+  <header class="plan-chronicle-header">
+    <div class="pc-brand-cluster">
+      <a class="pc-avatar-frame" href="index.html" title="返回 SEMA 大厅" aria-label="返回 SEMA 大厅">
+        <img src="sema-atlas/home-scholar-ark.png?v=4" alt="" decoding="async">
+        <span class="pc-avatar-grid" aria-hidden="true"></span>
+      </a>
+      <div class="pc-masthead">
+        <a class="pc-brand-title" href="index.html"><strong>SEMA</strong><span> / <em>CHRONICLE</em></span></a>
+        <div class="pc-brand-sub" lang="en">SEMA WORK // RECORDS OBSERVATORY</div>
+      </div>
+      <div class="pc-page-title">
+        <h1>学习记录与观测 <span>/ RECORDS</span></h1>
+        <p>仅展示真实完成比 · 覆盖率与掌握度严格分离</p>
       </div>
     </div>
-    <div class="deck-nav-right">
-      <select id="rec-course-filter" class="deck-btn" aria-label="按课程筛选观测">
+
+    <div class="pc-top-nav">
+      <nav class="pc-nav-links" aria-label="记录观测导航">
+        <a class="pc-nav-link is-home" href="index.html" aria-label="返回 SEMA 大厅">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>
+          </svg>
+          <span>HOME</span>
+        </a>
+        <a class="pc-nav-link" href="recall.html">RECALL 复测</a>
+        <a class="pc-nav-link" href="event.html">五科活动</a>
+      </nav>
+      <select id="rec-course-filter" class="deck-btn" aria-label="按课程筛选观测" style="min-height:34px;padding:0.2rem 0.5rem;">
         <option value="">全部五科总览</option>
         <option value="BME6145">BME6145 · 应用人工智能</option>
         <option value="BME6111">BME6111 · 生物医学仪器</option>
@@ -27,8 +53,7 @@
         <option value="BME5110">BME5110 · 生医工程设计</option>
         <option value="BME6123">BME6123 · 柔性电子</option>
       </select>
-      <a class="deck-btn" href="recall.html">RECALL 进入复测</a>
-      <button type="button" class="deck-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
+      <button type="button" class="deck-btn pc-motion-btn" id="motion-toggle" aria-pressed="false">动效：标准</button>
     </div>
   </header>
 
@@ -68,8 +93,8 @@
     </section>
   </main>
 
-  <footer class="dk-footbar">
-    <span>返回 · HOME / 真实数据驱动 · 覆盖率与掌握度严格分离</span>
+  <footer class="plan-chronicle-foot">
+    <span class="pc-foot-brand">SEMA CHRONICLE // RECORDS · 覆盖率与掌握度严格分离</span>
     <nav class="dk-foot-links" aria-label="工坊页面切换">
       <a href="today.html">TODAY</a>
       <a href="plan.html">PLAN</a>

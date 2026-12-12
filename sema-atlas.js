@@ -114,10 +114,11 @@
     }
   }
 
-  /* Rewrite remaining legacy back-links ("从这里开始.html", "三份资料对照精讲.html", "5110课件逐页详解.html") to unified map */
+  /* Rewrite ALL course directory/back links cleanly to the unified course chapter map + split exam-sheets links */
   const unifiedCourseMapHref = `${SCRIPT_ROOT}map-6145.html?course=${currentCourse}`;
+  const courseNumShort = currentCourse.replace('BME', '');
   document.querySelectorAll(
-    'header.atlas-title-frame > a, .exam-triage-index a, .sema-mobile-nav a, .chapter-back a, header.atlas-title-frame nav a'
+    '#atlas-side-navigation a, header.atlas-title-frame a, .exam-triage-index a, .sema-mobile-nav a, .chapter-back a, main > p > a, main > nav a, article > nav a, article > p > a'
   ).forEach((a) => {
     const rawHref = a.getAttribute('href') || '';
     let decodedHref = rawHref;
@@ -125,23 +126,48 @@
       decodedHref = decodeURIComponent(rawHref);
     } catch {}
     const txt = a.textContent.trim();
-    if (/^(全部讲次|本课入口|返回本课入口|返回课程总览|返回.+目录|回.+目录|返回.+逐页复习|←?\s*八章目录|←?\s*逐页导航|课件逐页导航)$/.test(txt)) {
+    if (/^(全部讲次|本课入口|返回本课入口|返回课程总览|返回.+目录|回.+目录|返回.+逐页复习|←?\s*八章目录|←?\s*逐页导航|课件逐页导航|回全课程|回课程目录|←?\s*BME\d+\s*目录)$/.test(txt)) {
       a.href = unifiedCourseMapHref;
-      a.textContent = `‹ ${currentCourse.replace('BME', '')} 章节地图`;
+      a.textContent = `‹ ${courseNumShort} 章节地图`;
+      return;
+    }
+    if (decodedHref.includes('exam-sheets')) {
+      const targetCourse = decodedHref.includes('6101') ? 'bme6101.html' : (decodedHref.includes('6111') ? 'bme6111.html' : (currentCourse === 'BME6101' ? 'bme6101.html' : 'bme6111.html'));
+      a.href = `${SCRIPT_ROOT}exam-sheets/${targetCourse}`;
       return;
     }
     if (
       (decodedHref.includes('从这里开始.html') && !decodedHref.includes('#numerics')) ||
+      decodedHref.includes('5110期末复习.html') ||
       decodedHref.includes('三份资料对照精讲.html') ||
       decodedHref.includes('5110课件逐页详解.html')
     ) {
       a.href = unifiedCourseMapHref;
       if (decodedHref.includes('#exam-triage')) {
-        a.textContent = `‹ ${currentCourse.replace('BME', '')} 章节地图 / 速览`;
+        a.textContent = `‹ ${courseNumShort} 章节地图 / 速览`;
+      } else if (/目录|入口|全课程|复习/.test(txt)) {
+        a.textContent = `‹ ${courseNumShort} 章节地图`;
       }
     }
     if (a.closest('.study-jump-links') && txt.startsWith('✍')) {
       a.textContent = txt.replace(/^✍\s*/, '');
+    }
+  });
+
+  /* Ensure every course subpage header always exposes a crisp primary button back to its course chapter map */
+  document.querySelectorAll('header.atlas-title-frame').forEach((hdr) => {
+    const homeRevLink = [...hdr.querySelectorAll('a')].find((x) => /SEMA\s*(复习)?首页/.test(x.textContent));
+    if (homeRevLink && !hdr.querySelector('a[href*="map-6145.html"]')) {
+      homeRevLink.href = unifiedCourseMapHref;
+      homeRevLink.textContent = `‹ ${courseNumShort} 章节地图`;
+    } else if (!hdr.querySelector('a[href*="map-6145.html"]')) {
+      const backNav = hdr.querySelector('nav');
+      if (backNav) {
+        const mapLink = document.createElement('a');
+        mapLink.href = unifiedCourseMapHref;
+        mapLink.textContent = `‹ ${courseNumShort} 章节地图`;
+        backNav.insertBefore(mapLink, backNav.firstChild);
+      }
     }
   });
 

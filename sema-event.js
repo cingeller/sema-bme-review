@@ -2,13 +2,13 @@
   "use strict";
   if (!window.SEMA) return;
 
-  // 放在右侧放大轨道与留白上的五科徽章坐标
+  // 放在右侧星轨弧线上的五科徽章坐标（错落纵横分布，互不重叠且避开右上标题与右下简报卡）
   const HOTSPOT_COORDS = {
-    BME6145: { x: "63%", y: "31%" },
-    BME6111: { x: "81%", y: "20%" },
-    BME6101: { x: "59%", y: "58%" },
-    BME5110: { x: "81%", y: "47%" },
-    BME6123: { x: "75%", y: "72%" },
+    BME6145: { x: "56%", y: "23%" },
+    BME6111: { x: "78%", y: "37%" },
+    BME6101: { x: "47%", y: "45%" },
+    BME5110: { x: "75%", y: "58%" },
+    BME6123: { x: "54%", y: "69%" },
   };
 
   const motionBtn = document.getElementById("motion-toggle");
@@ -64,12 +64,10 @@
     const st = window.SEMA.getAtelierState();
     document.body.dataset.attire = st.attire;
     document.body.dataset.bgTheme = st.bg;
-    const heroEcho = document.querySelector(".event-hero-echo");
     const heroMain = document.querySelector(".event-hero-main");
     const evAvatar = document.getElementById("ev-avatar-img");
     const bgPhoto = document.querySelector(".event-bg-photo");
     const stageBackdrop = document.querySelector(".event-irene-backdrop");
-    if (heroEcho) { heroEcho.hidden = false; heroEcho.src = EV_HALF_SIL[st.attire] || st.attireSrc; }
     if (heroMain) { heroMain.hidden = false; heroMain.src = st.attireSrc; }
     if (evAvatar) { evAvatar.src = st.attireSrc; }
     if (bgPhoto) { bgPhoto.hidden = false; bgPhoto.src = st.bgSrc; }
@@ -96,23 +94,36 @@
 
   function updateHud(course, doneCount, totalCount) {
     if (!hudTitle || !hudMeta || !hudActions) return;
+    const mapCfg = window.SEMA.COURSE_MAPS?.[course.code];
+    const modeEl = document.getElementById("hud-map-mode");
+    const examBadge = document.getElementById("hud-exam-badge");
+    const progBar = document.getElementById("hud-progress-bar");
+    const isRadial = mapCfg?.mapVariant === "radial";
+    if (modeEl) modeEl.textContent = isRadial ? "MAP // 圆形环绕转盘模式" : "MAP // 横向拖曳滑卷模式";
+    const examLabel = course.examDate ? `${Number(course.examDate.slice(5, 7))}月${Number(course.examDate.slice(8, 10))}日考试` : "SEMESTER A";
+    if (examBadge) examBadge.textContent = `${course.status} · ${examLabel}`;
+    if (progBar) {
+      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+      progBar.style.width = `${pct}%`;
+    }
+
     hudTitle.textContent = `${course.code} · ${course.name}`;
-    const progressStr = totalCount ? `任务进度 ${doneCount}/${totalCount}` : "真实课程索引";
-    const examLabel = course.examDate ? `${Number(course.examDate.slice(5, 7))}月${Number(course.examDate.slice(8, 10))}日` : "";
-    hudMeta.textContent = `${course.status} · ${examLabel} · ${progressStr} · ${course.landmarkTheme}`;
+    const chCount = mapCfg?.chapters?.length || 0;
+    const progressStr = totalCount ? `已完成 ${doneCount}/${totalCount}` : `${chCount} 讲/章`;
+    hudMeta.textContent = `${progressStr} · ${course.landmarkTheme}`;
 
     hudActions.replaceChildren();
     const enter = document.createElement("a");
     enter.className = "hud-btn hud-btn-primary";
     enter.href = course.entryHref;
-    enter.textContent = course.code === "BME6145" ? "进入 6145 地图 →" : `进入 ${course.shortCode} 课程 →`;
+    enter.textContent = `进入 ${course.shortCode} 章节地图 →`;
     hudActions.append(enter);
 
     if (course.cheatSheetHref) {
       const sheet = document.createElement("a");
       sheet.className = "hud-btn";
       sheet.href = course.cheatSheetHref;
-      sheet.textContent = "考前速查表 PDF";
+      sheet.textContent = `${course.shortCode} 考前速查页`;
       hudActions.append(sheet);
     }
   }

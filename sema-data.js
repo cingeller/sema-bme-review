@@ -129,7 +129,7 @@
       statusKind: "upcoming",
       entryHref: "map-6145.html?course=BME6111",
       legacyHref: "map-6145.html?course=BME6111",
-      cheatSheetHref: "exam-sheets/index.html?course=BME6111&lang=en",
+      cheatSheetHref: "exam-sheets/bme6111.html",
       landmarkTheme: "测量仪器 · 信号塔 · 波形刻度",
     },
     {
@@ -142,7 +142,7 @@
       statusKind: "upcoming",
       entryHref: "map-6145.html?course=BME6101",
       legacyHref: "map-6145.html?course=BME6101",
-      cheatSheetHref: "exam-sheets/index.html?course=BME6101&lang=en",
+      cheatSheetHref: "exam-sheets/bme6101.html",
       landmarkTheme: "工业遗迹 · 材料剖面 · 装配轴",
     },
     {
@@ -301,7 +301,7 @@
       locateLabel: "定位 Note 07 · 电桥",
       exNode: { code: "MT-EX", tag: "自测", title: "选择与判断自测", href: "BME6111_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E9%80%89%E6%8B%A9%E4%B8%8E%E5%88%A4%E6%96%AD%E8%87%AA%E6%B5%8B.html" },
       extraLinks: [
-        { label: "考前两面速查 PDF", href: "exam-sheets/index.html?course=BME6111&lang=en" },
+        { label: "考前两面速查 PDF", href: "exam-sheets/bme6111.html" },
         { label: "Tutorial 与综合题", href: "BME6111_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/Tutorial%E4%B8%8E%E8%AF%BE%E4%BB%B6%E7%BB%BC%E5%90%88%E9%A2%98.html" },
       ],
       chapters: [
@@ -331,7 +331,7 @@
       locateLabel: "定位 L09III · CT 重建",
       exNode: { code: "MT-EX", tag: "综合", title: "综合题中英详解", href: "BME6101_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E7%BB%BC%E5%90%88%E9%A2%98%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html" },
       extraLinks: [
-        { label: "考前两面速查 PDF", href: "exam-sheets/index.html?course=BME6101&lang=en" },
+        { label: "考前两面速查 PDF", href: "exam-sheets/bme6101.html" },
         { label: "作业 1/2/3 与补充", href: "BME6101_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E4%BD%9C%E4%B8%9A123%E4%B8%8E%E8%80%81%E5%B8%88%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99.html" },
       ],
       chapters: [
@@ -808,6 +808,18 @@
   }
 
   initRouteTransitions();
+
+  function syncGlobalChronicleHeader() {
+    const st = getAtelierState();
+    const prefix = /\/exam-sheets\//i.test(location.pathname) ? "../" : "";
+    const resolvedSrc = /^(https?:|\/|\.\.)/.test(st.attireSrc) ? st.attireSrc : prefix + st.attireSrc;
+    document.querySelectorAll(".pc-avatar-frame img").forEach((img) => {
+      if (img.getAttribute("src") !== resolvedSrc) img.src = resolvedSrc;
+    });
+  }
+  window.addEventListener("DOMContentLoaded", syncGlobalChronicleHeader);
+  window.addEventListener("storage", syncGlobalChronicleHeader);
+  window.addEventListener("sema:atelier-change", syncGlobalChronicleHeader);
 
   window.SEMA = {
     COURSES,

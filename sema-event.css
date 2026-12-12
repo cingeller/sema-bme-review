@@ -205,32 +205,25 @@ button, a { min-height: 44px; }
   color: #fff;
 }
 
-/* 左侧艾莉妮主题浮空舞台与圣堂垂幔建筑层（纯 2D 雾白与克莱因蓝呼应立绘） */
+/* 左侧独立场景背景层（去除了重叠幽灵重影，干净衬托前景立绘） */
 .event-irene-backdrop {
   position: absolute;
   left: -1%;
   bottom: 0;
-  width: min(56%, 780px);
+  width: min(50%, 720px);
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
   mix-blend-mode: multiply;
-  opacity: 0.56;
-  filter: contrast(1.04) saturate(1.12);
-  mask-image: radial-gradient(ellipse 84% 88% at 44% 52%, #000 54%, rgba(0, 0, 0, 0.46) 80%, transparent 98%);
-  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 44% 52%, #000 54%, rgba(0, 0, 0, 0.46) 80%, transparent 98%);
+  opacity: 0.68;
+  filter: contrast(1.06) saturate(1.02);
+  mask-image: radial-gradient(ellipse 84% 88% at 46% 52%, #000 54%, rgba(0, 0, 0, 0.56) 80%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 46% 52%, #000 54%, rgba(0, 0, 0, 0.56) 80%, transparent 98%);
 }
 
-/* 蓝色剪影层（淡钴蓝远景剪影） */
-.event-sil-far {
-  position: absolute;
-  left: -2%;
-  bottom: -6%;
-  height: 104%;
-  width: auto;
-  opacity: 0.10;
-  filter: brightness(0) saturate(100%) invert(23%) sepia(72%) saturate(1850%) hue-rotate(207deg) brightness(98%) contrast(92%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 55%, transparent 98%);
+.event-sil-far,
+.event-hero-echo {
+  display: none !important;
 }
 
 .event-mat-overlay {
@@ -435,25 +428,104 @@ button, a { min-height: 44px; }
   color: #DBEAFE;
 }
 
-/* 左下角轻雾白实况条 */
+/* 右上角编年横幅与地图模式双徽标（平衡右侧天空构图） */
+.event-right-masthead {
+  position: absolute;
+  right: clamp(1rem, 2.5vw, 2rem);
+  top: clamp(0.8rem, 1.8vw, 1.3rem);
+  z-index: 9;
+  text-align: right;
+  pointer-events: none;
+  padding: 0.45rem 0.9rem;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(37, 72, 168, 0.22);
+  border-right: 5px solid var(--ev-cobalt);
+  box-shadow: 4px 4px 0 rgba(30, 64, 175, 0.08);
+}
+.ev-mast-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--ev-cobalt);
+}
+.event-right-masthead h2 {
+  margin: 0.08rem 0 0.26rem;
+  font-size: clamp(1.02rem, 1.4vw, 1.24rem);
+  color: #16254D;
+  letter-spacing: 0.04em;
+}
+.ev-mast-pills {
+  display: inline-flex;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+.ev-mast-pill {
+  padding: 0.1rem 0.48rem;
+  background: #EFF6FF;
+  border: 1px solid rgba(37, 72, 168, 0.24);
+  font-size: 0.68rem;
+  font-weight: 750;
+  color: #1E3A8A;
+}
+.ev-mast-pill.is-gold {
+  background: #FEF9EC;
+  border-color: rgba(184, 160, 109, 0.55);
+  color: #8A6D2F;
+}
+
+/* 右侧下部定锚实况战术面板（填补右侧下方空旷感，不压遮左侧立绘足底） */
 .event-hud-bottom {
   position: absolute;
-  left: clamp(0.75rem, 2vw, 1.5rem);
-  right: clamp(0.75rem, 2vw, 1.5rem);
-  bottom: clamp(0.75rem, 2vw, 1.25rem);
+  left: clamp(39%, 41vw, 44%);
+  right: clamp(1rem, 2.4vw, 1.9rem);
+  bottom: clamp(0.85rem, 2vw, 1.35rem);
   z-index: 15;
+  display: grid;
+  gap: 0.42rem;
+  padding: 0.72rem 1.05rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  color: var(--ev-ink);
+  border: 1px solid rgba(37, 72, 168, 0.24);
+  border-left: 6px solid var(--ev-cobalt);
+  border-top: 2px solid #16254D;
+  box-shadow: 7px 7px 0 rgba(30, 64, 175, 0.09);
+}
+.hud-top-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
+}
+.hud-exam-pill {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 0.08rem 0.45rem;
+  background: #16254D;
+  color: #FDE68A;
+  letter-spacing: 0.08em;
+}
+.hud-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
   flex-wrap: wrap;
-  padding: 0.6rem 1rem;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  color: var(--ev-ink);
-  border: 1px solid rgba(37, 72, 168, 0.2);
-  border-left: 5px solid var(--ev-cobalt);
-  box-shadow: 0 12px 30px rgba(30, 41, 59, 0.09);
+}
+.hud-progress-track {
+  margin-top: 0.28rem;
+  width: min(260px, 100%);
+  height: 5px;
+  background: rgba(37, 72, 168, 0.12);
+  overflow: hidden;
+}
+.hud-progress-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ev-cobalt), var(--ev-gold));
+  transition: width 0.25s ease;
 }
 
 .hud-badge {
@@ -577,6 +649,6 @@ html[data-motion="reduce"] * {
 @media (max-width: 743px) {
   .event-stage { min-height: 220px; height: 230px; }
   .event-hero-stack { left: 50%; transform: translateX(-50%); max-width: 72vw; height: 118%; bottom: -18%; }
-  .event-hotspots, .event-hud-bottom { display: none; }
+  .event-hotspots, .event-hud-bottom, .event-right-masthead { display: none; }
   .event-mobile-list { display: block; }
 }

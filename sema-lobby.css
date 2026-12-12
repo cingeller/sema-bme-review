@@ -91,10 +91,10 @@ button { font: inherit; }
 /* 第 2 层：立绘专属 E2 残破哥特圣所与天体仪场景背景层（独立中景视差 + 圣所共鸣状态） */
 .lobby-char-backdrop {
   position: fixed;
-  left: clamp(-2vw, 1vw, 24px);
+  left: clamp(-2.5vw, -0.5vw, 18px);
   top: 0;
   bottom: 0;
-  width: min(58vw, 820px);
+  width: min(68vw, 980px);
   z-index: 1;
   pointer-events: none;
   overflow: visible;
@@ -139,13 +139,13 @@ button { font: inherit; }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: clamp(18px, 5vh, 54px);
+  padding-bottom: clamp(4px, 1.5vh, 18px);
 }
 
 .char-vignette-img {
   position: relative;
   z-index: 1;
-  height: clamp(420px, 87vh, 840px);
+  height: clamp(540px, 95vh, 980px);
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -346,9 +346,9 @@ body[data-bg-theme="flat-editorial"] .lobby-bg-img {
 }
 body[data-bg-theme="flat-editorial"] .lobby-atmosphere {
   background:
-    radial-gradient(46% 78% at 24% 52%, rgba(245, 247, 251, 0.44) 0%, rgba(245, 247, 251, 0.24) 68%, transparent 100%),
-    linear-gradient(90deg, rgba(245, 247, 251, 0.34) 0%, rgba(245, 247, 251, 0.46) 44%, rgba(245, 247, 251, 0.16) 72%, rgba(245, 247, 251, 0.22) 100%),
-    linear-gradient(180deg, rgba(245, 247, 251, 0.22) 0%, transparent 22%, transparent 82%, rgba(245, 247, 251, 0.34) 100%);
+    radial-gradient(46% 78% at 24% 52%, rgba(245, 247, 251, 0.24) 0%, rgba(245, 247, 251, 0.12) 68%, transparent 100%),
+    linear-gradient(90deg, rgba(245, 247, 251, 0.22) 0%, rgba(245, 247, 251, 0.34) 44%, rgba(245, 247, 251, 0.14) 72%, rgba(245, 247, 251, 0.20) 100%),
+    linear-gradient(180deg, rgba(245, 247, 251, 0.18) 0%, transparent 22%, transparent 82%, rgba(245, 247, 251, 0.30) 100%);
 }
 body[data-bg-theme="flat-editorial"] .lobby-rain { opacity: 0; }
 body[data-bg-theme="flat-editorial"] .lobby-cathedral-horizon {
@@ -367,14 +367,14 @@ body[data-bg-theme="flat-editorial"] .char-sacred-beam { opacity: 0.10; }
 body[data-bg-theme="flat-editorial"] .char-motes { opacity: 0.36; }
 body[data-bg-theme="flat-editorial"] .char-vignette-img {
   mix-blend-mode: multiply;
-  opacity: 0.38;
-  filter: contrast(0.95) saturate(0.68) brightness(1.04);
-  mask-image: radial-gradient(ellipse 70% 74% at 48% 48%, rgba(0, 0, 0, 0.96) 28%, rgba(0, 0, 0, 0.54) 66%, transparent 96%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 74% at 48% 48%, rgba(0, 0, 0, 0.96) 28%, rgba(0, 0, 0, 0.54) 66%, transparent 96%);
+  opacity: 0.72;
+  filter: contrast(1.06) saturate(0.95) brightness(1.01);
+  mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, rgba(0, 0, 0, 0.98) 46%, rgba(0, 0, 0, 0.72) 76%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, rgba(0, 0, 0, 0.98) 46%, rgba(0, 0, 0, 0.72) 76%, transparent 98%);
 }
 body[data-bg-theme="flat-editorial"] .lobby-char-backdrop.is-resonating .char-vignette-img {
-  opacity: 0.40;
-  filter: contrast(0.96) saturate(0.72) brightness(1.04);
+  opacity: 0.80;
+  filter: contrast(1.08) saturate(0.98) brightness(1.02);
 }
 body[data-bg-theme="flat-editorial"] .char-half-silhouette {
   opacity: 0.16;

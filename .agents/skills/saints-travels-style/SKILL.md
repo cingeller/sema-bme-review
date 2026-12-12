@@ -19,9 +19,10 @@ description: 众生行记风格（Saints' Travels Style）视觉与交互设计�
      - 克莱因蓝主强调：`#2548A8` / `#1E40AF`
      - 香槟鎏金辅线与 PRTS 徽记：`#C8AF76` / `#B89C56`
      - PRTS 功能锚点卡（仅用于计时/理智等核心状态块）：深靛黑 `#121B2E → #1B2947` 渐变配 `#C8AF76` 左边条与右上切角（`clip-path`）。
-2. **背景插画氛围规范**
+2. **背景插画与景深平衡规范**
    - 页面底层可叠加低透明度平面蓝线描人物或建筑背景（如 `sema-atlas/mat-saints-blue-girl.png`），配合径向羽化遮罩（`mask-image: radial-gradient(...)` + `mix-blend-mode: multiply`），确保绝不抢夺前景可读性。
-   - 主大厅（`index.html`）远景背景与角色舞台之间需保留柔和雾白面纱过渡，避免舞台图案与 UI 控件直接冲突。
+   - 主大厅（`index.html`）舞台背景图（`char-vignette-img`）应保持清晰尺度（`95vh` 左右、`opacity ~0.72`）充实立绘后方视觉锚点；`event.html` 左侧严禁叠加多重幽灵重影/人物剪影避免画面杂乱，右侧需以编年角标条 + 星轨圆环 + 右下定锚课程简报卡形成视觉平衡，不留大块空白。
+   - 所有子页面（`today`/`plan`/`archive`/`recall`/`records`/`academic`）与独立考前速查页（`exam-sheets/bme6111.html`、`exam-sheets/bme6101.html`，按科目拆分为独立专页）均统一《众生行记》编年顶栏与瓷白蓝金配色；课程内旧页面（含遗留内联绿/青色类名）由 `sema_course_deco.css` 统一覆写为瓷白蓝金，且章节/速查返回入口默认指向对应课程的章节地图（`map-6145.html?course=...`）。
 
 ---
 
