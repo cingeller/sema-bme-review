@@ -325,26 +325,32 @@
     }
   }
 
-  // Thick Q-bouncy translucent sapphire-blue jelly slime ("半透明蓝色Q弹果冻质感"):
-  // rich glossy gelatinous volume with soft feathered refraction (ZERO harsh wireframe outlines!),
-  // glowing internal bioluminescent flow, thick liquid specular reflection & skin showing clearly underneath!
+  // Optical wet-skin viscous sticky glue shader ("更像粘腻的胶水质感"):
+  // 1) Wet-skin multiply darkening so skin beneath looks genuinely soaked & glossy
+  // 2) Ultra-clear sapphire-aqua gel interior (zero flat milky paint)
+  // 3) Swollen 3D bottom-rim caustic dome + razor-sharp double white wet-resin specular highlights
   function drawJellySheet(ctx, pts, innerCurves, sheenCurves, bubbles, alpha, glowPhase) {
     if (alpha <= 0.02 || pts.length < 4) return;
     ctx.save();
     ctx.globalAlpha = alpha;
 
-    // 1) Soft deep-cerulean contact indentation shadow underneath thick jelly
+    // 1) Warm skin-contact refraction shadow shifted downward under gravity belly
     ctx.save();
-    ctx.translate(1.4, 4.0);
+    ctx.translate(1.4, 3.6);
     drawClosedCatmull(ctx, pts);
-    ctx.fillStyle = "rgba(18, 52, 108, 0.22)";
+    ctx.fillStyle = "rgba(56, 24, 18, 0.26)";
     ctx.fill();
     ctx.restore();
 
-    // 2) Thick Q-bouncy translucent sapphire-aqua jelly body (skin color & contours stay clearly visible!)
+    // 2) Wet-skin multiply soak coat (makes skin under glue look rich, wet & glistening rather than chalky!)
     ctx.save();
-    ctx.shadowColor = "rgba(56, 186, 255, 0.44)";
-    ctx.shadowBlur = 12;
+    ctx.globalCompositeOperation = "multiply";
+    drawClosedCatmull(ctx, pts);
+    ctx.fillStyle = "rgba(182, 222, 246, 0.44)";
+    ctx.fill();
+    ctx.restore();
+
+    // 3) Crystal-clear viscous blue-tint glue volume (shows every skin shade & contour clearly!)
     drawClosedCatmull(ctx, pts);
     let minY = Infinity;
     let maxY = -Infinity;
@@ -357,76 +363,145 @@
       sumY += pt[1];
     });
     const jg = ctx.createLinearGradient(0, minY, 0, maxY);
-    jg.addColorStop(0, "rgba(134, 228, 255, 0.28)");
-    jg.addColorStop(0.48, "rgba(56, 174, 246, 0.39)");
-    jg.addColorStop(1, "rgba(22, 114, 214, 0.48)");
+    jg.addColorStop(0, "rgba(176, 238, 255, 0.14)");
+    jg.addColorStop(0.52, "rgba(84, 198, 250, 0.24)");
+    jg.addColorStop(1, "rgba(38, 138, 222, 0.32)");
     ctx.fillStyle = jg;
     ctx.fill();
-    ctx.restore();
 
-    // 3) Clip inside jelly for internal soft rim depth, bioluminescent pulse, thick glossy highlights & bubbles
+    // 4) Clip inside glue body for 3D swollen meniscus rim, caustic light, wet resin glares & bubbles
     ctx.save();
     drawClosedCatmull(ctx, pts);
     ctx.clip();
 
-    // Subtle soft glowing bioluminescence flowing gently inside thick gel
+    // Subtle internal bioluminescent light scatter
     const cx = sumX / pts.length;
     const cy = sumY / pts.length;
-    const pulse = 0.22 + 0.14 * Math.sin((glowPhase || 0) * 2.2);
-    const bioG = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.max(45, (maxY - minY) * 0.65));
-    bioG.addColorStop(0, `rgba(140, 246, 255, ${pulse})`);
-    bioG.addColorStop(0.6, `rgba(56, 198, 255, ${pulse * 0.45})`);
+    const pulse = 0.18 + 0.12 * Math.sin((glowPhase || 0) * 2.2);
+    const bioG = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.max(45, (maxY - minY) * 0.62));
+    bioG.addColorStop(0, `rgba(176, 248, 255, ${pulse})`);
+    bioG.addColorStop(0.6, `rgba(68, 202, 255, ${pulse * 0.42})`);
     bioG.addColorStop(1, "rgba(28, 124, 226, 0)");
     ctx.save();
     ctx.globalCompositeOperation = "screen";
     ctx.fillStyle = bioG;
     ctx.fillRect(cx - 220, minY - 40, 440, maxY - minY + 80);
+
+    // Swollen 3D bottom-rim caustic glow (simulates thick curved clear glue refracting light at lower lip!)
+    ctx.save();
+    ctx.translate(0, -3.2);
+    drawClosedCatmull(ctx, pts);
+    ctx.strokeStyle = "rgba(206, 250, 255, 0.56)";
+    ctx.lineWidth = 4.2;
+    ctx.stroke();
+    ctx.restore();
     ctx.restore();
 
-    // Soft thick inner refraction rim (gives Q-bouncy 3D jelly thickness without hard wireframe line!)
+    // Soft feathered outer dark-aqua surface tension bevel (only subtle inside clip — zero hard wireframe!)
     drawClosedCatmull(ctx, pts);
-    ctx.strokeStyle = "rgba(16, 94, 188, 0.32)";
-    ctx.lineWidth = 5.5;
-    ctx.stroke();
-    ctx.strokeStyle = "rgba(202, 246, 255, 0.44)";
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = "rgba(24, 98, 178, 0.28)";
+    ctx.lineWidth = 3.2;
     ctx.stroke();
 
     if (innerCurves) {
       innerCurves.forEach((c) => {
         drawStrokeCatmull(ctx, c.pts);
-        ctx.strokeStyle = "rgba(18, 92, 186, 0.24)";
-        ctx.lineWidth = c.w || 6.5;
+        ctx.strokeStyle = "rgba(24, 86, 158, 0.20)";
+        ctx.lineWidth = c.w || 6.0;
         ctx.lineCap = "round";
         ctx.stroke();
       });
     }
 
-    // Broad Q-bouncy glossy specular jelly reflections (soft bright curved pills)
+    // Razor-sharp double wet-glue specular reflection highlights (#FFFFFF liquid glass glare!)
     if (sheenCurves) {
       ctx.save();
       ctx.globalCompositeOperation = "screen";
       sheenCurves.forEach((s) => {
+        // Soft wide wet halo underneath crisp glare
         drawStrokeCatmull(ctx, s.pts);
-        ctx.strokeStyle = "rgba(232, 252, 255, 0.78)";
-        ctx.lineWidth = (s.w || 3.4) * 1.15;
+        ctx.strokeStyle = "rgba(182, 242, 255, 0.42)";
+        ctx.lineWidth = (s.w || 3.2) * 2.1;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        // Crisp razor-sharp pure white wet reflection core
+        drawStrokeCatmull(ctx, s.pts);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.94)";
+        ctx.lineWidth = Math.max(1.4, (s.w || 3.2) * 0.72);
         ctx.lineCap = "round";
         ctx.stroke();
       });
       ctx.restore();
     }
 
+    // Glossy trapped micro-bubbles & pinpoint wet glints inside glue
     if (bubbles) {
       bubbles.forEach(([bx, by, br]) => {
         ctx.beginPath();
         ctx.arc(bx, by, br, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(220, 248, 255, 0.32)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
-        ctx.lineWidth = 0.85;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.lineWidth = 0.95;
         ctx.stroke();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+        ctx.beginPath();
+        ctx.arc(bx - br * 0.35, by - br * 0.35, Math.max(0.8, br * 0.32), 0, Math.PI * 2);
+        ctx.fill();
       });
     }
+    ctx.restore();
+    ctx.restore();
+  }
+
+  // Swollen viscous clear-blue glue teardrop hanging off skin/gel boundary ("粘腻挂滴")
+  function drawGlueBeadDrip(ctx, x, y, dropLen, r, alpha) {
+    if (alpha <= 0.02 || dropLen < 4) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const trace = () => {
+      ctx.beginPath();
+      ctx.moveTo(x - r * 0.48, y);
+      ctx.bezierCurveTo(x - r * 0.14, y + dropLen * 0.48, x - r * 1.1, y + dropLen * 0.74, x - r * 0.96, y + dropLen);
+      ctx.bezierCurveTo(x - r * 0.78, y + dropLen + r * 1.15, x + r * 0.78, y + dropLen + r * 1.15, x + r * 0.96, y + dropLen);
+      ctx.bezierCurveTo(x + r * 1.1, y + dropLen * 0.74, x + r * 0.14, y + dropLen * 0.48, x + r * 0.48, y);
+      ctx.closePath();
+    };
+    ctx.save();
+    ctx.translate(1.0, 2.4);
+    trace();
+    ctx.fillStyle = "rgba(56, 24, 18, 0.24)";
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = "multiply";
+    trace();
+    ctx.fillStyle = "rgba(182, 224, 248, 0.42)";
+    ctx.fill();
+    ctx.restore();
+
+    trace();
+    const g = ctx.createRadialGradient(x - r * 0.22, y + dropLen * 0.78, 0.8, x, y + dropLen * 0.85, r * 1.25);
+    g.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+    g.addColorStop(0.65, "rgba(116, 218, 252, 0.28)");
+    g.addColorStop(1, "rgba(44, 152, 232, 0.40)");
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    // Bright bottom caustic crescent + crisp white teardrop glint
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.beginPath();
+    ctx.arc(x, y + dropLen + r * 0.1, r * 0.65, 0.18 * Math.PI, 0.82 * Math.PI);
+    ctx.strokeStyle = "rgba(210, 250, 255, 0.78)";
+    ctx.lineWidth = Math.max(1.2, r * 0.26);
+    ctx.lineCap = "round";
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.34, y + dropLen - r * 0.1, Math.max(1.2, r * 0.28), Math.max(0.9, r * 0.16), -0.45, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
     ctx.restore();
   }
@@ -488,46 +563,50 @@
 
     ctx.save();
     ctx.globalAlpha = alpha;
-    // Soft contact shadow on skin
+    // Soft warm skin-contact shadow + wet-skin multiply soak underneath tentacle!
     ctx.save();
-    ctx.translate(1.0, 2.2);
+    ctx.translate(1.0, 2.4);
     trace();
-    ctx.fillStyle = "rgba(18, 48, 96, 0.20)";
+    ctx.fillStyle = "rgba(52, 24, 18, 0.22)";
     ctx.fill();
     ctx.restore();
 
-    // Translucent blue jelly tentacle body
+    ctx.save();
+    ctx.globalCompositeOperation = "multiply";
+    trace();
+    ctx.fillStyle = "rgba(184, 224, 248, 0.40)";
+    ctx.fill();
+    ctx.restore();
+
+    // Translucent glossy blue glue-jelly tentacle body
     trace();
     const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length - 1][0], pts[pts.length - 1][1]);
-    g.addColorStop(0, "rgba(48, 166, 242, 0.46)");
-    g.addColorStop(0.55, "rgba(86, 206, 252, 0.42)");
-    g.addColorStop(1, "rgba(148, 242, 255, 0.38)");
+    g.addColorStop(0, "rgba(62, 184, 248, 0.32)");
+    g.addColorStop(0.55, "rgba(104, 218, 255, 0.30)");
+    g.addColorStop(1, "rgba(168, 244, 255, 0.26)");
     ctx.fillStyle = g;
     ctx.fill();
-    ctx.strokeStyle = "rgba(180, 240, 255, 0.42)";
-    ctx.lineWidth = 1.1;
-    ctx.stroke();
 
-    // Flowing internal bioluminescent energy pulse traveling down tentacle core!
+    // Flowing internal bioluminescent pulse + crisp double wet specular ridge!
     ctx.save();
     ctx.globalCompositeOperation = "screen";
     const glowPos = (timeSec * 0.55 + phase) % 1.0;
     const gi = Math.floor(glowPos * (samples.length - 1));
     const gp = samples[gi];
-    const bg = ctx.createRadialGradient(gp.x, gp.y, 1, gp.x, gp.y, Math.max(12, gp.r * 3.2));
-    bg.addColorStop(0, "rgba(195, 252, 255, 0.88)");
-    bg.addColorStop(0.5, "rgba(72, 218, 255, 0.45)");
+    const bg = ctx.createRadialGradient(gp.x, gp.y, 1, gp.x, gp.y, Math.max(12, gp.r * 3.4));
+    bg.addColorStop(0, "rgba(210, 254, 255, 0.92)");
+    bg.addColorStop(0.5, "rgba(82, 222, 255, 0.45)");
     bg.addColorStop(1, "rgba(40, 160, 255, 0)");
     ctx.fillStyle = bg;
     ctx.beginPath();
-    ctx.arc(gp.x, gp.y, Math.max(12, gp.r * 3.2), 0, Math.PI * 2);
+    ctx.arc(gp.x, gp.y, Math.max(12, gp.r * 3.4), 0, Math.PI * 2);
     ctx.fill();
 
-    // Fine glossy specular ridge along tentacle
+    // Razor-sharp pure white wet glue ridge highlight
     ctx.beginPath();
     ctx.moveTo(hiPts[1][0], hiPts[1][1]);
     for (let i = 2; i < hiPts.length - 1; i++) ctx.lineTo(hiPts[i][0], hiPts[i][1]);
-    ctx.strokeStyle = "rgba(244, 254, 255, 0.72)";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.90)";
     ctx.lineWidth = Math.max(1.2, rStart * 0.24);
     ctx.lineCap = "round";
     ctx.stroke();
@@ -535,7 +614,7 @@
     ctx.restore();
   }
 
-  // Soft translucent blue-white sticky transition strand at skin boundary ("交界处拉丝过渡")
+  // Glossy sticky transparent glue strand ("粘腻拉丝") with skin shadow, wet glare & sliding bead!
   function drawStickyGlueStrand(ctx, x1, y1, r1, x2, y2, r2, sag, alpha) {
     if (alpha <= 0.02) return;
     const dx = x2 - x1;
@@ -546,7 +625,7 @@
     const ny = dx / len;
     const mx = (x1 + x2) * 0.5;
     const my = (y1 + y2) * 0.5 + sag;
-    const waist = Math.max(0.9, Math.min(r1, r2) * 0.24);
+    const waist = Math.max(0.85, Math.min(r1, r2) * 0.22);
 
     const trace = () => {
       ctx.beginPath();
@@ -559,16 +638,42 @@
 
     ctx.save();
     ctx.globalAlpha = alpha;
+    // Soft warm skin shadow underneath stretched glue filament
+    ctx.save();
+    ctx.translate(0.9, 2.0);
     trace();
-    ctx.fillStyle = "rgba(116, 218, 252, 0.34)";
+    ctx.fillStyle = "rgba(56, 24, 18, 0.20)";
     ctx.fill();
+    ctx.restore();
+
+    trace();
+    ctx.fillStyle = "rgba(154, 232, 255, 0.26)";
+    ctx.fill();
+
+    // Crisp pure-white wet resin glare right down the filament + shiny bead at midpoint
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.quadraticCurveTo(mx, my - waist * 0.25, x2, y2);
-    ctx.strokeStyle = "rgba(244, 253, 255, 0.74)";
-    ctx.lineWidth = Math.max(0.9, waist * 0.5);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.lineWidth = Math.max(0.95, waist * 0.55);
     ctx.lineCap = "round";
     ctx.stroke();
+
+    // Tiny glossy glue droplet bead clinging to midpoint of stretched strand
+    if (len > 28) {
+      const br = Math.max(1.8, waist * 1.45);
+      ctx.fillStyle = "rgba(176, 240, 255, 0.42)";
+      ctx.beginPath();
+      ctx.arc(mx, my + br * 0.3, br, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+      ctx.beginPath();
+      ctx.arc(mx - br * 0.3, my, br * 0.36, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
     ctx.restore();
   }
 
@@ -1321,13 +1426,15 @@
         t + 0.8
       );
 
-      // Skin-boundary sticky transition strands & dripping beads on chest
+      // Skin-boundary sticky transition strands & swollen hanging glue beads on chest
       if (pChest > 0.25) {
-        drawStickyGlueStrand(ctx, 438, 350 + dyL * 0.3, 4.4 * pChest, 444, 400 + dyL * 0.8, 4.6 * pChest, 3, glueA * 0.84);
-        drawStickyGlueStrand(ctx, 514, 354 + dyL * 0.4, 5.0 * pChest, 518, 400 + dyL * 0.7, 5.2 * pChest, 2, glueA * 0.88);
-        drawStickyGlueStrand(ctx, 558, 346 + dyR * 0.3, 4.2 * pChest, 558, 392 + dyR * 0.7, 4.6 * pChest, 3, glueA * 0.84);
-        drawStickyGlueStrand(ctx, 462, 426 + dyL, 4.4 * pChest, 465, 488 + dyL + dripSwing, 1.8 * pChest, 2, glueA * 0.88);
-        drawStickyGlueStrand(ctx, 566, 414 + dyR, 4.0 * pChest, 570, 468 + dyR + dripSwing * 0.8, 1.8 * pChest, 2, glueA * 0.86);
+        drawStickyGlueStrand(ctx, 438, 350 + dyL * 0.3, 4.4 * pChest, 444, 400 + dyL * 0.8, 4.6 * pChest, 3, glueA * 0.90);
+        drawStickyGlueStrand(ctx, 514, 354 + dyL * 0.4, 5.0 * pChest, 518, 400 + dyL * 0.7, 5.2 * pChest, 2, glueA * 0.92);
+        drawStickyGlueStrand(ctx, 558, 346 + dyR * 0.3, 4.2 * pChest, 558, 392 + dyR * 0.7, 4.6 * pChest, 3, glueA * 0.90);
+        drawStickyGlueStrand(ctx, 488, 412 + dyL * 0.8, 4.0 * pChest, 548, 402 + dyR * 0.7, 4.2 * pChest, 12 + dripSwing * 0.5, glueA * 0.88);
+        drawGlueBeadDrip(ctx, 462, 430 + dyL, 28 + 12 * (0.5 + 0.5 * Math.sin(t * 1.4)), 5.8 * pChest, glueA * 0.94);
+        drawGlueBeadDrip(ctx, 566, 416 + dyR, 24 + 10 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.1)), 5.0 * pChest, glueA * 0.92);
+        drawGlueBeadDrip(ctx, 424, 424 + dyL, 18 + 8 * (0.5 + 0.5 * Math.sin(t * 1.6 + 2.0)), 4.0 * pChest, glueA * 0.88);
       }
 
       // 2) LEFT THIGH ONLY + 4 Slender Bioluminescent Tentacles coiling along left thigh toward inner thigh!
@@ -1423,9 +1530,11 @@
           0.95
         );
 
-        // Skin-edge transition strands & hanging drips on left thigh
-        drawStickyGlueStrand(ctx, 412, 748, 3.8 * pThigh, 476, 722, 4.0 * pThigh, 10, glueA * 0.84);
-        drawStickyGlueStrand(ctx, 416, 862, 3.6 * pThigh, 422, 914 + dripSwing, 1.6 * pThigh, 2, glueA * 0.86);
+        // Skin-edge transition strands & swollen hanging glue beads on left thigh
+        drawStickyGlueStrand(ctx, 412, 748, 3.8 * pThigh, 476, 722, 4.0 * pThigh, 10, glueA * 0.90);
+        drawStickyGlueStrand(ctx, 406, 804, 3.8 * pThigh, 466, 784, 3.8 * pThigh, 12 + dripSwing * 0.4, glueA * 0.88);
+        drawGlueBeadDrip(ctx, 416, 864, 24 + 10 * (0.5 + 0.5 * Math.sin(t * 1.35 + 0.8)), 5.0 * pThigh, glueA * 0.94);
+        drawGlueBeadDrip(ctx, 456, 818, 18 + 8 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.9)), 4.2 * pThigh, glueA * 0.90);
       }
 
       // 3) RIGHT CALF ONLY (thick Q-bouncy translucent blue jelly + boundary strands & drips)
@@ -1461,9 +1570,10 @@
           slimeAppear * 0.96,
           t + 2.2
         );
-        drawStickyGlueStrand(ctx, 544, 952, 3.8 * pCalf, 604, 938, 3.8 * pCalf, 10, glueA * 0.84);
-        drawStickyGlueStrand(ctx, 548, 1018, 3.6 * pCalf, 600, 1002, 3.6 * pCalf, 12 + dripSwing * 0.4, glueA * 0.82);
-        drawStickyGlueStrand(ctx, 574, 1110, 3.6 * pCalf, 576, 1156 + dripSwing, 1.6 * pCalf, 2, glueA * 0.84);
+        drawStickyGlueStrand(ctx, 544, 952, 3.8 * pCalf, 604, 938, 3.8 * pCalf, 10, glueA * 0.88);
+        drawStickyGlueStrand(ctx, 548, 1018, 3.6 * pCalf, 600, 1002, 3.6 * pCalf, 12 + dripSwing * 0.4, glueA * 0.88);
+        drawGlueBeadDrip(ctx, 574, 1110, 22 + 9 * (0.5 + 0.5 * Math.sin(t * 1.3 + 2.4)), 4.8 * pCalf, glueA * 0.92);
+        drawGlueBeadDrip(ctx, 554, 1070, 16 + 7 * (0.5 + 0.5 * Math.cos(t * 1.1 + 0.4)), 3.8 * pCalf, glueA * 0.88);
       }
     }
 
