@@ -22,32 +22,40 @@
       strap: { key: "strap", label: "II 礼装", shortLabel: "II 礼装", tag: "STAGE II · 藏蓝鎏金", rel: "sema-atlas/home-scholar-ark.png?v=4" },
       indigo: { key: "indigo", label: "III 圣袍", shortLabel: "III 圣袍", tag: "STAGE III · 圣袍", rel: "sema-atlas/home-scholar-stage3.png?v=2" },
     },
+    siteThemes: {
+      "saints-travels": { key: "saints-travels", label: "众生行记" },
+    },
     backgrounds: {
       "flat-editorial": { key: "flat-editorial", label: "圣堂雾白纸基", rel: "sema-atlas/home-flat-bg.jpg" },
-      "storm-pier": { key: "storm-pier", label: "海岸栈桥", rel: "sema-atlas/home-ark-bg.jpg" },
-      "daylight-arch": { key: "daylight-arch", label: "白昼拱廊", rel: "sema-atlas/home-coastal-arch.jpg" },
-      "draft-mist": { key: "draft-mist", label: "雾白制图稿", rel: "sema-atlas/home-ark-bg.jpg" },
     },
   };
 
   function getAtelierState() {
+    const siteTheme = "saints-travels";
     let attire = "strap";
-    let bg = "flat-editorial";
+    let stageBg = "strap";
+    const bg = "flat-editorial";
     let poseMode = "standard";
     try {
       const legacy = localStorage.getItem(ATTIRE_KEY);
-      if (ATELIER_CONFIG.attires[legacy]) attire = legacy;
+      if (ATELIER_CONFIG.attires[legacy]) {
+        attire = legacy;
+        stageBg = legacy;
+      }
       const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || "null");
       if (raw && typeof raw === "object") {
-        if (ATELIER_CONFIG.backgrounds[raw.bg]) bg = raw.bg;
         if (ATELIER_CONFIG.attires[raw.attire]) attire = raw.attire;
+        stageBg = ATELIER_CONFIG.attires[raw.stageBg] ? raw.stageBg : attire;
         if (["standard", "resonate", "reduce"].includes(raw.poseMode)) poseMode = raw.poseMode;
       }
     } catch {}
     const attCfg = ATELIER_CONFIG.attires[attire] || ATELIER_CONFIG.attires.strap;
-    const bgCfg = ATELIER_CONFIG.backgrounds[bg] || ATELIER_CONFIG.backgrounds["flat-editorial"];
+    const bgCfg = ATELIER_CONFIG.backgrounds["flat-editorial"];
     return {
+      siteTheme,
+      siteThemeLabel: ATELIER_CONFIG.siteThemes[siteTheme].label,
       attire: attCfg.key,
+      stageBg,
       attireLabel: attCfg.label,
       attireShort: attCfg.shortLabel,
       attireTag: attCfg.tag,
@@ -63,15 +71,22 @@
 
   function setAtelierState(patch) {
     const cur = getAtelierState();
+    const nextAttire = patch && ATELIER_CONFIG.attires[patch.attire] ? patch.attire : cur.attire;
+    const nextStageBg = patch && ATELIER_CONFIG.attires[patch.stageBg]
+      ? patch.stageBg
+      : (patch && patch.attire && !patch.stageBg ? nextAttire : cur.stageBg);
     const next = {
-      bg: patch && ATELIER_CONFIG.backgrounds[patch.bg] ? patch.bg : cur.bg,
-      attire: patch && ATELIER_CONFIG.attires[patch.attire] ? patch.attire : cur.attire,
+      siteTheme: "saints-travels",
+      bg: "flat-editorial",
+      attire: nextAttire,
+      stageBg: nextStageBg,
       poseMode: patch && ["standard", "resonate", "reduce"].includes(patch.poseMode) ? patch.poseMode : cur.poseMode,
     };
     try {
       localStorage.setItem(ATTIRE_KEY, next.attire);
       localStorage.setItem(ATELIER_KEY, JSON.stringify(next));
       if (document.documentElement) {
+        document.documentElement.dataset.siteTheme = next.siteTheme;
         document.documentElement.dataset.attire = next.attire;
         document.documentElement.dataset.bgTheme = next.bg;
       }

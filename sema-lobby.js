@@ -118,18 +118,19 @@
   };
   const BG_SRC = {
     "flat-editorial": "sema-atlas/home-flat-bg.jpg",
-    "storm-pier": "sema-atlas/home-ark-bg.jpg",
-    "daylight-arch": "sema-atlas/home-coastal-arch.jpg",
-    "draft-mist": "sema-atlas/home-ark-bg.jpg",
   };
 
-  let savedAtelier = { bg: "flat-editorial", attire: localStorage.getItem(ATTIRE_KEY) || "strap", poseMode: "standard" };
+  const legacyAttire = ATTIRE_SRC[localStorage.getItem(ATTIRE_KEY)] ? localStorage.getItem(ATTIRE_KEY) : "strap";
+  let savedAtelier = { siteTheme: "saints-travels", bg: "flat-editorial", attire: legacyAttire, stageBg: legacyAttire, poseMode: "standard" };
   try {
     const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || "null");
     if (raw && typeof raw === "object") {
+      const nextAttire = ATTIRE_SRC[raw.attire] ? raw.attire : legacyAttire;
       savedAtelier = {
-        bg: BG_SRC[raw.bg] ? raw.bg : "flat-editorial",
-        attire: ATTIRE_SRC[raw.attire] ? raw.attire : savedAtelier.attire,
+        siteTheme: "saints-travels",
+        bg: "flat-editorial",
+        attire: nextAttire,
+        stageBg: VIGNETTE_SRC[raw.stageBg] ? raw.stageBg : nextAttire,
         poseMode: ["standard", "resonate", "reduce"].includes(raw.poseMode) ? raw.poseMode : "standard",
       };
     }
@@ -138,11 +139,22 @@
   let currentAttire = savedAtelier.attire;
   let draftAtelier = { ...savedAtelier };
 
-  function applyAttire(stage, saveManual) {
+  function applyStageBg(stageKey) {
+    const bgKey = VIGNETTE_SRC[stageKey] ? stageKey : currentAttire;
+    draftAtelier.stageBg = bgKey;
+    if (vignetteImg && vignetteImg.getAttribute("src") !== VIGNETTE_SRC[bgKey]) {
+      vignetteImg.hidden = false;
+      vignetteImg.src = VIGNETTE_SRC[bgKey];
+    }
+  }
+
+  function applyAttire(stage, saveManual, syncBg = true) {
     currentAttire = ATTIRE_SRC[stage] ? stage : "strap";
     draftAtelier.attire = currentAttire;
+    if (syncBg) draftAtelier.stageBg = currentAttire;
     if (saveManual) {
       savedAtelier.attire = currentAttire;
+      if (syncBg) savedAtelier.stageBg = currentAttire;
       try {
         localStorage.setItem(ATTIRE_KEY, currentAttire);
         localStorage.setItem(ATELIER_KEY, JSON.stringify(savedAtelier));
@@ -154,10 +166,7 @@
         img.src = ATTIRE_SRC[currentAttire];
       }
     });
-    if (vignetteImg && VIGNETTE_SRC[currentAttire] && vignetteImg.getAttribute("src") !== VIGNETTE_SRC[currentAttire]) {
-      vignetteImg.hidden = false;
-      vignetteImg.src = VIGNETTE_SRC[currentAttire];
-    }
+    applyStageBg(syncBg ? currentAttire : draftAtelier.stageBg);
     if (halfSilImg && SILHOUETTE_SRC[currentAttire] && halfSilImg.getAttribute("src") !== SILHOUETTE_SRC[currentAttire]) {
       halfSilImg.hidden = false;
       halfSilImg.src = SILHOUETTE_SRC[currentAttire];
@@ -174,12 +183,13 @@
     }
   }
 
-  function applyBackground(bgKey) {
-    const key = BG_SRC[bgKey] ? bgKey : "flat-editorial";
-    draftAtelier.bg = key;
-    document.body.dataset.bgTheme = key;
-    if (bgImgEl && bgImgEl.getAttribute("src") !== BG_SRC[key]) {
-      bgImgEl.src = BG_SRC[key];
+  function applyBackground() {
+    draftAtelier.siteTheme = "saints-travels";
+    draftAtelier.bg = "flat-editorial";
+    document.body.dataset.siteTheme = "saints-travels";
+    document.body.dataset.bgTheme = "flat-editorial";
+    if (bgImgEl && bgImgEl.getAttribute("src") !== BG_SRC["flat-editorial"]) {
+      bgImgEl.src = BG_SRC["flat-editorial"];
     }
   }
 
@@ -211,14 +221,14 @@
   const atelierNote = document.getElementById("atelier-status-note");
 
   function syncAtelierUi() {
-    document.querySelectorAll("[data-bg-opt]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.bgOpt === draftAtelier.bg));
+    document.querySelectorAll("[data-site-theme-opt]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.siteThemeOpt === (draftAtelier.siteTheme || "saints-travels")));
     });
     document.querySelectorAll("[data-attire-opt]").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.attireOpt === draftAtelier.attire));
     });
-    document.querySelectorAll("[data-pose-opt]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.poseOpt === draftAtelier.poseMode));
+    document.querySelectorAll("[data-stagebg-opt]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.stagebgOpt === draftAtelier.stageBg));
     });
   }
 
@@ -266,28 +276,28 @@
     } catch {}
   }
 
-  document.querySelectorAll("[data-bg-opt]").forEach((btn) => {
+  document.querySelectorAll("[data-site-theme-opt]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      applyBackground(btn.dataset.bgOpt);
+      applyBackground();
       persistAtelierDraft();
       syncAtelierUi();
-      if (atelierNote) atelierNote.textContent = "已同步背景配置至全局与章节视图";
+      if (atelierNote) atelierNote.textContent = "已应用全局主题：众生行记（全站页面同步）";
     });
   });
   document.querySelectorAll("[data-attire-opt]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      applyAttire(btn.dataset.attireOpt, true);
+      applyAttire(btn.dataset.attireOpt, true, false);
       persistAtelierDraft();
       syncAtelierUi();
-      if (atelierNote) atelierNote.textContent = "已同步立绘服饰至全局与章节视图";
+      if (atelierNote) atelierNote.textContent = "已独立切换人物立绘，舞台背景保持不变";
     });
   });
-  document.querySelectorAll("[data-pose-opt]").forEach((btn) => {
+  document.querySelectorAll("[data-stagebg-opt]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      applyPoseMode(btn.dataset.poseOpt);
+      applyStageBg(btn.dataset.stagebgOpt);
       persistAtelierDraft();
       syncAtelierUi();
-      if (atelierNote) atelierNote.textContent = "已同步动作模式设置";
+      if (atelierNote) atelierNote.textContent = "已自由更换舞台背景，人物立绘保持不变";
     });
   });
 
@@ -295,15 +305,15 @@
     atelierApplyBtn.addEventListener("click", () => {
       persistAtelierDraft();
       snapshotAtelier = { ...savedAtelier };
-      if (atelierNote) atelierNote.textContent = "✓ 外观与动作配置已应用并保存";
+      if (atelierNote) atelierNote.textContent = "✓ 皮肤与专属背景已应用保存";
     });
   }
   if (atelierRevertBtn) {
     atelierRevertBtn.addEventListener("click", () => {
       draftAtelier = { ...snapshotAtelier };
-      applyBackground(snapshotAtelier.bg);
-      applyAttire(snapshotAtelier.attire, true);
-      applyPoseMode(snapshotAtelier.poseMode);
+      applyBackground();
+      applyAttire(snapshotAtelier.attire, true, false);
+      applyStageBg(snapshotAtelier.stageBg || snapshotAtelier.attire);
       persistAtelierDraft();
       syncAtelierUi();
       if (atelierNote) atelierNote.textContent = "已撤销更改并恢复打开前配置";
@@ -363,8 +373,9 @@
     hideTimer = setTimeout(() => { talkBox.hidden = true; }, 4200);
   }
 
-  applyBackground(savedAtelier.bg);
-  applyAttire(savedAtelier.attire, false);
+  applyBackground();
+  applyAttire(savedAtelier.attire, false, false);
+  applyStageBg(savedAtelier.stageBg || savedAtelier.attire);
   if (savedAtelier.poseMode !== "standard") applyPoseMode(savedAtelier.poseMode);
   syncAtelierUi();
 
@@ -476,10 +487,11 @@
     try {
       const latest = window.SEMA?.getAtelierState ? window.SEMA.getAtelierState() : null;
       if (!latest) return;
-      savedAtelier = { bg: latest.bg, attire: latest.attire, poseMode: latest.poseMode };
+      savedAtelier = { bg: "flat-editorial", attire: latest.attire, stageBg: latest.stageBg || latest.attire, poseMode: latest.poseMode };
       draftAtelier = { ...savedAtelier };
-      applyBackground(savedAtelier.bg);
-      applyAttire(savedAtelier.attire, false);
+      applyBackground();
+      applyAttire(savedAtelier.attire, false, false);
+      applyStageBg(savedAtelier.stageBg);
       syncAtelierUi();
     } catch {}
   }

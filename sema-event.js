@@ -73,9 +73,10 @@
     if (heroMain) { heroMain.hidden = false; heroMain.src = st.attireSrc; }
     if (evAvatar) { evAvatar.src = st.attireSrc; }
     if (bgPhoto) { bgPhoto.hidden = false; bgPhoto.src = st.bgSrc; }
-    if (stageBackdrop && EV_STAGE_BG[st.attire]) {
+    const bgStageKey = st.stageBg || st.attire;
+    if (stageBackdrop && EV_STAGE_BG[bgStageKey]) {
       stageBackdrop.hidden = false;
-      stageBackdrop.src = EV_STAGE_BG[st.attire];
+      stageBackdrop.src = EV_STAGE_BG[bgStageKey];
     }
     attireBtns.forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.evAttire === st.attire));

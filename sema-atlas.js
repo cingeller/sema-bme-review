@@ -23,27 +23,23 @@
 
   const BG_MAP = {
     'flat-editorial': { key: 'flat-editorial', label: '圣堂雾白纸基', rel: 'sema-atlas/home-flat-bg.jpg' },
-    'storm-pier': { key: 'storm-pier', label: '海岸栈桥', rel: 'sema-atlas/home-ark-bg.jpg' },
-    'daylight-arch': { key: 'daylight-arch', label: '白昼拱廊', rel: 'sema-atlas/home-coastal-arch.jpg' },
-    'draft-mist': { key: 'draft-mist', label: '雾白制图稿', rel: 'sema-atlas/home-ark-bg.jpg' },
   };
 
   function readAtelier() {
     let attire = 'strap';
-    let bg = 'flat-editorial';
+    const bg = 'flat-editorial';
     let poseMode = 'standard';
     try {
       const legacy = localStorage.getItem(ATTIRE_KEY);
       if (ATTIRE_MAP[legacy]) attire = legacy;
       const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || 'null');
       if (raw && typeof raw === 'object') {
-        if (BG_MAP[raw.bg]) bg = raw.bg;
         if (ATTIRE_MAP[raw.attire]) attire = raw.attire;
         if (['standard', 'resonate', 'reduce'].includes(raw.poseMode)) poseMode = raw.poseMode;
       }
     } catch {}
     const aCfg = ATTIRE_MAP[attire] || ATTIRE_MAP.strap;
-    const bCfg = BG_MAP[bg] || BG_MAP['flat-editorial'];
+    const bCfg = BG_MAP['flat-editorial'];
     return {
       attire: aCfg.key,
       attireLabel: aCfg.label,
