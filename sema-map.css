@@ -310,7 +310,36 @@ button, a { min-height: 44px; }
 .map-canvas {
   position: relative;
   width: var(--canvas-w, 3000px);
+  height: max(100%, 480px);
+  min-height: 100%;
+}
+
+.map-canvas:not(.is-radial-canvas) .map-layer-l2,
+.map-canvas:not(.is-radial-canvas) .map-layer-l3,
+.map-canvas:not(.is-radial-canvas) .map-layer-l4 {
+  top: 50%;
+  bottom: auto;
   height: 480px;
+  margin-top: -240px;
+}
+
+.map-canvas:not(.is-radial-canvas) .l1-silhouette {
+  top: 50%;
+  margin-top: -222px;
+}
+
+.map-canvas:not(.is-radial-canvas) .l1-observatory-wrap {
+  top: 50%;
+  margin-top: -224px;
+}
+
+.map-canvas:not(.is-radial-canvas) .l1-mat-motif {
+  top: 50%;
+  margin-top: -210px;
+}
+
+.map-canvas:not(.is-radial-canvas) .l0-infinity-tag {
+  top: 50%;
 }
 
 /* L0 底层：项目书 R01-R03 制图底纹、大字标牌、纵轴刻度与工程斜线 */
@@ -338,9 +367,9 @@ button, a { min-height: 44px; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.14;
+  opacity: 0.24;
   pointer-events: none;
-  filter: saturate(0.85) contrast(1.04);
+  filter: saturate(0.88) contrast(1.04);
 }
 
 .map-avatar-chip {
