@@ -756,6 +756,7 @@
     let slimeTarget = 0.0;
     let slimePop = 0.0; // Hidden at idle -> suddenly pops/splashes into view when clicked!
     let slimePopTarget = 0.0;
+    let slimeIdleRemaining = 0.0; // Auto-vanishes 5 seconds after last click!
     let sprayTimer = 0;
     const sprayDroplets = [];
 
@@ -866,9 +867,10 @@
       actionElapsed = 0;
       actionDuration = ZONE_META[z].duration;
       quiverBoost = z === "chest" ? 1.0 : z === "waist" || z === "thighs" ? 0.8 : 0.58;
-      // Sudden Hydro Slime pop-in ("突然出现的，不是一开始就站在这里的") + arcing spray onto Calf, Thigh & Chest!
+      // Sudden Hydro Slime pop-in + reset 5-second auto-disappear countdown on every click!
       slimePopTarget = 1.0;
       slimeTarget = 1.0;
+      slimeIdleRemaining = 5.0;
       sprayTimer = 1.3;
       spawnSprayBurst([
         [575, 985],
@@ -1659,9 +1661,20 @@
       smoothPx += (pointerX - smoothPx) * Math.min(1, dt * 4.5);
       smoothPy += (pointerY - smoothPy) * Math.min(1, dt * 4.5);
       hoverEnergy = Math.max(0, hoverEnergy - dt * 0.38);
-      // Sudden Hydro Slime pop-in (~0.35s snappy elastic appearance) + gradual slime pour (~2.2s)
-      slimePop += (slimePopTarget - slimePop) * Math.min(1, dt * 6.5);
-      slimeAppear += (slimeTarget - slimeAppear) * Math.min(1, dt * 0.78);
+      // Auto-fade Hydro Slime & body slime 5s after last mouse click!
+      if (slimeIdleRemaining > 0) {
+        slimeIdleRemaining = Math.max(0, slimeIdleRemaining - dt);
+        if (slimeIdleRemaining <= 0) {
+          slimePopTarget = 0.0;
+          slimeTarget = 0.0;
+        }
+      }
+      const popRate = slimePopTarget > slimePop ? 6.5 : 3.2;
+      const appearRate = slimeTarget > slimeAppear ? 0.78 : 2.2;
+      slimePop += (slimePopTarget - slimePop) * Math.min(1, dt * popRate);
+      slimeAppear += (slimeTarget - slimeAppear) * Math.min(1, dt * appearRate);
+      if (slimePop < 0.01 && slimePopTarget === 0) slimePop = 0;
+      if (slimeAppear < 0.01 && slimeTarget === 0) slimeAppear = 0;
       if (sprayTimer > 0) sprayTimer = Math.max(0, sprayTimer - dt);
       if (activeZone) {
         actionElapsed += dt;
