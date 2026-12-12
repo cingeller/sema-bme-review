@@ -18,7 +18,7 @@
   const ATTIRE_MAP = {
     formal: { key: 'formal', label: 'I 溯海长袍', tag: 'STAGE I · 溯海长袍', rel: 'sema-atlas/home-scholar-e2.png?v=9' },
     strap: { key: 'strap', label: 'II 碎影潮服', tag: 'STAGE II · 碎影潮服', rel: 'sema-atlas/home-scholar-ark.png?v=6' },
-    indigo: { key: 'indigo', label: 'III 栖渊圣咏', tag: 'STAGE III · 栖渊圣咏', rel: 'sema-atlas/home-scholar-stage3.png?v=7' },
+    indigo: { key: 'indigo', label: 'III 栖渊圣咏', tag: 'STAGE III · 栖渊圣咏', rel: 'sema-atlas/home-scholar-stage3.png?v=8' },
   };
 
   const BG_MAP = {

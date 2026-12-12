@@ -7,7 +7,7 @@
   const LAYER_URLS = {
     ribbonL: "sema-atlas/home-stage3-ribbon-l.png?v=3",
     ribbonR: "sema-atlas/home-stage3-ribbon-r.png?v=2",
-    body: "sema-atlas/home-stage3-body.png?v=4",
+    body: "sema-atlas/home-stage3-body.png?v=5",
   };
 
   function classifyBodyZone(rx, ry) {
@@ -512,12 +512,15 @@
   }
 
   // Plump glossy translucent octopus-style slime tentacle with rounded suction cups ("章鱼触手史莱姆+半透明吸盘")
-  function drawBiolumTentacle(ctx, pts, rStart, rEnd, alpha, timeSec, phase, suctionSide) {
-    if (pts.length < 3 || alpha <= 0.02) return;
-    const steps = 32;
+  // Supports growProg (0..1) so tentacles visibly climb upward from bottom to top!
+  function drawBiolumTentacle(ctx, pts, rStart, rEnd, alpha, timeSec, phase, suctionSide, growProg) {
+    const prog = typeof growProg === "number" ? clamp(growProg, 0, 1) : 1;
+    if (pts.length < 3 || alpha <= 0.02 || prog <= 0.05) return;
+    const totalSteps = 32;
+    const activeSteps = Math.max(3, Math.round(totalSteps * prog));
     const samples = [];
-    for (let i = 0; i <= steps; i++) {
-      const u = i / steps;
+    for (let i = 0; i <= activeSteps; i++) {
+      const u = i / totalSteps;
       const idxF = u * (pts.length - 1);
       const idx0 = Math.min(pts.length - 2, Math.floor(idxF));
       const f = idxF - idx0;
@@ -539,8 +542,9 @@
           (-pPrev[1] + p1[1]) * f +
           (2 * pPrev[1] - 5 * p0[1] + 4 * p1[1] - pNext[1]) * f2 +
           (-pPrev[1] + 3 * p0[1] - 3 * p1[1] + pNext[1]) * f3);
-      const r = Math.max(1.8, rStart + (rEnd - rStart) * Math.pow(u, 0.85));
-      samples.push({ x, y, r, u });
+      const localU = activeSteps > 0 ? i / activeSteps : 1;
+      const r = Math.max(1.8, rStart + (rEnd - rStart) * Math.pow(localU, 0.85));
+      samples.push({ x, y, r, u: localU });
     }
     const side = suctionSide === -1 ? -1 : 1;
     const leftPts = [];
@@ -560,7 +564,6 @@
       normals.push({ nx, ny, ang });
       leftPts.push([cur.x + nx * cur.r, cur.y + ny * cur.r]);
       rightPts.push([cur.x - nx * cur.r, cur.y - ny * cur.r]);
-      // Specular shine runs opposite the suction-cup underside
       hiPts.push([cur.x - nx * side * cur.r * 0.42, cur.y - ny * side * cur.r * 0.42]);
     }
     const trace = () => {
@@ -589,7 +592,7 @@
     ctx.restore();
 
     // Translucent rounded octopus suction-cup bumps ("吸盘") protruding along inner curve
-    for (let i = 4; i <= steps - 4; i += 4) {
+    for (let i = 4; i <= activeSteps - 3; i += 4) {
       const cur = samples[i];
       const nrm = normals[i];
       const cupR = Math.max(2.3, cur.r * 0.42);
@@ -598,7 +601,6 @@
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(nrm.ang);
-      // Translucent suction-cup dome
       ctx.beginPath();
       ctx.ellipse(0, 0, cupR * 1.18, cupR * 0.78, 0, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(138, 232, 255, 0.54)";
@@ -606,7 +608,6 @@
       ctx.strokeStyle = "rgba(24, 118, 214, 0.50)";
       ctx.lineWidth = 1.1;
       ctx.stroke();
-      // Concave inner suction dimple ring
       ctx.beginPath();
       ctx.ellipse(0, side * cupR * 0.12, cupR * 0.62, cupR * 0.36, 0, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(32, 134, 226, 0.32)";
@@ -614,7 +615,6 @@
       ctx.strokeStyle = "rgba(220, 252, 255, 0.72)";
       ctx.lineWidth = 0.85;
       ctx.stroke();
-      // Crisp pinpoint wet highlight
       ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
       ctx.beginPath();
       ctx.arc(-cupR * 0.35, -side * cupR * 0.16, Math.max(0.85, cupR * 0.24), 0, Math.PI * 2);
@@ -627,7 +627,8 @@
     ctx.shadowColor = "rgba(72, 204, 255, 0.52)";
     ctx.shadowBlur = 8;
     trace();
-    const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length - 1][0], pts[pts.length - 1][1]);
+    const lastSample = samples[samples.length - 1];
+    const g = ctx.createLinearGradient(samples[0].x, samples[0].y, lastSample.x, lastSample.y);
     g.addColorStop(0, "rgba(42, 174, 248, 0.46)");
     g.addColorStop(0.52, "rgba(92, 222, 255, 0.42)");
     g.addColorStop(1, "rgba(182, 250, 252, 0.38)");
@@ -636,9 +637,8 @@
     ctx.strokeStyle = "rgba(22, 118, 216, 0.48)";
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    const tip = samples[samples.length - 1];
     ctx.beginPath();
-    ctx.arc(tip.x, tip.y, tip.r * 1.12, 0, Math.PI * 2);
+    ctx.arc(lastSample.x, lastSample.y, lastSample.r * 1.12, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
@@ -646,7 +646,7 @@
     ctx.save();
     ctx.globalCompositeOperation = "screen";
     const glowPos = (timeSec * 0.52 + phase) % 1.0;
-    const gi = Math.floor(glowPos * (samples.length - 1));
+    const gi = Math.min(samples.length - 1, Math.floor(glowPos * (samples.length - 1)));
     const gp = samples[gi];
     const bg = ctx.createRadialGradient(gp.x, gp.y, 1, gp.x, gp.y, Math.max(13, gp.r * 3.4));
     bg.addColorStop(0, "rgba(218, 255, 254, 0.94)");
@@ -657,73 +657,15 @@
     ctx.arc(gp.x, gp.y, Math.max(13, gp.r * 3.4), 0, Math.PI * 2);
     ctx.fill();
 
-    // Razor-sharp pure white wet slime ridge highlight along outer curve
-    ctx.beginPath();
-    ctx.moveTo(hiPts[1][0], hiPts[1][1]);
-    for (let i = 2; i < hiPts.length - 1; i++) ctx.lineTo(hiPts[i][0], hiPts[i][1]);
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
-    ctx.lineWidth = Math.max(1.4, rStart * 0.22);
-    ctx.lineCap = "round";
-    ctx.stroke();
-    ctx.restore();
-    ctx.restore();
-  }
-
-  // Taut stretching glossy sapphire-aqua restraint band ("美少女战士式束缚拉扯感")
-  function drawRestraintBand(ctx, x1, y1, r1, x2, y2, r2, sag, alpha, timeSec, seed) {
-    if (alpha <= 0.02) return;
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const len = Math.hypot(dx, dy);
-    if (len < 12) return;
-    const nx = -dy / len;
-    const ny = dx / len;
-    const vib = Math.sin(timeSec * 2.8 + (seed || 0)) * 2.4;
-    const mx = (x1 + x2) * 0.5 + nx * (sag + vib);
-    const my = (y1 + y2) * 0.5 + ny * (sag + vib);
-    const waist = Math.max(2.6, Math.min(r1, r2) * 0.34);
-
-    const trace = () => {
+    if (hiPts.length > 3) {
       ctx.beginPath();
-      ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
-      ctx.quadraticCurveTo(mx + nx * waist, my + ny * waist, x2 + nx * r2, y2 + ny * r2);
-      ctx.lineTo(x2 - nx * r2, y2 - ny * r2);
-      ctx.quadraticCurveTo(mx - nx * waist, my - ny * waist, x1 - nx * r1, y1 - ny * r1);
-      ctx.closePath();
-    };
-
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    // Subtle dark contact shadow under taut strand
-    ctx.save();
-    ctx.translate(1.2, 2.4);
-    trace();
-    ctx.fillStyle = "rgba(28, 34, 56, 0.22)";
-    ctx.fill();
-    ctx.restore();
-
-    // Glossy translucent sapphire-cyan stretched jelly body
-    trace();
-    const g = ctx.createLinearGradient(x1, y1, x2, y2);
-    g.addColorStop(0, "rgba(42, 168, 246, 0.48)");
-    g.addColorStop(0.5, "rgba(110, 224, 255, 0.38)");
-    g.addColorStop(1, "rgba(26, 134, 232, 0.46)");
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.strokeStyle = "rgba(20, 112, 212, 0.44)";
-    ctx.lineWidth = 1.25;
-    ctx.stroke();
-
-    // Crisp bright anime specular streak running down taut upper rim
-    ctx.save();
-    ctx.globalCompositeOperation = "screen";
-    ctx.beginPath();
-    ctx.moveTo(x1 + nx * r1 * 0.32, y1 + ny * r1 * 0.32);
-    ctx.quadraticCurveTo(mx + nx * waist * 0.45, my + ny * waist * 0.45, x2 + nx * r2 * 0.32, y2 + ny * r2 * 0.32);
-    ctx.strokeStyle = "rgba(244, 254, 255, 0.90)";
-    ctx.lineWidth = Math.max(1.2, waist * 0.46);
-    ctx.lineCap = "round";
-    ctx.stroke();
+      ctx.moveTo(hiPts[1][0], hiPts[1][1]);
+      for (let i = 2; i < hiPts.length - 1; i++) ctx.lineTo(hiPts[i][0], hiPts[i][1]);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+      ctx.lineWidth = Math.max(1.4, rStart * 0.22);
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
     ctx.restore();
     ctx.restore();
   }
@@ -1465,11 +1407,13 @@
       ctx.restore();
     }
     function drawBlushAndEyes(p) {
-      // 1) Flushed Cheeks, Nose Bridge & Collarbone ("脸色潮红") anchored to head mesh offset!
-      if (p.blush > 0.04) {
-        const [hx, hy] = deformBodyPoint(430, 240, p);
-        const hdx = hx - 430;
-        const hdy = hy - 240;
+      const [hx, hy] = deformBodyPoint(430, 240, p);
+      const hdx = hx - 430;
+      const hdy = hy - 240;
+      const restrain = clamp(slimeAppear * 1.15, 0, 1);
+
+      // 1) Flushed Cheeks, Nose Bridge & Collarbone ("脸色潮红") anchored to head mesh offset
+      if (p.blush > 0.04 || restrain > 0.04) {
         ctx.save();
         ctx.translate(hdx, hdy);
         ctx.globalCompositeOperation = "multiply";
@@ -1488,13 +1432,92 @@
           ctx.fill();
           ctx.restore();
         };
-        const aCheek = clamp(p.blush * 0.58, 0, 0.65);
-        drawFlushOval(398, 250, 14, 8, -16, aCheek);
-        drawFlushOval(452, 234, 16, 9, -15, aCheek);
-        drawFlushOval(424, 241, 12, 6, -15, aCheek * 0.55);
-        drawFlushOval(488, 304, 38, 16, -6, aCheek * 0.52);
-        drawFlushOval(470, 368, 36, 22, 0, aCheek * 0.42);
-        drawFlushOval(566, 356, 36, 22, 0, aCheek * 0.42);
+        const aCheek = clamp(Math.max(p.blush * 0.58, restrain * 0.68), 0, 0.72);
+        drawFlushOval(398, 250, 15, 8.5, -16, aCheek);
+        drawFlushOval(452, 234, 17, 9.5, -15, aCheek);
+        drawFlushOval(424, 241, 13, 6.5, -15, aCheek * 0.60);
+        drawFlushOval(488, 304, 38, 16, -6, aCheek * 0.55);
+        drawFlushOval(470, 368, 36, 22, 0, aCheek * 0.44);
+        drawFlushOval(566, 356, 36, 22, 0, aCheek * 0.44);
+        ctx.restore();
+      }
+
+      // 2) Restrained / Enduring Expression ("隐忍表情"): soft half-lidded gaze, furrowed brow shadow, glistening eye rim, tightened lips & tiny temple sweat bead (ZERO harsh black bars!)
+      if (restrain > 0.05) {
+        ctx.save();
+        ctx.translate(hdx, hdy);
+
+        // Soft warm-skin upper eyelid shadow gently half-lowering his gaze ("微眯隐忍眼神")
+        const lidA = restrain * 0.72;
+        const drawSoftLid = (ex, ey, rx, ry, rotDeg) => {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate((rotDeg * Math.PI) / 180);
+          const g = ctx.createLinearGradient(0, -ry, 0, ry * 0.85);
+          g.addColorStop(0, `rgba(176, 114, 82, ${lidA})`);
+          g.addColorStop(0.55, `rgba(148, 86, 60, ${lidA * 0.78})`);
+          g.addColorStop(1, "rgba(148, 86, 60, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(0, -ry * 0.25, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Subtle glistening lower-eye moisture sheen ("含水微颤")
+          ctx.fillStyle = `rgba(255, 248, 244, ${restrain * 0.70})`;
+          ctx.beginPath();
+          ctx.ellipse(1.5, ry * 0.72, rx * 0.36, 1.35, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+        drawSoftLid(397, 239, 10.5, 5.2, -16);
+        drawSoftLid(449, 222, 11.5, 5.4, -15);
+
+        // Subtle knitted inner-brow furrow shadow ("微蹙眉头")
+        ctx.save();
+        ctx.globalCompositeOperation = "multiply";
+        const drawFurrow = (fx, fy, rx, ry, rotDeg) => {
+          ctx.save();
+          ctx.translate(fx, fy);
+          ctx.rotate((rotDeg * Math.PI) / 180);
+          const g = ctx.createRadialGradient(0, 0, 0.5, 0, 0, rx);
+          g.addColorStop(0, `rgba(92, 46, 32, ${restrain * 0.52})`);
+          g.addColorStop(1, "rgba(92, 46, 32, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+        drawFurrow(415, 224, 9.5, 4.2, -26);
+        drawFurrow(432, 218, 9.5, 4.2, 8);
+        // Tightened slightly-parted restrained mouth shadow ("轻抿屏息")
+        drawFurrow(436, 267, 8.0, 3.2, -15);
+        ctx.restore();
+
+        // Delicate translucent sweat bead sliding gently down right cheek/temple ("隐忍微汗")
+        const sweatSlide = (t * 6.5) % 14;
+        const sweatA = restrain * Math.sin(clamp(sweatSlide / 14, 0, 1) * Math.PI);
+        if (sweatA > 0.05) {
+          const sx = 466 - sweatSlide * 0.14;
+          const sy = 238 + sweatSlide;
+          ctx.save();
+          ctx.globalAlpha = sweatA * 0.88;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy - 5.2);
+          ctx.bezierCurveTo(sx + 2.8, sy - 1.0, sx + 2.6, sy + 3.2, sx, sy + 3.8);
+          ctx.bezierCurveTo(sx - 2.6, sy + 3.2, sx - 2.8, sy - 1.0, sx, sy - 5.2);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(218, 248, 255, 0.52)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.86)";
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+          ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
+          ctx.beginPath();
+          ctx.arc(sx - 0.8, sy + 0.6, 0.9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
         ctx.restore();
       }
     }
@@ -1502,69 +1525,11 @@
     function drawTentaclesBack(p) {
       if (slimeAppear <= 0.04) return;
       const a = slimeAppear * 0.92;
-      const pBind = smoothstep(0.08, 0.72, slimeAppear);
+      // Bottom-to-top sequential slime residue behind limbs (NO outward restraint bands!)
+      const gCalf = smoothstep(0.08, 0.44, slimeAppear);
+      const gThigh = smoothstep(0.32, 0.72, slimeAppear);
+      const gChest = smoothstep(0.58, 0.96, slimeAppear);
 
-      // Dramatic Sailor-Moon style taut diagonal restraint pull-strands behind torso & limbs ("束缚拉扯感")
-      if (pBind > 0.04) {
-        const pullA = a * pBind * 0.90;
-        // Left shoulder & ribcage pulled taut toward upper-left / mid-left
-        drawRestraintBand(ctx, 396, 368, 15, 174, 494, 18, -14, pullA, t, 0.4);
-        drawRestraintBand(ctx, 410, 442, 13, 168, 636, 16, 12, pullA * 0.88, t, 1.3);
-        // Right chest & waist pulled taut toward right edge & floor slime
-        drawRestraintBand(ctx, 600, 384, 14, 816, 472, 17, 14, pullA, t, 2.2);
-        drawRestraintBand(ctx, 594, 512, 13, 804, 664, 16, -12, pullA * 0.88, t, 3.1);
-        // Legs anchored downward toward floor slime & outer floor corners
-        drawRestraintBand(ctx, 412, 818, 12, 248, 1054, 15, 16, pullA * 0.84, t, 4.0);
-        drawRestraintBand(ctx, 596, 948, 14, 718, 1096, 18, -10, pullA * 0.92, t, 4.9);
-      }
-
-      // Glossy bulging sapphire-blue jelly silhouette lobes peeking behind torso, left thigh & right calf (lab-slime coil feel!)
-      const gChest = smoothstep(0.06, 0.74, slimeAppear);
-      if (gChest > 0.04) {
-        const torsoBackRaw = [
-          [402, 338],
-          [608, 336],
-          [622, 376],
-          [614, 418],
-          [600, 448],
-          [408, 452],
-          [396, 412],
-          [394, 374],
-        ];
-        drawJellySheet(
-          ctx,
-          pourFromTopPts(torsoBackRaw, 334, gChest, t, 2.6, 3.6, 1.1),
-          null,
-          [
-            { blob: [404, 384, 5.5, 13, -6] },
-            { blob: [612, 382, 5.5, 13, 6] },
-          ],
-          [[608, 410, 2.2]],
-          a * 0.82,
-          t + 0.2
-        );
-      }
-      const gThigh = smoothstep(0.18, 0.88, slimeAppear);
-      if (gThigh > 0.04) {
-        const thighBackRaw = [
-          [496, 672],
-          [512, 728],
-          [482, 814],
-          [440, 868],
-          [398, 844],
-          [452, 722],
-        ];
-        drawJellySheet(
-          ctx,
-          pourFromTopPts(thighBackRaw, 668, gThigh, t, 3.0, 4.0, 2.1),
-          [{ pts: animateFluidPts([[490, 726], [460, 812]], t, 2.0, 2.8, 2.3), w: 5.5 }],
-          [{ blob: [496, 742, 4.5, 12, 16] }],
-          [[480, 756, 2.0]],
-          a * 0.84,
-          t + 0.5
-        );
-      }
-      const gCalf = smoothstep(0.12, 0.82, slimeAppear);
       if (gCalf > 0.04) {
         const calfBackRaw = [
           [534, 890],
@@ -1576,7 +1541,7 @@
         ];
         drawJellySheet(
           ctx,
-          pourFromTopPts(calfBackRaw, 886, gCalf, t, 2.8, 4.2, 3.7),
+          pourFromTopPts(calfBackRaw, 1108, gCalf, t, 2.8, 4.2, 3.7),
           [{ pts: animateFluidPts([[604, 922], [598, 1028]], t, 2.0, 3.0, 3.8), w: 5.5 }],
           [{ blob: [610, 960, 4.2, 14, 4] }],
           [[600, 965, 2.0]],
@@ -1584,173 +1549,69 @@
           t + 1.2
         );
       }
+      if (gThigh > 0.04) {
+        const thighBackRaw = [
+          [496, 672],
+          [512, 728],
+          [482, 814],
+          [440, 868],
+          [398, 844],
+          [452, 722],
+        ];
+        drawJellySheet(
+          ctx,
+          pourFromTopPts(thighBackRaw, 868, gThigh, t, 3.0, 4.0, 2.1),
+          [{ pts: animateFluidPts([[490, 726], [460, 812]], t, 2.0, 2.8, 2.3), w: 5.5 }],
+          [{ blob: [496, 742, 4.5, 12, 16] }],
+          [[480, 756, 2.0]],
+          a * 0.84,
+          t + 0.5
+        );
+      }
+      if (gChest > 0.04) {
+        const torsoBackRaw = [
+          [404, 340],
+          [606, 338],
+          [618, 378],
+          [612, 418],
+          [598, 448],
+          [410, 450],
+          [398, 412],
+          [396, 374],
+        ];
+        drawJellySheet(
+          ctx,
+          pourFromTopPts(torsoBackRaw, 452, gChest, t, 2.6, 3.6, 1.1),
+          null,
+          [
+            { blob: [404, 384, 5.2, 12, -6] },
+            { blob: [610, 382, 5.2, 12, 6] },
+          ],
+          [[606, 410, 2.2]],
+          a * 0.80,
+          t + 0.2
+        );
+      }
     }
 
     function drawTentaclesFront(p) {
       if (slimeAppear <= 0.04) return;
       const sq = p.squeeze;
-      const pChest = smoothstep(0.04, 0.68, slimeAppear);
-      const pThigh = smoothstep(0.22, 0.90, slimeAppear);
-      const pCalf = smoothstep(0.12, 0.84, slimeAppear);
+      // Strict BOTTOM-TO-TOP climbing sequence: Calf (1st) -> Thigh (2nd) -> Chest/Torso (3rd)!
+      const pCalfTent = smoothstep(0.02, 0.36, slimeAppear);
+      const pCalfSlime = smoothstep(0.10, 0.46, slimeAppear);
+      const pThighTent = smoothstep(0.24, 0.64, slimeAppear);
+      const pThighSlime = smoothstep(0.34, 0.74, slimeAppear);
+      const pChestTent = smoothstep(0.50, 0.90, slimeAppear);
+      const pChestSlime = smoothstep(0.58, 0.98, slimeAppear);
+
       const dyL = p.pecL_dy * 0.7 - sq * 3.5;
       const dyR = p.pecR_dy * 0.7 - sq * 3.5;
       const dripSwing = Math.sin(t * 1.6) * 5.0;
       const glueA = slimeAppear * 0.94;
 
-      // 1) SCULPTED ANATOMICAL TORSO GLOSSY BLUE COIL WRAP ("厚重透明蓝胶裹胸+波浪滴落+束缚拉丝")
-      const torsoGlueRaw = [
-        [422, 336 + dyL * 0.3],
-        [466, 330 + dyL * 0.4],
-        [512, 342 + dyL * 0.4],
-        [558, 324 + dyR * 0.3],
-        [598, 336 + dyR * 0.3],
-        [610, 368 + dyR * 0.5],
-        [604, 404 + dyR * 0.7],
-        [590, 434 + dyR * 0.8],
-        // Scalloped anime wavy drip lobes along bottom & sides of torso
-        [578, 476 + dyR + dripSwing * 0.7],
-        [564, 432 + dyR * 0.8],
-        [546, 446 + dyR * 0.8],
-        [534, 492 + dyL + dripSwing * 0.9],
-        [520, 438 + dyL * 0.7],
-        [498, 448 + dyL * 0.8],
-        [482, 498 + dyL + dripSwing],
-        [466, 442 + dyL * 0.8],
-        [446, 456 + dyL * 0.8],
-        [434, 488 + dyL + dripSwing * 0.6],
-        [418, 436 + dyL * 0.7],
-        [404, 404 + dyL * 0.6],
-        [408, 366 + dyL * 0.4],
-      ];
-      drawJellySheet(
-        ctx,
-        pourFromTopPts(torsoGlueRaw, 332, pChest, t, 2.6, 4.2, 1.8),
-        [
-          // Anatomical sternum cleft + under-pec 3D coil folds
-          { pts: animateFluidPts([[420, 406 + dyL * 0.7], [468, 418 + dyL * 0.9], [510, 404 + dyL * 0.7]], t, 2.2, 2.8, 2.1), w: 7.5 },
-          { pts: animateFluidPts([[532, 400 + dyR * 0.7], [568, 396 + dyR * 0.7], [600, 376 + dyR * 0.5]], t, 2.2, 2.6, 2.5), w: 6.5 },
-          { pts: animateFluidPts([[514, 348], [516, 410]], t, 1.4, 2.2, 1.9), w: 5.5 },
-        ],
-        [
-          // Glossy curved anime specular highlights on bulging chest wrap & wavy drip bellies
-          { blob: [446, 354 + dyL * 0.6, 14, 5.0, -12] },
-          { blob: [560, 342 + dyR * 0.6, 13, 4.6, 14] },
-          { blob: [480, 476 + dyL + dripSwing * 0.7, 3.8, 8.5, 4] },
-          { blob: [533, 472 + dyL + dripSwing * 0.6, 3.4, 7.5, -3] },
-          { blob: [576, 458 + dyR + dripSwing * 0.5, 3.2, 6.8, 6] },
-          { blob: [434, 468 + dyL + dripSwing * 0.4, 3.0, 6.2, -5] },
-        ],
-        [
-          [452, 406 + dyL, 2.6],
-          [515, 376 + dyL, 2.2],
-          [568, 394 + dyR, 2.4],
-          [482, 456 + dyL, 1.9],
-        ],
-        slimeAppear * 0.96,
-        t + 0.6
-      );
-
-      // Front Sailor-Moon style taut binding bands crossing raised left arm & right waist/forearm ("正面交叉束缚感")
-      if (pChest > 0.16) {
-        const bindA = glueA * pChest * 0.92;
-        drawRestraintBand(ctx, 272, 246, 12, 422, 346, 14, 14, bindA, t, 5.2);
-        drawRestraintBand(ctx, 594, 410, 12, 650, 566, 11, -12, bindA * 0.90, t, 6.1);
-
-        // Coiling octopus-suction-cup slime tentacle curling across lower right ribs ("章鱼吸盘触手缠绕躯干")
-        const rw1 = Math.sin(t * 2.1) * 4.5 * pChest;
-        const rw2 = Math.sin(t * 2.1 - 1.2) * 6.0 * pChest;
-        const rw3 = Math.sin(t * 2.1 - 2.3) * 5.0 * pChest;
-        drawBiolumTentacle(
-          ctx,
-          [
-            [628, 496],
-            [604, 448 + rw1 * 0.6],
-            [568, 424 + rw2 * 0.6],
-            [528, 430 + rw2],
-            [494, 454 + rw3],
-          ],
-          12.5 * pChest,
-          4.0 * pChest,
-          glueA * 0.94,
-          t,
-          0.75,
-          1
-        );
-      }
-
-      // Swollen clear glue teardrops hanging gently off the lowest anime wavy torso lobes
-      if (pChest > 0.3) {
-        drawGlueBeadDrip(ctx, 482, 494 + dyL + dripSwing * 0.7, 22 + 9 * (0.5 + 0.5 * Math.sin(t * 1.4)), 5.4 * pChest, glueA * 0.94);
-        drawGlueBeadDrip(ctx, 534, 488 + dyL + dripSwing * 0.6, 18 + 8 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.1)), 4.6 * pChest, glueA * 0.90);
-        drawGlueBeadDrip(ctx, 578, 472 + dyR + dripSwing * 0.5, 16 + 7 * (0.5 + 0.5 * Math.sin(t * 1.5 + 2.0)), 4.2 * pChest, glueA * 0.88);
-      }
-
-      // 2) LEFT THIGH GLOSSY COIL WRAP + MAIN THICK OCTOPUS-SUCTION-CUP TENTACLE BETWEEN PARTED THIGHS!
-      if (pThigh > 0.04) {
-        const leftThighWrapRaw = [
-          [454, 666],
-          [494, 682],
-          [484, 738],
-          [464, 796],
-          [450, 846 + dripSwing * 0.6],
-          [436, 824],
-          [424, 878 + dripSwing * 0.8],
-          [410, 834],
-          [396, 862 + dripSwing * 0.5],
-          [398, 796],
-          [422, 728],
-        ];
-        drawJellySheet(
-          ctx,
-          pourFromTopPts(leftThighWrapRaw, 664, pThigh, t, 2.8, 4.4, 3.5),
-          [
-            { pts: animateFluidPts([[472, 696], [450, 768], [426, 842]], t, 2.2, 3.2, 3.6), w: 6.5 },
-          ],
-          [
-            { blob: [452, 704, 11, 4.8, -24] },
-            { blob: [432, 764, 10, 4.4, -22] },
-            { blob: [424, 858 + dripSwing * 0.5, 3.6, 8.0, -8] },
-            { blob: [446, 828 + dripSwing * 0.4, 3.0, 6.2, -10] },
-          ],
-          [
-            [452, 732, 2.5],
-            [436, 786, 2.2],
-            [422, 836, 2.0],
-          ],
-          slimeAppear * 0.96,
-          t + 1.5
-        );
-
-        // MAIN thick, supple, high-arching OCTOPUS-style slime tentacle with translucent suction cups curling between both thighs!
-        const s0 = Math.sin(t * 2.05) * 4.5 * pThigh;
-        const s1 = Math.sin(t * 2.05 - 1.0) * 7.5 * pThigh;
-        const s2 = Math.sin(t * 2.05 - 2.0) * 8.5 * pThigh;
-        const s3 = Math.sin(t * 2.05 - 3.0) * 7.5 * pThigh;
-        const s4 = Math.sin(t * 2.05 - 4.0) * 6.0 * pThigh;
-        drawBiolumTentacle(
-          ctx,
-          [
-            [438, 742],
-            [464, 724 + s0],
-            [488, 702 + s1],
-            [508, 686 + s2 * 0.7],
-            [522, 678 + s3 * 0.6],
-            [534, 690 + s4 * 0.6],
-          ],
-          15.0 * pThigh,
-          4.8 * pThigh,
-          slimeAppear * 0.98,
-          t,
-          0.25,
-          -1
-        );
-
-        drawGlueBeadDrip(ctx, 424, 874 + dripSwing * 0.5, 22 + 9 * (0.5 + 0.5 * Math.sin(t * 1.35 + 0.8)), 4.8 * pThigh, glueA * 0.94);
-        drawGlueBeadDrip(ctx, 448, 842 + dripSwing * 0.4, 16 + 7 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.9)), 3.8 * pThigh, glueA * 0.90);
-      }
-
-      // 3) RIGHT CALF GLOSSY COIL WRAP + SURGING OCTOPUS-SUCTION-CUP TENTACLE FROM FLOOR SLIME!
-      if (pCalf > 0.04) {
+      // 1) STAGE 1 (BOTTOM): RIGHT CALF SLIME RESIDUE + OCTOPUS TENTACLE CLIMBING UP FROM FLOOR SLIME!
+      if (pCalfSlime > 0.04) {
         const rightCalfWrapRaw = [
           [550, 896],
           [598, 902],
@@ -1766,7 +1627,7 @@
         ];
         drawJellySheet(
           ctx,
-          pourFromTopPts(rightCalfWrapRaw, 892, pCalf, t, 2.6, 4.2, 5.0),
+          pourFromTopPts(rightCalfWrapRaw, 1122, pCalfSlime, t, 2.6, 4.2, 5.0),
           [
             { pts: animateFluidPts([[554, 926], [556, 998], [566, 1072]], t, 2.0, 3.2, 5.1), w: 5.5 },
             { pts: animateFluidPts([[592, 932], [590, 1006], [582, 1074]], t, 1.8, 3.0, 5.3), w: 5.0 },
@@ -1782,14 +1643,16 @@
             [566, 1004, 2.1],
             [582, 1038, 1.9],
           ],
-          slimeAppear * 0.96,
+          pCalfSlime * 0.96,
           t + 2.2
         );
-
-        // Octopus-style suction-cup tentacle rising from floor slime to spiral tightly around right calf!
-        const c1 = Math.sin(t * 1.95) * 5.0 * pCalf;
-        const c2 = Math.sin(t * 1.95 - 1.1) * 6.5 * pCalf;
-        const c3 = Math.sin(t * 1.95 - 2.2) * 5.5 * pCalf;
+        drawGlueBeadDrip(ctx, 570, 1122 + dripSwing * 0.5, 20 + 8 * (0.5 + 0.5 * Math.sin(t * 1.3 + 2.4)), 4.6 * pCalfSlime, pCalfSlime * 0.92);
+        drawGlueBeadDrip(ctx, 548, 1102 + dripSwing * 0.4, 15 + 6 * (0.5 + 0.5 * Math.cos(t * 1.1 + 0.4)), 3.6 * pCalfSlime, pCalfSlime * 0.88);
+      }
+      if (pCalfTent > 0.04) {
+        const c1 = Math.sin(t * 1.95) * 5.0 * pCalfTent;
+        const c2 = Math.sin(t * 1.95 - 1.1) * 6.5 * pCalfTent;
+        const c3 = Math.sin(t * 1.95 - 2.2) * 5.5 * pCalfTent;
         drawBiolumTentacle(
           ctx,
           [
@@ -1800,16 +1663,158 @@
             [594, 912 + c2],
             [616, 868 + c3],
           ],
-          15.5 * pCalf,
-          4.4 * pCalf,
+          15.5,
+          4.4,
           slimeAppear * 0.96,
           t,
           0.62,
-          1
+          1,
+          pCalfTent
         );
+      }
 
-        drawGlueBeadDrip(ctx, 570, 1122 + dripSwing * 0.5, 20 + 8 * (0.5 + 0.5 * Math.sin(t * 1.3 + 2.4)), 4.6 * pCalf, glueA * 0.92);
-        drawGlueBeadDrip(ctx, 548, 1102 + dripSwing * 0.4, 15 + 6 * (0.5 + 0.5 * Math.cos(t * 1.1 + 0.4)), 3.6 * pCalf, glueA * 0.88);
+      // 2) STAGE 2 (MIDDLE): LEFT THIGH SLIME RESIDUE + OCTOPUS TENTACLE CLIMBING UP & CURLING BETWEEN THIGHS!
+      if (pThighSlime > 0.04) {
+        const leftThighWrapRaw = [
+          [454, 666],
+          [494, 682],
+          [484, 738],
+          [464, 796],
+          [450, 846 + dripSwing * 0.6],
+          [436, 824],
+          [424, 878 + dripSwing * 0.8],
+          [410, 834],
+          [396, 862 + dripSwing * 0.5],
+          [398, 796],
+          [422, 728],
+        ];
+        drawJellySheet(
+          ctx,
+          pourFromTopPts(leftThighWrapRaw, 872, pThighSlime, t, 2.8, 4.4, 3.5),
+          [
+            { pts: animateFluidPts([[472, 696], [450, 768], [426, 842]], t, 2.2, 3.2, 3.6), w: 6.5 },
+          ],
+          [
+            { blob: [452, 704, 11, 4.8, -24] },
+            { blob: [432, 764, 10, 4.4, -22] },
+            { blob: [424, 858 + dripSwing * 0.5, 3.6, 8.0, -8] },
+            { blob: [446, 828 + dripSwing * 0.4, 3.0, 6.2, -10] },
+          ],
+          [
+            [452, 732, 2.5],
+            [436, 786, 2.2],
+            [422, 836, 2.0],
+          ],
+          pThighSlime * 0.96,
+          t + 1.5
+        );
+        drawGlueBeadDrip(ctx, 424, 874 + dripSwing * 0.5, 22 + 9 * (0.5 + 0.5 * Math.sin(t * 1.35 + 0.8)), 4.8 * pThighSlime, pThighSlime * 0.94);
+        drawGlueBeadDrip(ctx, 448, 842 + dripSwing * 0.4, 16 + 7 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.9)), 3.8 * pThighSlime, pThighSlime * 0.90);
+      }
+      if (pThighTent > 0.04) {
+        const s0 = Math.sin(t * 2.05) * 4.5 * pThighTent;
+        const s1 = Math.sin(t * 2.05 - 1.0) * 7.5 * pThighTent;
+        const s2 = Math.sin(t * 2.05 - 2.0) * 8.5 * pThighTent;
+        const s3 = Math.sin(t * 2.05 - 3.0) * 7.5 * pThighTent;
+        const s4 = Math.sin(t * 2.05 - 4.0) * 6.0 * pThighTent;
+        drawBiolumTentacle(
+          ctx,
+          [
+            [416, 858],
+            [442, 796 + s0 * 0.5],
+            [444, 740 + s0],
+            [482, 704 + s1],
+            [514, 682 + s2 * 0.7],
+            [534, 690 + s4 * 0.6],
+          ],
+          15.0,
+          4.8,
+          slimeAppear * 0.98,
+          t,
+          0.25,
+          -1,
+          pThighTent
+        );
+      }
+
+      // 3) STAGE 3 (TOP): TORSO/CHEST SLIME RESIDUE + OCTOPUS TENTACLE CLIMBING UP RIBS & CHEST!
+      if (pChestSlime > 0.04) {
+        const torsoGlueRaw = [
+          [422, 336 + dyL * 0.3],
+          [466, 330 + dyL * 0.4],
+          [512, 342 + dyL * 0.4],
+          [558, 324 + dyR * 0.3],
+          [598, 336 + dyR * 0.3],
+          [610, 368 + dyR * 0.5],
+          [604, 404 + dyR * 0.7],
+          [590, 434 + dyR * 0.8],
+          [578, 476 + dyR + dripSwing * 0.7],
+          [564, 432 + dyR * 0.8],
+          [546, 446 + dyR * 0.8],
+          [534, 492 + dyL + dripSwing * 0.9],
+          [520, 438 + dyL * 0.7],
+          [498, 448 + dyL * 0.8],
+          [482, 498 + dyL + dripSwing],
+          [466, 442 + dyL * 0.8],
+          [446, 456 + dyL * 0.8],
+          [434, 488 + dyL + dripSwing * 0.6],
+          [418, 436 + dyL * 0.7],
+          [404, 404 + dyL * 0.6],
+          [408, 366 + dyL * 0.4],
+        ];
+        drawJellySheet(
+          ctx,
+          pourFromTopPts(torsoGlueRaw, 492, pChestSlime, t, 2.6, 4.2, 1.8),
+          [
+            { pts: animateFluidPts([[420, 406 + dyL * 0.7], [468, 418 + dyL * 0.9], [510, 404 + dyL * 0.7]], t, 2.2, 2.8, 2.1), w: 7.5 },
+            { pts: animateFluidPts([[532, 400 + dyR * 0.7], [568, 396 + dyR * 0.7], [600, 376 + dyR * 0.5]], t, 2.2, 2.6, 2.5), w: 6.5 },
+            { pts: animateFluidPts([[514, 348], [516, 410]], t, 1.4, 2.2, 1.9), w: 5.5 },
+          ],
+          [
+            { blob: [446, 354 + dyL * 0.6, 14, 5.0, -12] },
+            { blob: [560, 342 + dyR * 0.6, 13, 4.6, 14] },
+            { blob: [480, 476 + dyL + dripSwing * 0.7, 3.8, 8.5, 4] },
+            { blob: [533, 472 + dyL + dripSwing * 0.6, 3.4, 7.5, -3] },
+            { blob: [576, 458 + dyR + dripSwing * 0.5, 3.2, 6.8, 6] },
+            { blob: [434, 468 + dyL + dripSwing * 0.4, 3.0, 6.2, -5] },
+          ],
+          [
+            [452, 406 + dyL, 2.6],
+            [515, 376 + dyL, 2.2],
+            [568, 394 + dyR, 2.4],
+            [482, 456 + dyL, 1.9],
+          ],
+          pChestSlime * 0.96,
+          t + 0.6
+        );
+        if (pChestSlime > 0.35) {
+          drawGlueBeadDrip(ctx, 482, 494 + dyL + dripSwing * 0.7, 22 + 9 * (0.5 + 0.5 * Math.sin(t * 1.4)), 5.4 * pChestSlime, pChestSlime * 0.94);
+          drawGlueBeadDrip(ctx, 534, 488 + dyL + dripSwing * 0.6, 18 + 8 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.1)), 4.6 * pChestSlime, pChestSlime * 0.90);
+          drawGlueBeadDrip(ctx, 578, 472 + dyR + dripSwing * 0.5, 16 + 7 * (0.5 + 0.5 * Math.sin(t * 1.5 + 2.0)), 4.2 * pChestSlime, pChestSlime * 0.88);
+        }
+      }
+      if (pChestTent > 0.04) {
+        const rw1 = Math.sin(t * 2.1) * 4.5 * pChestTent;
+        const rw2 = Math.sin(t * 2.1 - 1.2) * 6.0 * pChestTent;
+        const rw3 = Math.sin(t * 2.1 - 2.3) * 5.0 * pChestTent;
+        drawBiolumTentacle(
+          ctx,
+          [
+            [616, 548],
+            [608, 480 + rw1 * 0.5],
+            [578, 430 + rw2 * 0.6],
+            [528, 418 + rw2],
+            [474, 426 + rw3],
+            [440, 404 + rw3 * 0.7],
+          ],
+          13.0,
+          4.2,
+          glueA * 0.95,
+          t,
+          0.75,
+          1,
+          pChestTent
+        );
       }
     }
 
