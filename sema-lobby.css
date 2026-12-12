@@ -326,37 +326,47 @@ body[data-bg-theme="flat-editorial"] .lobby-backdrop {
 }
 body[data-bg-theme="flat-editorial"] .lobby-bg-img {
   display: block;
-  opacity: 0.96;
+  opacity: 0.90;
   object-position: 60% 30%;
-  filter: none;
+  filter: saturate(0.95);
 }
 body[data-bg-theme="flat-editorial"] .lobby-atmosphere {
   background:
-    linear-gradient(90deg, rgba(245, 247, 251, 0.16) 0%, rgba(245, 247, 251, 0.03) 48%, rgba(245, 247, 251, 0.22) 100%),
-    linear-gradient(180deg, rgba(245, 247, 251, 0.14) 0%, transparent 22%, transparent 82%, rgba(245, 247, 251, 0.28) 100%);
+    radial-gradient(46% 78% at 24% 52%, rgba(245, 247, 251, 0.44) 0%, rgba(245, 247, 251, 0.24) 68%, transparent 100%),
+    linear-gradient(90deg, rgba(245, 247, 251, 0.34) 0%, rgba(245, 247, 251, 0.46) 44%, rgba(245, 247, 251, 0.16) 72%, rgba(245, 247, 251, 0.22) 100%),
+    linear-gradient(180deg, rgba(245, 247, 251, 0.22) 0%, transparent 22%, transparent 82%, rgba(245, 247, 251, 0.34) 100%);
 }
 body[data-bg-theme="flat-editorial"] .lobby-rain { opacity: 0; }
 body[data-bg-theme="flat-editorial"] .lobby-cathedral-horizon {
-  opacity: 0.18;
+  opacity: 0.08;
   mix-blend-mode: multiply;
   filter: brightness(0) saturate(100%) invert(18%) sepia(56%) saturate(1850%) hue-rotate(210deg) brightness(94%) contrast(98%);
 }
 body[data-bg-theme="flat-editorial"] .lobby-drafting-lines {
   background-image:
-    linear-gradient(to right, rgba(30, 64, 175, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 64, 175, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(30, 64, 175, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.032) 1px, transparent 1px);
   background-size: 64px 64px;
 }
-body[data-bg-theme="flat-editorial"] .char-aura-svg { opacity: 0.62; }
-body[data-bg-theme="flat-editorial"] .char-sacred-beam { opacity: 0.18; }
+body[data-bg-theme="flat-editorial"] .char-aura-svg { opacity: 0.34; }
+body[data-bg-theme="flat-editorial"] .char-sacred-beam { opacity: 0.10; }
+body[data-bg-theme="flat-editorial"] .char-motes { opacity: 0.36; }
 body[data-bg-theme="flat-editorial"] .char-vignette-img {
   mix-blend-mode: multiply;
-  opacity: 0.58;
-  filter: contrast(1.04) saturate(1.12);
+  opacity: 0.28;
+  filter: contrast(0.92) saturate(0.55) brightness(1.06);
+  mask-image: radial-gradient(ellipse 68% 72% at 48% 48%, rgba(0, 0, 0, 0.94) 24%, rgba(0, 0, 0, 0.48) 62%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 48% 48%, rgba(0, 0, 0, 0.94) 24%, rgba(0, 0, 0, 0.48) 62%, transparent 94%);
+}
+body[data-bg-theme="flat-editorial"] .lobby-char-backdrop.is-resonating .char-vignette-img {
+  opacity: 0.40;
+  filter: contrast(0.96) saturate(0.72) brightness(1.04);
 }
 body[data-bg-theme="flat-editorial"] .char-half-silhouette {
-  opacity: 0.24;
+  opacity: 0.16;
   mix-blend-mode: multiply;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.46) 56%, transparent 94%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.46) 56%, transparent 94%);
 }
 body[data-bg-theme="flat-editorial"] .char-layer {
   filter: drop-shadow(10px 8px 0 rgba(30, 64, 175, 0.09));
