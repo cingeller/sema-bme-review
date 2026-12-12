@@ -102,7 +102,7 @@
   const halfSilImg = document.getElementById("char-half-silhouette");
 
   const ATTIRE_SRC = {
-    formal: "sema-atlas/home-scholar-e2.png?v=5",
+    formal: "sema-atlas/home-scholar-e2.png?v=6",
     strap: "sema-atlas/home-scholar-ark.png?v=4",
     indigo: "sema-atlas/home-scholar-stage3.png?v=2",
   };
@@ -112,7 +112,7 @@
     indigo: "sema-atlas/home-vignette-stage3.png?v=1",
   };
   const SILHOUETTE_SRC = {
-    formal: "sema-atlas/home-sil-e2.png?v=1",
+    formal: "sema-atlas/home-sil-e2.png?v=2",
     strap: "sema-atlas/home-sil-ark.png?v=1",
     indigo: "sema-atlas/home-sil-stage3.png?v=1",
   };

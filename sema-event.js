@@ -54,7 +54,7 @@
     indigo: "sema-atlas/home-vignette-stage3.png?v=1",
   };
   const EV_HALF_SIL = {
-    formal: "sema-atlas/home-sil-e2.png?v=1",
+    formal: "sema-atlas/home-sil-e2.png?v=2",
     strap: "sema-atlas/home-sil-ark.png?v=1",
     indigo: "sema-atlas/home-sil-stage3.png?v=1",
   };
