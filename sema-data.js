@@ -255,7 +255,6 @@
       extraLinks: [
         { label: "HW1 & HW2 题解", href: "6145/HW1%E4%B8%8EHW2%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html" },
         { label: "98 张课堂照片", href: "6145/%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/%E7%85%A7%E7%89%87.html" },
-        { label: "三份资料对照", href: "6145/%E4%B8%89%E4%BB%BD%E8%B5%84%E6%96%99%E5%AF%B9%E7%85%A7%E7%B2%BE%E8%AE%B2.html" },
         { label: "原版书对照", href: "6145/%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/book.html" },
         { label: "6145 原件档案", href: "6145/resources.html" },
       ],
@@ -371,6 +370,8 @@
       exNode: { code: "MT-EX", tag: "习题", title: "32 道复习题", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#practice" },
       extraLinks: [
         { label: "跨专业导读起点", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#sema5110-start" },
+        { label: "必背简答题", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html" },
+        { label: "期中真题与答案", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/6_BME5110_8122_26_Mid_term_ans.pdf" },
       ],
       chapters: [
         { id: "l1", code: "L01", bookRange: "设计控制", shortTitle: "设计与验证确认", title: "Lecture 1 · 生物医学工程设计与设计控制", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html#l1", slides: ["L1"], hw: [], isPriority: true, note: "FDA 瀑布模型：设计输入、输出、验证 (Verification) 与确认 (Validation)。" },

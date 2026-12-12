@@ -118,7 +118,7 @@
     }
   }
 
-  /* Rewrite remaining legacy "从这里开始.html" back-links & strip harsh yellow emoji inside nav chips */
+  /* Rewrite remaining legacy back-links ("从这里开始.html", "三份资料对照精讲.html", "5110课件逐页详解.html") to unified map */
   const unifiedCourseMapHref = `${SCRIPT_ROOT}map-6145.html?course=${currentCourse}`;
   document.querySelectorAll(
     'header.atlas-title-frame > a, .exam-triage-index a, .sema-mobile-nav a, .chapter-back a, header.atlas-title-frame nav a'
@@ -129,12 +129,16 @@
       decodedHref = decodeURIComponent(rawHref);
     } catch {}
     const txt = a.textContent.trim();
-    if (/^(全部讲次|本课入口|返回本课入口|返回课程总览|返回.+目录|返回.+逐页复习)$/.test(txt)) {
+    if (/^(全部讲次|本课入口|返回本课入口|返回课程总览|返回.+目录|回.+目录|返回.+逐页复习|←?\s*八章目录|←?\s*逐页导航|课件逐页导航)$/.test(txt)) {
       a.href = unifiedCourseMapHref;
       a.textContent = `‹ ${currentCourse.replace('BME', '')} 章节地图`;
       return;
     }
-    if (decodedHref.includes('从这里开始.html') && !decodedHref.includes('#numerics')) {
+    if (
+      (decodedHref.includes('从这里开始.html') && !decodedHref.includes('#numerics')) ||
+      decodedHref.includes('三份资料对照精讲.html') ||
+      decodedHref.includes('5110课件逐页详解.html')
+    ) {
       a.href = unifiedCourseMapHref;
       if (decodedHref.includes('#exam-triage')) {
         a.textContent = `‹ ${currentCourse.replace('BME', '')} 章节地图 / 速览`;
