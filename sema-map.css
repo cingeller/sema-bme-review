@@ -453,29 +453,41 @@ body[data-map-variant="matrix"] .viewport-scrubber {
 body[data-map-variant="arena"] .map-viewport,
 body[data-map-variant="matrix"] .map-viewport {
   cursor: default;
+  overflow-x: auto;
 }
 .map-canvas.is-radial-canvas {
-  margin-inline: auto;
-  overflow: visible;
+  width: var(--canvas-w, 100%);
+  height: var(--canvas-h, 100%);
+  min-height: 100%;
+  margin-inline: 0;
+  overflow: hidden;
 }
 .map-canvas.is-radial-canvas .l1-mat-stage.is-radial-center {
-  left: 590px !important;
-  top: 238px !important;
-  width: 1120px;
-  height: 480px;
-  transform: translate(-50%, -50%) scale(calc(0.76 + 0.24 * var(--radial-open, 1))) !important;
-  opacity: calc(0.18 + 0.78 * var(--radial-open, 1));
-  mask-image: radial-gradient(ellipse 78% 82% at center, #000 66%, rgba(0, 0, 0, 0.74) 86%, transparent 99%);
-  -webkit-mask-image: radial-gradient(ellipse 78% 82% at center, #000 66%, rgba(0, 0, 0, 0.74) 86%, transparent 99%);
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: scale(calc(0.94 + 0.06 * var(--radial-open, 1))) !important;
+  transform-origin: center center;
+  opacity: calc(0.28 + 0.72 * var(--radial-open, 1));
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.map-canvas.is-radial-canvas .l1-mat-stage.is-radial-center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
 }
 .map-canvas.is-radial-canvas .l0-bg-wash {
   opacity: 0.16;
 }
 .map-canvas.is-radial-canvas .map-node .node-plate {
-  min-width: 146px;
-  max-width: 164px;
-  padding: 0.3rem 0.62rem 0.32rem 1.04rem;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+  min-width: 158px;
+  max-width: 184px;
+  padding: 0.34rem 0.68rem 0.36rem 1.08rem;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
 }
 .map-canvas.is-radial-canvas .map-node .node-name {
   font-size: 0.77rem;
@@ -1189,6 +1201,8 @@ html[data-motion="reduce"] * {
 
 @media (max-width: 743px) {
   .map-page { height: auto; min-height: 100svh; grid-template-rows: auto auto auto; }
+  .map-page, .map-workspace { grid-template-columns: minmax(0, 1fr); }
+  .hud-right, .hud-locate-dropdown, .hud-locate { max-width: 100%; min-width: 0; }
   .map-workspace { grid-template-rows: auto auto; }
   .map-viewport { min-height: 360px; height: 380px; }
   .map-canvas { height: 380px; }

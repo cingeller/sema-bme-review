@@ -31,7 +31,20 @@
   let canvasWidth = 3000;
   let nodePositions = {};
   let tailNodes = [];
-  const RADIAL_GEOM = { cx: 590, cy: 238, rx: 432, ry: 180, innerRx: 196, innerRy: 86 };
+  const RADIAL_GEOM = { w: 1280, h: 580, cx: 640, cy: 286, rx: 530, ry: 228, innerRx: 238, innerRy: 105 };
+  function updateRadialGeom() {
+    const vw = Math.max(1180, viewport ? viewport.clientWidth : window.innerWidth || 1280);
+    const vh = Math.max(360, viewport?.clientHeight || (window.innerHeight || 800) - 180);
+    RADIAL_GEOM.w = vw;
+    RADIAL_GEOM.h = vh;
+    RADIAL_GEOM.cx = Math.round(vw * 0.5);
+    RADIAL_GEOM.cy = Math.round(vh * 0.49);
+    RADIAL_GEOM.rx = Math.round(Math.min(vw * 0.425, vw * 0.5 - 108));
+    RADIAL_GEOM.ry = Math.round(Math.min(vh * 0.395, vh * 0.5 - 56));
+    RADIAL_GEOM.innerRx = Math.round(RADIAL_GEOM.rx * 0.45);
+    RADIAL_GEOM.innerRy = Math.round(RADIAL_GEOM.ry * 0.46);
+    return RADIAL_GEOM;
+  }
   const radialState = {
     active: false,
     items: [],
@@ -47,6 +60,27 @@
   function getCourseCfg() {
     return window.SEMA.COURSE_MAPS[activeCourse] || window.SEMA.COURSE_MAPS.BME6145;
   }
+
+  // Only retry the active course's artwork. A failed request must not
+  // permanently hide the stage after a network interruption or page restore.
+  function loadStage(img, src) {
+    let attempt = 0;
+    const request = () => {
+      if (!img.isConnected) return;
+      img.src = attempt ? src + "?retry=" + Date.now() : src;
+    };
+    img.onerror = () => {
+      if (attempt < 2) window.setTimeout(request, [350, 1500][attempt++]);
+    };
+    request();
+  }
+
+  function restoreStage() {
+    const img = l1.querySelector(".is-radial-center img");
+    if (img && img.complete && !img.naturalWidth) loadStage(img, img.dataset.src);
+  }
+  window.addEventListener("online", restoreStage);
+  window.addEventListener("pageshow", restoreStage);
 
   function syncMotionBtn() {
     if (!motionBtn) return;
@@ -416,10 +450,16 @@
 
     let exX = startX + chs.length * spacing + 40;
     let tailEndX = exX + extraLinks.length * tailGap;
-    canvasWidth = isRadial ? 1180 : Math.max(3360, tailEndX + 360);
+    if (isRadial) {
+      updateRadialGeom();
+    }
+    canvasWidth = isRadial ? RADIAL_GEOM.w : Math.max(3360, tailEndX + 360);
     canvas.classList.toggle("is-radial-canvas", isRadial);
     canvas.style.setProperty("--canvas-w", canvasWidth + "px");
-    if (!isRadial) {
+    if (isRadial) {
+      canvas.style.setProperty("--canvas-h", RADIAL_GEOM.h + "px");
+    } else {
+      canvas.style.removeProperty("--canvas-h");
       canvas.style.removeProperty("--radial-open");
     }
 
@@ -508,8 +548,8 @@
         `<div class="l0-grid"></div>`,
         `<div class="l0-big-letter" style="left:64px;top:38px;">${letters[0]}</div>`,
         `<div class="l0-big-letter" style="right:64px;bottom:34px;">${letters[1]}</div>`,
-        `<div class="l0-watermark" style="left:590px;top:14px;transform:translateX(-50%);">${wm[0]} // RING ORBIT</div>`,
-        `<div class="l0-axis-y" style="left:590px;"><span>+Y</span><span>0</span><span>-Y</span></div>`,
+        `<div class="l0-watermark" style="left:${RADIAL_GEOM.cx}px;top:14px;transform:translateX(-50%);">${wm[0]} // RING ORBIT</div>`,
+        `<div class="l0-axis-y" style="left:${RADIAL_GEOM.cx}px;"><span>+Y</span><span>0</span><span>-Y</span></div>`,
       ].join("");
     } else {
       const l0Parts = [
@@ -537,12 +577,13 @@
       const stageImg = variant === "arena" ? "sema-atlas/mat-audience-rotunda.jpg" : "sema-atlas/mat-angel-wings.jpg";
       const stageCls = variant === "arena" ? "is-arena" : "is-matrix";
       l1.innerHTML = `
-        <div class="l1-block l1-mat-stage ${stageCls} is-revealed is-radial-center" data-x="590">
-          <img src="${stageImg}" alt="" decoding="async" onerror="this.hidden=true">
+        <div class="l1-block l1-mat-stage ${stageCls} is-revealed is-radial-center" data-x="${RADIAL_GEOM.cx}">
+          <img data-src="${stageImg}" alt="" fetchpriority="high" loading="eager">
         </div>
-        <div class="radial-dock-reticle" aria-hidden="true">
+        <div class="radial-dock-reticle" style="left:${RADIAL_GEOM.cx}px;top:${RADIAL_GEOM.cy + RADIAL_GEOM.ry}px;" aria-hidden="true">
           <span class="radial-dock-label">ACTIVE DOCK // 转至底部打开</span>
         </div>`;
+      loadStage(l1.querySelector(".is-radial-center img"), stageImg);
     } else {
       const companionHtml = `
         <div class="l1-block l1-companion-wrap is-revealed" data-x="72" style="left:72px;">
@@ -620,8 +661,9 @@
     const gallery = ARCH_GALLERY[cfg.theme] || ARCH_GALLERY.observatory;
     if (isRadial) {
       l2.innerHTML = "";
-      l3.setAttribute("viewBox", `0 0 ${canvasWidth} 480`);
-      l3.style.width = canvasWidth + "px";
+      l3.setAttribute("viewBox", `0 0 ${RADIAL_GEOM.w} ${RADIAL_GEOM.h}`);
+      l3.style.width = RADIAL_GEOM.w + "px";
+      l3.style.height = RADIAL_GEOM.h + "px";
 
       const accent = getComputedStyle(document.body).getPropertyValue("--mp-cobalt").trim() || "#1E3A8A";
       const ringColor = variant === "arena" ? "#8B2635" : accent;
@@ -631,7 +673,7 @@
         `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${ringColor}" stroke-width="1.3" stroke-dasharray="6 5" opacity="0.48"/>`,
         `<ellipse cx="${cx}" cy="${cy}" rx="${innerRx}" ry="${innerRy}" fill="none" stroke="${accent}" stroke-width="1.15" opacity="0.38"/>`,
         `<polygon class="radial-ring-poly" points="${ringPoints}" fill="none" stroke="${variant === "arena" ? "#1E293B" : accent}" stroke-width="1.5" opacity="0.42"/>`,
-        `<line x1="${cx - 500}" y1="${cy}" x2="${cx + 500}" y2="${cy}" stroke="#1E293B" stroke-width="0.9" stroke-dasharray="4 7" opacity="0.24"/>`,
+        `<line x1="${cx - Math.round(rx + 90)}" y1="${cy}" x2="${cx + Math.round(rx + 90)}" y2="${cy}" stroke="#1E293B" stroke-width="0.9" stroke-dasharray="4 7" opacity="0.24"/>`,
       ];
       radialState.items.forEach((it) => {
         const pt = nodePositions[it.id];
@@ -702,6 +744,7 @@
       const railEndX = tailEndX + 110;
       l3.setAttribute("viewBox", `0 0 ${canvasWidth} 480`);
       l3.style.width = canvasWidth + "px";
+      l3.style.height = "480px";
 
       const accent = getComputedStyle(document.body).getPropertyValue("--mp-cobalt").trim() || "#2548A8";
       let mainRailSvg = `<line x1="90" y1="${railY}" x2="${railEndX}" y2="${railY}" stroke="#1E293B" stroke-width="1.8" opacity="0.48"/>`;
@@ -1006,7 +1049,7 @@
     const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
     const ratio = sx / maxScroll;
 
-    l1.style.setProperty("--parallax-x", Math.round(sx * 0.22) + "px");
+    l1.style.setProperty("--parallax-x", (radialState.active ? 0 : Math.round(sx * 0.22)) + "px");
     l2.style.setProperty("--parallax-l2", Math.round(sx * 0.08) + "px");
 
     const segIdx = ratio < 0.32 ? 0 : ratio < 0.68 ? 1 : 2;
@@ -1301,6 +1344,18 @@
 
   buildCourseMap();
   setViewMode(currentView);
+  let radialResizeTimer = 0;
+  window.addEventListener("resize", () => {
+    if (!radialState.active) return;
+    clearTimeout(radialResizeTimer);
+    radialResizeTimer = setTimeout(() => {
+      if (!radialState.active) return;
+      const keepActive = radialState.activeId;
+      buildCourseMap();
+      if (keepActive) rotateRadialTo(keepActive, false, false);
+    }, 120);
+  });
+
   requestAnimationFrame(() => {
     if (radialState.active) {
       playRadialOpenAnimation();
