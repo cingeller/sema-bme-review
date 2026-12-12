@@ -119,6 +119,10 @@
   const BG_SRC = {
     "flat-editorial": "sema-atlas/home-flat-bg.jpg",
   };
+  [...Object.values(ATTIRE_SRC), ...Object.values(VIGNETTE_SRC), ...Object.values(SILHOUETTE_SRC)].forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
 
   const CHARACTER_CATALOG = {
     thorns: { key: "thorns", name: "棘刺", skins: ["formal", "strap", "indigo"] },

@@ -367,10 +367,10 @@ body[data-bg-theme="flat-editorial"] .char-sacred-beam { opacity: 0.10; }
 body[data-bg-theme="flat-editorial"] .char-motes { opacity: 0.36; }
 body[data-bg-theme="flat-editorial"] .char-vignette-img {
   mix-blend-mode: multiply;
-  opacity: 0.28;
-  filter: contrast(0.92) saturate(0.55) brightness(1.06);
-  mask-image: radial-gradient(ellipse 68% 72% at 48% 48%, rgba(0, 0, 0, 0.94) 24%, rgba(0, 0, 0, 0.48) 62%, transparent 94%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 48% 48%, rgba(0, 0, 0, 0.94) 24%, rgba(0, 0, 0, 0.48) 62%, transparent 94%);
+  opacity: 0.38;
+  filter: contrast(0.95) saturate(0.68) brightness(1.04);
+  mask-image: radial-gradient(ellipse 70% 74% at 48% 48%, rgba(0, 0, 0, 0.96) 28%, rgba(0, 0, 0, 0.54) 66%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 74% at 48% 48%, rgba(0, 0, 0, 0.96) 28%, rgba(0, 0, 0, 0.54) 66%, transparent 96%);
 }
 body[data-bg-theme="flat-editorial"] .lobby-char-backdrop.is-resonating .char-vignette-img {
   opacity: 0.40;
