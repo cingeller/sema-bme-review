@@ -205,28 +205,32 @@ button, a { min-height: 44px; }
   color: #fff;
 }
 
-/* 蓝色剪影层（圣堂拱门淡钴蓝剪影 + 远景剪影） */
+/* 左侧艾莉妮主题浮空舞台与圣堂垂幔建筑层（纯 2D 雾白与克莱因蓝呼应立绘） */
+.event-irene-backdrop {
+  position: absolute;
+  left: -1%;
+  bottom: 0;
+  width: min(56%, 780px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  mix-blend-mode: multiply;
+  opacity: 0.48;
+  filter: contrast(1.06) saturate(1.08);
+  mask-image: radial-gradient(ellipse 84% 88% at 44% 52%, #000 54%, rgba(0, 0, 0, 0.46) 80%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 44% 52%, #000 54%, rgba(0, 0, 0, 0.46) 80%, transparent 98%);
+}
+
+/* 蓝色剪影层（淡钴蓝远景剪影） */
 .event-sil-far {
   position: absolute;
   left: -2%;
   bottom: -6%;
-  height: 108%;
+  height: 104%;
   width: auto;
-  opacity: 0.14;
+  opacity: 0.10;
   filter: brightness(0) saturate(100%) invert(23%) sepia(72%) saturate(1850%) hue-rotate(207deg) brightness(98%) contrast(92%);
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 55%, transparent 98%);
-}
-
-.event-sil-arch {
-  position: absolute;
-  left: 11%;
-  bottom: 0;
-  height: 94%;
-  width: auto;
-  opacity: 0.24;
-  mix-blend-mode: multiply;
-  filter: saturate(0.75) contrast(1.06) brightness(1.06);
-  mask-image: linear-gradient(180deg, #000 60%, transparent 98%);
 }
 
 .event-mat-overlay {
@@ -332,44 +336,44 @@ button, a { min-height: 44px; }
 
 .medallion-orb {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 68px;
+  height: 68px;
   flex: none;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.94);
-  border: 2px solid var(--ev-cobalt);
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.72), 0 8px 20px rgba(37, 72, 168, 0.14);
+  background: rgba(255, 255, 255, 0.96);
+  border: 2.2px solid var(--ev-cobalt);
+  box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.78), 0 10px 24px rgba(37, 72, 168, 0.16);
 }
 
 .medallion-orb::before {
   content: "";
   position: absolute;
-  inset: -7px;
+  inset: -8px;
   border-radius: 50%;
-  border: 1px dashed rgba(37, 72, 168, 0.42);
+  border: 1.2px dashed rgba(37, 72, 168, 0.45);
 }
 
 .medallion-orb span {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   color: var(--ev-cobalt-deep);
 }
 
 .ark-medallion[data-kind="active"] .medallion-orb {
-  width: 68px;
-  height: 68px;
+  width: 82px;
+  height: 82px;
   background: var(--ev-cobalt);
   border-color: #fff;
-  box-shadow: 0 0 0 7px rgba(37, 72, 168, 0.2), 0 14px 28px rgba(37, 72, 168, 0.34);
+  box-shadow: 0 0 0 8px rgba(37, 72, 168, 0.22), 0 16px 32px rgba(37, 72, 168, 0.36);
 }
 
 .ark-medallion[data-kind="active"] .medallion-orb span {
   color: #fff;
-  font-size: 0.92rem;
+  font-size: 1.04rem;
 }
 
 .ark-medallion[data-kind="archived"] .medallion-orb {
@@ -382,15 +386,15 @@ button, a { min-height: 44px; }
 
 .medallion-tag {
   display: grid;
-  gap: 0.08rem;
-  padding: 0.36rem 0.98rem 0.36rem 0.76rem;
-  background: rgba(255, 255, 255, 0.92);
+  gap: 0.12rem;
+  padding: 0.5rem 1.35rem 0.5rem 0.95rem;
+  background: rgba(255, 255, 255, 0.95);
   color: var(--ev-ink);
-  border: 1px solid rgba(37, 72, 168, 0.22);
+  border: 1px solid rgba(37, 72, 168, 0.24);
   clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
   border-left: 4px solid var(--ev-cobalt);
-  box-shadow: 0 8px 22px rgba(30, 41, 59, 0.08);
-  min-width: 152px;
+  box-shadow: 0 10px 26px rgba(30, 41, 59, 0.10);
+  min-width: 215px;
 }
 
 .ark-medallion.is-selected .medallion-tag,
@@ -414,14 +418,14 @@ button, a { min-height: 44px; }
 }
 
 .medallion-title {
-  font-size: 0.86rem;
-  font-weight: 750;
+  font-size: 0.98rem;
+  font-weight: 800;
   white-space: nowrap;
 }
 
 .medallion-sub {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   color: #64748B;
   white-space: nowrap;
 }

@@ -810,6 +810,11 @@
           course: cfg.code,
           chapterId: ch.id,
         });
+        if (window.__semaPlayRouteCurtain) {
+          window.__semaPlayRouteCurtain(ch.href, `${cfg.code} · ${ch.code}`);
+        } else {
+          location.href = ch.href;
+        }
       });
       if (isRadial) {
         const rItem = radialState.items.find((it) => it.id === ch.id);

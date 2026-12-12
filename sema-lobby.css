@@ -45,7 +45,7 @@ button { font: inherit; }
   object-fit: cover;
   object-position: 62% center;
   opacity: 0.92;
-  transform: scale(1.04) translate3d(calc(var(--px) * -8px), calc(var(--py) * -5px), 0);
+  transform: translateX(-6.5%) scale(1.08) translate3d(calc(var(--px) * -8px), calc(var(--py) * -5px), 0);
   transition: transform 0.28s ease-out;
 }
 
@@ -54,7 +54,7 @@ button { font: inherit; }
   inset: -12px;
   width: calc(100% + 24px);
   height: calc(100% + 24px);
-  transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -6px), 0);
+  transform: translateX(-6.5%) scale(1.04) translate3d(calc(var(--px) * -10px), calc(var(--py) * -6px), 0);
   transition: transform 0.3s ease-out;
   mix-blend-mode: screen;
 }
@@ -468,12 +468,12 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
 .system-menu a { display: flex; align-items: center; padding: 0.52rem 0.75rem; font-size: 0.86rem; font-weight: 600; color: #E2E8F0; }
 .system-menu a:hover { background: rgba(37, 72, 168, 0.35); color: #FFFFFF; }
 
-/* 主布局：第 3 层多图层人物 + 右侧明日方舟终端 HUD */
+/* 主布局：第 3 层多图层人物 + 右侧放大加宽明日方舟终端 HUD */
 .lobby-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(380px, 0.96fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(470px, 1.25fr);
   align-items: stretch;
-  gap: clamp(1rem, 2.5vw, 2.2rem);
+  gap: clamp(0.75rem, 1.8vw, 1.65rem);
   min-height: 0;
 }
 
@@ -825,7 +825,7 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
   border: 1px solid rgba(96, 165, 250, 0.44);
   border-left: 8px solid var(--sema-cobalt-bright);
   box-shadow: 0 22px 48px rgba(4, 8, 16, 0.56);
-  padding: clamp(0.95rem, 1.8vw, 1.5rem) clamp(1.35rem, 2.4vw, 2rem);
+  padding: clamp(1.1rem, 2vw, 1.75rem) clamp(1.5rem, 2.6vw, 2.25rem);
 }
 .activity-face-front {
   grid-area: 1 / 1;
@@ -1005,7 +1005,8 @@ body[data-bg-theme="daylight-arch"] .lobby-atmosphere {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 1.05rem 0.25rem 0.56rem;
+  min-height: 76px;
+  padding: 1.15rem 0.3rem 0.62rem;
   background: var(--sema-hud-strong);
   border: 1px solid var(--sema-border);
   border-bottom: 3px solid var(--sema-cobalt-bright);
