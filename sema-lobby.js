@@ -221,6 +221,21 @@
       if (atelierOpenBtn) atelierOpenBtn.setAttribute("aria-expanded", "false");
     });
   }
+  document.addEventListener("pointerdown", (e) => {
+    if (!atelierDrawer || atelierDrawer.hidden) return;
+    if (atelierDrawer.contains(e.target) || atelierOpenBtn?.contains(e.target)) return;
+    atelierDrawer.hidden = true;
+    if (atelierOpenBtn) atelierOpenBtn.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && atelierDrawer && !atelierDrawer.hidden) {
+      atelierDrawer.hidden = true;
+      if (atelierOpenBtn) {
+        atelierOpenBtn.setAttribute("aria-expanded", "false");
+        atelierOpenBtn.focus();
+      }
+    }
+  });
 
   function persistAtelierDraft() {
     savedAtelier = { ...draftAtelier };
@@ -364,12 +379,22 @@
   const flipHoverBtn = document.getElementById("wb-flip-hover");
   const flipBackBtn = document.getElementById("wb-flip-back");
   if (flipStage) {
-    const showBack = () => flipStage.classList.add("is-flipped");
-    const showFront = () => flipStage.classList.remove("is-flipped");
+    let flipCooldownUntil = 0;
+    const showBack = () => {
+      if (Date.now() < flipCooldownUntil) return;
+      flipStage.classList.add("is-flipped");
+    };
+    const showFront = () => {
+      flipCooldownUntil = Date.now() + 680;
+      flipStage.classList.remove("is-flipped");
+    };
     if (flipPeek) flipPeek.addEventListener("mouseenter", showBack);
     if (flipHoverBtn) {
       flipHoverBtn.addEventListener("mouseenter", showBack);
-      flipHoverBtn.addEventListener("click", showBack);
+      flipHoverBtn.addEventListener("click", () => {
+        flipCooldownUntil = 0;
+        showBack();
+      });
     }
     if (flipBackBtn) flipBackBtn.addEventListener("click", showFront);
     flipStage.addEventListener("mouseleave", showFront);

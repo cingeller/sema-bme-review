@@ -633,11 +633,13 @@
     const SWIFT_BANK = "M68 12c10-10 24-12 36-7-10 8-14 16-14 25 22 10 44 25 58 46-28-5-50-17-66-33-9 18-24 34-44 43 0-16 6-30 14-44-18 10-38 14-59 10 19-16 33-34 42-56-16-1-31 0-46 6 20-18 46-24 68-15 4 9 7 17 11 25Z";
     const SWIFT_DIVE = "M52 10c8-6 18-7 27-3-7 5-11 11-11 18 16 11 32 24 41 42-20-6-37-18-49-32-9 13-22 25-38 31 2-12 7-23 13-33-16 6-34 7-52 3 18-11 32-25 42-41-12-3-24-4-36-2 18-11 39-14 57-6 3 7 4 14 6 23Z";
 
+    const initAtelier = getAtelierState();
+    const backSilSrc = (SCRIPT_ROOT || "") + "sema-atlas/home-char-vignette.png";
     curtain.innerHTML =
       '<div class="sema-curtain-wash"></div>' +
       '<div class="sema-curtain-inkveil"></div>' +
-      '<div class="sema-curtain-sil-back"><img src="sema-atlas/home-char-vignette.png" alt=""></div>' +
-      '<div class="sema-curtain-sil-hero"><img class="sil-glow" src="sema-atlas/home-scholar-ark.png" alt=""><img class="sil-cut" src="sema-atlas/home-scholar-ark.png" alt=""></div>' +
+      `<div class="sema-curtain-sil-back"><img src="${backSilSrc}" alt=""></div>` +
+      `<div class="sema-curtain-sil-hero"><img class="sil-glow" src="${initAtelier.attireSrc}" alt=""><img class="sil-cut" src="${initAtelier.attireSrc}" alt=""></div>` +
       '<svg class="sema-curtain-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">' +
         '<defs>' +
           '<pattern id="curtainDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8A9BB2" opacity=".45"/></pattern>' +

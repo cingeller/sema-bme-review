@@ -450,6 +450,10 @@ body[data-map-variant="arena"] .viewport-scrubber,
 body[data-map-variant="matrix"] .viewport-scrubber {
   display: none !important;
 }
+body[data-map-variant="arena"] .map-viewport,
+body[data-map-variant="matrix"] .map-viewport {
+  cursor: default;
+}
 .map-canvas.is-radial-canvas {
   margin-inline: auto;
   overflow: visible;
