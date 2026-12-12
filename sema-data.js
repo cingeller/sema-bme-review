@@ -23,7 +23,7 @@
     attires: {
       formal: { key: "formal", character: "thorns", label: "I 溯海长袍", shortLabel: "I 溯海长袍", tag: "STAGE I · 溯海长袍", rel: "sema-atlas/home-scholar-e2.png?v=9" },
       strap: { key: "strap", character: "thorns", label: "II 碎影潮服", shortLabel: "II 碎影潮服", tag: "STAGE II · 碎影潮服", rel: "sema-atlas/home-scholar-ark.png?v=6" },
-      indigo: { key: "indigo", character: "thorns", label: "III 栖渊圣咏", shortLabel: "III 栖渊圣咏", tag: "STAGE III · 栖渊圣咏", rel: "sema-atlas/home-scholar-stage3.png?v=6" },
+      indigo: { key: "indigo", character: "thorns", label: "III 栖渊圣咏", shortLabel: "III 栖渊圣咏", tag: "STAGE III · 栖渊圣咏", rel: "sema-atlas/home-scholar-stage3.png?v=7" },
     },
     siteThemes: {
       "saints-travels": { key: "saints-travels", label: "众生行记" },

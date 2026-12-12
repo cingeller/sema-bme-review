@@ -7,7 +7,7 @@
   const LAYER_URLS = {
     ribbonL: "sema-atlas/home-stage3-ribbon-l.png?v=3",
     ribbonR: "sema-atlas/home-stage3-ribbon-r.png?v=2",
-    body: "sema-atlas/home-stage3-body.png?v=3",
+    body: "sema-atlas/home-stage3-body.png?v=4",
   };
 
   function classifyBodyZone(rx, ry) {
@@ -125,9 +125,9 @@
       res.forEach(([k, img]) => {
         map[k] = img;
       });
-      // Exact pixel-calibrated on 960x1360 open Stage III torso
-      map.pecL = buildFeatheredPatch(map.body, 466, 376, 48, 42);
-      map.pecR = buildFeatheredPatch(map.body, 580, 358, 44, 40);
+      // Calibrated on sculpted fuller 960x1360 Stage III torso
+      map.pecL = buildFeatheredPatch(map.body, 464, 381, 52, 46);
+      map.pecR = buildFeatheredPatch(map.body, 580, 363, 46, 44);
       return map;
     });
   }
@@ -705,32 +705,81 @@
     });
   }
 
-  function drawNippleStud(ctx, cx, cy, dy, sy) {
+  // Crisp, clearly visible champagne-gold & sapphire-drop nipple barbell piercing ("清晰精致的金属乳钉与蓝晶小坠")
+  function drawNippleStud(ctx, cx, cy, dy, sy, swingRad) {
     ctx.save();
     ctx.translate(cx, cy + dy);
     ctx.scale(1, sy);
-    // Subtle dark-rose skin crease beneath barbell
-    ctx.fillStyle = "rgba(110, 58, 48, 0.32)";
+    // Warm skin contact shadow behind barbell
+    ctx.fillStyle = "rgba(82, 34, 24, 0.45)";
     ctx.beginPath();
-    ctx.ellipse(0, 0.8, 5.2, 2.2, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 1.4, 8.2, 3.4, 0, 0, Math.PI * 2);
     ctx.fill();
-    // Tiny champagne-gold barbell ring + glinting studs
-    ctx.strokeStyle = "rgba(218, 192, 128, 0.92)";
-    ctx.lineWidth = 1.5;
+
+    // Dark bronze outline + bright champagne-gold horizontal barbell & lower hoop
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#5A3D14";
+    ctx.lineWidth = 3.4;
     ctx.beginPath();
-    ctx.arc(0, 1.5, 3.6, 0.12 * Math.PI, 0.88 * Math.PI);
+    ctx.moveTo(-6.8, 0);
+    ctx.lineTo(6.8, 0);
     ctx.stroke();
-    ctx.fillStyle = "#E8D39B";
-    [-3.7, 3.7].forEach((bx) => {
+
+    ctx.strokeStyle = "#F5DF98";
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(-6.4, 0);
+    ctx.lineTo(6.4, 0);
+    ctx.stroke();
+
+    // Delicate gold hoop ring hanging below barbell
+    ctx.strokeStyle = "#5A3D14";
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.arc(0, 2.2, 5.2, 0.12 * Math.PI, 0.88 * Math.PI);
+    ctx.stroke();
+    ctx.strokeStyle = "#F5DF98";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(0, 2.2, 5.2, 0.12 * Math.PI, 0.88 * Math.PI);
+    ctx.stroke();
+
+    // Two crisp metallic gold end spheres with white specular glints
+    [-6.6, 6.6].forEach((bx) => {
+      ctx.fillStyle = "#5A3D14";
       ctx.beginPath();
-      ctx.arc(bx, 0, 1.85, 0, Math.PI * 2);
+      ctx.arc(bx, 0, 3.1, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.fillStyle = "#F3DC92";
       ctx.beginPath();
-      ctx.arc(bx - 0.5, -0.5, 0.75, 0, Math.PI * 2);
+      ctx.arc(bx, 0, 2.3, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#E8D39B";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(bx - 0.8, -0.8, 0.95, 0, Math.PI * 2);
+      ctx.fill();
     });
+
+    // Tiny matching sapphire-blue crystal teardrop charm swaying beneath hoop
+    ctx.save();
+    ctx.translate(0, 7.2);
+    ctx.rotate(swingRad || 0);
+    ctx.fillStyle = "#2E6FD8";
+    ctx.strokeStyle = "#F3DC92";
+    ctx.lineWidth = 1.0;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-2.6, 3.0, -2.4, 6.2, 0, 7.2);
+    ctx.bezierCurveTo(2.4, 6.2, 2.6, 3.0, 0, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.beginPath();
+    ctx.arc(-0.7, 3.4, 0.85, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
     ctx.restore();
   }
 
@@ -1678,14 +1727,17 @@
       };
       drawPecQuiver(layers.pecL, p.pecL_dy, p.pecScaleY);
       drawPecQuiver(layers.pecR, p.pecR_dy, p.pecScaleY);
-      drawNippleStud(ctx, 466 + tdx, 376 + tdy, p.pecL_dy, p.pecScaleY);
-      drawNippleStud(ctx, 580 + tdx, 358 + tdy, p.pecR_dy, p.pecScaleY);
 
       // 5) Cheek/Collarbone Blush ("脸色潮红")
       drawBlushAndEyes(p);
 
-      // 6) Q-Bouncy Translucent Blue Jelly ONLY on Chest, Left Thigh (with 4 bioluminescent tentacles) & Right Calf
+      // 6) Q-Bouncy Translucent Blue Jelly ONLY on Chest, Left Thigh (with 1 supple bioluminescent tentacle) & Right Calf
       drawTentaclesFront(p);
+
+      // 6b) Crisp Gold & Sapphire Nipple Piercings drawn cleanly so metallic glints shine clearly right through the clear glue!
+      const charmSwing = Math.sin(t * 2.6) * 0.14 + (p.pecL_dy * 0.03);
+      drawNippleStud(ctx, 464 + tdx, 381 + tdy, p.pecL_dy, p.pecScaleY, charmSwing);
+      drawNippleStud(ctx, 581 + tdx, 363 + tdy, p.pecR_dy, p.pecScaleY, -charmSwing * 0.9);
 
       // 7) Bigger, More Transparent Genshin Hydro Slime Creature (pops in suddenly on click!) + Spray Jets
       drawHydroSlimeCreature(p);

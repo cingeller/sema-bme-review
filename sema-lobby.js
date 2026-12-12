@@ -129,7 +129,7 @@
   const ATTIRE_SRC = {
     formal: "sema-atlas/home-scholar-e2.png?v=9",
     strap: "sema-atlas/home-scholar-ark.png?v=6",
-    indigo: "sema-atlas/home-scholar-stage3.png?v=6",
+    indigo: "sema-atlas/home-scholar-stage3.png?v=7",
   };
   const VIGNETTE_SRC = {
     formal: "sema-atlas/home-vignette-stage1.png?v=2",
