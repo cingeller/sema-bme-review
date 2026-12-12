@@ -413,23 +413,28 @@
       });
     }
 
-    // Razor-sharp double wet-glue specular reflection highlights (#FFFFFF liquid glass glare!)
+    // Organic anime liquid kidney/bean specular highlights (NO straight neon glass tubes!)
     if (sheenCurves) {
       ctx.save();
       ctx.globalCompositeOperation = "screen";
       sheenCurves.forEach((s) => {
-        // Soft wide wet halo underneath crisp glare
-        drawStrokeCatmull(ctx, s.pts);
-        ctx.strokeStyle = "rgba(182, 242, 255, 0.42)";
-        ctx.lineWidth = (s.w || 3.2) * 2.1;
-        ctx.lineCap = "round";
-        ctx.stroke();
-        // Crisp razor-sharp pure white wet reflection core
-        drawStrokeCatmull(ctx, s.pts);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.94)";
-        ctx.lineWidth = Math.max(1.4, (s.w || 3.2) * 0.72);
-        ctx.lineCap = "round";
-        ctx.stroke();
+        if (s.blob) {
+          const [bx, by, rx, ry, rot] = s.blob;
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.rotate(((rot || 0) * Math.PI) / 180);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (s.pts) {
+          drawStrokeCatmull(ctx, s.pts);
+          ctx.strokeStyle = "rgba(236, 252, 255, 0.72)";
+          ctx.lineWidth = s.w || 2.6;
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
       });
       ctx.restore();
     }
@@ -1369,185 +1374,169 @@
       const dripSwing = Math.sin(t * 1.6) * 5.0;
       const glueA = slimeAppear * 0.92;
 
-      // 1) CHEST ONLY (thick Q-bouncy translucent blue jelly covering chest/pectorals; arms/abs stay clean bare skin!)
-      const collarFlowRaw = [
-        [424, 334 + dyL * 0.3],
-        [488, 338 + dyL * 0.4],
-        [550, 326 + dyR * 0.3],
-        [598, 332 + dyR * 0.3],
-        [604, 356],
-        [560, 358 + dyR * 0.3],
-        [534, 386],
-        [516, 404],
-        [500, 378],
-        [484, 356 + dyL * 0.3],
-        [436, 360 + dyL * 0.3],
+      // 1) SCULPTED ANATOMICAL TORSO THICK GLUE ("严格按照人体躯干绘制 + 边上动漫波浪形滴落")
+      // Strictly traces real clavicle -> left/right pec curves -> ribcage -> scalloped wavy anime drip lobes along bottom!
+      const torsoGlueRaw = [
+        [426, 336 + dyL * 0.3],
+        [466, 332 + dyL * 0.4],
+        [512, 342 + dyL * 0.4],
+        [558, 326 + dyR * 0.3],
+        [594, 336 + dyR * 0.3],
+        [604, 368 + dyR * 0.5],
+        [598, 404 + dyR * 0.7],
+        [588, 434 + dyR * 0.8],
+        // Scalloped anime wavy drip lobes along bottom & sides of torso!
+        [578, 476 + dyR + dripSwing * 0.7],
+        [564, 432 + dyR * 0.8],
+        [546, 446 + dyR * 0.8],
+        [534, 492 + dyL + dripSwing * 0.9],
+        [520, 438 + dyL * 0.7],
+        [498, 448 + dyL * 0.8],
+        [482, 498 + dyL + dripSwing],
+        [466, 442 + dyL * 0.8],
+        [446, 456 + dyL * 0.8],
+        [434, 488 + dyL + dripSwing * 0.6],
+        [420, 436 + dyL * 0.7],
+        [408, 404 + dyL * 0.6],
+        [412, 366 + dyL * 0.4],
       ];
       drawJellySheet(
         ctx,
-        pourFromTopPts(collarFlowRaw, 326, pChest, t, 2.6, 3.4, 1.4),
-        [{ pts: animateFluidPts([[444, 346], [514, 354], [582, 344]], t, 2.2, 2.4, 1.5), w: 5.5 }],
+        pourFromTopPts(torsoGlueRaw, 332, pChest, t, 2.6, 4.2, 1.8),
         [
-          { pts: animateFluidPts([[438, 340], [492, 344], [576, 336]], t, 1.8, 2.0, 1.6), w: 3.4 },
-          { pts: animateFluidPts([[514, 356], [516, 394]], t, 1.4, 2.6, 1.8), w: 2.4 },
-        ],
-        [[464, 346, 2.0], [562, 342, 2.2], [518, 374, 1.8]],
-        slimeAppear * 0.92,
-        t
-      );
-
-      const chestPouchRaw = [
-        [406, 386 + dyL * 0.5],
-        [448, 396 + dyL * 0.8],
-        [494, 394 + dyL * 0.8],
-        [524, 382 + dyL * 0.5],
-        [562, 386 + dyR * 0.7],
-        [600, 366 + dyR * 0.5],
-        [608, 394 + dyR * 0.5],
-        [590, 418 + dyR * 0.8],
-        [568, 456 + dyR + dripSwing * 0.8],
-        [554, 422 + dyR * 0.8],
-        [524, 424 + dyL * 0.7],
-        [496, 440 + dyL * 0.9],
-        [462, 474 + dyL + dripSwing],
-        [446, 434 + dyL * 0.9],
-        [424, 452 + dyL + dripSwing * 0.6],
-        [410, 418 + dyL * 0.7],
-      ];
-      drawJellySheet(
-        ctx,
-        pourFromTopPts(chestPouchRaw, 374, pChest, t, 3.2, 4.4, 2.2),
-        [
-          { pts: animateFluidPts([[418, 408 + dyL * 0.7], [462, 422 + dyL * 0.9], [508, 410 + dyL * 0.7]], t, 2.8, 3.4, 2.3), w: 7.0 },
-          { pts: animateFluidPts([[536, 404 + dyR * 0.7], [574, 398 + dyR * 0.7], [598, 380 + dyR * 0.5]], t, 2.6, 3.2, 2.6), w: 6.0 },
+          // Anatomical sternum cleft + under-pec 3D contour pools
+          { pts: animateFluidPts([[426, 406 + dyL * 0.7], [468, 418 + dyL * 0.9], [510, 404 + dyL * 0.7]], t, 2.2, 2.8, 2.1), w: 7.5 },
+          { pts: animateFluidPts([[532, 400 + dyR * 0.7], [568, 396 + dyR * 0.7], [596, 376 + dyR * 0.5]], t, 2.2, 2.6, 2.5), w: 6.5 },
+          { pts: animateFluidPts([[514, 348], [516, 410]], t, 1.4, 2.2, 1.9), w: 5.5 },
         ],
         [
-          { pts: animateFluidPts([[422, 398 + dyL * 0.6], [460, 406 + dyL * 0.8], [496, 404 + dyL * 0.8]], t, 2.4, 3.0, 2.4), w: 4.0 },
-          { pts: animateFluidPts([[540, 394 + dyR * 0.7], [580, 382 + dyR * 0.6], [602, 374]], t, 2.2, 2.6, 2.7), w: 3.6 },
-          { pts: animateFluidPts([[458, 428 + dyL * 0.9], [462, 462 + dyL + dripSwing * 0.8]], t, 1.6, 3.0, 2.9), w: 2.6 },
+          // Plump curved anime kidney specular highlights on pec domes & wavy drip bellies (zero straight lines!)
+          { blob: [446, 354 + dyL * 0.6, 13, 4.8, -12] },
+          { blob: [560, 342 + dyR * 0.6, 12, 4.4, 14] },
+          { blob: [480, 476 + dyL + dripSwing * 0.7, 3.8, 8.5, 4] },
+          { blob: [533, 472 + dyL + dripSwing * 0.6, 3.4, 7.5, -3] },
+          { blob: [576, 458 + dyR + dripSwing * 0.5, 3.2, 6.8, 6] },
+          { blob: [434, 468 + dyL + dripSwing * 0.4, 3.0, 6.2, -5] },
         ],
         [
-          [442, 410 + dyL, 2.6],
-          [480, 412 + dyL, 2.0],
-          [568, 398 + dyR, 2.4],
-          [460, 444 + dyL - (t * 9) % 16, 1.8],
+          [452, 406 + dyL, 2.6],
+          [515, 376 + dyL, 2.2],
+          [568, 394 + dyR, 2.4],
+          [482, 456 + dyL, 1.9],
         ],
         slimeAppear * 0.96,
-        t + 0.8
+        t + 0.6
       );
 
-      // Skin-boundary sticky transition strands & swollen hanging glue beads on chest
-      if (pChest > 0.25) {
-        drawStickyGlueStrand(ctx, 438, 350 + dyL * 0.3, 4.4 * pChest, 444, 400 + dyL * 0.8, 4.6 * pChest, 3, glueA * 0.90);
-        drawStickyGlueStrand(ctx, 514, 354 + dyL * 0.4, 5.0 * pChest, 518, 400 + dyL * 0.7, 5.2 * pChest, 2, glueA * 0.92);
-        drawStickyGlueStrand(ctx, 558, 346 + dyR * 0.3, 4.2 * pChest, 558, 392 + dyR * 0.7, 4.6 * pChest, 3, glueA * 0.90);
-        drawStickyGlueStrand(ctx, 488, 412 + dyL * 0.8, 4.0 * pChest, 548, 402 + dyR * 0.7, 4.2 * pChest, 12 + dripSwing * 0.5, glueA * 0.88);
-        drawGlueBeadDrip(ctx, 462, 430 + dyL, 28 + 12 * (0.5 + 0.5 * Math.sin(t * 1.4)), 5.8 * pChest, glueA * 0.94);
-        drawGlueBeadDrip(ctx, 566, 416 + dyR, 24 + 10 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.1)), 5.0 * pChest, glueA * 0.92);
-        drawGlueBeadDrip(ctx, 424, 424 + dyL, 18 + 8 * (0.5 + 0.5 * Math.sin(t * 1.6 + 2.0)), 4.0 * pChest, glueA * 0.88);
+      // Swollen clear glue teardrops hanging gently off the lowest anime wavy torso lobes
+      if (pChest > 0.3) {
+        drawGlueBeadDrip(ctx, 482, 494 + dyL + dripSwing * 0.7, 22 + 9 * (0.5 + 0.5 * Math.sin(t * 1.4)), 5.4 * pChest, glueA * 0.94);
+        drawGlueBeadDrip(ctx, 534, 488 + dyL + dripSwing * 0.6, 18 + 8 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.1)), 4.6 * pChest, glueA * 0.90);
+        drawGlueBeadDrip(ctx, 578, 472 + dyR + dripSwing * 0.5, 16 + 7 * (0.5 + 0.5 * Math.sin(t * 1.5 + 2.0)), 4.2 * pChest, glueA * 0.88);
       }
 
-      // 2) LEFT THIGH ONLY + 4 Slender Bioluminescent Tentacles coiling along left thigh toward inner thigh!
+      // 2) LEFT THIGH SCULPTED ANATOMICAL GLUE WITH ANIME WAVY DRIPS + SINGLE THICK HIGHER TENTACLE BETWEEN THIGHS!
       if (pThigh > 0.04) {
         const leftThighWrapRaw = [
-          [452, 668],
-          [492, 686],
-          [478, 748],
-          [456, 808],
-          [436, 862],
-          [414, 886 + dripSwing * 0.8],
-          [402, 846],
-          [408, 788],
-          [428, 728],
+          [454, 666],
+          [490, 682],
+          [480, 738],
+          [460, 796],
+          [448, 846 + dripSwing * 0.6],
+          [436, 824],
+          [424, 878 + dripSwing * 0.8],
+          [410, 834],
+          [398, 862 + dripSwing * 0.5],
+          [402, 796],
+          [424, 728],
         ];
         drawJellySheet(
           ctx,
-          pourFromTopPts(leftThighWrapRaw, 664, pThigh, t, 3.4, 4.8, 3.5),
+          pourFromTopPts(leftThighWrapRaw, 664, pThigh, t, 2.8, 4.4, 3.5),
           [
-            { pts: animateFluidPts([[470, 696], [446, 772], [416, 848]], t, 2.8, 3.8, 3.6), w: 6.5 },
-            { pts: animateFluidPts([[432, 742], [416, 810]], t, 2.2, 3.0, 4.0), w: 4.5 },
+            { pts: animateFluidPts([[472, 696], [450, 768], [426, 842]], t, 2.2, 3.2, 3.6), w: 6.5 },
           ],
           [
-            { pts: animateFluidPts([[454, 686], [434, 762], [410, 840]], t, 2.4, 3.4, 3.7), w: 4.0 },
-            { pts: animateFluidPts([[474, 718], [452, 792]], t, 2.0, 2.8, 3.9), w: 3.0 },
-            { pts: animateFluidPts([[418, 842], [416, 876 + dripSwing * 0.6]], t, 1.6, 2.6, 4.2), w: 2.4 },
+            { blob: [452, 704, 10, 4.5, -24] },
+            { blob: [432, 764, 9, 4.2, -22] },
+            { blob: [424, 858 + dripSwing * 0.5, 3.6, 8.0, -8] },
+            { blob: [446, 828 + dripSwing * 0.4, 3.0, 6.2, -10] },
           ],
           [
-            [450, 726, 2.6],
-            [436, 778, 2.2],
-            [422, 828, 2.4],
+            [452, 732, 2.5],
+            [436, 786, 2.2],
+            [422, 836, 2.0],
           ],
           slimeAppear * 0.96,
           t + 1.5
         );
 
-        // Single ultra-supple, softly undulating translucent bioluminescent slime tentacle coiling across left thigh toward inner thigh!
-        const s0 = Math.sin(t * 2.15) * 4.5 * pThigh;
-        const s1 = Math.sin(t * 2.15 - 1.05) * 7.5 * pThigh;
-        const s2 = Math.sin(t * 2.15 - 2.1) * 9.5 * pThigh;
-        const s3 = Math.sin(t * 2.15 - 3.15) * 8.5 * pThigh;
-        const s4 = Math.sin(t * 2.15 - 4.2) * 7.0 * pThigh;
+        // SINGLE thicker, higher, ultra-supple translucent tentacle reaching into the open space BETWEEN both thighs!
+        const s0 = Math.sin(t * 2.05) * 4.5 * pThigh;
+        const s1 = Math.sin(t * 2.05 - 1.0) * 7.5 * pThigh;
+        const s2 = Math.sin(t * 2.05 - 2.0) * 9.0 * pThigh;
+        const s3 = Math.sin(t * 2.05 - 3.0) * 8.0 * pThigh;
+        const s4 = Math.sin(t * 2.05 - 4.0) * 6.5 * pThigh;
         drawBiolumTentacle(
           ctx,
           [
-            [426, 756],
-            [442, 766 + s0],
-            [460, 754 + s1],
-            [474, 738 + s2],
-            [488, 722 + s3],
-            [502, 708 + s4],
+            [442, 734],
+            [466, 718 + s0],
+            [488, 700 + s1],
+            [506, 686 + s2 * 0.7],
+            [520, 678 + s3 * 0.6],
+            [530, 688 + s4 * 0.6],
           ],
-          7.6 * pThigh,
-          1.7 * pThigh,
-          slimeAppear * 0.94,
+          13.5 * pThigh,
+          4.6 * pThigh,
+          slimeAppear * 0.96,
           t,
           0.25
         );
 
-        // Skin-edge transition strands & swollen hanging glue beads on left thigh
-        drawStickyGlueStrand(ctx, 412, 748, 3.8 * pThigh, 476, 722, 4.0 * pThigh, 10, glueA * 0.90);
-        drawStickyGlueStrand(ctx, 406, 804, 3.8 * pThigh, 466, 784, 3.8 * pThigh, 12 + dripSwing * 0.4, glueA * 0.88);
-        drawGlueBeadDrip(ctx, 416, 864, 24 + 10 * (0.5 + 0.5 * Math.sin(t * 1.35 + 0.8)), 5.0 * pThigh, glueA * 0.94);
-        drawGlueBeadDrip(ctx, 456, 818, 18 + 8 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.9)), 4.2 * pThigh, glueA * 0.90);
+        // Swollen glue teardrops hanging off wavy left thigh hem (ZERO horizontal lines!)
+        drawGlueBeadDrip(ctx, 424, 874 + dripSwing * 0.5, 22 + 9 * (0.5 + 0.5 * Math.sin(t * 1.35 + 0.8)), 4.8 * pThigh, glueA * 0.94);
+        drawGlueBeadDrip(ctx, 448, 842 + dripSwing * 0.4, 16 + 7 * (0.5 + 0.5 * Math.cos(t * 1.2 + 1.9)), 3.8 * pThigh, glueA * 0.90);
       }
 
-      // 3) RIGHT CALF ONLY (thick Q-bouncy translucent blue jelly + boundary strands & drips)
+      // 3) RIGHT CALF SCULPTED ANATOMICAL GLUE WITH ANIME WAVY DRIPS (ZERO horizontal lines or test-tube bars!)
       if (pCalf > 0.04) {
         const rightCalfWrapRaw = [
-          [550, 892],
-          [598, 898],
-          [608, 956],
-          [602, 1024],
-          [588, 1094],
-          [574, 1134 + dripSwing * 0.7],
-          [558, 1106],
-          [548, 1042],
-          [540, 968],
+          [552, 896],
+          [594, 902],
+          [604, 962],
+          [598, 1028],
+          [590, 1094 + dripSwing * 0.5],
+          [578, 1072],
+          [570, 1126 + dripSwing * 0.7],
+          [558, 1084],
+          [546, 1106 + dripSwing * 0.4],
+          [544, 1034],
+          [542, 964],
         ];
         drawJellySheet(
           ctx,
-          pourFromTopPts(rightCalfWrapRaw, 888, pCalf, t, 3.0, 4.6, 5.0),
+          pourFromTopPts(rightCalfWrapRaw, 892, pCalf, t, 2.6, 4.2, 5.0),
           [
-            { pts: animateFluidPts([[556, 918], [558, 994], [568, 1078]], t, 2.6, 3.8, 5.1), w: 6.0 },
-            { pts: animateFluidPts([[594, 922], [592, 1004], [580, 1086]], t, 2.4, 3.4, 5.3), w: 5.5 },
+            { pts: animateFluidPts([[554, 926], [556, 998], [566, 1072]], t, 2.0, 3.2, 5.1), w: 5.5 },
+            { pts: animateFluidPts([[592, 932], [590, 1006], [582, 1074]], t, 1.8, 3.0, 5.3), w: 5.0 },
           ],
           [
-            { pts: animateFluidPts([[560, 910], [560, 986], [570, 1068]], t, 2.2, 3.2, 5.2), w: 3.8 },
-            { pts: animateFluidPts([[588, 938], [584, 1022]], t, 1.8, 2.6, 5.4), w: 2.8 },
-            { pts: animateFluidPts([[574, 1092], [575, 1126 + dripSwing * 0.6]], t, 1.5, 2.6, 5.5), w: 2.4 },
+            { blob: [562, 934, 6.5, 11, -6] },
+            { blob: [586, 986, 5.2, 9.5, 5] },
+            { blob: [570, 1106 + dripSwing * 0.5, 3.4, 7.6, 2] },
+            { blob: [588, 1076 + dripSwing * 0.4, 2.8, 5.8, -4] },
           ],
           [
-            [574, 934, 2.4],
-            [566, 994, 2.1],
-            [584, 1026, 1.9],
+            [574, 944, 2.4],
+            [566, 1004, 2.1],
+            [582, 1038, 1.9],
           ],
           slimeAppear * 0.96,
           t + 2.2
         );
-        drawStickyGlueStrand(ctx, 544, 952, 3.8 * pCalf, 604, 938, 3.8 * pCalf, 10, glueA * 0.88);
-        drawStickyGlueStrand(ctx, 548, 1018, 3.6 * pCalf, 600, 1002, 3.6 * pCalf, 12 + dripSwing * 0.4, glueA * 0.88);
-        drawGlueBeadDrip(ctx, 574, 1110, 22 + 9 * (0.5 + 0.5 * Math.sin(t * 1.3 + 2.4)), 4.8 * pCalf, glueA * 0.92);
-        drawGlueBeadDrip(ctx, 554, 1070, 16 + 7 * (0.5 + 0.5 * Math.cos(t * 1.1 + 0.4)), 3.8 * pCalf, glueA * 0.88);
+        drawGlueBeadDrip(ctx, 570, 1122 + dripSwing * 0.5, 20 + 8 * (0.5 + 0.5 * Math.sin(t * 1.3 + 2.4)), 4.6 * pCalf, glueA * 0.92);
+        drawGlueBeadDrip(ctx, 548, 1102 + dripSwing * 0.4, 15 + 6 * (0.5 + 0.5 * Math.cos(t * 1.1 + 0.4)), 3.6 * pCalf, glueA * 0.88);
       }
     }
 
