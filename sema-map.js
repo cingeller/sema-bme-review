@@ -499,7 +499,7 @@
     }
 
     // 1. 构建 L0 众生行记项目书全景底纹
-    const st = window.SEMA.getAtelierState ? window.SEMA.getAtelierState() : { bgSrc: "sema-atlas/home-flat-bg.jpg", attireSrc: "sema-atlas/home-scholar-ark.png?v=4" };
+    const st = window.SEMA.getAtelierState ? window.SEMA.getAtelierState() : { bgSrc: "sema-atlas/home-flat-bg.jpg", attireSrc: "sema-atlas/home-scholar-ark.png?v=5" };
     const wm = cfg.watermarks || ["OBSERVATORY", "GLANCE // AI", "SHRINE +Y/-Y", "SWARM NET"];
     const letters = cfg.letters || ["R", "A", "S", "E"];
     if (isRadial) {

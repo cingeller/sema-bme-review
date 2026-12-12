@@ -21,9 +21,9 @@
       thorns: { key: "thorns", label: "棘刺 · THORNS", name: "棘刺", skins: ["formal", "strap", "indigo"] },
     },
     attires: {
-      formal: { key: "formal", character: "thorns", label: "I 正装", shortLabel: "I 正装", tag: "STAGE I · 正装", rel: "sema-atlas/home-scholar-e2.png?v=6" },
-      strap: { key: "strap", character: "thorns", label: "II 礼装", shortLabel: "II 礼装", tag: "STAGE II · 藏蓝鎏金", rel: "sema-atlas/home-scholar-ark.png?v=4" },
-      indigo: { key: "indigo", character: "thorns", label: "III 圣袍", shortLabel: "III 圣袍", tag: "STAGE III · 圣袍", rel: "sema-atlas/home-scholar-stage3.png?v=2" },
+      formal: { key: "formal", character: "thorns", label: "I 正装", shortLabel: "I 正装", tag: "STAGE I · 正装", rel: "sema-atlas/home-scholar-e2.png?v=7" },
+      strap: { key: "strap", character: "thorns", label: "II 礼装", shortLabel: "II 礼装", tag: "STAGE II · 藏蓝鎏金", rel: "sema-atlas/home-scholar-ark.png?v=5" },
+      indigo: { key: "indigo", character: "thorns", label: "III 圣袍", shortLabel: "III 圣袍", tag: "STAGE III · 圣袍", rel: "sema-atlas/home-scholar-stage3.png?v=3" },
     },
     siteThemes: {
       "saints-travels": { key: "saints-travels", label: "众生行记" },
