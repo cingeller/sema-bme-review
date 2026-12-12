@@ -120,14 +120,18 @@
     "flat-editorial": "sema-atlas/home-flat-bg.jpg",
   };
 
+  const CHARACTER_CATALOG = {
+    thorns: { key: "thorns", name: "棘刺", skins: ["formal", "strap", "indigo"] },
+  };
   const legacyAttire = ATTIRE_SRC[localStorage.getItem(ATTIRE_KEY)] ? localStorage.getItem(ATTIRE_KEY) : "strap";
-  let savedAtelier = { siteTheme: "saints-travels", bg: "flat-editorial", attire: legacyAttire, stageBg: legacyAttire, poseMode: "standard" };
+  let savedAtelier = { siteTheme: "saints-travels", character: "thorns", bg: "flat-editorial", attire: legacyAttire, stageBg: legacyAttire, poseMode: "standard" };
   try {
     const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || "null");
     if (raw && typeof raw === "object") {
       const nextAttire = ATTIRE_SRC[raw.attire] ? raw.attire : legacyAttire;
       savedAtelier = {
         siteTheme: "saints-travels",
+        character: CHARACTER_CATALOG[raw.character] ? raw.character : "thorns",
         bg: "flat-editorial",
         attire: nextAttire,
         stageBg: VIGNETTE_SRC[raw.stageBg] ? raw.stageBg : nextAttire,
@@ -220,11 +224,21 @@
   const atelierRevertBtn = document.getElementById("atelier-revert-btn");
   const atelierNote = document.getElementById("atelier-status-note");
 
+  const skinLabelEl = document.getElementById("atelier-skin-label");
+
   function syncAtelierUi() {
     document.querySelectorAll("[data-site-theme-opt]").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.siteThemeOpt === (draftAtelier.siteTheme || "saints-travels")));
     });
+    const curChar = CHARACTER_CATALOG[draftAtelier.character] || CHARACTER_CATALOG.thorns;
+    document.querySelectorAll("[data-character-opt]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.characterOpt === curChar.key));
+    });
+    if (skinLabelEl) {
+      skinLabelEl.textContent = `${curChar.name}皮肤 / OUTFITS`;
+    }
     document.querySelectorAll("[data-attire-opt]").forEach((b) => {
+      b.hidden = !curChar.skins.includes(b.dataset.attireOpt);
       b.setAttribute("aria-pressed", String(b.dataset.attireOpt === draftAtelier.attire));
     });
     document.querySelectorAll("[data-stagebg-opt]").forEach((b) => {
@@ -282,6 +296,19 @@
       persistAtelierDraft();
       syncAtelierUi();
       if (atelierNote) atelierNote.textContent = "已应用全局主题：众生行记（全站页面同步）";
+    });
+  });
+  document.querySelectorAll("[data-character-opt]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const charCfg = CHARACTER_CATALOG[btn.dataset.characterOpt];
+      if (!charCfg) return;
+      draftAtelier.character = charCfg.key;
+      if (!charCfg.skins.includes(draftAtelier.attire)) {
+        applyAttire(charCfg.skins[0], true, false);
+      }
+      persistAtelierDraft();
+      syncAtelierUi();
+      if (atelierNote) atelierNote.textContent = `已选定角色：${charCfg.name}，可在下方切换服装皮肤`;
     });
   });
   document.querySelectorAll("[data-attire-opt]").forEach((btn) => {

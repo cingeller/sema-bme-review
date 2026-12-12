@@ -17,10 +17,13 @@
   })();
 
   const ATELIER_CONFIG = {
+    characters: {
+      thorns: { key: "thorns", label: "棘刺 · THORNS", name: "棘刺", skins: ["formal", "strap", "indigo"] },
+    },
     attires: {
-      formal: { key: "formal", label: "I 正装", shortLabel: "I 正装", tag: "STAGE I · 正装", rel: "sema-atlas/home-scholar-e2.png?v=5" },
-      strap: { key: "strap", label: "II 礼装", shortLabel: "II 礼装", tag: "STAGE II · 藏蓝鎏金", rel: "sema-atlas/home-scholar-ark.png?v=4" },
-      indigo: { key: "indigo", label: "III 圣袍", shortLabel: "III 圣袍", tag: "STAGE III · 圣袍", rel: "sema-atlas/home-scholar-stage3.png?v=2" },
+      formal: { key: "formal", character: "thorns", label: "I 正装", shortLabel: "I 正装", tag: "STAGE I · 正装", rel: "sema-atlas/home-scholar-e2.png?v=5" },
+      strap: { key: "strap", character: "thorns", label: "II 礼装", shortLabel: "II 礼装", tag: "STAGE II · 藏蓝鎏金", rel: "sema-atlas/home-scholar-ark.png?v=4" },
+      indigo: { key: "indigo", character: "thorns", label: "III 圣袍", shortLabel: "III 圣袍", tag: "STAGE III · 圣袍", rel: "sema-atlas/home-scholar-stage3.png?v=2" },
     },
     siteThemes: {
       "saints-travels": { key: "saints-travels", label: "众生行记" },
@@ -32,6 +35,7 @@
 
   function getAtelierState() {
     const siteTheme = "saints-travels";
+    let character = "thorns";
     let attire = "strap";
     let stageBg = "strap";
     const bg = "flat-editorial";
@@ -44,16 +48,21 @@
       }
       const raw = JSON.parse(localStorage.getItem(ATELIER_KEY) || "null");
       if (raw && typeof raw === "object") {
+        if (ATELIER_CONFIG.characters[raw.character]) character = raw.character;
         if (ATELIER_CONFIG.attires[raw.attire]) attire = raw.attire;
         stageBg = ATELIER_CONFIG.attires[raw.stageBg] ? raw.stageBg : attire;
         if (["standard", "resonate", "reduce"].includes(raw.poseMode)) poseMode = raw.poseMode;
       }
     } catch {}
+    const charCfg = ATELIER_CONFIG.characters[character] || ATELIER_CONFIG.characters.thorns;
     const attCfg = ATELIER_CONFIG.attires[attire] || ATELIER_CONFIG.attires.strap;
     const bgCfg = ATELIER_CONFIG.backgrounds["flat-editorial"];
     return {
       siteTheme,
       siteThemeLabel: ATELIER_CONFIG.siteThemes[siteTheme].label,
+      character: charCfg.key,
+      characterName: charCfg.name,
+      characterLabel: charCfg.label,
       attire: attCfg.key,
       stageBg,
       attireLabel: attCfg.label,
@@ -71,12 +80,14 @@
 
   function setAtelierState(patch) {
     const cur = getAtelierState();
+    const nextCharacter = patch && ATELIER_CONFIG.characters[patch.character] ? patch.character : cur.character;
     const nextAttire = patch && ATELIER_CONFIG.attires[patch.attire] ? patch.attire : cur.attire;
     const nextStageBg = patch && ATELIER_CONFIG.attires[patch.stageBg]
       ? patch.stageBg
       : (patch && patch.attire && !patch.stageBg ? nextAttire : cur.stageBg);
     const next = {
       siteTheme: "saints-travels",
+      character: nextCharacter,
       bg: "flat-editorial",
       attire: nextAttire,
       stageBg: nextStageBg,

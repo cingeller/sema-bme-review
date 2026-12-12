@@ -290,6 +290,20 @@ button { font: inherit; }
 .atelier-body { display: grid; gap: 0.7rem; }
 .atelier-group { margin: 0; padding: 0; border: 0; }
 .atelier-group legend { font-size: 0.74rem; font-weight: 700; color: #93C5FD; margin-bottom: 0.35rem; }
+.atelier-subgroup {
+  margin-top: 0.48rem;
+  padding: 0.48rem 0.62rem;
+  border-left: 2px solid var(--sema-gold);
+  background: rgba(18, 28, 46, 0.72);
+}
+.atelier-sublabel {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #FDE68A;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.34rem;
+}
 .atelier-opts { display: flex; flex-wrap: wrap; gap: 0.36rem; }
 .atelier-opt {
   padding: 0.3rem 0.62rem;
