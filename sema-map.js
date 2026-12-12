@@ -80,9 +80,9 @@
     grp.setAttribute("role", "group");
     grp.setAttribute("aria-label", "随行立绘服饰切换");
     grp.innerHTML =
-      '<button type="button" class="hud-attire-btn" data-map-attire="formal">I 正装</button>' +
-      '<button type="button" class="hud-attire-btn" data-map-attire="strap">II 礼装</button>' +
-      '<button type="button" class="hud-attire-btn" data-map-attire="indigo">III 圣袍</button>';
+      '<button type="button" class="hud-attire-btn" data-map-attire="formal">I 溯海长袍</button>' +
+      '<button type="button" class="hud-attire-btn" data-map-attire="strap">II 碎影潮服</button>' +
+      '<button type="button" class="hud-attire-btn" data-map-attire="indigo">III 栖渊圣咏</button>';
     hudRight.insertBefore(grp, hudRight.firstChild);
     mapAttireBtns = [...grp.querySelectorAll("[data-map-attire]")];
     mapAttireBtns.forEach((btn) => {

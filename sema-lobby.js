@@ -87,32 +87,32 @@
       "掌中的黄铜星盘与圣所共振了——把难点拆开逐个击破，搞定之后有的是余裕。"
     ],
     indigo: [
-      "信赖态 · 单肩圣袍与丝带随风松开了不少，既然过来了，就别离得太远。",
-      "圣所长廊的风比平时缠绵……先靠过来帮我理一下胸前的银链，还是你想先看清哪里？",
-      "夜还很长，题刷不完也没关系——先把注意力交给我吧。"
+      "信赖态 · 渊触越缠越紧了……既然站得这么近，不如过来帮我理顺胸前的十字架和丝带？",
+      "深海的水汽和圣所的暖风交缠着，脸有些发烫——别光站在那儿看，再靠近一点。",
+      "夜还很长，题刷不完也没关系——先把今晚的注意力交给我吧。"
     ],
   };
 
   const stage3ZoneLines = {
     head: [
-      "别只顾着盯着我看……再凑近一点，颈环上的十字架都要贴上你指尖的温度了。",
-      "……稍微偏头迎过去而已，呼吸怎么突然变重了？再近一点也无妨。",
+      "……耳根都烫起来了。你再凑这么近，半眯着眼看清的就只有你脸上的温度了。",
+      "脖子被微凉的触手轻蹭了一下……呼吸有点乱，帮我把颈环解松一寸吧？",
     ],
     chest: [
-      "心跳隔着胸口的圣链传过来了？把指尖再贴近一分，我让你听清些。",
-      "圣袍系得这么松，稍微深呼吸一下金链就会滑落……别趁机只顾着看胸膛。",
+      "唔……触手刚好勒在胸肌下缘，每呼吸一次都在轻颤——指尖别故意往这处按！",
+      "胸口又紧又烫，圣链都在跟着胸肌微微发抖……再盯着看，我可拉你一起过来了。",
     ],
     waist: [
-      "腰间的丝带被风吹散了……抓紧我的胯骨也行，别光站着不动。",
-      "腰腹可一点防备都没有。真要顺着丝带缠上来，我可不会轻易放开。",
+      "腰腹被几道触手缠得太牢，连气都喘不匀了……抓紧我的胯骨，还是说你想顺着往下摸？",
+      "腰侧丝带滑下来了。既然触手都替你把腰线勒出来了，不打算亲自碰一碰？",
     ],
     thighs: [
-      "腿环勒得有点紧……既然你这么想看清圣袍底下藏着什么，帮我松开一点如何？",
-      "双腿已经为你迈开些了——指尖别只在大腿边缘试探，想看就靠近些。",
+      "大腿根的触手往里钻着撑开双腿了……腿环紧得发疼，帮我松开一点如何？",
+      "双腿已经敞到这种程度了——别只在腿环边缘打转，再靠近些也没关系。",
     ],
     ankles: [
-      "脚踝的丝带缠得这么紧，可不是为了让你站在原地远观的……过来牵住链尾吧。",
-      "风把圣袍下摆掀起来了。别只低着头盯脚踝，顺着小腿上来。",
+      "脚踝的银链和触手缠成一团……再拽下去，整片白纱都要被扯落了。",
+      "长纱被潮气托起来了。顺着脚踝往上看吧，我可一点都没躲。",
     ],
   };
 
@@ -127,9 +127,9 @@
   const halfSilImg = document.getElementById("char-half-silhouette");
 
   const ATTIRE_SRC = {
-    formal: "sema-atlas/home-scholar-e2.png?v=8",
+    formal: "sema-atlas/home-scholar-e2.png?v=9",
     strap: "sema-atlas/home-scholar-ark.png?v=6",
-    indigo: "sema-atlas/home-scholar-stage3.png?v=5",
+    indigo: "sema-atlas/home-scholar-stage3.png?v=6",
   };
   const VIGNETTE_SRC = {
     formal: "sema-atlas/home-vignette-stage1.png?v=2",
@@ -139,7 +139,7 @@
   const SILHOUETTE_SRC = {
     formal: "sema-atlas/home-sil-e2.png?v=4",
     strap: "sema-atlas/home-sil-ark.png?v=3",
-    indigo: "sema-atlas/home-sil-stage3.png?v=4",
+    indigo: "sema-atlas/home-sil-stage3.png?v=5",
   };
   const BG_SRC = {
     "flat-editorial": "sema-atlas/home-flat-bg.jpg",
@@ -209,10 +209,10 @@
     });
     if (dialogueTag) {
       dialogueTag.textContent = currentAttire === "formal"
-        ? "SCHOLAR // STAGE I · FORMAL"
+        ? "SCHOLAR // I · 溯海长袍"
         : currentAttire === "indigo"
-        ? "SCHOLAR // STAGE III · SANCTUARY ROBE"
-        : "SCHOLAR // STAGE II · STRAPPED";
+        ? "SCHOLAR // III · 栖渊圣咏"
+        : "SCHOLAR // II · 碎影潮服";
     }
     if (!lobbyLive2D && talkBtn && window.SEMA?.Live2D) {
       lobbyLive2D = window.SEMA.Live2D.mount({

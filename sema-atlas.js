@@ -9,16 +9,16 @@
 
   const SCRIPT_ROOT = (() => {
     try {
-      const cs = document.currentScript || document.querySelector('script[src*="sema-atlas.js?v=15"]');
+      const cs = document.currentScript || document.querySelector('script[src*="sema-atlas.js?v=16"]');
       if (cs && cs.src) return new URL('./', cs.src).href;
     } catch {}
     return '../';
   })();
 
   const ATTIRE_MAP = {
-    formal: { key: 'formal', label: 'I 正装', tag: 'STAGE I · 正装', rel: 'sema-atlas/home-scholar-e2.png?v=8' },
-    strap: { key: 'strap', label: 'II 礼装', tag: 'STAGE II · 藏蓝鎏金', rel: 'sema-atlas/home-scholar-ark.png?v=6' },
-    indigo: { key: 'indigo', label: 'III 圣袍', tag: 'STAGE III · 圣袍', rel: 'sema-atlas/home-scholar-stage3.png?v=5' },
+    formal: { key: 'formal', label: 'I 溯海长袍', tag: 'STAGE I · 溯海长袍', rel: 'sema-atlas/home-scholar-e2.png?v=9' },
+    strap: { key: 'strap', label: 'II 碎影潮服', tag: 'STAGE II · 碎影潮服', rel: 'sema-atlas/home-scholar-ark.png?v=6' },
+    indigo: { key: 'indigo', label: 'III 栖渊圣咏', tag: 'STAGE III · 栖渊圣咏', rel: 'sema-atlas/home-scholar-stage3.png?v=6' },
   };
 
   const BG_MAP = {
@@ -232,9 +232,9 @@
     sw.setAttribute('role', 'group');
     sw.setAttribute('aria-label', '全局服饰状态切换');
     sw.innerHTML =
-      '<button type="button" data-atlas-attire="formal">I 正装</button>' +
-      '<button type="button" data-atlas-attire="strap">II 礼装</button>' +
-      '<button type="button" data-atlas-attire="indigo">III 圣袍</button>';
+      '<button type="button" data-atlas-attire="formal">I 溯海长袍</button>' +
+      '<button type="button" data-atlas-attire="strap">II 碎影潮服</button>' +
+      '<button type="button" data-atlas-attire="indigo">III 栖渊圣咏</button>';
     const railLinks = nav.querySelector('.atlas-rail-links');
     if (railLinks) nav.insertBefore(sw, railLinks);
     else nav.appendChild(sw);

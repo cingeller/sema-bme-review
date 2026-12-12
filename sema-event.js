@@ -39,9 +39,9 @@
     sw.setAttribute("role", "group");
     sw.setAttribute("aria-label", "服饰同步切换");
     sw.innerHTML =
-      '<button type="button" class="event-attire-btn" data-ev-attire="formal">I 正装</button>' +
-      '<button type="button" class="event-attire-btn" data-ev-attire="strap">II 礼装</button>' +
-      '<button type="button" class="event-attire-btn" data-ev-attire="indigo">III 圣袍</button>';
+      '<button type="button" class="event-attire-btn" data-ev-attire="formal">I 溯海长袍</button>' +
+      '<button type="button" class="event-attire-btn" data-ev-attire="strap">II 碎影潮服</button>' +
+      '<button type="button" class="event-attire-btn" data-ev-attire="indigo">III 栖渊圣咏</button>';
     navRight.insertBefore(sw, navRight.firstChild);
     attireBtns = [...sw.querySelectorAll("[data-ev-attire]")];
     attireBtns.forEach((btn) => {
@@ -60,7 +60,7 @@
   const EV_HALF_SIL = {
     formal: "sema-atlas/home-sil-e2.png?v=4",
     strap: "sema-atlas/home-sil-ark.png?v=3",
-    indigo: "sema-atlas/home-sil-stage3.png?v=4",
+    indigo: "sema-atlas/home-sil-stage3.png?v=5",
   };
 
   function syncEventAtelier() {

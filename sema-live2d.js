@@ -5,11 +5,9 @@
   const CANVAS_H = 1360;
 
   const LAYER_URLS = {
-    ribbonL: "sema-atlas/home-stage3-ribbon-l.png?v=1",
-    train: "sema-atlas/home-stage3-train.png?v=1",
-    legBack: "sema-atlas/home-stage3-leg-back.png?v=1",
-    upper: "sema-atlas/home-stage3-upper.png?v=1",
-    legFront: "sema-atlas/home-stage3-leg-front.png?v=1",
+    ribbonL: "sema-atlas/home-stage3-ribbon-l.png?v=3",
+    ribbonR: "sema-atlas/home-stage3-ribbon-r.png?v=2",
+    body: "sema-atlas/home-stage3-body.png?v=1",
   };
 
   function classifyBodyZone(rx, ry) {
@@ -22,38 +20,43 @@
 
   const ZONE_META = {
     head: {
-      hud: "SEMA // GAZE · 魅惑回眸",
-      duration: 3.6,
-      tint: "rgba(255, 178, 168, 0.24)",
-      glowPos: [446, 250],
+      hud: "SEMA // FLUSH · 潮红垂眸",
+      duration: 4.2,
+      holdEnd: 0.64,
+      tint: "rgba(255, 146, 152, 0.30)",
+      glowPos: [446, 232],
       glowR: 135,
     },
     chest: {
-      hud: "SEMA // BREATH · 胸链轻震",
-      duration: 3.8,
-      tint: "rgba(255, 198, 152, 0.26)",
-      glowPos: [528, 392],
-      glowR: 175,
+      hud: "SEMA // QUIVER · 触手勒紧胸震",
+      duration: 4.5,
+      holdEnd: 0.66,
+      tint: "rgba(255, 168, 148, 0.30)",
+      glowPos: [512, 378],
+      glowR: 185,
     },
     waist: {
-      hud: "SEMA // SWAY · 蛇腰飘带狂舞",
-      duration: 4.0,
-      tint: "rgba(116, 168, 255, 0.25)",
-      glowPos: [534, 598],
+      hud: "SEMA // COIL · 渊触缠腰束缚",
+      duration: 4.4,
+      holdEnd: 0.64,
+      tint: "rgba(56, 212, 224, 0.28)",
+      glowPos: [506, 535],
       glowR: 195,
     },
     thighs: {
-      hud: "SEMA // PARTED · 双腿大开圣袍",
-      duration: 4.2,
-      tint: "rgba(255, 168, 176, 0.28)",
-      glowPos: [498, 768],
+      hud: "SEMA // BIND · 腿环触手紧缚",
+      duration: 4.5,
+      holdEnd: 0.68,
+      tint: "rgba(255, 150, 170, 0.30)",
+      glowPos: [505, 765],
       glowR: 215,
     },
     ankles: {
-      hud: "SEMA // ANKLET · 足链翻涌",
-      duration: 3.8,
-      tint: "rgba(130, 182, 255, 0.26)",
-      glowPos: [442, 1118],
+      hud: "SEMA // TIDE · 纱浪翻涌",
+      duration: 4.0,
+      holdEnd: 0.60,
+      tint: "rgba(84, 198, 235, 0.26)",
+      glowPos: [490, 1120],
       glowR: 190,
     },
   };
@@ -67,12 +70,41 @@
     return t * t * (3 - 2 * t);
   }
 
-  function actionEnvelope(u) {
+  function intimacyHoldEnvelope(u, holdEnd) {
     if (u <= 0 || u >= 1) return 0;
-    if (u < 0.16) return Math.sin((u / 0.16) * (Math.PI / 2));
-    if (u < 0.56) return 1.0 - 0.14 * ((u - 0.16) / 0.4);
-    const tail = (u - 0.56) / 0.44;
-    return 0.86 * (0.5 + 0.5 * Math.cos(tail * Math.PI));
+    const attack = 0.17;
+    if (u < attack) {
+      const a = u / attack;
+      return a * a * (3 - 2 * a);
+    }
+    if (u < holdEnd) {
+      const h = (u - attack) / (holdEnd - attack);
+      return 1.0 - 0.08 * h;
+    }
+    const tail = (u - holdEnd) / (1 - holdEnd);
+    return 0.92 * (0.5 + 0.5 * Math.cos(tail * Math.PI));
+  }
+
+  // Create softly radially feathered offscreen pectoral patches directly from loaded body image
+  // so localized pectoral bouncing ("胸肌抖动") blends with zero visible box borders!
+  function buildFeatheredPatch(srcImg, cx, cy, rx, ry) {
+    const pw = rx * 2 + 4;
+    const ph = ry * 2 + 4;
+    const c = document.createElement("canvas");
+    c.width = pw;
+    c.height = ph;
+    const g = c.getContext("2d");
+    const ox = pw / 2;
+    const oy = ph / 2;
+    g.drawImage(srcImg, cx - ox, cy - oy, pw, ph, 0, 0, pw, ph);
+    g.globalCompositeOperation = "destination-in";
+    const grad = g.createRadialGradient(ox, oy, rx * 0.28, ox, oy, Math.max(rx, ry));
+    grad.addColorStop(0, "rgba(255,255,255,1)");
+    grad.addColorStop(0.62, "rgba(255,255,255,0.88)");
+    grad.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, pw, ph);
+    return { canvas: c, cx, cy, pw, ph };
   }
 
   function loadAllLayers() {
@@ -93,6 +125,9 @@
       res.forEach(([k, img]) => {
         map[k] = img;
       });
+      // Calibrated on 960x1360 open Stage III torso
+      map.pecL = buildFeatheredPatch(map.body, 464, 376, 46, 42);
+      map.pecR = buildFeatheredPatch(map.body, 554, 368, 46, 42);
       return map;
     });
   }
@@ -101,13 +136,13 @@
     const motes = [];
     for (let i = 0; i < count; i++) {
       motes.push({
-        x: 160 + Math.random() * 640,
+        x: 165 + Math.random() * 630,
         y: 120 + Math.random() * 1140,
-        r: 2.2 + Math.random() * 4.4,
-        vy: 14 + Math.random() * 26,
+        r: 2.0 + Math.random() * 3.8,
+        vy: 10 + Math.random() * 18,
         vxPhase: Math.random() * Math.PI * 2,
-        vxFreq: 0.6 + Math.random() * 1.1,
-        alpha: 0.25 + Math.random() * 0.5,
+        vxFreq: 0.45 + Math.random() * 0.65,
+        alpha: 0.24 + Math.random() * 0.44,
         kind: i % 3,
       });
     }
@@ -145,8 +180,7 @@
     ctx.restore();
   }
 
-  // Crack-free affine triangle blit: pushes clip edges outward by 0.9px from triangle centroid so zero seams appear
-  function drawTexturedTri(ctx, img, u0, v0, u1, v1, u2, v2, x0, y0, x1, y1, x2, y2, cropPad) {
+  function drawTexturedTri(ctx, img, u0, v0, u1, v1, u2, v2, x0, y0, x1, y1, x2, y2) {
     const du1 = u1 - u0;
     const dv1 = v1 - v0;
     const du2 = u2 - u0;
@@ -177,10 +211,10 @@
     const [p1x, p1y] = ex(x1, y1);
     const [p2x, p2y] = ex(x2, y2);
 
-    const suMin = Math.max(0, Math.floor(Math.min(u0, u1, u2)) - cropPad);
-    const svMin = Math.max(0, Math.floor(Math.min(v0, v1, v2)) - cropPad);
-    const suMax = Math.min(CANVAS_W, Math.ceil(Math.max(u0, u1, u2)) + cropPad);
-    const svMax = Math.min(CANVAS_H, Math.ceil(Math.max(v0, v1, v2)) + cropPad);
+    const suMin = Math.max(0, Math.floor(Math.min(u0, u1, u2)) - 4);
+    const svMin = Math.max(0, Math.floor(Math.min(v0, v1, v2)) - 4);
+    const suMax = Math.min(CANVAS_W, Math.ceil(Math.max(u0, u1, u2)) + 4);
+    const svMax = Math.min(CANVAS_H, Math.ceil(Math.max(v0, v1, v2)) + 4);
     const sw = suMax - suMin;
     const sh = svMax - svMin;
     if (sw <= 0 || sh <= 0) return;
@@ -197,7 +231,7 @@
     ctx.restore();
   }
 
-  function drawMeshGrid(ctx, img, us, vs, deformFn) {
+  function drawSilkMesh(ctx, img, us, vs, deformFn) {
     const rows = vs.length;
     const cols = us.length;
     const pts = new Array(rows);
@@ -217,10 +251,133 @@
         const [x10, y10] = pts[r][c + 1];
         const [x01, y01] = pts[r + 1][c];
         const [x11, y11] = pts[r + 1][c + 1];
-        drawTexturedTri(ctx, img, u0, v0, u1, v0, u0, v1, x00, y00, x10, y10, x01, y01, 4);
-        drawTexturedTri(ctx, img, u1, v0, u1, v1, u0, v1, x10, y10, x11, y11, x01, y01, 4);
+        drawTexturedTri(ctx, img, u0, v0, u1, v0, u0, v1, x00, y00, x10, y10, x01, y01);
+        drawTexturedTri(ctx, img, u1, v0, u1, v1, u0, v1, x10, y10, x11, y11, x01, y01);
       }
     }
+  }
+
+  function createSpringBank(defaults) {
+    const state = {};
+    Object.keys(defaults).forEach((k) => {
+      state[k] = { pos: defaults[k], vel: 0, target: defaults[k] };
+    });
+    return {
+      setTarget(k, val) {
+        if (state[k]) state[k].target = val;
+      },
+      step(dt, stiffness, damping) {
+        Object.keys(state).forEach((k) => {
+          const s = state[k];
+          const force = (s.target - s.pos) * stiffness - s.vel * damping;
+          s.vel += force * dt;
+          s.pos += s.vel * dt;
+        });
+      },
+      get(k) {
+        return state[k].pos;
+      },
+      vel(k) {
+        return state[k].vel;
+      },
+    };
+  }
+
+  // Draw smooth 2D cel-shaded translucent sea-cyan anime tentacle curve (`media_1797098192005_03cf9679` turquoise style!)
+  function drawAnimeTentacle(ctx, pts, rStart, rEnd, opacity, ringCount) {
+    if (pts.length < 3) return;
+    // Sample quadratic Catmull-like curve into dense spine points
+    const steps = 28;
+    const samples = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const idxF = u * (pts.length - 1);
+      const idx0 = Math.min(pts.length - 2, Math.floor(idxF));
+      const f = idxF - idx0;
+      const pPrev = pts[Math.max(0, idx0 - 1)];
+      const p0 = pts[idx0];
+      const p1 = pts[idx0 + 1];
+      const pNext = pts[Math.min(pts.length - 1, idx0 + 2)];
+      // Catmull-Rom smooth spline
+      const f2 = f * f;
+      const f3 = f2 * f;
+      const x =
+        0.5 *
+        (2 * p0[0] +
+          (-pPrev[0] + p1[0]) * f +
+          (2 * pPrev[0] - 5 * p0[0] + 4 * p1[0] - pNext[0]) * f2 +
+          (-pPrev[0] + 3 * p0[0] - 3 * p1[0] + pNext[0]) * f3);
+      const y =
+        0.5 *
+        (2 * p0[1] +
+          (-pPrev[1] + p1[1]) * f +
+          (2 * pPrev[1] - 5 * p0[1] + 4 * p1[1] - pNext[1]) * f2 +
+          (-pPrev[1] + 3 * p0[1] - 3 * p1[1] + pNext[1]) * f3);
+      const r = rStart + (rEnd - rStart) * Math.pow(u, 1.1);
+      samples.push({ x, y, r, u });
+    }
+
+    const leftPts = [];
+    const rightPts = [];
+    const hiPts = [];
+    for (let i = 0; i < samples.length; i++) {
+      const cur = samples[i];
+      const nxt = samples[Math.min(samples.length - 1, i + 1)];
+      const prv = samples[Math.max(0, i - 1)];
+      const tx = nxt.x - prv.x;
+      const ty = nxt.y - prv.y;
+      const len = Math.hypot(tx, ty) || 1;
+      const nx = -ty / len;
+      const ny = tx / len;
+      leftPts.push([cur.x + nx * cur.r, cur.y + ny * cur.r]);
+      rightPts.push([cur.x - nx * cur.r, cur.y - ny * cur.r]);
+      hiPts.push([cur.x + nx * cur.r * 0.34, cur.y + ny * cur.r * 0.34]);
+    }
+
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.beginPath();
+    ctx.moveTo(leftPts[0][0], leftPts[0][1]);
+    for (let i = 1; i < leftPts.length; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
+    for (let i = rightPts.length - 1; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
+    ctx.closePath();
+
+    // Sea-aqua translucent anime shading + dark teal ink line
+    const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length - 1][0], pts[pts.length - 1][1]);
+    g.addColorStop(0, "rgba(24, 134, 152, 0.90)");
+    g.addColorStop(0.45, "rgba(56, 198, 214, 0.86)");
+    g.addColorStop(0.85, "rgba(92, 224, 232, 0.82)");
+    g.addColorStop(1, "rgba(162, 246, 250, 0.78)");
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    ctx.lineWidth = 2.1;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(14, 72, 86, 0.92)";
+    ctx.stroke();
+
+    // Glossy translucent aqua highlight ribbon along curve ridge
+    ctx.beginPath();
+    ctx.moveTo(hiPts[1][0], hiPts[1][1]);
+    for (let i = 2; i < hiPts.length - 1; i++) ctx.lineTo(hiPts[i][0], hiPts[i][1]);
+    ctx.strokeStyle = "rgba(218, 252, 255, 0.72)";
+    ctx.lineWidth = Math.max(2.0, rStart * 0.24);
+    ctx.lineCap = "round";
+    ctx.stroke();
+
+    // Subtle organic tentacle segmentation rings / suction accents
+    if (ringCount > 0) {
+      ctx.strokeStyle = "rgba(16, 98, 114, 0.38)";
+      ctx.lineWidth = 1.4;
+      for (let k = 1; k <= ringCount; k++) {
+        const si = Math.floor((k / (ringCount + 1)) * (samples.length - 2)) + 1;
+        ctx.beginPath();
+        ctx.moveTo(leftPts[si][0], leftPts[si][1]);
+        ctx.quadraticCurveTo(samples[si].x + 2, samples[si].y + 3, rightPts[si][0], rightPts[si][1]);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
   }
 
   function mountInstance(opts) {
@@ -251,27 +408,43 @@
     let hoverEnergy = 0;
     let activeZone = null;
     let actionElapsed = 0;
-    let actionDuration = 3.6;
+    let actionDuration = 4.4;
+    let quiverBoost = 0;
+    let blinkTimer = 2.4;
 
-    const motes = createMotes(26);
+    const springs = createSpringBank({
+      scale: 1,
+      hipX: 0,
+      hipY: 0,
+      tiltDeg: 0,
+      breathExtra: 0,
+      silkGustL: -10,
+      silkGustR: 10,
+      blush: 0.34, // Subtle baseline warm flush even at idle!
+      squeeze: 0.18,
+      glowAlpha: 0,
+      eyelidHalf: 0.14,
+    });
+
+    const motes = createMotes(22);
     const windWisps = [];
 
     function spawnWindBurst(cx, cy, count, isWarm) {
       for (let i = 0; i < count; i++) {
         const ang = (Math.PI * 2 * i) / count + Math.random() * 0.45;
-        const spd = 65 + Math.random() * 145;
+        const spd = 42 + Math.random() * 90;
         windWisps.push({
-          x: cx + (Math.random() - 0.5) * 90,
-          y: cy + (Math.random() - 0.5) * 90,
-          vx: Math.cos(ang) * spd - 22,
-          vy: Math.sin(ang) * spd - 65,
+          x: cx + (Math.random() - 0.5) * 75,
+          y: cy + (Math.random() - 0.5) * 75,
+          vx: Math.cos(ang) * spd - 12,
+          vy: Math.sin(ang) * spd - 45,
           life: 0,
-          maxLife: 1.0 + Math.random() * 0.9,
-          r: 3 + Math.random() * 6,
+          maxLife: 1.2 + Math.random() * 0.9,
+          r: 2.5 + Math.random() * 4.5,
           warm: isWarm || i % 2 === 1,
         });
       }
-      if (windWisps.length > 72) windWisps.splice(0, windWisps.length - 72);
+      if (windWisps.length > 56) windWisps.splice(0, windWisps.length - 56);
     }
 
     function ensureLayers() {
@@ -318,14 +491,15 @@
     }
 
     function triggerZone(zone, clientRelX, clientRelY) {
-      const z = ZONE_META[zone] ? zone : "thighs";
+      const z = ZONE_META[zone] ? zone : "chest";
       activeZone = z;
       actionElapsed = 0;
       actionDuration = ZONE_META[z].duration;
+      quiverBoost = z === "chest" ? 1.0 : z === "waist" || z === "thighs" ? 0.78 : 0.55;
       const gp = ZONE_META[z].glowPos;
       const bx = typeof clientRelX === "number" ? clientRelX * CANVAS_W : gp[0];
       const by = typeof clientRelY === "number" ? clientRelY * CANVAS_H : gp[1];
-      spawnWindBurst(bx, by, 18, z === "head" || z === "chest" || z === "thighs");
+      spawnWindBurst(bx, by, 14, z === "head" || z === "chest" || z === "thighs");
       if (!enabled) return ZONE_META[z];
       if (!rafId && layers) {
         lastTs = performance.now();
@@ -337,258 +511,417 @@
     function setPointer(nx, ny, inside) {
       pointerX = clamp(nx, -1, 1);
       pointerY = clamp(ny, -1, 1);
-      if (inside) hoverEnergy = Math.min(1, hoverEnergy + 0.16);
+      if (inside) hoverEnergy = Math.min(1, hoverEnergy + 0.14);
     }
 
-    function computePoseParams() {
-      const breath = Math.sin(t * 1.48);
-      const swaySlow = Math.sin(t * 0.92);
-      const flirtWave = Math.sin(t * 1.95);
+    function updatePhysics(dt) {
+      const slowBreath = Math.sin(t * 1.48);
+      const breeze = Math.sin(t * 0.76);
 
-      let legBackDeg = -2.2 - swaySlow * 1.8;
-      let legFrontDeg = 3.0 + swaySlow * 2.1;
-      let hipSwayX = swaySlow * 7.5;
-      let pelvisDropY = (1 - breath) * 2.5;
-      let chestScaleX = 1 + breath * 0.015;
-      let chestScaleY = 1 + breath * 0.018;
-      let headTiltDeg = Math.sin(t * 0.84) * 2.2 + smoothPx * 2.8;
-      let globalScale = 1 + smoothPy * -0.01;
-      let globalYShift = 0;
-      let torsoLeanDeg = swaySlow * 1.1 + smoothPx * 1.2;
-      let ribbonGust = 0.55 + hoverEnergy * 0.65 + 0.25 * Math.sin(t * 1.1);
-      let trainGust = 0.45 + hoverEnergy * 0.55;
-      let glowAlpha = 0;
-      let glowZone = null;
-
-      if (activeZone) {
-        const u = clamp(actionElapsed / actionDuration, 0, 1);
-        const env = actionEnvelope(u);
-        glowZone = activeZone;
-        glowAlpha = env;
-
-        if (activeZone === "head") {
-          const coyOsc = Math.sin(u * Math.PI * 2.2);
-          headTiltDeg += env * (-8.2 + coyOsc * 2.4);
-          globalScale += env * 0.068;
-          globalYShift += env * 14;
-          chestScaleX += env * 0.025;
-          chestScaleY += env * 0.03;
-          ribbonGust += env * 1.2;
-          torsoLeanDeg += env * -2.6;
-        } else if (activeZone === "chest") {
-          const heave = 0.65 + 0.35 * Math.sin(u * Math.PI * 3.0);
-          chestScaleX += env * heave * 0.056;
-          chestScaleY += env * heave * 0.052;
-          torsoLeanDeg += env * -3.8;
-          hipSwayX += env * -15;
-          headTiltDeg += env * 5.2;
-          legFrontDeg += env * 6.0;
-          legBackDeg += env * -3.5;
-          ribbonGust += env * 1.75;
-          trainGust += env * 1.1;
-        } else if (activeZone === "waist") {
-          const sWave = Math.sin(u * Math.PI * 3.2);
-          hipSwayX += env * sWave * 34;
-          torsoLeanDeg += env * -sWave * 4.8;
-          headTiltDeg += env * sWave * 5.5;
-          pelvisDropY += env * 12;
-          legFrontDeg += env * (5.5 + sWave * 3.5);
-          legBackDeg += env * (-5.0 + sWave * 2.5);
-          ribbonGust += env * 2.75;
-          trainGust += env * 2.1;
-        } else if (activeZone === "thighs") {
-          const openPulse = 0.85 + 0.15 * Math.sin(u * Math.PI * 2.5);
-          legBackDeg += env * openPulse * -10.8;
-          legFrontDeg += env * openPulse * 13.8;
-          pelvisDropY += env * 24;
-          globalYShift += env * 8;
-          globalScale += env * 0.045;
-          headTiltDeg += env * 6.0;
-          torsoLeanDeg += env * 2.2;
-          chestScaleY += env * 0.032;
-          ribbonGust += env * 2.0;
-          trainGust += env * 1.85;
-        } else if (activeZone === "ankles") {
-          const kickWave = Math.sin(u * Math.PI * 2.8);
-          legFrontDeg += env * (8.5 + kickWave * 5.5);
-          legBackDeg += env * (-6.5 - kickWave * 3.0);
-          hipSwayX += env * (18 + kickWave * 12);
-          headTiltDeg += env * -5.4;
-          trainGust += env * 2.9;
-          ribbonGust += env * 1.8;
+      // Periodic natural eye blink
+      blinkTimer -= dt;
+      let blinkClose = 0;
+      if (blinkTimer <= 0) {
+        if (blinkTimer > -0.16) {
+          blinkClose = Math.sin((-blinkTimer / 0.16) * Math.PI);
+        } else {
+          blinkTimer = 2.8 + Math.random() * 2.4;
         }
-      } else {
-        legFrontDeg += Math.max(0, flirtWave) * 1.2;
       }
 
+      quiverBoost = Math.max(0, quiverBoost - dt * 0.58);
+
+      let scale = 1.0 + smoothPy * -0.008;
+      let hipX = smoothPx * 4.0;
+      let hipY = (1 - slowBreath) * 2.2;
+      let tiltDeg = smoothPx * 1.1 + breeze * 0.5;
+      let breathExtra = 0;
+      let silkGustL = -10 - breeze * 14 - hoverEnergy * 18;
+      let silkGustR = 10 + breeze * 12 + hoverEnergy * 16;
+      let blush = 0.34 + hoverEnergy * 0.16;
+      let squeeze = 0.18 + Math.sin(t * 1.1) * 0.12 + hoverEnergy * 0.18;
+      let glowAlpha = 0;
+      let eyelidHalf = 0.14 + hoverEnergy * 0.12;
+
+      if (activeZone) {
+        const meta = ZONE_META[activeZone];
+        const u = clamp(actionElapsed / actionDuration, 0, 1);
+        const env = intimacyHoldEnvelope(u, meta.holdEnd);
+        glowAlpha = env;
+        blush = Math.max(blush, 0.34 + env * 0.62);
+        squeeze += env * 0.72;
+        eyelidHalf = Math.max(eyelidHalf, 0.12 + env * 0.26);
+
+        if (activeZone === "head") {
+          scale += env * 0.072;
+          hipY += env * 16;
+          tiltDeg += env * -2.6;
+          breathExtra += env * 0.015;
+          silkGustL += env * -26;
+          silkGustR += env * 18;
+        } else if (activeZone === "chest") {
+          // Deep sensual chest arch + tight rib-tentacle squeeze triggering strong pec quiver
+          tiltDeg += env * -3.2;
+          hipX += env * -8;
+          hipY += env * 8;
+          breathExtra += env * 0.025;
+          silkGustL += env * -32;
+          silkGustR += env * 26;
+        } else if (activeZone === "waist") {
+          hipX += env * 18;
+          hipY += env * 16;
+          tiltDeg += env * -3.5;
+          silkGustL += env * -48;
+          silkGustR += env * 42;
+        } else if (activeZone === "thighs") {
+          hipY += env * 24;
+          scale += env * 0.042;
+          tiltDeg += env * 2.4;
+          breathExtra += env * 0.018;
+          silkGustL += env * -38;
+          silkGustR += env * 34;
+        } else if (activeZone === "ankles") {
+          hipX += env * -12;
+          hipY += env * 12;
+          tiltDeg += env * -2.2;
+          silkGustL += env * -30;
+          silkGustR += env * 48;
+        }
+      }
+
+      springs.setTarget("scale", scale);
+      springs.setTarget("hipX", hipX);
+      springs.setTarget("hipY", hipY);
+      springs.setTarget("tiltDeg", tiltDeg);
+      springs.setTarget("breathExtra", breathExtra);
+      springs.setTarget("silkGustL", silkGustL);
+      springs.setTarget("silkGustR", silkGustR);
+      springs.setTarget("blush", blush);
+      springs.setTarget("squeeze", squeeze);
+      springs.setTarget("glowAlpha", glowAlpha);
+      springs.setTarget("eyelidHalf", eyelidHalf);
+
+      springs.step(dt, 34, 9.6);
+
+      // Pectoral muscle quiver ("胸肌抖动"): damped crisp 18 rad/s contraction bounce + slow heavy breathing!
+      const qb = quiverBoost;
+      const pecJiggleL = qb > 0.02 ? Math.sin(t * 21.0) * (qb * 4.2) + Math.sin(t * 11.5) * (qb * 2.0) : 0;
+      const pecJiggleR = qb > 0.02 ? Math.sin(t * 21.0 + 0.55) * (qb * 4.0) + Math.sin(t * 11.5 + 0.4) * (qb * 1.9) : 0;
+      const pecBreathDy = -slowBreath * 1.8 - springs.get("breathExtra") * 45;
+      const pecScaleY = 1 + slowBreath * 0.025 + qb * 0.045 * Math.cos(t * 21.0);
+
       return {
-        legBackDeg,
-        legFrontDeg,
-        hipSwayX,
-        pelvisDropY,
-        chestScaleX,
-        chestScaleY,
-        headTiltDeg,
-        globalScale,
-        globalYShift,
-        torsoLeanDeg,
-        ribbonGust,
-        trainGust,
-        glowAlpha,
-        glowZone,
+        breath: slowBreath,
+        scale: springs.get("scale"),
+        hipX: springs.get("hipX"),
+        hipY: springs.get("hipY"),
+        tiltDeg: springs.get("tiltDeg"),
+        silkGustL: springs.get("silkGustL"),
+        silkGustR: springs.get("silkGustR"),
+        blush: springs.get("blush"),
+        squeeze: springs.get("squeeze"),
+        glowAlpha: springs.get("glowAlpha"),
+        eyeShut: clamp(Math.max(springs.get("eyelidHalf"), blinkClose), 0, 1),
+        pecL_dy: pecBreathDy + pecJiggleL,
+        pecR_dy: pecBreathDy + pecJiggleR,
+        pecScaleY,
+        hipInertiaX: springs.vel("hipX") * 0.055,
       };
     }
 
-    const RIB_L_US = [135, 240, 355];
-    const RIB_L_VS = [238, 290, 345, 400, 460, 520, 580, 640, 700, 760, 820, 880];
+    const RIB_L_US = [125, 220, 348];
+    const RIB_L_VS = [270, 345, 425, 510, 600, 695, 795, 920];
 
-    function drawMeshRibbonL(img, p) {
-      drawMeshGrid(ctx, img, RIB_L_US, RIB_L_VS, (u, v) => {
-        const dist = clamp((v - 242) / 560, 0, 1.25);
-        const rootFollowX = p.hipSwayX * 0.35 + Math.sin((p.torsoLeanDeg * Math.PI) / 180) * (580 - 252) * 0.45;
-        const w1 = Math.sin(v * 0.017 - t * (3.1 + p.ribbonGust * 0.85));
-        const w2 = Math.cos(v * 0.031 - t * (4.7 + p.ribbonGust * 1.1) + 0.9);
-        const dx =
-          rootFollowX * (1 - dist * 0.65) +
-          (-14 - 30 * p.ribbonGust) * Math.pow(dist, 1.12) +
-          (10 + 24 * p.ribbonGust) * dist * (w1 + 0.42 * w2);
-        const dy = (-8 * p.ribbonGust) * dist + (5 + 5 * p.ribbonGust) * dist * w2;
+    function drawSilkRibbonL(img, p) {
+      drawSilkMesh(ctx, img, RIB_L_US, RIB_L_VS, (u, v) => {
+        const dist = clamp((v - 270) / 640, 0, 1.15);
+        const arc = Math.pow(dist, 1.55);
+        const sway = Math.sin(t * 0.85 - dist * 1.45) * (8 + Math.abs(p.silkGustL) * 0.16);
+        const dx = (p.silkGustL - p.hipInertiaX) * arc + sway * dist;
+        const dy = -Math.abs(p.silkGustL) * 0.24 * arc;
         return [u + dx, v + dy];
       });
     }
 
-    const TRAIN_US = [140, 320, 480, 640, 800];
-    const TRAIN_VS = [920, 985, 1050, 1115, 1180, 1250, 1320];
+    const RIB_R_US = [655, 735, 815];
+    const RIB_R_VS = [775, 845, 915, 985, 1055, 1125];
 
-    function drawMeshTrain(img, p) {
-      drawMeshGrid(ctx, img, TRAIN_US, TRAIN_VS, (u, v) => {
-        const wy = clamp((v - 920) / 380, 0, 1);
-        const wing = Math.abs(u - 480) / 340;
-        const wave = Math.sin(v * 0.019 + u * 0.008 - t * (2.6 + p.trainGust * 0.7)) +
-          0.42 * Math.cos(v * 0.032 - t * 3.9);
-        const dx = p.hipSwayX * 0.32 * (1 - wy * 0.8) + (10 + 22 * p.trainGust) * wy * (0.35 + wing * 0.65) * wave;
-        const dy = p.pelvisDropY * 0.38 * (1 - wy * 0.8) - (8 * p.trainGust) * wy * (0.25 + wing * 0.75) * Math.abs(wave);
+    function drawSilkRibbonR(img, p) {
+      drawSilkMesh(ctx, img, RIB_R_US, RIB_R_VS, (u, v) => {
+        const dist = clamp((v - 775) / 340, 0, 1.15);
+        const arc = Math.pow(dist, 1.5);
+        const sway = Math.sin(t * 0.78 - dist * 1.3 + 0.7) * (6 + Math.abs(p.silkGustR) * 0.15);
+        const dx = (p.silkGustR - p.hipInertiaX * 0.8) * arc + sway * dist;
+        const dy = -Math.abs(p.silkGustR) * 0.22 * arc;
         return [u + dx, v + dy];
       });
     }
 
-    const UPPER_US = [145, 340, 445, 520, 580, 680, 805];
-    const UPPER_VS = [0, 120, 210, 285, 345, 415, 495, 580, 645, 725, 815, 920, 1085];
-
-    function drawMeshUpper(img, p) {
-      const angHead = (p.headTiltDeg * Math.PI) / 180;
-      const cosH = Math.cos(angHead);
-      const sinH = Math.sin(angHead);
-      const leanRad = (p.torsoLeanDeg * Math.PI) / 180;
-
-      drawMeshGrid(ctx, img, UPPER_US, UPPER_VS, (u, v) => {
-        const wHead = smoothstep(315, 225, v);
-        const wChest = smoothstep(265, 345, v) * smoothstep(555, 445, v);
-        const wPelvis = smoothstep(415, 595, v) * smoothstep(790, 650, v);
-        const wSkirtL = smoothstep(625, 760, v) * smoothstep(505, 435, u);
-        const wRightVeil = smoothstep(600, 710, v) * smoothstep(565, 625, u);
-
-        // Smooth head rotation around neck pivot (448, 285) with zero slice breaks
-        let rx = u;
-        let ry = v;
-        if (wHead > 0.001) {
-          const hx = u - 448;
-          const hy = v - 285;
-          const rotX = 448 + hx * cosH - hy * sinH;
-          const rotY = 285 + hx * sinH + hy * cosH;
-          rx = u + (rotX - u) * wHead;
-          ry = v + (rotY - v) * wHead;
-        }
-
-        const shiftX =
-          p.hipSwayX * (wPelvis + wHead * 0.25 + wChest * 0.52) +
-          Math.sin(leanRad) * (580 - v) * 0.42;
-        const shiftY =
-          p.pelvisDropY * smoothstep(360, 640, v) - wChest * ((p.chestScaleY - 1) * 145);
-
-        // Pecs chest breathing expansion around sternum x=518
-        const chestDx = (rx - 518) * wChest * (p.chestScaleX - 1);
-
-        // Left tattered skirt flows outward seamlessly with back thigh
-        const slitDx = wSkirtL * (p.legBackDeg * 3.4 + Math.sin(v * 0.024 - t * 3.2) * (5 + 8 * p.ribbonGust));
-
-        // Right hanging sanctuary silk veil billows outward gracefully in counter-wave
-        const rDist = clamp((v - 605) / 450, 0, 1.2);
-        const rWave = Math.sin(v * 0.018 - t * (3.0 + p.ribbonGust * 0.8) + 0.6) + 0.45 * Math.cos(v * 0.032 - t * 4.5);
-        const veilDx = wRightVeil * ((10 + 28 * p.ribbonGust) * rDist * (0.45 + rWave) + p.legFrontDeg * 1.35 * rDist);
-        const veilDy = wRightVeil * (-10 * p.ribbonGust * rDist * Math.abs(rWave));
-
-        return [rx + shiftX + chestDx + slitDx + veilDx, ry + shiftY + veilDy];
-      });
-    }
-
-    function drawRotatedLeg(img, pivotX, pivotY, deg, tx, ty) {
-      ctx.save();
-      ctx.translate(pivotX + tx, pivotY + ty);
-      ctx.rotate((deg * Math.PI) / 180);
-      ctx.translate(-pivotX, -pivotY);
-      ctx.drawImage(img, 0, 0);
-      ctx.restore();
-    }
-
-    function drawSensualEffects(dt, p) {
-      if (p.glowAlpha > 0.02 && p.glowZone && ZONE_META[p.glowZone]) {
-        const meta = ZONE_META[p.glowZone];
-        const [gx, gy] = meta.glowPos;
-        const r = meta.glowR * (0.92 + 0.14 * Math.sin(t * 6));
+    function drawBlushAndEyes(p) {
+      // 1) Heavy Flushed Cheeks, Nose Bridge & Collarbone ("脸色潮红")
+      if (p.blush > 0.04) {
         ctx.save();
-        ctx.globalCompositeOperation = "screen";
-        ctx.globalAlpha = p.glowAlpha * 0.92;
-        const g = ctx.createRadialGradient(gx + p.hipSwayX * 0.5, gy + p.pelvisDropY * 0.5, 6, gx + p.hipSwayX * 0.5, gy + p.pelvisDropY * 0.5, r);
-        g.addColorStop(0, meta.tint);
-        g.addColorStop(0.55, "rgba(186, 208, 255, 0.14)");
-        g.addColorStop(1, "rgba(255, 255, 255, 0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(gx + p.hipSwayX * 0.5, gy + p.pelvisDropY * 0.5, r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalCompositeOperation = "multiply";
+        const drawFlushOval = (cx, cy, rx, ry, rotDeg, a) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate((rotDeg * Math.PI) / 180);
+          ctx.scale(1, ry / rx);
+          const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+          g.addColorStop(0, `rgba(232, 84, 92, ${a})`);
+          g.addColorStop(0.55, `rgba(224, 96, 102, ${a * 0.55})`);
+          g.addColorStop(1, "rgba(224, 96, 102, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, rx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+        const aCheek = clamp(p.blush * 0.65, 0, 0.72);
+        drawFlushOval(414, 248, 21, 12, -12, aCheek);
+        drawFlushOval(470, 234, 22, 12, -12, aCheek);
+        drawFlushOval(444, 240, 16, 8, -12, aCheek * 0.65);
+        // Subtle collarbone & pectoral top flush
+        drawFlushOval(488, 304, 38, 16, -6, aCheek * 0.52);
+        drawFlushOval(470, 368, 36, 22, 0, aCheek * 0.42);
+        drawFlushOval(552, 362, 36, 22, 0, aCheek * 0.42);
 
-        if (p.ribbonGust > 1.25) {
-          ctx.strokeStyle = "rgba(218, 234, 255, 0.55)";
-          ctx.lineWidth = 2.6;
-          for (let a = 0; a < 2; a++) {
-            const ph = t * 4.5 + a * Math.PI;
+        // Anime blush hatch lines ("////") over cheeks when strongly flushed
+        if (p.blush > 0.45) {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = `rgba(218, 86, 92, ${(p.blush - 0.35) * 0.38})`;
+          ctx.lineWidth = 1.15;
+          ctx.lineCap = "round";
+          for (let i = -1; i <= 1; i++) {
+            const ox = i * 5.2;
             ctx.beginPath();
-            ctx.moveTo(gx - 150, gy + Math.sin(ph) * 45);
-            ctx.bezierCurveTo(gx - 30, gy - 70 * Math.cos(ph), gx + 60, gy + 70 * Math.sin(ph), gx + 170, gy - 35 * Math.cos(ph));
+            ctx.moveTo(412 + ox, 249);
+            ctx.lineTo(415 + ox, 244);
+            ctx.moveTo(466 + ox, 236);
+            ctx.lineTo(469 + ox, 231);
             ctx.stroke();
           }
         }
         ctx.restore();
       }
 
-      const glintBase = 0.35 + 0.3 * Math.sin(t * 2.6) + p.glowAlpha * 0.45;
-      drawFourPointStar(ctx, 496 + p.hipSwayX * 0.35, 308 + p.pelvisDropY * 0.4, 8.5, glintBase * 0.78, "212, 184, 120");
-      drawFourPointStar(ctx, 536 + p.hipSwayX * 0.5, 404 + p.pelvisDropY * 0.6, 12.5, glintBase, "255, 218, 150");
-      drawFourPointStar(ctx, 637 + p.hipSwayX * 0.75 + p.ribbonGust * 6, 744 + p.pelvisDropY * 0.75, 9.5, glintBase * 0.85, "150, 198, 255");
+      // 2) Delicate Surgical Eyelids matching exact iris slits (never overlapping nose bridge or hair!)
+      if (p.eyeShut > 0.08) {
+        const drawEyeLid = (ex, ey, ew, eh, tiltDeg) => {
+          const drop = eh * clamp(p.eyeShut, 0, 0.95);
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate((tiltDeg * Math.PI) / 180);
+          ctx.fillStyle = "rgba(168, 120, 96, 0.94)";
+          ctx.beginPath();
+          ctx.moveTo(-ew * 0.5, -eh * 0.45);
+          ctx.lineTo(ew * 0.5, -eh * 0.45);
+          ctx.lineTo(ew * 0.5, -eh * 0.28 + drop);
+          ctx.quadraticCurveTo(0, -eh * 0.16 + drop * 1.12, -ew * 0.5, -eh * 0.25 + drop);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "rgba(42, 26, 22, 0.92)";
+          ctx.lineWidth = 1.75;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-ew * 0.48, -eh * 0.25 + drop);
+          ctx.quadraticCurveTo(0, -eh * 0.14 + drop * 1.12, ew * 0.48, -eh * 0.28 + drop);
+          ctx.stroke();
+          ctx.restore();
+        };
+        drawEyeLid(422, 233, 18, 9, -14);
+        drawEyeLid(462, 223, 19, 9, -15);
+      }
+    }
+
+    function drawTentaclesBack(p) {
+      const sq = p.squeeze;
+      const wr = Math.sin(t * 2.2) * (5 + sq * 8);
+      const wr2 = Math.cos(t * 1.9 + 1.1) * (5 + sq * 9);
+
+      // Back segment emerging behind right bicep & curling up beside cheek
+      drawAnimeTentacle(
+        ctx,
+        [
+          [322, 326],
+          [272, 304 + wr * 0.5],
+          [246, 255 + wr],
+          [282, 208 + wr2],
+        ],
+        15,
+        5,
+        0.92,
+        4
+      );
+      // Back segment wrapping behind left ribs -> waist
+      drawAnimeTentacle(
+        ctx,
+        [
+          [402, 412],
+          [372, 424 + wr * 0.4],
+          [385, 468],
+          [406, 498],
+        ],
+        16,
+        14,
+        0.88,
+        3
+      );
+      // Back loop behind parted left thigh & curling tip between parted thighs
+      drawAnimeTentacle(
+        ctx,
+        [
+          [408, 768],
+          [385, 785 + wr * 0.35],
+          [420, 818],
+          [488, 796 + wr2 * 0.7],
+        ],
+        16,
+        6,
+        0.9,
+        4
+      );
+      // Back loop behind gartered right thigh & curling upward beside hip
+      drawAnimeTentacle(
+        ctx,
+        [
+          [622, 745],
+          [654, 725 + wr2 * 0.5],
+          [644, 655],
+          [612, 608 + wr * 0.6],
+        ],
+        15,
+        6,
+        0.88,
+        4
+      );
+    }
+
+    function drawTentaclesFront(p) {
+      const sq = p.squeeze;
+      const pinchY = -sq * 6.5; // pulls upward slightly under pectorals as it tightens!
+      const wr = Math.sin(t * 2.35) * (4 + sq * 7);
+      const wr2 = Math.cos(t * 2.0 + 0.8) * (4 + sq * 8);
+
+      // 1) Under-Pec Squeeze Tentacle (wraps tight under pecs cleanly & tapers neatly behind right rib)
+      drawAnimeTentacle(
+        ctx,
+        [
+          [396, 410 + pinchY * 0.6],
+          [464, 424 + pinchY],
+          [534, 416 + pinchY],
+          [588, 396 + pinchY * 0.7],
+          [608, 418 + wr * 0.45],
+        ],
+        15,
+        5,
+        0.92,
+        6
+      );
+
+      // 2) Raised Upper Arm Wrap (coils over bicep (275,315))
+      drawAnimeTentacle(
+        ctx,
+        [
+          [268, 326 + wr * 0.25],
+          [295, 314],
+          [326, 338 + wr * 0.2],
+        ],
+        14,
+        9,
+        0.92,
+        2
+      );
+
+      // 3) Waist & Oblique Bind Spiral (tapers cleanly behind right hip with curling tip!)
+      drawAnimeTentacle(
+        ctx,
+        [
+          [406, 496 - sq * 2],
+          [492, 514 + pinchY * 0.3],
+          [568, 502],
+          [604, 490],
+          [628, 532 + wr2 * 0.6],
+        ],
+        14,
+        4,
+        0.92,
+        5
+      );
+
+      // 4) Parted Thigh Coils (smoothly tapered tips hugging both parted thighs!)
+      drawAnimeTentacle(
+        ctx,
+        [
+          [402, 766],
+          [436, 784 - sq * 3],
+          [480, 796 + wr * 0.3],
+        ],
+        14,
+        5,
+        0.92,
+        3
+      );
+      drawAnimeTentacle(
+        ctx,
+        [
+          [522, 764 + wr2 * 0.25],
+          [568, 772 - sq * 3],
+          [616, 750],
+        ],
+        13,
+        6,
+        0.92,
+        3
+      );
+    }
+
+    function drawSensualEffects(dt, p) {
+      if (p.glowAlpha > 0.02 && activeZone && ZONE_META[activeZone]) {
+        const meta = ZONE_META[activeZone];
+        const [gx, gy] = meta.glowPos;
+        const r = meta.glowR * (0.95 + 0.08 * Math.sin(t * 2.2));
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        ctx.globalAlpha = p.glowAlpha * 0.85;
+        const g = ctx.createRadialGradient(gx, gy, 8, gx, gy, r);
+        g.addColorStop(0, meta.tint);
+        g.addColorStop(0.55, "rgba(186, 208, 255, 0.14)");
+        g.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(gx, gy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      const glintBase = 0.34 + 0.28 * Math.sin(t * 2.1) + p.glowAlpha * 0.42;
+      drawFourPointStar(ctx, 485, 304, 8.0, glintBase * 0.78, "212, 184, 120");
+      drawFourPointStar(ctx, 526, 398, 12.0, glintBase, "255, 218, 150");
+      drawFourPointStar(ctx, 648, 766, 9.5, glintBase * 0.85, "150, 198, 255");
 
       ctx.save();
       ctx.globalCompositeOperation = "screen";
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
-        m.y -= m.vy * (1 + p.ribbonGust * 0.45) * dt;
-        const driftX = Math.sin(t * m.vxFreq + m.vxPhase) * (16 + p.ribbonGust * 10);
-        if (m.y < 70) {
-          m.y = 1260;
+        m.y -= m.vy * (1 + hoverEnergy * 0.35 + p.glowAlpha * 0.45) * dt;
+        const driftX = Math.sin(t * m.vxFreq + m.vxPhase) * 14;
+        if (m.y < 75) {
+          m.y = 1255;
           m.x = 180 + Math.random() * 600;
         }
         const mx = m.x + driftX;
-        const fadeEdge = smoothstep(70, 210, m.y) * smoothstep(1300, 1120, m.y);
+        const fadeEdge = smoothstep(75, 220, m.y) * smoothstep(1290, 1100, m.y);
         ctx.globalAlpha = m.alpha * fadeEdge * (0.75 + p.glowAlpha * 0.45);
         ctx.fillStyle =
           m.kind === 1
             ? "rgba(255, 224, 160, 0.9)"
             : m.kind === 2
-            ? "rgba(255, 184, 192, 0.85)"
-            : "rgba(182, 214, 255, 0.88)";
+            ? "rgba(255, 168, 182, 0.88)"
+            : "rgba(116, 222, 236, 0.88)";
         ctx.save();
         ctx.translate(mx, m.y);
-        ctx.rotate(Math.PI / 4 + t * 0.4);
+        ctx.rotate(Math.PI / 4 + t * 0.3);
         ctx.fillRect(-m.r * 0.5, -m.r * 0.5, m.r, m.r);
         ctx.restore();
       }
@@ -602,12 +935,12 @@
         }
         w.x += w.vx * dt;
         w.y += w.vy * dt;
-        w.vy -= 26 * dt;
+        w.vy -= 18 * dt;
         const prog = w.life / w.maxLife;
-        ctx.globalAlpha = Math.sin(prog * Math.PI) * 0.85;
-        ctx.fillStyle = w.warm ? "rgba(255, 214, 178, 0.95)" : "rgba(176, 212, 255, 0.95)";
+        ctx.globalAlpha = Math.sin(prog * Math.PI) * 0.82;
+        ctx.fillStyle = w.warm ? "rgba(255, 198, 178, 0.95)" : "rgba(120, 228, 240, 0.95)";
         ctx.beginPath();
-        ctx.arc(w.x, w.y, w.r * (1 - prog * 0.45), 0, Math.PI * 2);
+        ctx.arc(w.x, w.y, w.r * (1 - prog * 0.4), 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
@@ -622,9 +955,9 @@
       lastTs = now;
       t += dt;
 
-      smoothPx += (pointerX - smoothPx) * Math.min(1, dt * 6);
-      smoothPy += (pointerY - smoothPy) * Math.min(1, dt * 6);
-      hoverEnergy = Math.max(0, hoverEnergy - dt * 0.45);
+      smoothPx += (pointerX - smoothPx) * Math.min(1, dt * 4.5);
+      smoothPy += (pointerY - smoothPy) * Math.min(1, dt * 4.5);
+      hoverEnergy = Math.max(0, hoverEnergy - dt * 0.38);
 
       if (activeZone) {
         actionElapsed += dt;
@@ -634,20 +967,44 @@
         }
       }
 
-      const p = computePoseParams();
+      const p = updatePhysics(dt);
       ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
 
       ctx.save();
-      ctx.translate(CANVAS_W * 0.5, CANVAS_H * 0.92 + p.globalYShift);
-      ctx.scale(p.globalScale, p.globalScale);
-      ctx.translate(-CANVAS_W * 0.5, -CANVAS_H * 0.92);
+      // Grounded contrapposto sway + zoom anchored smoothly near feet (480, 1230)
+      ctx.translate(480 + p.hipX, 1230 + p.hipY);
+      ctx.scale(p.scale, p.scale);
+      ctx.rotate((p.tiltDeg * Math.PI) / 180);
+      ctx.translate(-480, -1230);
 
-      drawMeshRibbonL(layers.ribbonL, p);
-      drawMeshTrain(layers.train, p);
-      drawRotatedLeg(layers.legBack, 462, 675, p.legBackDeg, p.hipSwayX * 0.6, p.pelvisDropY * 0.72);
-      drawMeshUpper(layers.upper, p);
-      drawRotatedLeg(layers.legFront, 558, 670, p.legFrontDeg, p.hipSwayX * 0.72, p.pelvisDropY * 0.82);
+      // 1) Floating Left & Right Silk Ribbons (zero torso cuts!)
+      drawSilkRibbonL(layers.ribbonL, p);
+      drawSilkRibbonR(layers.ribbonR, p);
 
+      // 2) Tentacles Behind Body
+      drawTentaclesBack(p);
+
+      // 3) Completely Unbroken Open-Legged Body + Train
+      ctx.drawImage(layers.body, 0, 0);
+
+      // 4) Localized Pectoral Muscle Quiver ("胸肌抖动" via soft feathered radial overlays)
+      const drawPecQuiver = (pec, dy, sy) => {
+        ctx.save();
+        ctx.translate(pec.cx, pec.cy + dy);
+        ctx.scale(1, sy);
+        ctx.drawImage(pec.canvas, -pec.pw / 2, -pec.ph / 2);
+        ctx.restore();
+      };
+      drawPecQuiver(layers.pecL, p.pecL_dy, p.pecScaleY);
+      drawPecQuiver(layers.pecR, p.pecR_dy, p.pecScaleY);
+
+      // 5) Cheek/Collarbone Blush ("脸色潮红") & Anime Eyelids / Blinking
+      drawBlushAndEyes(p);
+
+      // 6) Coiling Translucent Sea-Aqua Tentacles Wrapping Chest, Waist, Arm & Open Thighs
+      drawTentaclesFront(p);
+
+      // 7) Glows, Starlights & Floating Particles
       drawSensualEffects(dt, p);
       ctx.restore();
 
