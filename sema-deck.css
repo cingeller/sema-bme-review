@@ -1354,6 +1354,19 @@ html[data-motion="reduce"] .recall-card-inner {
   color: #1E40AF;
 }
 
+.pc-nav-link.is-home {
+  gap: 0.35rem;
+  background: #141923;
+  color: #FFFFFF;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  padding-inline: 1rem;
+  letter-spacing: 0.05em;
+}
+.pc-nav-link.is-home:hover {
+  background: #1E40AF;
+  color: #FFFFFF;
+}
+
 .pc-nav-link.is-active {
   background: linear-gradient(100deg, #18327A, #2548A8);
   color: #FFFFFF;
