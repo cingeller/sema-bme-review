@@ -50,3 +50,25 @@
     padding-block-end: 2px;
   }
 }
+
+.chapter-back-to-top {
+  position: fixed;
+  z-index: 70;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #aebfe2;
+  background: #193b83;
+  color: white;
+  font-size: 23px;
+  line-height: 1;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, .2);
+  cursor: pointer;
+}
+.chapter-back-to-top[hidden] { display: none; }
+#calc-predictions { scroll-margin-top: var(--focus-nav-clearance, 124px); }
+@media (max-width: 767px) {
+  .chapter-back-to-top { bottom: calc(64px + env(safe-area-inset-bottom)); }
+}

@@ -3,6 +3,27 @@
   const bar = document.querySelector('#atlas-side-navigation');
   const jump = bar?.querySelector('[data-focus-jump]');
   if (!jump) return;
+
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'chapter-back-to-top';
+  back.textContent = '↑';
+  back.title = '回到页首';
+  back.setAttribute('aria-label', '回到页首');
+  back.hidden = true;
+  document.body.append(back);
+  const syncBackButton = () => { back.hidden = window.scrollY < 300; };
+  window.addEventListener('scroll', syncBackButton, { passive: true });
+  syncBackButton();
+  back.addEventListener('click', () => {
+    jumpController?.abort();
+    jump.querySelector('a')?.focus({ preventScroll: true });
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  });
+
   function measureNav() {
     document.documentElement.style.setProperty(
       '--focus-nav-clearance', Math.ceil(bar.getBoundingClientRect().height + 16) + 'px'
