@@ -395,7 +395,7 @@
       locateLabel: "定位 L01 · 设计控制",
       exNode: { code: "MT-EX", tag: "习题", title: "32 道复习题", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E5%A4%8D%E4%B9%A032%E9%A2%98.html" },
       extraLinks: [
-        { label: "最新作业 25 题详解", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%80%E6%96%B0%E4%BD%9C%E4%B8%9A%E9%80%90%E9%A2%98%E8%AE%B2%E8%A7%A3.html" },
+        { label: "作业 25 题 · 老师答案与详解", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E6%9C%80%E6%96%B0%E4%BD%9C%E4%B8%9A%E9%80%90%E9%A2%98%E8%AE%B2%E8%A7%A3.html" },
         { label: "必背简答题 28 题", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/5110%E5%BF%85%E8%83%8C%E7%AE%80%E7%AD%94%E9%A2%98.html" },
         { label: "期中真题与答案", href: "BME5110_%E8%AF%BE%E4%BB%B6%E4%B8%8E%E7%BB%83%E4%B9%A0/6_BME5110_8122_26_Mid_term_ans.pdf" },
       ],
