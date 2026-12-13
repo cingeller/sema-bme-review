@@ -1,0 +1,52 @@
+
+#atlas-side-navigation .focus-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 30vw;
+  overflow-x: auto;
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+#atlas-side-navigation .focus-jump a {
+  display: inline-block;
+  padding: 6px 7px;
+  color: #193b83;
+  background: #eff4ff;
+  border: 1px solid #b6c7e9;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+#atlas-side-navigation .focus-jump a:first-child {
+  position: sticky;
+  left: 0;
+  color: #482d00;
+  background: #fff3c5;
+  border-color: #dbbe6a;
+  font-weight: 700;
+}
+.chapter-exam-focus {
+  background: #fff9e5;
+  color: #302816;
+  border: 1px solid #dcbd67;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 10px 0 16px;
+}
+.chapter-exam-focus h2 { font-size: 1.1rem; margin: 0 0 5px; }
+.focus-page-list { padding-inline-start: 1.3rem; }
+.focus-page-list a { color: #143c87; }
+.atlas-course :is([id^="p"], [id^="new-p"], #chapter-exam-focus) {
+  scroll-margin-top: var(--focus-nav-clearance, 124px);
+}
+@media (max-width: 767px) {
+  #atlas-side-navigation .focus-jump {
+    order: 50;
+    flex: 1 0 100%;
+    max-width: 100%;
+    padding-block-end: 2px;
+  }
+}
