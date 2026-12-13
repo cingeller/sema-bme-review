@@ -12,6 +12,28 @@
   back.setAttribute('aria-label', '回到页首');
   back.hidden = true;
   document.body.append(back);
+
+  // The annotation script loads asynchronously, and its toolbar changes size when opened.
+  function attachInkClearance() {
+    const ink = document.querySelector('.ink-pagebar');
+    if (!ink) return false;
+    function positionAboveInk() {
+      const bounds = ink.getBoundingClientRect();
+      const clearance = bounds.height ? Math.max(0, window.innerHeight - bounds.top + 10) : 0;
+      back.style.setProperty('--chapter-ink-clearance', Math.ceil(clearance) + 'px');
+    }
+    new ResizeObserver(positionAboveInk).observe(ink);
+    window.addEventListener('resize', positionAboveInk, { passive: true });
+    positionAboveInk();
+    return true;
+  }
+  if (!attachInkClearance()) {
+    const inkObserver = new MutationObserver(() => {
+      if (attachInkClearance()) inkObserver.disconnect();
+    });
+    inkObserver.observe(document.body, { childList: true });
+  }
+
   const syncBackButton = () => { back.hidden = window.scrollY < 300; };
   window.addEventListener('scroll', syncBackButton, { passive: true });
   syncBackButton();

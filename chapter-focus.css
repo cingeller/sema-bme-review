@@ -55,7 +55,7 @@
   position: fixed;
   z-index: 70;
   right: max(16px, env(safe-area-inset-right));
-  bottom: calc(18px + env(safe-area-inset-bottom));
+  bottom: max(calc(18px + env(safe-area-inset-bottom)), var(--chapter-ink-clearance, 0px));
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -70,5 +70,5 @@
 .chapter-back-to-top[hidden] { display: none; }
 #calc-predictions { scroll-margin-top: var(--focus-nav-clearance, 124px); }
 @media (max-width: 767px) {
-  .chapter-back-to-top { bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .chapter-back-to-top { bottom: max(calc(64px + env(safe-area-inset-bottom)), var(--chapter-ink-clearance, 0px)); }
 }
