@@ -277,8 +277,9 @@
       nodeY: [144, 330, 128, 344, 152, 314, 138, 336],
       defaultId: "c4",
       locateLabel: "定位 CH04 · 模糊逻辑",
-      exNode: { code: "MT-EX", tag: "自测", title: "闭卷综合自测", href: "6145/practice.html" },
+      exNode: { code: "MT-EX", tag: "期末", title: "考前急救", href: "6145/exam-rescue.html" },
       extraLinks: [
+        { label: "闭卷综合自测", href: "6145/practice.html" },
         { label: "HW1 & HW2 题解", href: "6145/HW1%E4%B8%8EHW2%E4%B8%AD%E8%8B%B1%E8%AF%A6%E8%A7%A3.html" },
         { label: "98 张课堂照片", href: "6145/%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/%E7%85%A7%E7%89%87.html" },
         { label: "原版书对照", href: "6145/%E9%80%90%E5%8F%A5%E8%AF%BB%E5%8E%9F%E8%AF%BE/book.html" },
