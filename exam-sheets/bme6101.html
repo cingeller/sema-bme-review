@@ -66,13 +66,13 @@
 
       <div class="cs-actions-wrap">
         <span class="dk-badge is-blue" id="cs-page-badge">A4 横向 · 双面 2 PAGES</span>
-        <a class="deck-btn" id="native" href="files/BME6101-en.pdf?v=1213tnr" target="_blank" rel="noopener">↗ 新标签打开 PDF</a>
-        <a class="deck-btn deck-btn-primary" id="download" href="files/BME6101-en.pdf?v=1213tnr" download="BME6101-en.pdf">↓ 下载原版 PDF</a>
+        <a class="deck-btn" id="native" href="files/BME6101-en.pdf?v=1214math" target="_blank" rel="noopener">↗ 新标签打开 PDF</a>
+        <a class="deck-btn deck-btn-primary" id="download" href="files/BME6101-en.pdf?v=1214math" download="BME6101-en.pdf">↓ 下载原版 PDF</a>
       </div>
     </section>
 
     <section class="cs-viewer-stage" id="viewer" aria-label="BME6101 双面预览区">
-      <iframe title="BME6101 英文考试版 PDF" src="files/BME6101-en.pdf?v=1213tnr"></iframe>
+      <iframe title="BME6101 英文考试版 PDF" src="files/BME6101-en.pdf?v=1214math"></iframe>
     </section>
   </main>
 
@@ -132,7 +132,7 @@
     async function show() {
       const current = ++seq;
       const name = `${COURSE}-${lang}`;
-      const url = `files/${name}.pdf?v=1213tnr`;
+      const url = `files/${name}.pdf?v=1214math`;
       document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
       download.href = native.href = url;
       download.download = `${name}.pdf`;
