@@ -300,8 +300,9 @@
       nodeY: [138, 334, 168, 304, 124, 342, 160, 316, 140],
       defaultId: "n07",
       locateLabel: "定位 Note 07 · 电桥",
-      exNode: { code: "MT-EX", tag: "自测", title: "选择与判断自测", href: "BME6111_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E9%80%89%E6%8B%A9%E4%B8%8E%E5%88%A4%E6%96%AD%E8%87%AA%E6%B5%8B.html" },
+      exNode: { code: "MT-EX", tag: "期末", title: "考前急救", href: "BME6111_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/exam-rescue.html" },
       extraLinks: [
+        { label: "选择与判断自测", href: "BME6111_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/%E9%80%89%E6%8B%A9%E4%B8%8E%E5%88%A4%E6%96%AD%E8%87%AA%E6%B5%8B.html" },
         { label: "考前两面速查 PDF", href: "exam-sheets/bme6111.html" },
         { label: "Tutorial 与综合题", href: "BME6111_%E6%A1%8C%E9%9D%A2%E7%A6%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0/Tutorial%E4%B8%8E%E8%AF%BE%E4%BB%B6%E7%BB%BC%E5%90%88%E9%A2%98.html" },
       ],
