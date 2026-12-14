@@ -31,7 +31,7 @@
       </div>
       <div class="pc-page-title">
         <h1>BME6111 考试 Cheat Sheet <span>/ 生物医学仪器</span></h1>
-        <p>A4 横向双面速查表 · 中/英双版本独立预览与 PDF 原件下载</p>
+        <p>选择判断手抄版 · 各章概念辨析与判题公式 · A4 横向双面</p>
       </div>
     </div>
 
@@ -50,22 +50,12 @@
     </div>
   </header>
 
-  <main class="cs-workspace">
-    <section id="handcopy" class="cs-toolbar-bar" aria-label="BME6111 手抄补充">
-      <div class="cs-seg-wrap">
-        <strong>手抄补充</strong>
-        <span>按 Note 00–08 排列 · 正面五栏先抄公式与概念辨析 · 背面一栏选抄</span>
-      </div>
-      <div class="cs-actions-wrap">
-        <a class="deck-btn deck-btn-primary" href="files/BME6111-handcopy-en.pdf?v=1215concepts" target="_blank" rel="noopener">打开英文手抄 PDF</a>
-        <a class="deck-btn" href="files/BME6111-handcopy-zh.pdf?v=1215concepts" target="_blank" rel="noopener">打开中文手抄 PDF</a>
-      </div>
-    </section>
+  <main class="cs-workspace" id="handcopy">
     <section class="cs-toolbar-bar" aria-label="6111 速查表控制台">
       <div class="cs-seg-wrap">
         <div class="plan-seg-group" role="group" aria-label="语言版本切换">
-          <button type="button" class="plan-seg-btn" data-lang="en" aria-pressed="true">英文考试版 (EN)</button>
-          <button type="button" class="plan-seg-btn" data-lang="zh" aria-pressed="false">中文理解版 (ZH)</button>
+          <button type="button" class="plan-seg-btn" data-lang="en" aria-pressed="true">英文手抄版 (EN)</button>
+          <button type="button" class="plan-seg-btn" data-lang="zh" aria-pressed="false">中文手抄版 (ZH)</button>
         </div>
         <div class="cs-zoom-group">
           <button type="button" class="deck-btn cs-zoom-step" id="zoom-out" title="缩小">−</button>
@@ -76,13 +66,13 @@
 
       <div class="cs-actions-wrap">
         <span class="dk-badge is-blue" id="cs-page-badge">A4 横向 · 双面 2 PAGES</span>
-        <a class="deck-btn" id="native" href="files/BME6111-en.pdf" target="_blank" rel="noopener">↗ 新标签打开 PDF</a>
-        <a class="deck-btn deck-btn-primary" id="download" href="files/BME6111-en.pdf" download="BME6111-en.pdf">↓ 下载原版 PDF</a>
+        <a class="deck-btn" id="native" href="files/BME6111-handcopy-en.pdf?v=1215mock" target="_blank" rel="noopener">↗ 新标签打开 PDF</a>
+        <a class="deck-btn deck-btn-primary" id="download" href="files/BME6111-handcopy-en.pdf?v=1215mock" download="BME6111-handcopy-en.pdf">↓ 下载新版 PDF</a>
       </div>
     </section>
 
     <section class="cs-viewer-stage" id="viewer" aria-label="BME6111 双面预览区">
-      <iframe title="BME6111 英文考试版 PDF" src="files/BME6111-en.pdf"></iframe>
+      <iframe title="BME6111 英文考试版 PDF" src="files/BME6111-handcopy-en.pdf?v=1215mock"></iframe>
     </section>
   </main>
 
@@ -141,17 +131,17 @@
 
     async function show() {
       const current = ++seq;
-      const name = `${COURSE}-${lang}`;
-      const url = `files/${name}.pdf`;
+      const name = `${COURSE}-handcopy-${lang}`;
+      const url = `files/${name}.pdf?v=1215mock`;
       document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
       download.href = native.href = url;
       download.download = `${name}.pdf`;
-      history.replaceState(null, "", `?lang=${lang}`);
+      history.replaceState(null, "", `?lang=${lang}${location.hash}`);
 
       if (location.hostname === "127.0.0.1" && location.port === "18773") {
         const pages = [1,2].map(i => {
           const img=new Image();
-          img.src = `files/${name}-p${i}.jpg`;
+          img.src = `files/${name}-p${i}.jpg?v=1215mock`;
           img.alt = `${name} 第 ${i} 面`;
           const box=document.createElement("div");
           box.className="cs-sheet-scroll";
