@@ -141,7 +141,7 @@
     const progBar = document.getElementById("hud-progress-bar");
     const isRadial = mapCfg?.mapVariant === "radial";
     if (modeEl) modeEl.textContent = isRadial ? "MAP // 圆形环绕转盘模式" : "MAP // 横向拖曳滑卷模式";
-    const examLabel = course.examDate ? `${Number(course.examDate.slice(5, 7))}月${Number(course.examDate.slice(8, 10))}日考试` : "SEMESTER A";
+    const examLabel = course.examDate ? window.SEMA.formatExamDate(course) + " 考试" : "SEMESTER A";
     if (examBadge) examBadge.textContent = `${course.status} · ${examLabel}`;
     if (progBar) {
       const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
@@ -181,7 +181,7 @@
       const done = tasks.filter((t) => mem.done[t.id]).length;
       const total = tasks.length;
       const coords = HOTSPOT_COORDS[course.code] || { x: "65%", y: "50%" };
-      const examText = `${Number(course.examDate.slice(5, 7))}月${Number(course.examDate.slice(8, 10))}日`;
+      const examText = window.SEMA.formatExamDate(course);
 
       const a = document.createElement("a");
       a.className = "ark-medallion";

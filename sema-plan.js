@@ -414,7 +414,7 @@
         btn.type = "button";
         btn.className = "pc-exam-row" + (selectedDay === c.examDate ? " is-selected" : "");
         btn.innerHTML =
-          `<div><strong>${c.code} · ${c.name}</strong><small>${c.examDate} 考试 · ${c.landmarkTheme}</small></div>` +
+          `<div><strong>${c.code} · ${c.name}</strong><small>${window.SEMA.formatExamDate(c)} · ${c.examStart ? "开考" : "开考时间待确认"}</small></div>` +
           `<span class="dk-badge ${c.statusKind === "active" ? "is-blue" : "is-gold"}">${done}/${courseTasks.length}</span>`;
         btn.addEventListener("click", () => {
           selectedDay = c.examDate;

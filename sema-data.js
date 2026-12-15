@@ -125,6 +125,7 @@
       name: "生物医学仪器",
       enName: "Biomedical Instrumentation",
       examDate: "2026-12-15",
+      examStart: "16:00",
       status: "备考",
       statusKind: "upcoming",
       entryHref: "map-6145.html?course=BME6111",
@@ -520,6 +521,13 @@
     }).format(new Date());
   }
 
+  function formatExamDate(course) {
+    if (!course.examDate) return "";
+    const [, month, day] = course.examDate.split("-");
+    return Number(month) + " 月 " + Number(day) + " 日" +
+      (course.examStart ? " " + course.examStart : "");
+  }
+
   function daysUntil(targetDate, refDate) {
     const d1 = Date.parse(targetDate);
     const d0 = Date.parse(refDate || getShanghaiDateISO());
@@ -843,6 +851,7 @@
     getShanghaiDateISO,
     formatShanghaiDateTime,
     daysUntil,
+    formatExamDate,
     fetchWorkbenchData,
     fetchBME6145Topics,
   };
