@@ -20,6 +20,7 @@ figure{margin:.7rem auto;text-align:center}figure img{display:block;max-width:10
 @media(max-width:620px){body{font-size:15.5px}.route,.quick-list{grid-template-columns:minmax(0,1fr)}.hero{padding-top:1.15rem}.block{margin-top:1.3rem}.lesson summary{padding-inline-start:.72rem}.lesson-body mjx-container[jax=CHTML][display="true"]{text-align:left!important}}
 @media print{body{background:white}.mast,.subnav,.done,.jump,.progress,footer{display:none}.block{break-inside:avoid;max-width:none}}
 .starter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.starter section{min-width:0;background:#fff;border:1px solid var(--edge);border-radius:.65rem;padding:.8rem 1rem}.starter h3{margin:.05rem 0 .4rem}.starter h3 small{display:block;color:var(--muted);font-size:.78em}.starter p{margin:.45rem 0}.starter a{display:inline-block;margin-top:.3rem;font-weight:650}.start-note{padding:.72rem 1rem;background:#eef3ff;border-radius:.55rem} @media(max-width:620px){.starter{grid-template-columns:minmax(0,1fr)}}
+.term-en{color:#16537b;font-weight:600}
 </style>
 </head>
 <body>
@@ -38,31 +39,31 @@ figure{margin:.7rem auto;text-align:center}figure img{display:block;max-width:10
 </section>
 <section class="block" id="zero-start" aria-labelledby="zero-h">
 <h2 id="zero-h">零基础先读这 12 分钟</h2>
-<p class="sub">先认东西往哪走、题目要你求什么。会写第一行就可以继续；不必先会整题，也不必翻 PPT。</p>
+<p class="sub">括号里的英文是读题关键词，不用单独背词表。先认东西往哪走、题目要你求什么。会写第一行就可以继续；不必先会整题，也不必翻 PPT。</p>
 <div class="starter">
 <section>
 <h3>1. 两把刀在削什么？ <small lang="en">Two-tool turning</small></h3>
-<p>一根金属杆在转，刀沿杆长向前走。想象把铅笔削掉外面一圈：<strong>切削速度</strong>是金属表面掠过刀的速度，<strong>进给</strong>是杆转一圈刀走多远，<strong>切深</strong>是从外到内削掉多厚。</p>
+<p>工件 <span class="term-en" lang="en">(workpiece)</span>是一根正在转的金属杆，刀沿杆长向前走。想象把铅笔削掉外面一圈：<strong>切削速度</strong> <span class="term-en" lang="en">(cutting speed)</span>是金属表面掠过刀的速度，<strong>进给</strong> <span class="term-en" lang="en">(feed per revolution)</span>是杆转一圈刀走多远，<strong>切深</strong> <span class="term-en" lang="en">(depth of cut)</span>是从外到内削掉多厚。</p>
 <p>看到 <em lang="en">spindle speed / feed per revolution / simultaneously</em>，先圈转速 \(N\)、直径 \(d\) 和进给 \(f_r\)。<strong>第一行：</strong>\(v_i=\pi d_iN/1000\)。一转走一圈，mm/min 除以 1000 变 m/min。同转速下，直径 75 mm 的表面比 50 mm 的快 1.5 倍。</p>
 <p>一把要 40 秒，另一把 20 秒，同时开工就是 <strong>40 秒</strong>。前 20 秒才加两把的功率。</p>
 <a href="#pset2-turning">分清表面速度和进给 → 双刀练习</a>
 </section>
 <section>
 <h3>2. 针筒为什么要用力推？ <small lang="en">Syringe force</small></h3>
-<p>用细吸管和粗吸管吸同样快，细的更费力。<strong>流量 \(Q\)</strong> 是每秒多少液体，<strong>压差 \(\Delta p\)</strong> 是推液体过针的压力差，<strong>推力 \(F\)</strong> 是手压活塞用了多大力。这是三个不同的量。</p>
+<p>用细吸管和粗吸管吸同样快，细的更费力。<strong>流量 \(Q\)</strong> <span class="term-en" lang="en">(volumetric flow rate)</span> 是每秒多少液体，<strong>压差 \(\Delta p\)</strong> <span class="term-en" lang="en">(pressure drop)</span> 是推液体过针的压力差，<strong>推力 \(F\)</strong> <span class="term-en" lang="en">(plunger force)</span> 是手压活塞 <span class="term-en" lang="en">(plunger)</span>用了多大力。这是三个不同的量。</p>
 <p>看到 <em lang="en">minimum force on the plunger</em>，问的是手的推力。<strong>第一行：</strong>\(Q=V/t\)。然后 \(Q\to\Delta p\to F=\Delta p\,A_{\mathrm{piston}}\)。算液体阻力用<strong>细针</strong>半径，压力换成力用<strong>大活塞</strong>面积。</p>
 <a href="#syringe">认出题目问哪个量 → 注射器练习</a>
 </section>
 <section>
 <h3>3. 支架为什么不能把孔留得无限大？ <small lang="en">Scaffold stiffness and gap</small></h3>
-<p>想象把吸管交错铺成格栅。杆越稀、孔越大，通路更多，但整体更容易变形。<strong>杆宽 \(D\)</strong> 是实心部分，<strong>净间距 \(g\)</strong> 是空隙，<strong>节距</strong>从一根中心到下一根中心，即 \(D+g\)。</p>
-<p>本届方杆题问 <em lang="en">maximum allowable gap at bone-matched stiffness</em>：空隙能有多大，又仍然够硬？<strong>第一行：</strong>\(s=D/(D+g)\)，再写 \(Es^2\ge E_{\rm bone}\)。杆和空隙各 1 mm，则一半是实心，题设下支架刚度是原材料的<strong>四分之一</strong>，不是一半。</p>
+<p>想象把吸管交错铺成格栅。杆越稀、孔越大，通路更多，但整体更容易变形。<strong>杆宽 \(D\)</strong> <span class="term-en" lang="en">(strut width)</span> 是实心部分，<strong>净间距 \(g\)</strong> <span class="term-en" lang="en">(clear gap)</span> 是空隙，<strong>节距</strong> <span class="term-en" lang="en">(pitch)</span>从一根中心到下一根中心，即 \(D+g\)。</p>
+<p>本届方杆题问 <em lang="en">maximum allowable gap at bone-matched stiffness</em>：空隙能有多大，又仍然够硬？<strong>第一行：</strong>\(s=D/(D+g)\)，再写 \(Es^2\ge E_{\rm bone}\)。这里 \(s\) 是实体体积分数 <span class="term-en" lang="en">(solid volume fraction)</span>，孔隙率 <span class="term-en" lang="en">(porosity)</span>就是剩下的空隙比例。杆和空隙各 1 mm，则一半是实心，题设下支架刚度是原材料的<strong>四分之一</strong>，不是一半。</p>
 <a href="#pset3-wire">知道为什么要开根号 → 本届支架题</a>
 </section>
 <section>
 <h3>4. 激光为什么有两个速度？ <small lang="en">Scan vs. penetration</small></h3>
-<p>想象一束光在纸上横着扫：<strong>线宽</strong>是留下多宽的条，<strong>穿透</strong>是能不能打到纸背。<em lang="en">Scanning velocity</em> \(v\) 横着走，<em lang="en">penetration velocity</em> \(V_p\) 往深处打。</p>
-<p>粉末熔合成杆（<em lang="en">sintering</em>），本题只算熔化；要求 <em lang="en">cut through</em> 才比较两种时间。<strong>第一行：</strong>\(H/V_p\le W_{\rm cut}/v\)。左边是打穿所需时间，右边是光束停留时间；扫过太快，没打穿就走了。</p>
+<p>想象一束光在纸上横着扫：<strong>线宽</strong> <span class="term-en" lang="en">(track width)</span>是留下多宽的条，<strong>穿透</strong> <span class="term-en" lang="en">(penetration)</span>是能不能打到纸背。<em lang="en">Scanning velocity</em> \(v\) 横着走，<em lang="en">penetration velocity</em> \(V_p\) 往深处打。</p>
+<p>粉末熔合成杆（<em lang="en">sintering</em>），本题只算熔化；要求 <em lang="en">cut through</em> 才比较两种时间。<strong>第一行：</strong>\(H/V_p\le W_{\rm cut}/v\)。左边是打穿所需时间，右边是光束停留时间 <span class="term-en" lang="en">(dwell time)</span>；扫过太快，没打穿就走了。</p>
 <a href="#laser-through">分清横着走和向下穿 → 贯穿练习</a>
 </section>
 </div>
@@ -89,7 +90,7 @@ figure{margin:.7rem auto;text-align:center}figure img{display:block;max-width:10
 <ol>
 <li><strong>(a) 术语与 30 词定义 / Term and definition.</strong> Metal laser sintering（金属激光烧结，非 CT data）：<span lang="en">A laser selectively fuses metal powder according to a digital design, repeating the process layer by layer to build the component.</span> 按设计逐层熔合金属粉末成形。</li>
 <li><strong>(b) 在哪一步做孔？ / When to make the holes?</strong> 直接打印：免二次钻削，对复杂、难触及孔位有利；先打印再钻：孔径、圆度、螺钉配合面更准确。<br><span lang="en">Print holes directly to avoid a drilling setup and reach difficult geometry; post-drill for tighter diameter, roundness and screw fit.</span></li>
-<li><strong>(c) 先选热阈值，再求全宽 / Choose the heat threshold first; solve for full width.</strong> 熔化显热加熔化潜热；取横截面 \(x=0,\ r=R\) 的移动热源，\(e^{-vR/(2\alpha)}\approx1-vR/(2\alpha)\)（近似只在 \(vR/(2\alpha)\) 较小时适用）。<br><span lang="en">Use sensible heat plus fusion latent heat; use the moving-source transverse plane and a first-order exponential approximation. Double the half-width \(R\).</span>
+<li><strong>(c) 先选热阈值，再求全宽 / Choose the heat threshold first; solve for full width.</strong> 熔化显热 <span class="term-en" lang="en">(sensible heat)</span>加熔化潜热 <span class="term-en" lang="en">(latent heat of fusion)</span>；取横截面 \(x=0,\ r=R\) 的移动热源，\(e^{-vR/(2\alpha)}\approx1-vR/(2\alpha)\)（近似只在 \(vR/(2\alpha)\) 较小时适用）。<br><span lang="en">Include sensible heat and the latent heat of fusion; use the moving-source transverse plane and a first-order exponential approximation. Double the half-width \(R\).</span>
 \[
 T^*=T_M-T_0+\frac{L_f}{C_p},\quad
 D=\frac{4\alpha}{K_1+v},\qquad K_1=\frac{4\pi\rho C_p\alpha^2T^*}{AP}.
@@ -100,7 +101,7 @@ T^*=1668-20+\frac{440000}{520}=2494.154~\mathrm K,\qquad
 D_\mathrm{Ti}(v)=\frac{4.44}{.02259097+v}\ \mathrm{mm}.
 \]
 </li>
-<li><strong>(d) 方形杆、取刚度下限 / Square rods, use minimum stiffness.</strong> 一周期含杆宽 \(D\) 与净间隙 \(g\)，所以实体体积分数 \(s=D/(D+g)\)。\(g\) 越大，\(s\) 和刚度越小，最大间隙恰好取等号。<br><span lang="en">One pitch includes rod width and clear gap. A larger gap means less solid and less stiffness; equality gives the largest permissible gap.</span>
+<li><strong>(d) 方形杆、取刚度下限 / Square rods, use minimum stiffness.</strong> 一周期含杆宽 \(D\) 与净间隙 \(g\)，所以实体体积分数 <span class="term-en" lang="en">(solid volume fraction)</span> \(s=D/(D+g)\)。\(g\) 越大，\(s\) 和刚度越小，最大间隙恰好取等号。<br><span lang="en">One pitch includes rod width and clear gap. A larger gap means less solid and less stiffness; equality gives the largest permissible gap.</span>
 \[
 E_\mathrm{bulk}=Es^2\ge E_b\ \Rightarrow\
 s\ge\sqrt{E_b/E}\ \Rightarrow\
@@ -125,7 +126,7 @@ L_\mathrm{total}(v)\approx
 D_\mathrm{SS}(v)=\frac{16.8}{.4205279+v}\ \mathrm{mm}.
 \]
 </li>
-<li><strong>(g) 先问能否安全植入 / Check implant suitability first.</strong> 生物相容性、腐蚀与镍/铬离子释放；测各离子单位面积日释放率 \(q_i\)，按暴露面积 \(A_s\) 估算日释放量，检查 \(q_iA_s\le I_i\)；疲劳、磨损和灭菌也要看。<br><span lang="en">Check biocompatibility, corrosion and Ni/Cr ion release. Multiply each daily release rate by exposed area and compare with a justified species-specific limit; then check fatigue, wear and sterilization.</span></li>
+<li><strong>(g) 先问能否安全植入 / Check implant suitability first.</strong> 生物相容性 <span class="term-en" lang="en">(biocompatibility)</span>、腐蚀与镍/铬离子释放 <span class="term-en" lang="en">(Ni/Cr ion release)</span>；测各离子单位面积日释放率 \(q_i\)，按暴露面积 \(A_s\) 估算日释放量，检查 \(q_iA_s\le I_i\)；疲劳、磨损和灭菌也要看。<br><span lang="en">Check biocompatibility, corrosion and Ni/Cr ion release. Multiply each daily release rate by exposed area and compare with a justified species-specific limit; then check fatigue, wear and sterilization.</span></li>
 </ol>
 <p><strong>30 秒自查 / Quick check：</strong> \(E=E_b\) 只能 \(g=0\)；\(E&lt;E_b\) 无解。\(v\) 增大，宽度和可允许间隙都减小。若 \(v=10~\mathrm{mm/s}\)，钛 \(D\approx.443\) mm、不锈钢 \(D\approx1.612\) mm。\(K_0\) 是 mm²/s，\(K_1\) 和 \(v\) 是 mm/s；\(\ell_e,\ell_m\) 是实体尺寸，不是扫描长度。<br><span lang="en">Equal stiffness leaves zero gap; if the parent material is softer than bone, no solution. Faster scans narrow the fused track. Use problem-specific properties and distinguish physical lengths from scan lengths.</span></p>
 <figure><img src="images/ffa0292b1412ab5626017d88e0d2402f.webp" alt="原题图 2：钛植入物两端为实心，中间是交错的多孔杆件" loading="lazy" decoding="async"><figcaption>Pset 3 原题 Fig. 2 · 实心两端与多孔中段。<a href="images/3c89a4dc2ca516f160ab85c3ca9f6ff5.webp">L12 P30 原图：熔融半宽</a></figcaption></figure>
@@ -136,14 +137,14 @@ D_\mathrm{SS}(v)=\frac{16.8}{.4205279+v}\ \mathrm{mm}.
 <div class="lesson-body">
 <h3>Q2(a,b) · 双刀车削 / Two-tool turning</h3>
 <p lang="en"><b>Prompt.</b> At 750 and 500 rpm, find each tool’s cutting speed, tool life, force, power and cutting time, then find the simultaneous power and total time.</p>
-<p><b>看到题先写：</b>两把刀共用 \(N\)（rpm）与 \(f_r\)（mm/rev）。两段直径 \(d=(50,75)\) mm，切削长度 \(\ell=(100,50)\) mm，径向切深 \(a=(5,4)\) mm。比切削能 \(u=3.5\,{\rm J/mm^3}\)。按教师浅切模型，每段单道、无进刀余量、同时开始。</p>
+<p><b>看到题先写：</b>两把刀共用主轴转速 <span class="term-en" lang="en">(spindle speed)</span> \(N\)（rpm）与每转进给 \(f_r\)（mm/rev）。两段直径 \(d=(50,75)\) mm，切削长度 \(\ell=(100,50)\) mm，径向切深 \(a=(5,4)\) mm。比切削能 <span class="term-en" lang="en">(specific cutting energy)</span> \(u=3.5\,{\rm J/mm^3}\)。按教师浅切模型，每段单道、无进刀余量、同时开始。</p>
 <ol>
 <li>圆周每转走 \(\pi d_i\) mm；乘转速再换成 m/min。之后代题给寿命律。
 \[
 v_i=\frac{\pi d_iN}{1000}\ [{\rm m/min}],\qquad
 T_i=\frac{7\times10^7}{v_i^3f_r^2}\ [{\rm min}].
 \]</li>
-<li>未切屑面积 \(\approx a_i f_r\)。\(1\,{\rm J/mm^3}=1000\,{\rm N/mm^2}\)，乘面积得力；再用 \(P=Fv\)，注意 m/min 转 m/s，W 转 kW。轴向每分钟进给 \(Nf_r\)，所以用轴向长度除它，而不除圆周速度。
+<li>未切屑面积 <span class="term-en" lang="en">(uncut chip area)</span> \(\approx a_i f_r\)。\(1\,{\rm J/mm^3}=1000\,{\rm N/mm^2}\)，乘面积得力；再用 \(P=Fv\)，注意 m/min 转 m/s，W 转 kW。轴向每分钟进给 <span class="term-en" lang="en">(axial feed rate)</span> \(Nf_r\)，所以用轴向长度除它，而不除圆周速度。
 \[
 F_i=1000u a_i f_r\ [{\rm N}],\quad
 P_i=\frac{u a_i f_r v_i}{60}\ [{\rm kW}],\quad
@@ -158,7 +159,7 @@ t_i=\frac{\ell_i}{Nf_r}\ [{\rm min}].
 <tr><td>500</td><td>1</td><td>78.540</td><td>144.487</td><td>17 500</td><td>22.907</td><td>.20000</td></tr>
 <tr><td>500</td><td>2</td><td>117.810</td><td>42.811</td><td>14 000</td><td>27.489</td><td>.10000</td></tr>
 </tbody></table></div>
-<p>例：750 rpm 第 1 刀得 \(v_1=117.810\)，所以 \(P_1=3.5(5)f_r(117.810)/60=34.361f_r\) kW；\(t_1=100/(750f_r)\) min。<b>寿命 \(T_i\) 不是一件的切削时间 \(t_i\)</b>。并行时等较慢那把刀，不加时；仅重叠时段加功率。题给的抗拉强度不用于比切削能法。</p>
+<p>例：750 rpm 第 1 刀得 \(v_1=117.810\)，所以 \(P_1=3.5(5)f_r(117.810)/60=34.361f_r\) kW；\(t_1=100/(750f_r)\) min。<b>刀具寿命（tool life）\(T_i\) 不是一件的切削时间（cutting time）\(t_i\)</b>。并行时等较慢那把刀，不加时；仅重叠时段加功率。题给的抗拉强度不用于比切削能法。</p>
 \[
 t_{\rm total}=\max(t_1,t_2)=\begin{cases}.13333/f_r& (750)\\ .20000/f_r&(500)\end{cases}\ {\rm min},\qquad
 P_{\rm both}=\begin{cases}75.595f_r&(750)\\50.396f_r&(500)\end{cases}\ {\rm kW}.
@@ -172,14 +173,14 @@ P_{\rm both}=\begin{cases}75.595f_r&(750)\\50.396f_r&(500)\end{cases}\ {\rm kW}.
 <div class="lesson-body">
 <p class="problem" lang="en"><strong>Prompt.</strong> A syringe deposits a porous quarter-disk scaffold. Find the piston force, maximum clear gap and the minimum printing time at the given flow limit.</p>
 <ol>
-<li><strong>先把流量换成 SI，再求推力。</strong> 针内半径 \(R_n=0.10\) mm、针长 \(L_n=0.10\) mm，\(\mu=0.008872\) Pa·s，活塞半径 \(R_p=0.01\) m。体积流量 \(5\,\mathrm{nL/h}=5\times10^{-12}/3600\approx1.389\times10^{-15}\,\mathrm{m^3/s}\)。圆管充分发展层流：管越细，流阻越大，针头主导。先算针内压降，再乘<strong>活塞</strong>面积。
+<li><strong>先把流量换成 SI，再求推力。</strong> 针内半径 <span class="term-en" lang="en">(needle inner radius)</span> \(R_n=0.10\) mm、针长 \(L_n=0.10\) mm，\(\mu=0.008872\) Pa·s，活塞半径 <span class="term-en" lang="en">(piston radius)</span> \(R_p=0.01\) m。体积流量 \(5\,\mathrm{nL/h}=5\times10^{-12}/3600\approx1.389\times10^{-15}\,\mathrm{m^3/s}\)。圆管充分发展层流 <span class="term-en" lang="en">(fully developed laminar flow)</span>：管越细，流阻 <span class="term-en" lang="en">(hydraulic resistance)</span>越大，针头主导。黏度 <span class="term-en" lang="en">(dynamic viscosity)</span>越大也越难推。先算针内压降，再乘<strong>活塞</strong>面积。
 \[
 R_{h,n}=\frac{8\mu L_n}{\pi R_n^4},\qquad
 \Delta p=QR_{h,n}\approx3.14\times10^{-5}\ {\rm Pa},\qquad
 F=\Delta p\pi R_p^2\approx9.86\times10^{-9}\ {\rm N}.
 \]
 <p>针头、筒壁串联时压降相加；若不能忽略针筒，写 \(\Delta p=Q(R_{h,n}+R_{h,b})\)。<strong>固定流量</strong>且针半径减半，针压降乘 16；固定压差时流量变 \(1/16\)。</p></li>
-<li><strong>再从最低刚度倒推实体率。</strong> 设圆杆直径 \(d=2R_b=.20\) mm，每层厚度 \(h=d\)；净间距 \(g\)，中心节距 \(d+g\)。单位长度的实心体积是圆截面 \(\pi d^2/4\)，所以除以整格截面 \((d+g)d\)，得到 \(s\)。已知基材 \(3.5\) GPa，支架至少 \(0.5\) GPa：
+<li><strong>再从最低刚度倒推实体率。</strong> 设圆杆直径 \(d=2R_b=.20\) mm，每层厚度 \(h=d\)；净间距 \(g\)，中心节距 <span class="term-en" lang="en">(center-to-center pitch)</span> \(d+g\)。单位长度的实心体积是圆截面 \(\pi d^2/4\)，所以除以整格截面 \((d+g)d\)，得到 \(s\)。已知基材 \(3.5\) GPa，支架至少 \(0.5\) GPa：
 \[
 s=\frac{\pi d}{4(d+g)},\quad 3.5s^2\ge.5
 \;\Rightarrow\; s_{\min}=.3780,\quad
@@ -198,7 +199,7 @@ L\simeq\frac{\pi R_s^2}{4(d+g)}\frac Hd\approx11.34\ {\rm m}.
 </details>
 
 <details class="lesson" id="laser-through">
-<summary><span class="eyebrow">SAMPLE Q3 · LASER</span><strong>血管支架贯穿：深度时间不能超过光斑停留</strong><small lang="en">Vessel stent: penetration must finish before the beam moves on</small></summary>
+<summary><span class="eyebrow">SAMPLE Q3 · LASER</span><strong>血管支架 <span class="term-en" lang="en">(vascular stent)</span>贯穿：深度时间不能超过光斑停留</strong><small lang="en">Vascular stent: penetration must finish before the beam moves on</small></summary>
 <div class="lesson-body">
 <p><strong>第一句 / First line：</strong> 先算切割路径，再要求激光扫过期间能打穿管壁：\(\ H/V_p\le W_\mathrm{cut}(v)/v\)。<br><span lang="en">First find the cutting path. To cut through, the depth time cannot exceed the local dwell time.</span></p>
 <ol>
@@ -208,7 +209,7 @@ N\simeq\frac{2\pi D_sL_s}{2(a+g)^2}\simeq594,\quad
 C_h=4\sqrt{a^2+(a/2)^2}=2\sqrt5\,a,\quad L_\mathrm{cut}\simeq531~\mathrm{mm}.
 \]
 </li>
-<li><strong>一个垂直、一个水平 / Two directions, two speeds.</strong> 用汽化阈值 \(T^*=T_v-T_0+(L_f+L_v)/C_p\)。由吸收功率密度估算垂直速度 \(V_p=AP/(\pi R_b^2\rho C_pT^*)\)；用移动热源近似估水平切缝全宽 \(W_\mathrm{cut}=K_0/(K_1+v)\)。\(R_b\) 是光斑半径，除非题目明确，不取切缝半宽。<br><span lang="en">For vaporization, include both latent heats. \(V_p\) is depth speed; \(v\) is scan speed. The beam radius is not automatically half the kerf.</span></li>
+<li><strong>一个垂直、一个水平 / Two directions, two speeds.</strong> 用汽化阈值 <span class="term-en" lang="en">(vaporization threshold)</span> \(T^*=T_v-T_0+(L_f+L_v)/C_p\)。由吸收功率密度 <span class="term-en" lang="en">(absorbed power density)</span>估算垂直速度 \(V_p=AP/(\pi R_b^2\rho C_pT^*)\)；用移动热源近似估水平切缝全宽 <span class="term-en" lang="en">(full kerf width)</span> \(W_\mathrm{cut}=K_0/(K_1+v)\)。\(R_b\) 是光斑半径 <span class="term-en" lang="en">(beam spot radius)</span>，除非题目明确，不取切缝半宽。<br><span lang="en">For vaporization, include both latent heats. \(V_p\) is depth speed; \(v\) is scan speed. The beam radius is not automatically half the kerf.</span></li>
 <li><strong>把比较时间写成二次式 / Convert the time inequality to a quadratic.</strong> \(H,v,K_1+v,V_p&gt;0\)，可乘分母而不改号。等号取最大允许速度，负根丢掉。<br><span lang="en">With constant \(V_p\), the positive root sets the maximum scan speed; cutting time is total path divided by scan speed, never penetration speed.</span>
 \[
 v^2+K_1v-\frac{K_0V_p}{H}\le0,\qquad
@@ -224,6 +225,7 @@ T_\mathrm{cut}\ge\frac{L_\mathrm{cut}}{v_+}.
 \]
 </li>
 </ol>
+<p class="answer" lang="en"><strong>Exam line.</strong> For a through-cut, the penetration time must not exceed the dwell time. Set the two times equal to find the maximum allowable scan speed.</p>
 <p><strong>别混模型 / Keep models separate.</strong> Sample Q3 题面是 \(P=100\) kW，不能直接套用手写答案的 \(V_p=.27\) 或 \(3.42\) s；若题目只问背面达到虚拟温升，则用原移动指数式 \(x=0,r=H\) 与 \(T_m=T^*\)，得到的是背面温度阈值，不是同一贯穿停留估计。驻定连续、瞬时和移动热源输入分别是功率 \(q\)、能量 \(Q\) 以及功率 \(q\) 与扫描速度 \(v\)。<br><span lang="en">The 100 kW sample requires its own inputs. The moving-source back-face thermal threshold at \(x=0,r=H\) is not the same as the dwell calculation. Distinguish stationary power, pulse energy and moving power plus speed.</span></p>
 <p><a href="images/1eb274d9fccaae009821827b2589d047.webp">L12 p26 移动源切缝半宽 / Cutting half-width</a> · <a href="images/1f3f54ffeac340d20c3e2d41a889b5c7.webp">L12 p27 垂直穿透 / Penetration speed</a></p>
 </div>
@@ -233,7 +235,7 @@ T_\mathrm{cut}\ge\frac{L_\mathrm{cut}}{v_+}.
 <h2 id="pset-h">本届 Pset 1–3：用它核对答案</h2>
 <p class="sub"><a href="#pset3-wire">Pset 3 Q1(a–g)</a>、<a href="#pset2-turning">Pset 2 Q2(a,b)</a> 已在上面。下面补齐 <strong>Pset 1 Q1–3、Pset 2 Q1</strong>，不做 BME8103 专属小题。</p>
 <details class="lesson" id="pset1-tensile">
-<summary><span class="eyebrow">PSET 1 · Q1</span><strong>拉伸表格：找弹性模量、UTS 与偏移屈服</strong><small lang="en">Tensile data: Young’s modulus, UTS and 0.2% offset yield</small></summary>
+<summary><span class="eyebrow">PSET 1 · Q1</span><strong>拉伸表格：找弹性模量 <span class="term-en" lang="en">(Young’s modulus)</span>、极限抗拉强度（UTS）与 0.2% 偏移屈服强度</strong><small lang="en">Tensile data: Young’s modulus, ultimate tensile strength (UTS) and 0.2% offset yield strength</small></summary>
 <div class="lesson-body">
 <p lang="en"><b>Prompt.</b> From the load–length measurements, plot the engineering stress–strain curve and determine \(E\), UTS and the 0.2% offset yield stress and strain.</p>
 <p><b>看到题先写：</b>\(d_0=13.7\) mm，\(L_0=60.8\) mm。每一行的 \(F_i\) 是荷载（N），\(L_i\) 是当时长度（mm）。题目要 <b>engineering stress</b>，除以原截面；横轴是应变，不是长度。</p>
@@ -264,11 +266,11 @@ a=\frac{D_6}{D_6-D_7}=.47566.
 </div>
 </details>
 <details class="lesson" id="pset1-quick">
-<summary><span class="eyebrow">PSET 1 · Q2–Q3</span><strong>三个方向都给了尺寸？质量分数怎样换成分子数？</strong><small lang="en">Prescribed 3D strains and PVC molecular-weight averages</small></summary>
+<summary><span class="eyebrow">PSET 1 · Q2–Q3</span><strong>三个方向都给了尺寸？质量分数 <span class="term-en" lang="en">(mass fraction)</span>怎样换成分子数？</strong><small lang="en">Prescribed 3D strains and PVC molecular-weight averages</small></summary>
 <div class="lesson-body">
 <h3>Q2 · 钛板三轴应力 / Triaxial stress</h3>
 <p lang="en"><b>Prompt.</b> A Ti sheet changes from \(25\times10\times2\) to \(37\times8\times2\) mm. Find the three normal stresses using \(E=105\) GPa and \(\nu=.32\).</p>
-<p><b>看到题先写：</b>每个方向用自己的原始长度做分母。三向尺寸都被指定，题目不是已知两侧可自由变形的单轴拉伸。</p>
+<p><b>看到题先写：</b>每个方向用自己的原始长度做分母。三向尺寸都被指定，题目不是已知两侧可自由变形的单轴拉伸 <span class="term-en" lang="en">(uniaxial tension)</span>。</p>
 \[
 (\varepsilon_x,\varepsilon_y,\varepsilon_z)=\left(\frac{37-25}{25},\frac{8-10}{10},\frac{2-2}{2}\right)=(.48,-.20,0),\quad
 \sum_i\varepsilon_i=.28.
@@ -297,18 +299,18 @@ M_w=\sum_iw_iM_i=19110.00\ {\rm g/mol}.
 N_{3{\rm g}}=\frac{3N_A}{M_n}=1.122\times10^{20}\ {\rm molecules}.
 \]
 <p lang="en"><b>Exam line.</b> Divide each mass fraction by its molecular weight to obtain moles per gram. The total molecule count uses \(M_n\), not \(M_w\).</p>
-<p><b>自查：</b>\(M_w/M_n\approx1.1865\ge1\)。若题改给<b>数目分数</b> \(x_i\)，平均分子量 \(M_n\) 改用 \(\sum x_iM_i\)。</p>
+<p><b>自查：</b>\(M_w/M_n\approx1.1865\ge1\)。若题改给<b>数目分数</b> <span class="term-en" lang="en">(number fraction)</span> \(x_i\)，平均分子量 \(M_n\) 改用 \(\sum x_iM_i\)。</p>
 </div>
 </details>
 <details class="lesson" id="pset2-thermal">
 <summary><span class="eyebrow">PSET 2 · Q1</span><strong>固定接骨板：为什么要比较 \(E\alpha_T\)？</strong><small lang="en">Fully restrained plate: compare thermal stresses</small></summary>
 <div class="lesson-body">
 <p lang="en"><b>Prompt.</b> Which fully restrained fixation plate has the least thermal stress per degree?</p>
-<p><b>看到 fully restrained 先写：</b>总轴向应变为零。自由升温本会伸长 \(+\alpha_T\Delta T\)；夹具不让伸长，必须产生等量负的弹性应变。</p>
+<p><b>看到完全约束（fully restrained）先写：</b>总轴向应变 <span class="term-en" lang="en">(total axial strain)</span>为零。自由升温本会伸长 \(+\alpha_T\Delta T\)；夹具不让伸长，必须产生等量负的弹性应变 <span class="term-en" lang="en">(elastic strain)</span>。</p>
 \[
 0=\varepsilon_{\rm el}+\alpha_T\Delta T,\qquad \sigma=-E\alpha_T\Delta T.
 \]
-<p>比较 \(E\alpha_T\)，不要单比 \(E\) 或 \(\alpha_T\)。316 钢 / 纯钛 / 钛合金的 \(E=(190,110,116)\) GPa、\(\alpha_T=(15.9,8.6,8.0)\times10^{-6}\ {\rm K^{-1}}\)，所以分别是 3.021、.946、.928 MPa/K。升温 50 K 时压应力大小分别为 151.05、47.30、46.40 MPa，<b>选钛合金</b>。</p>
+<p>比较 \(E\alpha_T\)，不要单比 \(E\) 或 \(\alpha_T\)。316 钢 / 纯钛 / 钛合金的 \(E=(190,110,116)\) GPa、\(\alpha_T=(15.9,8.6,8.0)\times10^{-6}\ {\rm K^{-1}}\)，所以分别是 3.021、.946、.928 MPa/K。升温 50 K 时压应力 <span class="term-en" lang="en">(compressive stress)</span>大小分别为 151.05、47.30、46.40 MPa，<b>选钛合金</b>。</p>
 <p lang="en"><b>Exam line.</b> Titanium alloy gives the lowest \(E\alpha_T\). Heating under full axial restraint produces compression; free thermal expansion produces no thermal stress.</p>
 </div>
 </details>
@@ -319,26 +321,26 @@ N_{3{\rm g}}=\frac{3N_A}{M_n}=1.122\times10^{20}\ {\rm molecules}.
 <details class="lesson" id="hip-check">
 <summary><span class="eyebrow">2023 HIP · OPTIMIZATION</span><strong>髋关节机加工：选材、两面铣削和粗糙度</strong><small lang="en">Material index, face coverage and surface roughness</small></summary>
 <div class="lesson-body">
-<p><strong>Ashby 第一步：</strong>方截面悬臂长 \(L\)、质量 \(m\) 固定，尺寸 \(b\) 可变。\(b^2=m/(\rho L)\)；弯曲刚度 \(k=Eb^4/(4L^3)\)，代入 \(b\) 得 \(k\propto E/\rho^2\)，所以最大化 \(\sqrt E/\rho\)。弯曲强度 \(\sigma_{\max}=6FL/b^3\le\sigma_f\)，代入质量式得 \(m_{\min}\propto\rho\sigma_f^{-2/3}\)，所以最大化 \(\sigma_f^{2/3}/\rho\)。在 \(\log E\)–\(\log\rho\) 图上，第一条性能线斜率是 2，不是 \(1/2\)。原候选中选 Ti。</p>
-<p><strong>铣削第一步：</strong>两面、每面两方向，每面的 \(40\times20\) mm² 除以有效走刀宽 4 mm，乘 4 得路径 800 mm。给 \(D=5\) mm、\(n=8\) 齿，\(F\le10\) mm/s，\(N\le500\) rpm。粗糙度限制 \(2.5–3.5\) µm，先换成 .0025–.0035 mm。</p>
+<p><strong>Ashby 第一步：</strong>方截面悬臂 <span class="term-en" lang="en">(square-section cantilever)</span>长 \(L\)、质量 \(m\) 固定，尺寸 \(b\) 可变。\(b^2=m/(\rho L)\)；弯曲刚度 <span class="term-en" lang="en">(bending stiffness)</span> \(k=Eb^4/(4L^3)\)，代入 \(b\) 得 \(k\propto E/\rho^2\)，所以最大化 \(\sqrt E/\rho\)。弯曲强度 \(\sigma_{\max}=6FL/b^3\le\sigma_f\)，代入质量式得 \(m_{\min}\propto\rho\sigma_f^{-2/3}\)，所以最大化 \(\sigma_f^{2/3}/\rho\)。在 \(\log E\)–\(\log\rho\) 图上，第一条性能线斜率是 2，不是 \(1/2\)。原候选中选 Ti。</p>
+<p><strong>铣削第一步：</strong>两面、每面两方向，每面的 \(40\times20\) mm² 除以有效走刀宽 4 mm，乘 4 得路径 800 mm。给 \(D=5\) mm、\(n=8\) 齿，\(F\le10\) mm/s，\(N\le500\) rpm。粗糙度限制 <span class="term-en" lang="en">(surface roughness limits)</span> \(2.5–3.5\) µm，先换成 .0025–.0035 mm。</p>
 \[
 f_t=\frac{60F}{nN},\quad R_{\rm approx}=\frac{f_t^2}{4D},\qquad
 \min_{F,N}\left(\frac{800}{F}+60+10\right).
 \]
 <p>按快估，代 \(F=10\)，从 \(R\le.0035\) 得 \(N\ge283.47\)，从 \(R\ge.0025\) 得 \(N\le335.41\)；不超过 500，故总时间 <strong>150 s</strong>。若题目指定精细式 \(f_t^2/(4D\pm8nf_t/\pi)\)，按刀齿与工件运动方向选符号，不要套快估区间。</p>
 <p class="answer" lang="en"><strong>Exam line.</strong> Count both directions on both faces. Impose both roughness bounds and the machine-speed limit before accepting the maximum feed rate.</p>
-<p class="hint"><strong>L08 切削力补漏：</strong>\(F_c=\sigma_sA_c/(\sin\phi\cos\phi)\ge2\sigma_sA_c\)，因为 \(\sin\phi\cos\phi\le.5\)。比切削能 \(u\) 的单位 J/mm³，钝刀乘 1.25。<a href="images/c99ee524c4f268a9d2f04c8e3deeabf5.webp">原表</a>。L05 轧制力 \(F_R\simeq1.2\sigma_yW\sqrt{RT_R}\)，\(\sqrt{RT_R}\) 是接触长，另检查咬入 \(T_R\le\mu_f^2R\)。</p>
+<p class="hint"><strong>L08 切削力补漏：</strong>\(F_c=\sigma_sA_c/(\sin\phi\cos\phi)\ge2\sigma_sA_c\)，因为 \(\sin\phi\cos\phi\le.5\)。比切削能 <span class="term-en" lang="en">(specific cutting energy)</span> \(u\) 的单位 J/mm³，钝刀乘 1.25。<a href="images/c99ee524c4f268a9d2f04c8e3deeabf5.webp">原表</a>。L05 轧制力 \(F_R\simeq1.2\sigma_yW\sqrt{RT_R}\)，\(\sqrt{RT_R}\) 是接触长，另检查咬入 \(T_R\le\mu_f^2R\)。</p>
 </div>
 </details>
 <details class="lesson" id="wear-check">
 <summary><span class="eyebrow">2023 HIP · WEAR &amp; IONS</span><strong>每日步数上限：从每步磨损算到每种离子</strong><small lang="en">Maximum steps per day: wear + static release</small></summary>
 <div class="lesson-body">
-<p><strong>两句话先定单位。</strong> 每两步滑过半圆弧 \(\pi R_0\)。半径 20 mm、80 kg、题给三倍体重 → \(F_N=240\) kgf，每步滑过 \(\pi R_0/2=31.416\) mm。每一侧用<strong>自己的</strong>磨损系数 \(K_W\) 和密度，却用<strong>另一侧</strong>的布氏硬度 HB（kgf/mm²）。</p>
+<p><strong>两句话先定单位。</strong> 每两步滑过半圆弧 \(\pi R_0\)。半径 20 mm、80 kg、题给三倍体重 → \(F_N=240\) kgf，每步滑过 \(\pi R_0/2=31.416\) mm。每一侧用<strong>自己的</strong>磨损系数 <span class="term-en" lang="en">(wear coefficient)</span> \(K_W\) 和密度，却用<strong>另一侧</strong>的布氏硬度 <span class="term-en" lang="en">(Brinell hardness)</span> HB（kgf/mm²）。</p>
 \[
 V_{\rm step}=\frac{K_W F_N(\pi R_0/2)}{3H_{B,\rm opp}},\qquad
 m_{\rm step}=1000\rho V_{\rm step}\quad[\mu{\rm g/step}]
 \]
-<p>磨损质量再乘该元素质量分数后加总，两面 CoCr 时每步 Co 为 \(2(.692)(.110968)=.15358\) µg。表格给的是元素静态释放率（µg/cm²/week），每侧乘 \(2\pi(2\,\mathrm{cm})^2\) 并除 7；两侧 Co 静态 \(=.7181\) µg/d。用血量 5 L 和 Co 限值 \(35\) µg/L/d：</p>
+<p>磨损质量再乘该元素质量分数后加总，两面 CoCr 时每步 Co 为 \(2(.692)(.110968)=.15358\) µg。表格给的是元素静态释放率 <span class="term-en" lang="en">(static ion release rate)</span>（µg/cm²/week），每侧乘 \(2\pi(2\,\mathrm{cm})^2\) 并除 7；两侧 Co 静态 \(=.7181\) µg/d。用血量 5 L 和 Co 限值 \(35\) µg/L/d：</p>
 \[
 N_{\rm Co}\le\frac{175-.7181}{.15358}\approx1134.8.
 \]
@@ -349,7 +351,7 @@ N_{\rm Co}\le\frac{175-.7181}{.15358}\approx1134.8.
 <details class="lesson" id="thermal-lookup">
 <summary><span class="eyebrow">L12 · MODEL CHOICE</span><strong>固定、瞬时、移动：三种激光热源不能混用</strong><small lang="en">Stationary continuous, instantaneous and moving sources</small></summary>
 <div class="lesson-body">
-<p>问固定位置一直加热，用教师 L12 P23 的固定持续式；问一次脉冲释放的能量，用瞬时式；题给平面扫描速率 \(v\)，才用移动源。\(r\) 是到热源距离，\(\alpha\) 为热扩散率，\(\rho\) 为密度，\(C_p\) 为比热。</p>
+<p>问固定位置一直加热，用教师 L12 P23 的固定持续式；问一次脉冲释放的能量，用瞬时式；题给平面扫描速率 \(v\)，才用移动源。\(r\) 是到热源距离，\(\alpha\) 为热扩散率 <span class="term-en" lang="en">(thermal diffusivity)</span>，\(\rho\) 为密度，\(C_p\) 为比热 <span class="term-en" lang="en">(specific heat capacity)</span>。</p>
 \[
 T_c(r,t)\approx\frac{q}{\pi\rho C_p\alpha r}\exp\!\left(-\frac{\pi r}{\sqrt{6\alpha t}}\right),
 \qquad q\ \text{in W}.
@@ -361,7 +363,7 @@ T_i(r,t)=\frac{Q}{4\rho C_p(\pi\alpha t)^{3/2}}\exp\!\left(-\frac{r^2}{4\alpha t
 \[
 T_m(x,r,v)=\frac{q}{2\pi\rho C_p\alpha r}\exp\!\left(-\frac{v(r+x)}{2\alpha}\right).
 \]
-<p>这些是温升。切缝宽度是横截面 \(x=0,r=R\) 处满足阈值，求半宽后乘 2；背面只问温升用 \(r=H\)，不是同时验证能否停留到打穿。若题允许用连续等效近似来处理脉冲，用 \(P_{\rm avg}=P_{\rm peak}t_p/T\)，再乘吸收率 \(A\) 得 \(q\)。纯熔化只计熔化潜热；汽化再加汽化潜热。</p>
+<p>这些是温升。切缝宽度是横截面 \(x=0,r=R\) 处满足阈值，求半宽后乘 2；背面只问温升用 \(r=H\)，不是同时验证能否停留到打穿。若题允许用连续等效近似来处理脉冲，用 \(P_{\rm avg}=P_{\rm peak}t_p/T\)，再乘吸收率 <span class="term-en" lang="en">(absorptivity)</span> \(A\) 得 \(q\)。纯熔化只计熔化潜热 <span class="term-en" lang="en">(latent heat of fusion)</span>；汽化再加汽化潜热 <span class="term-en" lang="en">(latent heat of vaporization)</span>。</p>
 <p class="answer" lang="en"><strong>Exam line.</strong> Use the stationary expression for sustained heating at a fixed position, the instantaneous expression for a pulse energy, and the moving-source expression if the source scans.</p>
 <p class="source"><a href="images/ea151b23e5349226e7e4c8152a316001.webp">L12 P23 原图：固定与瞬时</a> · <a href="BME6101_桌面离线学习/L12.html#p25">L12 P25：移动源</a></p>
 </div>
