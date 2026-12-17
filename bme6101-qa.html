@@ -39,7 +39,7 @@ figure{margin:.7rem auto;text-align:center}figure img{display:block;max-width:10
 </section>
 <section class="block" id="zero-start" aria-labelledby="zero-h">
 <h2 id="zero-h">零基础先读这 12 分钟</h2>
-<p class="sub">括号里的英文是读题关键词，不用单独背词表。先认东西往哪走、题目要你求什么。会写第一行就可以继续；不必先会整题，也不必翻 PPT。</p>
+<p class="sub">括号里的英文是读题关键词，不用单独背词表。先认东西往哪走、题目要你求什么。会写第一行就可以继续；不必先会整题，也不必翻 PPT。<a href="#concepts">不懂术语？先看概念与小自测 ↓</a></p>
 <div class="starter">
 <section>
 <h3>1. 两把刀在削什么？ <small lang="en">Two-tool turning</small></h3>
@@ -68,6 +68,57 @@ figure{margin:.7rem auto;text-align:center}figure img{display:block;max-width:10
 </section>
 </div>
 <p class="start-note"><strong>读题只做三步：</strong>① 圈动词：<em lang="en">determine</em> 求，<em lang="en">maximum allowable</em> 求上限；② 圈数值和单位；③ 先写第一行，再打开答案。来不及就先读 3 和 1，对应今晚前两题。</p>
+</section>
+
+<section class="block" id="concepts" aria-labelledby="concepts-h">
+<h2 id="concepts-h">工程概念，用生物背景学</h2>
+<p class="sub">先读你卡住的那一项。每项只讲「是什么 → 题目怎么问 → 自测」，不用先读完再做题。</p>
+<details class="lesson" id="concept-scaffold" open>
+<summary><strong>支架：孔隙率和弹性模量不是一回事</strong><small lang="en">Scaffold: porosity, pitch and effective Young’s modulus</small></summary>
+<div class="lesson-body">
+<p>从组织工程的<strong>支架</strong> <span class="term-en" lang="en">(scaffold)</span>想：杆是承重的骨架，杆间留下的空间可以让液体通过。<strong>净间距</strong> <span class="term-en" lang="en">(clear gap)</span>只量空出来的那段；<strong>节距</strong> <span class="term-en" lang="en">(pitch)</span>从一根中心量到下一根中心，所以等于「一根杆宽＋一个空隙」。</p>
+<p>杆宽 1 mm、空隙 1 mm：每 2 mm 有 1 mm 是杆。在本题的方杆模型里，<strong>实体体积分数</strong> <span class="term-en" lang="en">(solid volume fraction)</span> \(s=1/2\)，<strong>孔隙率</strong> <span class="term-en" lang="en">(porosity)</span> \(1-s=1/2\)。<strong>等效弹性模量</strong> <span class="term-en" lang="en">(effective Young’s modulus)</span> \(E_\mathrm{bulk}\) 看的是整个带孔支架，不是单独一根杆：题目规定 \(E_\mathrm{bulk}=Es^2\)，所以这里是原材料的 \(1/4\)。这个平方关系是题给模型，不是说所有支架都满足。</p>
+<p><strong>题目换成英文：</strong><span lang="en">Find the maximum allowable gap.</span> 意思是「把孔尽量留大，但支架还要够硬」。先写 \(E_\mathrm{bulk}\ge E_\mathrm{bone}\)；到了最大间隙刚好取等号，再倒推 \(s\) 和 \(g\)。</p>
+<details><summary><b>10 秒自测：</b>杆宽 1 mm，空隙改成 3 mm，实体比例是多少？</summary>
+<p><b>答案：</b>节距 \(1+3=4\) mm，实体比例 \(1/4=25\%\)，孔隙率 \(75\%\)。同一模型下，整体模量是原材料的 \(1/16\)。</p></details>
+<p><a href="#pset3-wire">用这三个量做 Pset 3 方杆题 →</a></p>
+</div></details>
+
+<details class="lesson" id="concept-turning">
+<summary><strong>车削：转一圈跟沿杆走一段，是两个方向</strong><small lang="en">Turning: cutting speed vs. feed</small></summary>
+<div class="lesson-body">
+<p>想象把圆柱状的样品削细：<strong>工件</strong> <span class="term-en" lang="en">(workpiece)</span>转，刀沿杆长走。<strong>切削速度</strong> <span class="term-en" lang="en">(cutting speed)</span>是表面沿圆周经过刀的速度；<strong>每转进给</strong> <span class="term-en" lang="en">(feed per revolution)</span>是圆柱每转一圈，刀沿轴向走几毫米；<strong>切深</strong> <span class="term-en" lang="en">(depth of cut)</span>是沿半径削掉多厚。两个直径可以转得一样快（rpm 相同），但大圆一圈更长，表面走得更快。</p>
+<p><strong>题目怎么问：</strong><span lang="en">How long does the cut take?</span> 用轴向长度除以轴向进给速度 \(Nf_r\)，不用表面速度；<span lang="en">simultaneously</span> 是同时做，不是做完一把再做另一把。</p>
+<details><summary><b>10 秒自测：</b>每圈走 0.2 mm，每分钟 100 圈，轴向每分钟走多少？</summary><p><b>答案：</b>\(0.2\times100=20\) mm/min。要走 40 mm 就用 2 min。</p></details>
+<p><a href="#pset2-turning">用这两个方向做 Pset 2 双刀题 →</a></p>
+</div></details>
+
+<details class="lesson" id="concept-syringe">
+<summary><strong>注射器：流量、压差、手的推力各是什么</strong><small lang="en">Syringe: flow rate, pressure drop and plunger force</small></summary>
+<div class="lesson-body">
+<p>想象在实验室推注射器。<strong>体积流量</strong> <span class="term-en" lang="en">(volumetric flow rate)</span>是每秒排出多少液体；<strong>压差</strong> <span class="term-en" lang="en">(pressure drop)</span>是为了让液体过针，针前必须比针后高多少压力；<strong>推力</strong> <span class="term-en" lang="en">(plunger force)</span>是你的手推活塞用了多少牛顿。针越细，为维持同一流量，需要的压差越大。</p>
+<p><strong>题目怎么问：</strong><span lang="en">Find the minimum force on the plunger.</span> 先用<strong>针</strong>的尺寸求压差，再用 \(F=\Delta p A_\mathrm{piston}\) 换算成力，面积是<strong>活塞</strong>的，不是针孔的。</p>
+<details><summary><b>10 秒自测：</b>6 秒排出 3 mL，流量是多少？</summary><p><b>答案：</b>\(Q=3/6=0.5\) mL/s。这个数字是流量，不是压力，也不是力。</p></details>
+<p><a href="#syringe">对照 Sample Q2 注射器题 →</a></p>
+</div></details>
+
+<details class="lesson" id="concept-laser">
+<summary><strong>激光：横向扫得快，不等于向下穿得快</strong><small lang="en">Laser: scanning speed vs. penetration speed</small></summary>
+<div class="lesson-body">
+<p>想象重看一张横切的组织切片：扫描速度 <span class="term-en" lang="en">(scanning speed)</span>沿着表面，穿透速度 <span class="term-en" lang="en">(penetration speed)</span>沿着厚度。切割时，一小处能被处理多久叫<strong>停留时间</strong> <span class="term-en" lang="en">(dwell time)</span>。如果激光扫过太快，它离开时底下还没穿。</p>
+<p><strong>题目怎么问：</strong><span lang="en">Cut through the wall.</span> 在这道课例的模型中，比较「壁厚 ÷ 穿透速度」和「切缝宽度 ÷ 扫描速度」。前者不能比后者更长。</p>
+<details><summary><b>10 秒自测：</b>打穿要 0.2 秒，激光只停 0.1 秒，能贯穿吗？</summary><p><b>答案：</b>不能。<span lang="en">The penetration time exceeds the dwell time.</span></p></details>
+<p><a href="#laser-through">对照 Sample Q3 贯穿题 →</a></p>
+</div></details>
+
+<details class="lesson" id="concept-tensile">
+<summary><strong>拉伸：力、应力、应变、模量分别在量什么</strong><small lang="en">Tension: force, stress, strain and modulus</small></summary>
+<div class="lesson-body">
+<p>想象把一条肌腱样品夹住拉长：仪器拉了多大力叫<strong>载荷</strong> <span class="term-en" lang="en">(load)</span>；同样的力分摊到原截面上是<strong>工程应力</strong> <span class="term-en" lang="en">(engineering stress)</span> \(F/A_0\)；相对原长拉长了多少叫<strong>工程应变</strong> <span class="term-en" lang="en">(engineering strain)</span> \(\Delta L/L_0\)。应力看「每面积承担多少力」，应变看「长度变了百分之几」。</p>
+<p><strong>题目怎么问：</strong><span lang="en">Determine Young’s modulus.</span> <strong>杨氏模量</strong> <span class="term-en" lang="en">(Young’s modulus)</span>是应力–应变曲线起初线性段的斜率：同样拉长一点，模量越高，要施加的应力越大。<strong>UTS</strong> 才是工程应力的最高点；不是斜率，也不是开始产生永久变形的点。</p>
+<details><summary><b>10 秒自测：</b>原长 20 mm，拉长 1 mm，应变是多少？</summary><p><b>答案：</b>\(1/20=0.05=5\%\)。这一步不用知道施加了多少力。</p></details>
+<p><a href="#pset1-tensile">对照 Pset 1 教师拉伸曲线 →</a></p>
+</div></details>
 </section>
 
 <section class="block" id="route" aria-labelledby="route-h">
